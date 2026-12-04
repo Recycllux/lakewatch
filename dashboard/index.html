@@ -2230,20 +2230,20 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
     // 2. Dark Terrain Tiles (CartoDB Dark Matter)
     baseDarkLayer = L.tileLayer(
-      "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+      "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
       {
         subdomains: "abcd",
-        maxZoom: 19,
-        attribution: "&copy; OpenStreetMap &copy; CARTO"
+        maxZoom: 16,
+        attribution: "Tiles &copy; Esri"
       }
     );
 
     // 3. Subtle Dark Reference Labels Overlay for Satellite Hybrid clarity
     hybridLabelsLayer = L.tileLayer(
-      "https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png",
+      "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
       {
         subdomains: "abcd",
-        maxZoom: 19,
+        maxZoom: 16,
         opacity: 0.85
       }
     );
