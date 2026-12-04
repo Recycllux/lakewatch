@@ -1048,6 +1048,92 @@ svg.leaflet-image-layer.leaflet-interactive path {
   }
   .map-offline-badge.show { display: inline-flex; }
   .buoy-photo-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* ===== UI/UX Pro Max pass: tokens, a11y, touch, responsive ===== */
+  :root {
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;       /* 4.5:1+ on every dark surface used here */
+    --focus-ring: #facc15;
+    --ease-out: cubic-bezier(.22,1,.36,1);
+    --dur-fast: 150ms;
+    --dur-base: 200ms;
+  }
+  /* Contrast: slate-500 (#64748b) is ~3.9:1 on the dark cards, lift it to the muted token */
+  .text-slate-500 { color: var(--text-muted) !important; }
+  .leaflet-control-attribution { color: var(--text-muted) !important; }
+  .eyebrow { color: #93a1b6; }
+
+  /* Specific transitions instead of "all" (no layout-property animation) */
+  .lake-pill, .nav-tab, .role-chip, .yellow-check, .inset-tile {
+    transition-property: color, background-color, border-color, box-shadow, opacity;
+    transition-duration: var(--dur-fast);
+    transition-timing-function: var(--ease-out);
+  }
+  .lake-pill:active, .nav-tab:active, .role-chip:active,
+  #btnBaseSat:active, #btnBaseDark:active, #btnResetMap:active { opacity: .82; }
+
+  /* Keyboard focus: always visible, also on dark-filled and map controls */
+  :focus-visible { outline: 2px solid var(--focus-ring) !important; outline-offset: 2px; }
+  .nav-tab.active:focus-visible, .lake-pill.active:focus-visible { outline-color: #f8fafc !important; }
+  .yellow-check:focus-visible { outline-offset: 3px; }
+  [data-tip]:focus-visible { border-radius: 3px; }
+
+  /* Comfortable hit areas: 36px min with a mouse, 44px on touch screens */
+  .lake-pill, .role-chip { min-height: 34px; }
+  .nav-tab { min-height: 40px; }
+  .leaflet-control-zoom a { width: 36px !important; height: 36px !important; line-height: 34px !important; font-size: 18px !important; }
+  #btnBaseSat, #btnBaseDark { min-height: 32px; }
+  @media (pointer: coarse) {
+    .lake-pill, .role-chip, .nav-tab, #langTrigger, .lang-option,
+    #btnBaseSat, #btnBaseDark, #btnResetMap { min-height: 44px; }
+    .leaflet-control-zoom a { width: 44px !important; height: 44px !important; line-height: 42px !important; }
+    .yellow-check { width: 22px; height: 22px; }
+    [data-layer] + span { margin-top: 0.45rem; }
+  }
+
+  /* Status pills/badges must never wrap mid-label */
+  .nav-tab span, .lake-pill span { white-space: nowrap; }
+
+  /* ---- Small screens: the 100vh kiosk layout becomes a normal scrolling page ---- */
+  /* Short/medium screens: content never gets clipped; a card scrolls inside itself instead */
+  .tab-panel > .dark-card { overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+  #tab-alert ol { grid-template-rows: none; grid-auto-rows: minmax(min-content, 1fr); }
+  #tab-alert .dark-card > .flex-1, #tab-alert ol { flex: 1 0 auto; }
+  /* Below 1280px the 6 lakes no longer fit beside the brand: give them their own full-width row */
+  @media (max-width: 1279px) {
+    header { flex-wrap: wrap; row-gap: 8px; }
+    header > nav[aria-label="Lakes selector"] {
+      display: flex !important; order: 3; width: 100%; justify-content: flex-start;
+      overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+    }
+    header > nav[aria-label="Lakes selector"] .lake-pill { scroll-snap-align: start; flex: 1 0 auto; justify-content: center; }
+  }
+  @media (max-width: 1023px) {
+    html, body { width: 100%; height: auto; min-height: 100dvh; overflow-x: hidden; overflow-y: auto; }
+    .viewport-shell { width: 100%; height: auto; min-height: 100dvh; overflow: visible; padding: 12px 14px 16px; }
+    main, .tab-panel { overflow: visible !important; height: auto !important; }
+    .tab-panel > * { min-height: auto; }
+    #tab-map .dark-card:last-child { min-height: 62vh; }
+    #tab-buoy .dark-card:first-child { min-height: 52vh; }
+    #tab-forecast .dark-card:first-child { min-height: 46vh; }
+    #tab-alert ol { max-height: none; grid-template-rows: none; }
+  }
+  @media (max-width: 767px) {
+    #roleChips { display: flex !important; width: 100%; justify-content: flex-start; padding-top: 4px; }
+    .viewport-shell > div:nth-child(2) { flex-wrap: wrap; }
+  }
+  @media (max-width: 639px) {
+    #mockBadge { display: inline-flex !important; font-size: 13px; padding: 4px 9px; }
+    #mockBadge span { white-space: normal; }
+    footer { flex-wrap: wrap; }
+    footer > * { white-space: normal !important; }
+  }
+
+  /* Respect reduced-motion everywhere (tabs, pulses, tooltips, hovers, map flights) */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+
   .buoy-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,12,22,0.35) 0%, transparent 28%, transparent 62%, rgba(7,12,22,0.8) 100%); pointer-events: none; }
 </style>
 </head>
@@ -1081,7 +1167,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
     <!-- Center 6-Lake Selector Pill Container -->
     <nav class="hidden lg:flex items-center gap-1 bg-[#111824] border border-white/10 rounded-full p-1 shadow-inner overflow-x-auto" aria-label="Lakes selector">
-      <button class="lake-pill active" type="button" data-lake="Brateș" data-country="RO" data-region="Lake Brateș, Galați">
+      <button class="lake-pill active" type="button" aria-current="true" data-lake="Brateș" data-country="RO" data-region="Lake Brateș, Galați">
         <span class="w-2 h-2 rounded-[2px] bg-amber-500"></span>
         <span>Brateș</span>
         <span class="country-tag">RO</span>
@@ -1197,7 +1283,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         </div>
       </div>
 
-      <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-400/30 text-amber-300 text-sm font-medium whitespace-nowrap">
+      <div id="mockBadge" role="note" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-400/30 text-amber-300 text-sm font-medium whitespace-nowrap">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="10"/>
           <line x1="12" y1="16" x2="12" y2="12"/>
@@ -1236,16 +1322,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
     </div>
 
     <!-- Audience Role Pills -->
-    <div class="hidden md:flex items-center gap-1.5 pr-1 shrink-0">
+    <div id="roleChips" class="hidden md:flex items-center gap-1.5 pr-1 shrink-0" role="group" aria-label="Audience">
       <svg class="text-slate-400 mr-1" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
         <circle cx="9" cy="7" r="4"/>
         <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
         <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
       </svg>
-      <button type="button" class="role-chip active">Manager</button>
-      <button type="button" class="role-chip">Researcher</button>
-      <button type="button" class="role-chip">Public</button>
+      <button type="button" class="role-chip active" aria-pressed="true">Manager</button>
+      <button type="button" class="role-chip" aria-pressed="false">Researcher</button>
+      <button type="button" class="role-chip" aria-pressed="false">Public</button>
     </div>
   </div>
 
@@ -1267,7 +1353,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
           <!-- Top Meta Row -->
           <div class="flex flex-wrap items-center gap-2.5">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold bg-rose-500/15 text-rose-300 border border-rose-500/40">
-              <span>▲</span> NE bay · RED
+              <span aria-hidden="true">▲</span> NE bay · RED
             </span>
 
             <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full text-sm text-slate-300 bg-[#172030] border border-white/10">
@@ -1327,7 +1413,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div class="inset-tile px-5 py-6 flex items-center gap-4">
               <div class="w-12 h-12 rounded-xl bg-[#252318] border border-amber-400/25 text-[#facc15] flex items-center justify-center shrink-0">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7 9 3 5 7l4 4"/><path d="m17 11 4 4-4 4-4-4"/><path d="m8 12 4 4 6-6-4-4Z"/><path d="m16 8 3-3"/><path d="M9 21a6 6 0 0 0-6-6"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7 9 3 5 7l4 4"/><path d="m17 11 4 4-4 4-4-4"/><path d="m8 12 4 4 6-6-4-4Z"/><path d="m16 8 3-3"/><path d="M9 21a6 6 0 0 0-6-6"/></svg>
               </div>
               <div class="min-w-0">
                 <div class="text-base sm:text-[19px] font-bold text-white">Satellite</div>
@@ -1339,7 +1425,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
             <div class="inset-tile px-5 py-6 flex items-center gap-4">
               <div class="w-12 h-12 rounded-xl bg-[#252318] border border-amber-400/25 text-[#facc15] flex items-center justify-center shrink-0">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
               </div>
               <div class="min-w-0">
                 <div class="text-base sm:text-[19px] font-bold text-white">Buoy camera</div>
@@ -1351,7 +1437,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
             <div class="inset-tile px-5 py-6 flex items-center gap-4">
               <div class="w-12 h-12 rounded-xl bg-[#252318] border border-amber-400/25 text-[#facc15] flex items-center justify-center shrink-0">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
               </div>
               <div class="min-w-0">
                 <div class="text-base sm:text-[19px] font-bold text-white">Probe</div>
@@ -1363,7 +1449,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
             <div class="inset-tile px-5 py-6 flex items-center gap-4">
               <div class="w-12 h-12 rounded-xl bg-[#252318] border border-amber-400/25 text-[#facc15] flex items-center justify-center shrink-0">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6l-4 8a2 2 0 0 0 1.8 3h8.4a2 2 0 0 0 1.8-3l-4-8V3"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-4 8a2 2 0 0 0 1.8 3h8.4a2 2 0 0 0 1.8-3l-4-8V3"/></svg>
               </div>
               <div class="min-w-0">
                 <div class="text-base sm:text-[19px] font-bold text-white">Lab (<span data-tip="Catalan Institute for Water Research">ICRA</span>)</div>
@@ -1548,7 +1634,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
           </div>
 
           <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#172030] border border-white/10 text-sm text-slate-300">
-            <svg class="text-slate-400" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7 9 3 5 7l4 4"/><path d="m17 11 4 4-4 4-4-4"/><path d="m8 12 4 4 6-6-4-4Z"/></svg>
+            <svg class="text-slate-400" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 7 9 3 5 7l4 4"/><path d="m17 11 4 4-4 4-4-4"/><path d="m8 12 4 4 6-6-4-4Z"/></svg>
             <span id="mapPassMeta">Sentinel-2 chlorophyll-a · 20 m pixels · pass 18 Aug 10:02</span>
           </div>
         </div>
@@ -1560,17 +1646,17 @@ svg.leaflet-image-layer.leaflet-interactive path {
           <span id="mapOfflineBadge" class="map-offline-badge">Base map offline · overlays still live</span>
 
           <!-- Top-Left Base Layer Switcher Pill -->
-          <div class="absolute top-3 left-3 z-[500] inline-flex items-center bg-[#111824]/92 backdrop-blur-md border border-white/15 rounded-xl p-1 shadow-xl">
-            <button type="button" id="btnBaseSat" class="px-2.5 py-1 rounded-lg text-sm font-bold bg-[#facc15] text-[#0b111b] cursor-pointer transition">
+          <div role="group" aria-label="Base map" class="absolute top-3 left-3 z-[500] inline-flex items-center bg-[#111824]/92 backdrop-blur-md border border-white/15 rounded-xl p-1 shadow-xl">
+            <button type="button" id="btnBaseSat" aria-pressed="true" class="px-2.5 py-1 rounded-lg text-sm font-bold bg-[#facc15] text-[#0b111b] cursor-pointer transition">
               Satellite
             </button>
-            <button type="button" id="btnBaseDark" class="px-2.5 py-1 rounded-lg text-sm font-semibold text-slate-300 hover:text-white cursor-pointer transition">
+            <button type="button" id="btnBaseDark" aria-pressed="false" class="px-2.5 py-1 rounded-lg text-sm font-semibold text-slate-300 hover:text-white cursor-pointer transition">
               Dark Terrain
             </button>
           </div>
 
           <!-- Bottom-Left Real GPS Coordinate Readout -->
-          <div id="mapGpsBadge" class="absolute bottom-3 left-3 z-[500] px-2.5 py-1 rounded-lg bg-[#111824]/90 backdrop-blur-md border border-white/12 text-[15px] font-medium text-slate-300 pointer-events-none">
+          <div id="mapGpsBadge" aria-live="off" class="absolute bottom-3 left-3 z-[500] px-2.5 py-1 rounded-lg bg-[#111824]/90 backdrop-blur-md border border-white/12 text-[15px] font-medium text-slate-300 pointer-events-none">
             45.4833° N, 28.0667° E
           </div>
 
@@ -1595,7 +1681,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
             <h2 class="text-xl font-bold text-white">PN-02 · Live camera feed</h2>
           </div>
           <div class="inline-flex items-center gap-2 text-sm font-medium text-slate-300">
-            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 ring-4 ring-rose-500/20"></span>
+            <span class="buoy-pulse-dot w-2.5 h-2.5 rounded-full bg-rose-500 ring-4 ring-rose-500/20" aria-hidden="true"></span>
             <span>18 Aug 11:40</span>
           </div>
         </div>
@@ -1641,7 +1727,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
                 <span data-tip="Oxygen dissolved in water for aquatic life">Dissolved oxygen</span>
               </span>
               <span class="w-11 h-11 rounded-xl bg-[#0d121c] border border-white/10 text-rose-400 flex items-center justify-center">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="12" r="4"/><circle cx="16" cy="9" r="3"/><circle cx="15" cy="16" r="2.5"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="12" r="4"/><circle cx="16" cy="9" r="3"/><circle cx="15" cy="16" r="2.5"/></svg>
               </span>
             </div>
 
@@ -1662,7 +1748,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
             <div class="flex items-center justify-between">
               <span class="text-sm sm:text-base font-medium text-slate-300">Water temperature</span>
               <span class="w-11 h-11 rounded-xl bg-[#0d121c] border border-white/10 text-[#facc15] flex items-center justify-center">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
               </span>
             </div>
 
@@ -1685,7 +1771,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
                 <span data-tip="Water cloudiness from suspended particles">Turbidity</span>
               </span>
               <span class="w-11 h-11 rounded-xl bg-[#0d121c] border border-white/10 text-slate-300 flex items-center justify-center">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
               </span>
             </div>
 
@@ -1704,7 +1790,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
                 <span data-tip="Blue-green algae pigment">Phycocyanin</span>
               </span>
               <span class="w-11 h-11 rounded-xl bg-[#0d121c] border border-white/10 text-rose-400 flex items-center justify-center">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
               </span>
             </div>
 
@@ -1917,7 +2003,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
           <div class="flex items-center justify-between gap-3">
             <div>
               <div class="flex items-center gap-2 text-base font-bold text-white">
-                <svg class="text-[#facc15]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                <svg class="text-[#facc15]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
                 <span>The buoy teaches the satellite</span>
               </div>
               <div class="text-[17px] text-slate-400 mt-1">Learned from 6 lakes · 140 verified events</div>
@@ -2307,7 +2393,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
     const b = lakeBounds(data);
     // never closer than the lake's own overview zoom, only further out when markers need it
     const opts = Object.assign({}, FIT_OPTS, { maxZoom: data.zoom });
-    if (animate) leafletMap.flyToBounds(b, Object.assign({ duration: 1.1 }, opts));
+    const calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (animate && !calm) leafletMap.flyToBounds(b, Object.assign({ duration: 1.1 }, opts));
     else leafletMap.fitBounds(b, opts);
   }
 
@@ -2509,6 +2596,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       hybridLabelsLayer.addTo(leafletMap);
 
       btnBaseSat.className = "px-2.5 py-1 rounded-lg text-sm font-bold bg-[#facc15] text-[#0b111b] cursor-pointer transition";
+      btnBaseSat.setAttribute("aria-pressed", "true"); btnBaseDark.setAttribute("aria-pressed", "false");
       btnBaseDark.className = "px-2.5 py-1 rounded-lg text-sm font-semibold text-slate-300 hover:text-white cursor-pointer transition";
     });
 
@@ -2520,6 +2608,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       baseDarkLayer.addTo(leafletMap);
 
       btnBaseDark.className = "px-2.5 py-1 rounded-lg text-sm font-bold bg-[#facc15] text-[#0b111b] cursor-pointer transition";
+      btnBaseDark.setAttribute("aria-pressed", "true"); btnBaseSat.setAttribute("aria-pressed", "false");
       btnBaseSat.className = "px-2.5 py-1 rounded-lg text-sm font-semibold text-slate-300 hover:text-white cursor-pointer transition";
     });
   }
@@ -2581,8 +2670,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
   // Audience Role Chips
   document.querySelectorAll('.role-chip').forEach(chip => {
     chip.addEventListener('click', () => {
-      document.querySelectorAll('.role-chip').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.role-chip').forEach(c => { c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); });
       chip.classList.add('active');
+      chip.setAttribute('aria-pressed', 'true');
     });
   });
 
@@ -2656,7 +2746,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   (() => {
     const pop = document.createElement('div');
-    pop.className = 'tip-pop'; pop.setAttribute('role', 'tooltip');
+    pop.className = 'tip-pop'; pop.id = 'tipPop'; pop.setAttribute('role', 'tooltip');
     document.body.appendChild(pop);
     const show = el => {
       pop.textContent = el.dataset.tip;
@@ -2669,6 +2759,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     };
     document.querySelectorAll('[data-tip]').forEach(el => {
       el.tabIndex = 0;
+      el.setAttribute('aria-describedby', 'tipPop');
       el.addEventListener('mouseenter', () => show(el));
       el.addEventListener('focus', () => show(el));
       el.addEventListener('mouseleave', () => pop.classList.remove('show'));
