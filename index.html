@@ -3154,7 +3154,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     };
 
     const ORIG = new WeakMap();
-    const skip = el => !el || el.closest("script, style, .tip-pop, .lang-menu, #activeLangCode, .lake-pill, .leaflet-control-attribution, #mapGpsBadge");
+    const skip = el => !el || el.closest("script, style, .tip-pop, .lang-menu, #activeLangCode, .lake-pill, .leaflet-control-attribution, #mapGpsBadge, [translate=no]");
     const translateTree = root => {
       const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       let n;

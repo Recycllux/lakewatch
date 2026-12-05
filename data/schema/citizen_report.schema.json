@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://recycllux.github.io/lakewatch/data/schema/citizen_report.schema.json",
+  "title": "citizen_report",
+  "description": "Something a member of the public saw at the lake. In the demo the browser keeps reports locally.",
+  "type": "object",
+  "required": [
+    "table",
+    "rows"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "table": {
+      "const": "citizen_report"
+    },
+    "meta": {
+      "type": "object"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "lake_id",
+          "zone_id",
+          "reported_at",
+          "kind",
+          "comment",
+          "photo"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Primary key."
+          },
+          "lake_id": {
+            "type": "string",
+            "description": "Lake."
+          },
+          "zone_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Zone, if the person chose one."
+          },
+          "reported_at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?Z$",
+            "description": "Time of the report."
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "green_water",
+              "scum",
+              "dead_fish",
+              "smell",
+              "other"
+            ],
+            "description": "What the person saw."
+          },
+          "comment": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Free text."
+          },
+          "photo": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Photo: a JPEG data URL (at most 640 px) in the demo, a storage path later."
+          }
+        }
+      }
+    }
+  }
+}

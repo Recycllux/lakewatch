@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import analyse  # noqa: E402
 import build_bundle  # noqa: E402
+import build_exports  # noqa: E402
 import build_geometry  # noqa: E402
 import build_schemas  # noqa: E402
 import import_organiser  # noqa: E402
@@ -40,6 +41,7 @@ STEPS = [
     (simulate_buoy, []),
     (make_sample_data, []),
     (analyse, []),
+    (build_exports, []),
     (build_bundle, []),
 ]
 

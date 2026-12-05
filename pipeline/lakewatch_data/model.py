@@ -173,6 +173,25 @@ TABLES: tuple[Table, ...] = (
         C("comment", "text", "text", "Free text.", nullable=True),
     )),
 
+    Table("citizen_report", "Something a member of the public saw at the lake. In the demo the browser keeps reports locally.", (
+        ID,
+        C("lake_id", "text", "text NOT NULL", "Lake.", references="lake.id"),
+        C("zone_id", "text", "text", "Zone, if the person chose one.", nullable=True, references="zone.id"),
+        C("reported_at", "timestamp", "timestamptz NOT NULL", "Time of the report."),
+        C("kind", "text", "text NOT NULL", "What the person saw.", enum=("green_water", "scum", "dead_fish", "smell", "other")),
+        C("comment", "text", "text", "Free text.", nullable=True),
+        C("photo", "text", "text", "Photo: a JPEG data URL (at most 640 px) in the demo, a storage path later.", nullable=True),
+    )),
+
+    Table("subscription", "A person who wants an alert when a zone turns red. In the demo it never leaves the browser.", (
+        ID,
+        C("lake_id", "text", "text NOT NULL", "Lake.", references="lake.id"),
+        C("zone_id", "text", "text", "Zone, or empty for the whole lake.", nullable=True, references="zone.id"),
+        C("channel", "text", "text NOT NULL", "Channel.", enum=("sms", "email")),
+        C("contact", "text", "text NOT NULL", "Phone number or e-mail address. Personal data: never published."),
+        C("created_at", "timestamp", "timestamptz NOT NULL", "Time of sign-up."),
+    )),
+
     Table("lab_result", "A laboratory result for a water sample.", (
         ID,
         C("sampling_point_id", "text", "text NOT NULL", "Where the sample was taken.", references="sampling_point.id"),

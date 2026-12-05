@@ -170,6 +170,33 @@ A person's decision on a case. In the demo the browser keeps new reviews locally
 | `decision` | text |  | Decision. One of: `confirm`, `dismiss`, `send_team`. |
 | `comment` | text | yes | Free text. |
 
+## `citizen_report`  (citizen_report.json)
+
+Something a member of the public saw at the lake. In the demo the browser keeps reports locally.
+
+| Column | Type | Null | Description |
+|---|---|---|---|
+| `id` | text |  | Primary key. |
+| `lake_id` | text |  | Lake. → `lake.id` |
+| `zone_id` | text | yes | Zone, if the person chose one. → `zone.id` |
+| `reported_at` | timestamp |  | Time of the report. |
+| `kind` | text |  | What the person saw. One of: `green_water`, `scum`, `dead_fish`, `smell`, `other`. |
+| `comment` | text | yes | Free text. |
+| `photo` | text | yes | Photo: a JPEG data URL (at most 640 px) in the demo, a storage path later. |
+
+## `subscription`  (subscription.json)
+
+A person who wants an alert when a zone turns red. In the demo it never leaves the browser.
+
+| Column | Type | Null | Description |
+|---|---|---|---|
+| `id` | text |  | Primary key. |
+| `lake_id` | text |  | Lake. → `lake.id` |
+| `zone_id` | text | yes | Zone, or empty for the whole lake. → `zone.id` |
+| `channel` | text |  | Channel. One of: `sms`, `email`. |
+| `contact` | text |  | Phone number or e-mail address. Personal data: never published. |
+| `created_at` | timestamp |  | Time of sign-up. |
+
 ## `lab_result`  (lab_result.json)
 
 A laboratory result for a water sample.

@@ -24,6 +24,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import build_exports  # noqa: E402
 from lakewatch_data.dashboard_text import MONTH, POINT_NAMES, Texts  # noqa: E402
 from lakewatch_data.geo import point_in_ring  # noqa: E402
 from lakewatch_data.messages import LANGS, ZONE_NAMES  # noqa: E402
@@ -388,6 +389,9 @@ def build() -> dict:
         "lake": lake,
         "timeline": _timeline(t, lake_zones, get_bl, day),
         "reviews": [r for r in t["review"] if r["case_id"] == cid],
+        "exports": build_exports.manifest(build_exports.build()),
+        "cases": [{k: c.get(k) for k in ("id", "zone_id", "opened_at", "closed_at", "level", "status")}
+                  for c in sorted(t["case"], key=lambda c: c["opened_at"])],
         "ui": ui_texts(),
         "i18n": tx.i18n(),
     }
