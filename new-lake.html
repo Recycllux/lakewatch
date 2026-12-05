@@ -106,6 +106,7 @@
     lim4: ["The chlorophyll formula is not calibrated for a new lake: read it as change against the lake's own normal, not as a lab value.", "Formula clorofilei nu e calibrată pentru un lac nou: citiți-o ca schimbare față de normalul lacului, nu ca valoare de laborator.", "Ο τύπος της χλωροφύλλης δεν είναι βαθμονομημένος για νέα λίμνη: διαβάστε τον ως αλλαγή σε σχέση με το φυσιολογικό της λίμνης, όχι ως εργαστηριακή τιμή.", "Formula klorofila nije kalibrirana za novo jezero: čitajte je kao promjenu u odnosu na normalu jezera, ne kao laboratorijsku vrijednost.", "Klorofyllformelen er ikke kalibrert for en ny innsjø: les den som endring mot innsjøens eget normalnivå, ikke som en labverdi.", "Vzorec chlorofylu není pro nové jezero kalibrován: čtěte ho jako změnu vůči normálu jezera, ne jako laboratorní hodnotu."],
     how: ["How it runs: {cmd}, then {cmd2}.", "Cum rulează: {cmd}, apoi {cmd2}.", "Πώς εκτελείται: {cmd}, μετά {cmd2}.", "Kako se pokreće: {cmd}, zatim {cmd2}.", "Slik kjøres det: {cmd}, deretter {cmd2}.", "Jak se spouští: {cmd}, potom {cmd2}."],
     seeMap: ["See Zaghen on the map", "Vezi Zaghen pe hartă", "Δείτε τη Zaghen στον χάρτη", "Pogledajte Zaghen na karti", "Se Zaghen på kartet", "Zobrazit Zaghen na mapě"],
+    tryIt: ["Add a lake in 5 minutes: draw it, read its year from the satellite", "Adaugă un lac în 5 minute: îl desenezi, îi citești anul din satelit", "Προσθέστε μια λίμνη σε 5 λεπτά: σχεδιάστε την, διαβάστε τη χρονιά της από τον δορυφόρο", "Dodajte jezero za 5 minuta: nacrtajte ga, učitajte njegovu godinu sa satelita", "Legg til en innsjø på 5 minutter: tegn den, les året fra satellitten", "Přidejte jezero za 5 minut: nakreslete ho, načtěte jeho rok ze satelitu"],
     seeRep: ["Zaghen monthly report", "Raportul lunar Zaghen", "Μηνιαία αναφορά Zaghen", "Mjesečno izvješće Zaghen", "Månedsrapport Zaghen", "Měsíční zpráva Zaghen"],
   };
   const q = new URLSearchParams(location.search);
@@ -163,9 +164,10 @@
     parts.forEach(p => how.append(p === "\u0000" ? el("code", "", "python pipeline/onboard_zaghen.py") : p === "\u0001" ? el("code", "", "python pipeline/build_bundle.py") : p));
     m.append(how);
     const cta = el("div", "cta");
-    const a1 = el("a", "y", t("seeMap")); a1.href = "index.html?lake=Zaghen";
+    const a0 = el("a", "y", t("tryIt") + " →"); a0.href = `add-lake.html?lang=${lang}`;
+    const a1 = el("a", "d", t("seeMap")); a1.href = "index.html?lake=Zaghen";
     const a2 = el("a", "d", t("seeRep")); a2.href = `report.html?lake=zaghen&lang=${lang}`;
-    cta.append(a1, a2);
+    cta.append(a0, a1, a2);
     m.append(cta);
   };
   render();

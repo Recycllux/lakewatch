@@ -18418,6 +18418,382 @@ window.LAKEWATCH_DATA = {
    "no": "Hver melding sjekkes mot den skyfrie Sentinel-2-passeringen over sonen som er nærmest i tid, høyst 5 dager før eller etter. Eksempelmeldinger er merket.",
    "cs": "Každé hlášení se ověřuje podle časově nejbližšího bezoblačného přeletu Sentinel-2 nad jeho zónou, nejvýše 5 dní před nebo po. Ukázková hlášení jsou označena."
   },
+  "al_title": {
+   "en": "Add a lake in 5 minutes",
+   "ro": "Adaugă un lac în 5 minute",
+   "el": "Προσθέστε μια λίμνη σε 5 λεπτά",
+   "hr": "Dodajte jezero za 5 minuta",
+   "no": "Legg til en innsjø på 5 minutter",
+   "cs": "Přidejte jezero za 5 minut"
+  },
+  "al_eye": {
+   "en": "ADD A LAKE · SENTINEL-2 ONLY",
+   "ro": "ADAUGĂ UN LAC · DOAR SENTINEL-2",
+   "el": "ΠΡΟΣΘΗΚΗ ΛΙΜΝΗΣ · ΜΟΝΟ SENTINEL-2",
+   "hr": "DODAVANJE JEZERA · SAMO SENTINEL-2",
+   "no": "LEGG TIL INNSJØ · BARE SENTINEL-2",
+   "cs": "PŘIDÁNÍ JEZERA · JEN SENTINEL-2"
+  },
+  "al_lead": {
+   "en": "Draw the shore of any lake on the map. Your browser then reads a year of Sentinel-2 images of it from the free archive and shows its chlorophyll pass by pass, with the same rules as Lake Brateș. Nothing is installed and nothing is sent to us.",
+   "ro": "Desenați malul oricărui lac pe hartă. Browserul citește apoi un an de imagini Sentinel-2 din arhiva gratuită și arată clorofila trecere cu trecere, cu aceleași reguli ca la Lacul Brateș. Nu se instalează nimic și nu ne trimiteți nimic.",
+   "el": "Σχεδιάστε την όχθη οποιασδήποτε λίμνης στον χάρτη. Ο περιηγητής σας διαβάζει έναν χρόνο εικόνων Sentinel-2 από το δωρεάν αρχείο και δείχνει τη χλωροφύλλη ανά διέλευση, με τους ίδιους κανόνες όπως στη λίμνη Brateș. Τίποτα δεν εγκαθίσταται και τίποτα δεν μας αποστέλλεται.",
+   "hr": "Nacrtajte obalu bilo kojeg jezera na karti. Vaš preglednik zatim iz besplatne arhive čita godinu dana snimaka Sentinel-2 i prikazuje klorofil prelet po prelet, prema istim pravilima kao za jezero Brateș. Ništa se ne instalira i ništa nam se ne šalje.",
+   "no": "Tegn bredden av en hvilken som helst innsjø på kartet. Nettleseren leser så et år med Sentinel-2-bilder fra det gratis arkivet og viser klorofyllet passering for passering, med de samme reglene som for Brateș-sjøen. Ingenting installeres og ingenting sendes til oss.",
+   "cs": "Nakreslete na mapě břeh libovolného jezera. Prohlížeč pak z bezplatného archivu načte rok snímků Sentinel-2 a ukáže chlorofyl přelet po přeletu, podle stejných pravidel jako u jezera Brateș. Nic se neinstaluje a nic se nám neposílá."
+  },
+  "al_back": {
+   "en": "Back to the dashboard",
+   "ro": "Înapoi la panou",
+   "el": "Πίσω στον πίνακα",
+   "hr": "Natrag na nadzornu ploču",
+   "no": "Tilbake til oversikten",
+   "cs": "Zpět na přehled"
+  },
+  "al_needs": {
+   "en": "What a new lake needs",
+   "ro": "Ce îi trebuie unui lac nou",
+   "el": "Τι χρειάζεται μια νέα λίμνη",
+   "hr": "Što treba novom jezeru",
+   "no": "Hva en ny innsjø trenger",
+   "cs": "Co potřebuje nové jezero"
+  },
+  "al_lang": {
+   "en": "Language",
+   "ro": "Limba",
+   "el": "Γλώσσα",
+   "hr": "Jezik",
+   "no": "Språk",
+   "cs": "Jazyk"
+  },
+  "al_s1": {
+   "en": "1. Draw the shore",
+   "ro": "1. Desenați malul",
+   "el": "1. Σχεδιάστε την όχθη",
+   "hr": "1. Nacrtajte obalu",
+   "no": "1. Tegn bredden",
+   "cs": "1. Nakreslete břeh"
+  },
+  "al_s1_help": {
+   "en": "Zoom to the lake and click along its shore. Click the first point again, or press Finish, to close the outline. Draw only open water, not reeds.",
+   "ro": "Măriți harta pe lac și dați clic de-a lungul malului. Dați clic din nou pe primul punct sau apăsați Gata pentru a închide conturul. Desenați doar apa liberă, nu stuful.",
+   "el": "Μεγεθύνετε στη λίμνη και κάντε κλικ κατά μήκος της όχθης. Κάντε ξανά κλικ στο πρώτο σημείο ή πατήστε Τέλος για να κλείσει το περίγραμμα. Σχεδιάστε μόνο ανοιχτό νερό, όχι καλαμιές.",
+   "hr": "Približite kartu jezeru i klikajte duž obale. Ponovno kliknite prvu točku ili pritisnite Gotovo da zatvorite obris. Crtajte samo otvorenu vodu, ne trsku.",
+   "no": "Zoom inn på innsjøen og klikk langs bredden. Klikk på det første punktet igjen, eller trykk Ferdig, for å lukke omrisset. Tegn bare åpent vann, ikke siv.",
+   "cs": "Přibližte mapu k jezeru a klikejte podél břehu. Obrys uzavřete opětovným kliknutím na první bod nebo tlačítkem Hotovo. Kreslete jen volnou vodu, ne rákos."
+  },
+  "al_finish": {
+   "en": "Finish",
+   "ro": "Gata",
+   "el": "Τέλος",
+   "hr": "Gotovo",
+   "no": "Ferdig",
+   "cs": "Hotovo"
+  },
+  "al_undo": {
+   "en": "Undo point",
+   "ro": "Anulează punctul",
+   "el": "Αναίρεση σημείου",
+   "hr": "Poništi točku",
+   "no": "Angre punkt",
+   "cs": "Zpět bod"
+  },
+  "al_clear": {
+   "en": "Start again",
+   "ro": "De la capăt",
+   "el": "Από την αρχή",
+   "hr": "Ispočetka",
+   "no": "Begynn på nytt",
+   "cs": "Začít znovu"
+  },
+  "al_points": {
+   "en": "{n} points",
+   "ro": "{n} puncte",
+   "el": "{n} σημεία",
+   "hr": "{n} točaka",
+   "no": "{n} punkter",
+   "cs": "{n} bodů"
+  },
+  "al_area": {
+   "en": "Outline closed: {area} km², Sentinel-2 tile {tile}",
+   "ro": "Contur închis: {area} km², dala Sentinel-2 {tile}",
+   "el": "Κλειστό περίγραμμα: {area} km², πλακίδιο Sentinel-2 {tile}",
+   "hr": "Obris zatvoren: {area} km², pločica Sentinel-2 {tile}",
+   "no": "Omriss lukket: {area} km², Sentinel-2-flis {tile}",
+   "cs": "Obrys uzavřen: {area} km², dlaždice Sentinel-2 {tile}"
+  },
+  "al_small": {
+   "en": "Under 0.1 km² there are too few 20 m pixels for a reliable value.",
+   "ro": "Sub 0,1 km² sunt prea puțini pixeli de 20 m pentru o valoare de încredere.",
+   "el": "Κάτω από 0,1 km² υπάρχουν πολύ λίγα εικονοστοιχεία 20 m για αξιόπιστη τιμή.",
+   "hr": "Ispod 0,1 km² ima premalo piksela od 20 m za pouzdanu vrijednost.",
+   "no": "Under 0,1 km² er det for få piksler på 20 m til en pålitelig verdi.",
+   "cs": "Pod 0,1 km² je příliš málo 20m pixelů pro spolehlivou hodnotu."
+  },
+  "al_big": {
+   "en": "Over 60 km² the browser would read too much; use the pipeline command below instead.",
+   "ro": "Peste 60 km² browserul ar citi prea mult; folosiți în schimb comanda pentru pipeline de mai jos.",
+   "el": "Πάνω από 60 km² ο περιηγητής θα διάβαζε πάρα πολλά· χρησιμοποιήστε αντί γι' αυτό την εντολή pipeline παρακάτω.",
+   "hr": "Iznad 60 km² preglednik bi čitao previše; umjesto toga upotrijebite naredbu za pipeline ispod.",
+   "no": "Over 60 km² ville nettleseren lese for mye; bruk heller pipeline-kommandoen nedenfor.",
+   "cs": "Nad 60 km² by prohlížeč četl příliš mnoho; použijte místo toho příkaz pro pipeline níže."
+  },
+  "al_s2": {
+   "en": "2. Name and period",
+   "ro": "2. Nume și perioadă",
+   "el": "2. Όνομα και περίοδος",
+   "hr": "2. Naziv i razdoblje",
+   "no": "2. Navn og periode",
+   "cs": "2. Název a období"
+  },
+  "al_name": {
+   "en": "Lake name",
+   "ro": "Numele lacului",
+   "el": "Όνομα λίμνης",
+   "hr": "Naziv jezera",
+   "no": "Navn på innsjøen",
+   "cs": "Název jezera"
+  },
+  "al_period": {
+   "en": "Period",
+   "ro": "Perioada",
+   "el": "Περίοδος",
+   "hr": "Razdoblje",
+   "no": "Periode",
+   "cs": "Období"
+  },
+  "al_months": {
+   "en": "last {n} months",
+   "ro": "ultimele {n} luni",
+   "el": "τελευταίοι {n} μήνες",
+   "hr": "zadnjih {n} mjeseci",
+   "no": "siste {n} måneder",
+   "cs": "posledních {n} měsíců"
+  },
+  "al_cloud": {
+   "en": "Skip images with more cloud than",
+   "ro": "Sari peste imaginile cu nori peste",
+   "el": "Παράλειψη εικόνων με νέφωση πάνω από",
+   "hr": "Preskoči snimke s više oblaka od",
+   "no": "Hopp over bilder med mer skyer enn",
+   "cs": "Přeskočit snímky s oblačností nad"
+  },
+  "al_s3": {
+   "en": "3. Read the satellite history",
+   "ro": "3. Citiți istoricul din satelit",
+   "el": "3. Ανάγνωση του δορυφορικού ιστορικού",
+   "hr": "3. Učitajte satelitsku povijest",
+   "no": "3. Les satellitthistorikken",
+   "cs": "3. Načtěte satelitní historii"
+  },
+  "al_run": {
+   "en": "Read Sentinel-2 now",
+   "ro": "Citește Sentinel-2 acum",
+   "el": "Ανάγνωση Sentinel-2 τώρα",
+   "hr": "Učitaj Sentinel-2 sada",
+   "no": "Les Sentinel-2 nå",
+   "cs": "Načíst Sentinel-2 teď"
+  },
+  "al_stop": {
+   "en": "Stop",
+   "ro": "Oprește",
+   "el": "Διακοπή",
+   "hr": "Zaustavi",
+   "no": "Stopp",
+   "cs": "Zastavit"
+  },
+  "al_replay": {
+   "en": "Watch the recorded run: Lake Snagov",
+   "ro": "Vezi rularea înregistrată: Lacul Snagov",
+   "el": "Δείτε την καταγεγραμμένη εκτέλεση: λίμνη Snagov",
+   "hr": "Pogledajte snimljeno izvođenje: jezero Snagov",
+   "no": "Se den innspilte kjøringen: Snagov-sjøen",
+   "cs": "Přehrát zaznamenaný běh: jezero Snagov"
+  },
+  "al_replay_note": {
+   "en": "Recorded run, works offline: the same steps, made with pipeline/onboard_lake.py on {date}.",
+   "ro": "Rulare înregistrată, merge și offline: aceiași pași, făcuți cu pipeline/onboard_lake.py pe {date}.",
+   "el": "Καταγεγραμμένη εκτέλεση, λειτουργεί χωρίς σύνδεση: τα ίδια βήματα, με το pipeline/onboard_lake.py στις {date}.",
+   "hr": "Snimljeno izvođenje, radi i bez interneta: isti koraci, napravljeni s pipeline/onboard_lake.py {date}.",
+   "no": "Innspilt kjøring, virker uten nett: de samme stegene, laget med pipeline/onboard_lake.py {date}.",
+   "cs": "Zaznamenaný běh, funguje i offline: stejné kroky, provedené pomocí pipeline/onboard_lake.py dne {date}."
+  },
+  "al_need_outline": {
+   "en": "Close an outline on the map first.",
+   "ro": "Mai întâi închideți un contur pe hartă.",
+   "el": "Πρώτα κλείστε ένα περίγραμμα στον χάρτη.",
+   "hr": "Najprije zatvorite obris na karti.",
+   "no": "Lukk først et omriss på kartet.",
+   "cs": "Nejprve uzavřete obrys na mapě."
+  },
+  "al_st_tile": {
+   "en": "Sentinel-2 tile {tile}",
+   "ro": "Dala Sentinel-2 {tile}",
+   "el": "Πλακίδιο Sentinel-2 {tile}",
+   "hr": "Pločica Sentinel-2 {tile}",
+   "no": "Sentinel-2-flis {tile}",
+   "cs": "Dlaždice Sentinel-2 {tile}"
+  },
+  "al_st_list": {
+   "en": "Listing the images of {month}…",
+   "ro": "Se listează imaginile din {month}…",
+   "el": "Καταγραφή των εικόνων του {month}…",
+   "hr": "Popis snimaka za {month}…",
+   "no": "Lister bildene for {month}…",
+   "cs": "Výpis snímků za {month}…"
+  },
+  "al_st_found": {
+   "en": "{n} images in the period",
+   "ro": "{n} imagini în perioadă",
+   "el": "{n} εικόνες στην περίοδο",
+   "hr": "{n} snimaka u razdoblju",
+   "no": "{n} bilder i perioden",
+   "cs": "{n} snímků v období"
+  },
+  "al_st_read": {
+   "en": "Reading image {i} of {n}: {date}",
+   "ro": "Se citește imaginea {i} din {n}: {date}",
+   "el": "Ανάγνωση εικόνας {i} από {n}: {date}",
+   "hr": "Čitanje snimke {i} od {n}: {date}",
+   "no": "Leser bilde {i} av {n}: {date}",
+   "cs": "Čte se snímek {i} z {n}: {date}"
+  },
+  "al_st_done": {
+   "en": "Done: {read} images read, {skipped} skipped for cloud, {clear} clear passes.",
+   "ro": "Gata: {read} imagini citite, {skipped} sărite din cauza norilor, {clear} treceri fără nori.",
+   "el": "Ολοκληρώθηκε: {read} εικόνες διαβάστηκαν, {skipped} παραλείφθηκαν λόγω νεφών, {clear} καθαρές διελεύσεις.",
+   "hr": "Gotovo: {read} snimaka učitano, {skipped} preskočeno zbog oblaka, {clear} vedrih preleta.",
+   "no": "Ferdig: {read} bilder lest, {skipped} hoppet over på grunn av skyer, {clear} skyfrie passeringer.",
+   "cs": "Hotovo: {read} snímků načteno, {skipped} přeskočeno kvůli oblačnosti, {clear} bezoblačných přeletů."
+  },
+  "al_st_offline": {
+   "en": "The Sentinel-2 archive cannot be reached from here. Watch the recorded run instead.",
+   "ro": "Arhiva Sentinel-2 nu poate fi accesată de aici. Vedeți în schimb rularea înregistrată.",
+   "el": "Το αρχείο Sentinel-2 δεν είναι προσβάσιμο από εδώ. Δείτε αντί γι' αυτό την καταγεγραμμένη εκτέλεση.",
+   "hr": "Arhiva Sentinel-2 ovdje nije dostupna. Umjesto toga pogledajte snimljeno izvođenje.",
+   "no": "Sentinel-2-arkivet kan ikke nås herfra. Se den innspilte kjøringen i stedet.",
+   "cs": "Archiv Sentinel-2 odsud není dostupný. Podívejte se místo toho na zaznamenaný běh."
+  },
+  "al_st_stopped": {
+   "en": "Stopped.",
+   "ro": "Oprit.",
+   "el": "Διακόπηκε.",
+   "hr": "Zaustavljeno.",
+   "no": "Stoppet.",
+   "cs": "Zastaveno."
+  },
+  "al_res_title": {
+   "en": "{name}: chlorophyll-a, pass by pass",
+   "ro": "{name}: clorofila-a, trecere cu trecere",
+   "el": "{name}: χλωροφύλλη-a, ανά διέλευση",
+   "hr": "{name}: klorofil-a, prelet po prelet",
+   "no": "{name}: klorofyll-a, passering for passering",
+   "cs": "{name}: chlorofyl-a, přelet po přeletu"
+  },
+  "al_k_clear": {
+   "en": "clear passes",
+   "ro": "treceri fără nori",
+   "el": "καθαρές διελεύσεις",
+   "hr": "vedrih preleta",
+   "no": "skyfrie passeringer",
+   "cs": "bezoblačných přeletů"
+  },
+  "al_k_median": {
+   "en": "median, µg/L",
+   "ro": "mediana, µg/L",
+   "el": "διάμεσος, µg/L",
+   "hr": "medijan, µg/L",
+   "no": "median, µg/L",
+   "cs": "medián, µg/L"
+  },
+  "al_k_max": {
+   "en": "highest, µg/L, {date}",
+   "ro": "maxim, µg/L, {date}",
+   "el": "μέγιστο, µg/L, {date}",
+   "hr": "najviše, µg/L, {date}",
+   "no": "høyest, µg/L, {date}",
+   "cs": "nejvyšší, µg/L, {date}"
+  },
+  "al_k_flags": {
+   "en": "amber / red passes",
+   "ro": "treceri portocalii / roșii",
+   "el": "πορτοκαλί / κόκκινες διελεύσεις",
+   "hr": "narančastih / crvenih preleta",
+   "no": "oransje / røde passeringer",
+   "cs": "oranžových / červených přeletů"
+  },
+  "al_legend": {
+   "en": "Filled dot: a clear pass, coloured by its level against the lake's own normal for that time of year. Hollow dot: cloudy or hazy, not scored. Band: the middle 80 % of the clear passes.",
+   "ro": "Punct plin: o trecere fără nori, colorată după nivelul față de normalul lacului pentru acea perioadă a anului. Punct gol: înnorat sau cu ceață, fără scor. Banda: 80 % din mijloc al trecerilor fără nori.",
+   "el": "Γεμάτη κουκκίδα: καθαρή διέλευση, χρωματισμένη κατά το επίπεδό της σε σχέση με το φυσιολογικό της λίμνης για εκείνη την εποχή. Κενή κουκκίδα: νεφώσεις ή θολούρα, χωρίς βαθμολογία. Ζώνη: το μεσαίο 80 % των καθαρών διελεύσεων.",
+   "hr": "Puna točka: vedri prelet, obojen prema razini u odnosu na normalu jezera za to doba godine. Prazna točka: oblačno ili maglovito, bez ocjene. Pojas: srednjih 80 % vedrih preleta.",
+   "no": "Fylt prikk: en skyfri passering, farget etter nivået mot innsjøens egen normal for den tiden av året. Tom prikk: skyet eller disig, ikke vurdert. Bånd: de midterste 80 % av de skyfrie passeringene.",
+   "cs": "Plná tečka: bezoblačný přelet, obarvený podle úrovně vůči normálu jezera pro danou roční dobu. Prázdná tečka: oblačno nebo opar, bez hodnocení. Pás: prostředních 80 % bezoblačných přeletů."
+  },
+  "al_csv": {
+   "en": "Download the passes (CSV)",
+   "ro": "Descarcă trecerile (CSV)",
+   "el": "Λήψη διελεύσεων (CSV)",
+   "hr": "Preuzmi prelete (CSV)",
+   "no": "Last ned passeringene (CSV)",
+   "cs": "Stáhnout přelety (CSV)"
+  },
+  "al_cfg": {
+   "en": "Download lake.json",
+   "ro": "Descarcă lake.json",
+   "el": "Λήψη lake.json",
+   "hr": "Preuzmi lake.json",
+   "no": "Last ned lake.json",
+   "cs": "Stáhnout lake.json"
+  },
+  "al_next": {
+   "en": "To repeat this run on a computer and keep the result with the dashboard's data, give lake.json to the pipeline. Zones, daily levels and the monthly report then follow the steps used for Lake Zaghen.",
+   "ro": "Pentru a repeta rularea pe un calculator și a păstra rezultatul lângă datele panoului, dați lake.json pipeline-ului. Zonele, nivelurile zilnice și raportul lunar urmează apoi pașii folosiți pentru Lacul Zaghen.",
+   "el": "Για να επαναλάβετε την εκτέλεση σε υπολογιστή και να κρατήσετε το αποτέλεσμα μαζί με τα δεδομένα του πίνακα, δώστε το lake.json στο pipeline. Οι ζώνες, τα ημερήσια επίπεδα και η μηνιαία αναφορά ακολουθούν τα βήματα της λίμνης Zaghen.",
+   "hr": "Da biste ponovili izvođenje na računalu i zadržali rezultat uz podatke ploče, predajte lake.json pipelineu. Zone, dnevne razine i mjesečno izvješće zatim slijede korake korištene za jezero Zaghen.",
+   "no": "For å gjenta kjøringen på en datamaskin og beholde resultatet sammen med oversiktens data, gi lake.json til pipelinen. Soner, daglige nivåer og månedsrapport følger så stegene som ble brukt for Zaghen-sjøen.",
+   "cs": "Chcete-li běh zopakovat na počítači a uchovat výsledek u dat přehledu, předejte lake.json pipeline. Zóny, denní úrovně a měsíční zpráva pak následují kroky použité pro jezero Zaghen."
+  },
+  "al_limits": {
+   "en": "Honest limits: the chlorophyll formula is not calibrated for a new lake, so read it as change against the lake's own normal. A year gives few passes to compare with in winter. Only one tile is read: a lake on the edge of a tile may be cut.",
+   "ro": "Limite oneste: formula clorofilei nu e calibrată pentru un lac nou, deci citiți-o ca schimbare față de normalul lacului. Un an dă puține treceri de comparat iarna. Se citește o singură dală: un lac de la marginea dalei poate fi tăiat.",
+   "el": "Ειλικρινή όρια: ο τύπος της χλωροφύλλης δεν είναι βαθμονομημένος για νέα λίμνη, οπότε διαβάστε τον ως αλλαγή σε σχέση με το φυσιολογικό της λίμνης. Ένας χρόνος δίνει λίγες διελεύσεις για σύγκριση τον χειμώνα. Διαβάζεται μόνο ένα πλακίδιο: μια λίμνη στην άκρη του μπορεί να κοπεί.",
+   "hr": "Iskrena ograničenja: formula klorofila nije kalibrirana za novo jezero, pa je čitajte kao promjenu u odnosu na normalu jezera. Godina daje malo preleta za usporedbu zimi. Čita se samo jedna pločica: jezero na rubu pločice može biti odrezano.",
+   "no": "Ærlige begrensninger: klorofyllformelen er ikke kalibrert for en ny innsjø, så les den som endring mot innsjøens egen normal. Ett år gir få passeringer å sammenligne med om vinteren. Bare én flis leses: en innsjø i kanten av en flis kan bli kuttet.",
+   "cs": "Upřímná omezení: vzorec chlorofylu není kalibrován pro nové jezero, čtěte ho tedy jako změnu vůči normálu jezera. Rok dává v zimě málo přeletů ke srovnání. Čte se jen jedna dlaždice: jezero na okraji dlaždice může být useknuté."
+  },
+  "al_method": {
+   "en": "Same rules as Lake Brateș and Zaghen: inside the outline, pixels that are clear (no cloud, shadow or snow) and open water (water class or NDWI > 0); median NDCI, chlorophyll-a after Mishra & Mishra (2012); each clear pass scored against the other clear passes within 45 days of the same time of year: amber from 2, red from 3.5.",
+   "ro": "Aceleași reguli ca la Brateș și Zaghen: în contur, pixelii fără nori, umbre sau zăpadă și cu apă liberă (clasa apă sau NDWI > 0); mediana NDCI, clorofila-a după Mishra & Mishra (2012); fiecare trecere fără nori comparată cu celelalte din ±45 de zile ale aceleiași perioade a anului: portocaliu de la 2, roșu de la 3,5.",
+   "el": "Οι ίδιοι κανόνες όπως στη Brateș και τη Zaghen: μέσα στο περίγραμμα, εικονοστοιχεία χωρίς νέφη, σκιές ή χιόνι και με ανοιχτό νερό (κατηγορία νερού ή NDWI > 0)· διάμεσος NDCI, χλωροφύλλη-a κατά Mishra & Mishra (2012)· κάθε καθαρή διέλευση συγκρίνεται με τις άλλες εντός ±45 ημερών της ίδιας εποχής: πορτοκαλί από 2, κόκκινο από 3,5.",
+   "hr": "Ista pravila kao za Brateș i Zaghen: unutar obrisa pikseli bez oblaka, sjena ili snijega i s otvorenom vodom (klasa vode ili NDWI > 0); medijan NDCI-ja, klorofil-a prema Mishra & Mishra (2012); svaki vedri prelet uspoređen s ostalima unutar ±45 dana istog doba godine: narančasto od 2, crveno od 3,5.",
+   "no": "Samme regler som for Brateș og Zaghen: innenfor omrisset, piksler uten skyer, skygge eller snø og med åpent vann (vannklasse eller NDWI > 0); median NDCI, klorofyll-a etter Mishra & Mishra (2012); hver skyfri passering sammenlignes med de andre innen ±45 dager av samme tid på året: oransje fra 2, rød fra 3,5.",
+   "cs": "Stejná pravidla jako u Brateș a Zaghen: uvnitř obrysu pixely bez oblačnosti, stínů či sněhu a s volnou vodou (třída voda nebo NDWI > 0); medián NDCI, chlorofyl-a podle Mishra & Mishra (2012); každý bezoblačný přelet porovnán s ostatními v rozmezí ±45 dní stejné roční doby: oranžová od 2, červená od 3,5."
+  },
+  "al_source": {
+   "en": "Images: Copernicus Sentinel-2 L2A, AWS Open Data (Element 84), read directly by your browser.",
+   "ro": "Imagini: Copernicus Sentinel-2 L2A, AWS Open Data (Element 84), citite direct de browser.",
+   "el": "Εικόνες: Copernicus Sentinel-2 L2A, AWS Open Data (Element 84), διαβάζονται απευθείας από τον περιηγητή σας.",
+   "hr": "Snimke: Copernicus Sentinel-2 L2A, AWS Open Data (Element 84), koje vaš preglednik čita izravno.",
+   "no": "Bilder: Copernicus Sentinel-2 L2A, AWS Open Data (Element 84), lest direkte av nettleseren.",
+   "cs": "Snímky: Copernicus Sentinel-2 L2A, AWS Open Data (Element 84), čtené přímo prohlížečem."
+  },
+  "al_map_offline": {
+   "en": "Base map offline: the drawing still works on the grid.",
+   "ro": "Harta de bază e offline: desenul funcționează în continuare pe grilă.",
+   "el": "Ο βασικός χάρτης είναι εκτός σύνδεσης: η σχεδίαση λειτουργεί στο πλέγμα.",
+   "hr": "Osnovna karta nije dostupna: crtanje i dalje radi na mreži.",
+   "no": "Grunnkartet er frakoblet: tegningen virker fortsatt på rutenettet.",
+   "cs": "Podkladová mapa je offline: kreslení na mřížce funguje dál."
+  },
+  "al_try": {
+   "en": "Try it",
+   "ro": "Încercați",
+   "el": "Δοκιμάστε",
+   "hr": "Isprobajte",
+   "no": "Prøv det",
+   "cs": "Vyzkoušejte"
+  },
   "chl_detail": {
    "en": "Chlorophyll-a {v} µg/L (usual {u})",
    "ro": "Clorofilă a {v} µg/L (de obicei {u})",
