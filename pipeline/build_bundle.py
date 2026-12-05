@@ -29,7 +29,7 @@ from lakewatch_data.dashboard_text import MONTH, POINT_NAMES, Texts  # noqa: E40
 from lakewatch_data.geo import point_in_ring  # noqa: E402
 from lakewatch_data.messages import LANGS, ZONE_NAMES  # noqa: E402
 from lakewatch_data.ui_text import UI, ui_texts  # noqa: E402
-from lakewatch_data import bloom_risk, costs, map_layers  # noqa: E402
+from lakewatch_data import bloom_risk, costs, map_layers, roadmap  # noqa: E402
 from lakewatch_data.tables import DATA, ROOT, read_rows  # noqa: E402
 
 OUT = DATA / "bundle.js"
@@ -242,6 +242,9 @@ def build() -> dict:
     else:
         parts.append(0.5)
     confidence = round(sum(parts) / len(parts), 2) if parts else None
+    # what the case lifecycle (sample -> lab -> close) needs to recompute the confidence in the browser
+    lab_done = bool(lab_chl and usual_chl)
+    life_parts = parts[:-1] if parts else []
 
     # --- sampling priorities ---
     prio = sorted((p for p in t["sampling_priority"] if p["case_id"] == cid), key=lambda p: p["rank"])[:3]
@@ -385,13 +388,21 @@ def build() -> dict:
         "priorities": priorities,
         "levels": {"case": clevel, "public": public_color},
         "confidence_pct": round(confidence * 100) if confidence is not None else None,
+        "lifecycle": {"case_id": cid, "zone": ccode, "point": first_point["code"] if first_point else None,
+                      "point_name": ({"en": first_point.get("name_en"), "ro": first_point.get("name_ro")} if first_point else None),
+                      "usual_chl": usual_chl, "parts": [round(x, 3) for x in life_parts], "lab_done": lab_done,
+                      "confidence": confidence,
+                      "alerts": [{k: a[k] for k in ("channel", "sent_at")} for a in alerts],
+                      "rule": "Lab chlorophyll-a above the zone's usual value for the month confirms (1), at or below "
+                              "contradicts (0); confidence = mean of the other parts and the lab part, as on the case."},
         "calibration": calibration,
         "chart": chart,
         "lake": lake,
         "lakes": _other_lakes(t, tx, get_bl, as_of),
         "forecast": _forecast(t, lake_zones, as_of, case),
         "impact": (impact := _impact(t, as_of)),
-        "costs": _costs(impact),
+        "costs": (cst := _costs(impact)),
+        "roadmap": roadmap.bundle({p["id"]: p["value"] for p in cst["prices"]}),
         "map_layers": _map_layers(t, lake_zones),
         "timeline": _timeline(t, lake_zones, get_bl, day),
         "reviews": [r for r in t["review"] if r["case_id"] == cid],

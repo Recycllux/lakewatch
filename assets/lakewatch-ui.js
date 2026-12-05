@@ -146,6 +146,7 @@
 
   // ---------- 18: case review ----------
   const KEY = "lakewatch-reviews";
+  const T0 = Date.now();
   const loadReviews = () => {
     try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { return []; }
   };
@@ -162,6 +163,7 @@
     actionBox.after(row);
     const render = () => {
       row.replaceChildren();
+      setTimeout(() => document.dispatchEvent(new Event("lakewatch:review")), 0);
       const mine = loadReviews().filter(r => r.case_id === caseId).concat(D.reviews || []);
       const last = mine.sort((a, b) => a.reviewed_at < b.reviewed_at ? 1 : -1)[0];
       if (!last) {
@@ -170,7 +172,8 @@
           const b = el("button", "lw-btn " + code, T(code));
           b.type = "button";
           b.addEventListener("click", () => {
-            const now = new Date();
+            // demo clock: the dashboard's moment, plus the minutes since the page opened
+            const now = new Date(new Date(D.as_of).getTime() + Math.min(59, Math.floor((Date.now() - T0) / 60e3)) * 60e3);
             const rows = loadReviews();
             rows.push({ id: `rev-${caseId}-${now.getTime()}`, case_id: caseId, reviewed_at: now.toISOString().slice(0, 19) + "Z",
                         reviewer: currentRole(), decision: code, comment: null });
@@ -191,7 +194,162 @@
         row.append(undo);
       }
     };
+    document.addEventListener("lakewatch:review-reset", render);
     render();
+  }
+
+  // ---------- 29: case lifecycle: alert -> decision -> sample -> lab -> closed ----------
+  // rows for the researcher's "local data" CSV, in the lab_result / case table shapes
+  function lifeRows() {
+    let all = {};
+    try { all = JSON.parse(localStorage.getItem("lakewatch-lifecycle") || "{}"); } catch (e) {}
+    const out = [];
+    Object.entries(all).forEach(([cid, S]) => {
+      if (S.sample) out.push({ table: "sample", id: `smp-${cid}`, case_id: cid, time: S.sample.at, what: S.sample.point });
+      if (S.lab) {
+        out.push({ table: "lab_result", id: `lab-${cid}-chl_a`, case_id: cid, time: S.lab.at, what: `chl_a=${S.lab.chl} ug/L` });
+        if (S.lab.tp != null) out.push({ table: "lab_result", id: `lab-${cid}-total_p`, case_id: cid, time: S.lab.at, what: `total_p=${S.lab.tp} mg/L` });
+      }
+      if (S.close) out.push({ table: "case", id: cid, case_id: cid, time: S.close.at, what: `closed:${S.close.outcome}`, who: S.close.by });
+    });
+    return out;
+  }
+  const LC = D.lifecycle;
+  const lcAnchor = document.querySelector(".lw-review");
+  if (LC && lcAnchor) {
+    const LKEY = "lakewatch-lifecycle";
+    const lcss = document.createElement("style");
+    lcss.textContent = `
+      .lw-life{border:1px solid rgba(255,255,255,.1);background:#0f1622;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+      .lw-life .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
+      .lw-life .hd b{font-size:16px;color:#fff}
+      .lw-life ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+      .lw-life li{display:grid;grid-template-columns:30px 1fr;gap:10px;position:relative;padding-bottom:12px}
+      .lw-life li:not(:last-child)::before{content:"";position:absolute;left:14px;top:30px;bottom:0;width:2px;background:rgba(255,255,255,.1)}
+      .lw-life li.done:not(:last-child)::before{background:rgba(110,231,183,.45)}
+      .lw-life .dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;border:2px solid rgba(255,255,255,.18);color:#94a3b8;background:#111824}
+      .lw-life li.done .dot{background:#065f46;border-color:#6ee7b7;color:#d1fae5}
+      .lw-life li.now .dot{border-color:#facc15;color:#fde68a;box-shadow:0 0 0 4px rgba(250,204,21,.15)}
+      .lw-life .st{font-weight:700;color:#e2e8f0;font-size:15px;padding-top:4px}
+      .lw-life .dt{font-size:14px;color:#94a3b8}
+      .lw-life li.done .dt{color:#cbd5e1}
+      .lw-life .ok{color:#6ee7b7;font-weight:700}.lw-life .bad{color:#fca5a5;font-weight:700}
+      .lw-life .frm{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-top:6px}
+      .lw-life .frm label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:#94a3b8;font-weight:600}
+      .lw-life .frm input{width:120px;background:#0b111b;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:9px;padding:6px 9px;font:inherit;font-size:15px}
+      .lw-life .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:center}
+      .lw-life .sug{font-size:12px;color:#fde68a;margin-left:4px}
+      .lw-life .reset{align-self:flex-start;background:none;border:0;color:#94a3b8;text-decoration:underline;cursor:pointer;font:inherit;font-size:13px;padding:0}
+    `;
+    document.head.appendChild(lcss);
+    const box = el("div", "lw-life"); box.id = "lwLife";
+    lcAnchor.after(box);
+    const lget = () => { try { return JSON.parse(localStorage.getItem(LKEY) || "{}")[LC.case_id] || {}; } catch (e) { return {}; } };
+    const lset = v => { try { const all = JSON.parse(localStorage.getItem(LKEY) || "{}"); all[LC.case_id] = v; localStorage.setItem(LKEY, JSON.stringify(all)); } catch (e) {} };
+    // demo clock: the dashboard's moment, plus fixed steps
+    const base = new Date(D.as_of).getTime();
+    const at = h => new Date(base + h * 3600e3);
+    const LCLOC = { en: "en-GB", ro: "ro-RO", el: "el-GR", hr: "hr-HR", no: "nb-NO", cs: "cs-CZ" };
+    const fmt2 = x => Object.fromEntries(LANGS.map(l => [l, Number(x).toLocaleString(LCLOC[l], { minimumFractionDigits: 2, maximumFractionDigits: 2 })]));
+    const fmt1 = x => Object.fromEntries(LANGS.map(l => [l, Number(x).toLocaleString(LCLOC[l], { minimumFractionDigits: 1, maximumFractionDigits: 1 })]));
+    // same rounding as the bundle (Python round): 0.995 -> 0.99
+    const confWith = lab => Math.round(((LC.parts.reduce((a, b) => a + b, 0) + lab) / (LC.parts.length + 1)) * 100 - 1e-9) / 100;
+    const step = (n, state, title, body) => {
+      const li = el("li", state);
+      const dot = el("span", "dot", state === "done" ? "✓" : String(n)); dot.setAttribute("translate", "no");
+      const c = el("div"); c.append(el("div", "st", title));
+      (Array.isArray(body) ? body : [body]).filter(Boolean).forEach(b => c.append(typeof b === "string" ? el("div", "dt", b) : b));
+      li.append(dot, c);
+      return li;
+    };
+    const draw = () => {
+      const S = lget();
+      const revs = loadReviews().filter(r => r.case_id === LC.case_id).concat(D.reviews || []).sort((a, b) => a.reviewed_at < b.reviewed_at ? 1 : -1);
+      const rev = revs[0];
+      const hd = el("div", "hd"); hd.append(el("b", "", T("lc_title")), el("span", "lw-note", T("lc_demo_clock")));
+      const ol = el("ol");
+      // 1 alert
+      const a0 = LC.alerts[0];
+      const ch = el("span", "", LC.alerts.map(a => a.channel === "sms" ? "SMS" : "e-mail").join(" + ")); ch.setAttribute("translate", "no");
+      const s1 = el("div", "dt"); s1.append(ch, el("span", "", " · "), el("span", "", T("lc_at", { date: dateTimeOf(new Date(a0.sent_at)) })));
+      ol.append(step(1, "done", T("lc_s1"), s1));
+      // 2 decision
+      if (!rev) ol.append(step(2, "now", T("lc_s2"), T("lc_s2_wait")));
+      else ol.append(step(2, "done", T("lc_s2"), T("did_" + rev.decision, { who: per(rev.reviewer) || rev.reviewer, date: dateTimeOf(new Date(rev.reviewed_at)) })));
+      const dismissed = rev && rev.decision === "dismiss";
+      // 3 sample
+      if (dismissed) {
+        ol.append(step(3, "", T("lc_s3", { point: LC.point }), "–"));
+        ol.append(step(4, "", T("lc_s4"), "–"));
+        ol.append(step(5, "done", T("lc_s5"), [T("lc_closed_dismissed", { date: dateTimeOf(new Date(rev.reviewed_at)) }), T("lc_after_false")]));
+      } else {
+        if (!rev) ol.append(step(3, "", T("lc_s3", { point: LC.point }), T("lc_after_decision")));
+        else if (!S.sample) {
+          const b = el("button", "lw-btn send_team", T("lc_s3_btn", { point: LC.point })); b.type = "button"; b.dataset.lc = "sample";
+          b.addEventListener("click", () => { lset({ sample: { at: at(2).toISOString(), point: LC.point } }); draw(); });
+          const acts = el("div", "acts"); acts.append(b);
+          ol.append(step(3, "now", T("lc_s3", { point: LC.point }), acts));
+        } else ol.append(step(3, "done", T("lc_s3", { point: LC.point }), T("lc_s3_done", { point: LC.point, date: dateTimeOf(new Date(S.sample.at)) })));
+        // 4 lab
+        if (!S.sample) ol.append(step(4, "", T("lc_s4"), T("lc_after_sample")));
+        else if (!S.lab) {
+          const frm = el("form", "frm");
+          const f1 = el("label"); const i1 = el("input"); i1.type = "number"; i1.step = "0.1"; i1.min = "0"; i1.required = true; i1.placeholder = "41.0"; i1.id = "lwLabChl";
+          f1.append(el("span", "", T("lc_chl")), i1);
+          const f2 = el("label"); const i2 = el("input"); i2.type = "number"; i2.step = "0.01"; i2.min = "0"; i2.placeholder = "0.12"; i2.id = "lwLabTp";
+          f2.append(el("span", "", T("lc_tp")), i2);
+          const sv = el("button", "lw-btn confirm", T("lc_save")); sv.type = "submit";
+          frm.append(f1, f2, sv);
+          frm.addEventListener("submit", e => {
+            e.preventDefault();
+            const chl = parseFloat(String(i1.value).replace(",", "."));
+            if (!Number.isFinite(chl) || chl < 0) return;
+            const tp = parseFloat(String(i2.value).replace(",", "."));
+            lset(Object.assign(lget(), { lab: { at: at(22).toISOString(), chl, tp: Number.isFinite(tp) ? tp : null, confirms: chl > LC.usual_chl } }));
+            draw();
+          });
+          ol.append(step(4, "now", T("lc_s4"), frm));
+        } else {
+          const L = S.lab;
+          const v = el("div", "dt");
+          v.append(el("span", L.confirms ? "ok" : "bad", L.confirms ? T("lc_confirms", { chl: fmt1(L.chl), x: fmt1(L.chl / LC.usual_chl), usual: fmt1(LC.usual_chl) })
+                                                                      : T("lc_contradicts", { chl: fmt1(L.chl), usual: fmt1(LC.usual_chl) })));
+          const c = el("div", "dt", T("lc_conf", { from: fmt2(LC.confidence), to: fmt2(confWith(L.confirms ? 1 : 0)) }));
+          ol.append(step(4, "done", T("lc_s4"), [T("lc_at", { date: dateTimeOf(new Date(L.at)) }), v, c]));
+        }
+        // 5 close
+        if (!S.lab) ol.append(step(5, "", T("lc_s5"), T("lc_after_lab")));
+        else if (!S.close) {
+          const acts = el("div", "acts");
+          [["bloom", "lc_close_bloom", "confirm"], ["false", "lc_close_false", "dismiss"]].forEach(([k, key, cls]) => {
+            const b = el("button", "lw-btn " + cls, T(key)); b.type = "button"; b.dataset.lc = "close-" + k;
+            b.addEventListener("click", () => { lset(Object.assign(lget(), { close: { at: at(26).toISOString(), outcome: k, by: currentRole() } })); draw(); });
+            acts.append(b);
+            if ((k === "bloom") === S.lab.confirms) acts.append(el("span", "sug", "↑ " + T("lc_suggested")));
+          });
+          ol.append(step(5, "now", T("lc_s5"), acts));
+        } else {
+          const C = S.close;
+          ol.append(step(5, "done", T("lc_s5"), [T(C.outcome === "bloom" ? "lc_closed_bloom" : "lc_closed_false", { who: per(C.by) || C.by, date: dateTimeOf(new Date(C.at)) }),
+                                                 T(C.outcome === "bloom" ? "lc_after_bloom" : "lc_after_false")]));
+        }
+      }
+      box.replaceChildren(hd, ol);
+      if (S.sample || dismissed) {
+        const r = el("button", "reset", T("lc_reset")); r.type = "button";
+        r.addEventListener("click", () => {
+          lset({});
+          saveReviews(loadReviews().filter(x => x.case_id !== LC.case_id));
+          document.dispatchEvent(new Event("lakewatch:review-reset"));
+          draw();
+        });
+        box.append(r);
+      }
+    };
+    document.addEventListener("lakewatch:review", draw);
+    document.addEventListener("lakewatch:lang", draw);
+    window.LakeWatchLifecycle = { draw, get: lget };
+    draw();
   }
 
   // ---------- 17: map time slider ----------
@@ -671,7 +829,8 @@
     localBtn.style.alignSelf = "flex-start";
     localBtn.addEventListener("click", () => {
       const rows = store.get(KEY).map(r => ({ table: "review", id: r.id, case_id: r.case_id, time: r.reviewed_at, what: r.decision, who: r.reviewer, comment: r.comment }))
-        .concat(store.get(REPS).map(r => ({ table: "citizen_report", id: r.id, zone_id: r.zone_id, time: r.reported_at, what: r.kind, comment: r.comment, has_photo: r.photo ? "yes" : "no" })));
+        .concat(store.get(REPS).map(r => ({ table: "citizen_report", id: r.id, zone_id: r.zone_id, time: r.reported_at, what: r.kind, comment: r.comment, has_photo: r.photo ? "yes" : "no" })))
+        .concat(lifeRows());
       download("lakewatch-local.csv", csvText(["table", "id", "case_id", "zone_id", "time", "what", "who", "comment", "has_photo"], rows));
     });
     qL.append(localBtn, el("div", "lw-h2", T("res_methods")));
@@ -684,7 +843,11 @@
     al.style.alignSelf = "flex-start"; al.style.textDecoration = "none";
     const ca = el("a", "lw-go", T("co_link") + " →"); ca.href = "cost.html";
     ca.style.alignSelf = "flex-start"; ca.style.textDecoration = "none";
-    qL.append(nl, al, ca);
+    const rm = el("a", "lw-go", T("rm_link") + " →"); rm.href = "roadmap.html";
+    const wf = el("a", "lw-go", T("wf_link") + " →"); wf.href = "wfd.html";
+    const au = el("a", "lw-go", T("au_link") + " →"); au.href = "authority.html";
+    [rm, wf, au].forEach(x => { x.style.alignSelf = "flex-start"; x.style.textDecoration = "none"; });
+    qL.append(nl, al, ca, rm, wf, au);
 
     // daily zone status explorer
     qR.append(el("div", "lw-h2", T("res_explore")));
@@ -1048,6 +1211,8 @@
       .lw-imp b{color:#fde68a;font-weight:800;font-variant-numeric:tabular-nums}
       .lw-imp:hover b{color:#facc15}
       .lw-imp:hover .lb{color:#e2e8f0}
+      .lw-pres{margin-left:14px;color:#fde68a;font-weight:700;text-decoration:none;white-space:nowrap}
+      .lw-pres:hover{color:#facc15;text-decoration:underline}
       .lw-cmp svg{width:100%;height:auto;display:block;background:#0a101b;border:1px solid rgba(255,255,255,.08);border-radius:14px}
       .lw-cmp .tbls{display:grid;grid-template-columns:1fr;gap:14px}
       @media (min-width:760px){.lw-cmp .tbls{grid-template-columns:1fr 1fr}}
@@ -1079,6 +1244,12 @@
       b.textContent = eur ? v.toLocaleString(LOC[lang()], EUR) : v.toLocaleString(LOC[lang()]);
     });
     fLeft.replaceChildren(btn);
+    // presentation mode for the projector
+    const pres = el("a", "lw-pres"); pres.href = "present.html"; pres.title = T("pr_title");
+    pres.addEventListener("click", () => { pres.href = "present.html?lang=" + lang(); });
+    const pi = el("span", "", "▶ "); pi.setAttribute("translate", "no");
+    pres.append(pi, el("span", "", T("pr_open")));
+    fLeft.append(pres);
     const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) show(1);
     else {

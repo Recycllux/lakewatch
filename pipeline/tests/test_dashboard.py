@@ -391,3 +391,78 @@ def test_ask_the_lake_numbers_come_from_the_bundle():
     assert page.index('src="assets/lakewatch-ui.js"') < page.index('src="assets/ask.js"')
     js = (ROOT / "assets" / "ask.js").read_text(encoding="utf-8")
     assert "fetch(" not in js and "XMLHttpRequest" not in js   # answers never leave the browser
+
+
+def test_case_lifecycle_inputs_match_the_case_confidence():
+    b = bundle()
+    lc = b["lifecycle"]
+    assert lc["case_id"] == b["case"]["id"] and lc["point"] == "S1" and not lc["lab_done"]
+    # with no lab yet the lab part counts 0.5, as on the case
+    assert round((sum(lc["parts"]) + 0.5) / (len(lc["parts"]) + 1), 2) == b["case"]["confidence"]
+    assert lc["usual_chl"] and len(lc["alerts"]) >= 1
+    js = (ROOT / "assets" / "lakewatch-ui.js").read_text(encoding="utf-8")
+    for step in ('"lc_s1"', '"lc_s2"', '"lc_s3"', '"lc_s4"', '"lc_s5"', "lakewatch-lifecycle", "lifeRows()"):
+        assert step in js
+
+
+def test_presentation_mode_is_offline_and_linked():
+    page = (ROOT / "present.html").read_text(encoding="utf-8")
+    for src in ("data/bundle.js", "data/onboarded/snagov.js", "assets/ask.js", "assets/present.js"):
+        assert f'src="{src}"' in page and (ROOT / src).exists()
+    assert "http" not in re.sub(r"<!--.*?-->", "", page, flags=re.S)
+    js = (ROOT / "assets" / "present.js").read_text(encoding="utf-8")
+    keys = set(re.findall(r'"(pr_\d+_[a-z]+)"', js))
+    from lakewatch_data.ui_text import UI
+    assert len(keys) >= 25 and all(k in UI for k in keys)
+    assert "present.html" in (ROOT / "assets" / "lakewatch-ui.js").read_text(encoding="utf-8")
+
+
+def test_roadmap_and_wfd_pages_cite_sources_and_mark_targets():
+    from lakewatch_data import roadmap, costs
+    from lakewatch_data.ui_text import UI
+    b = bundle()
+    R = b["roadmap"]
+    # every cited source exists and every link is https
+    cited = {s for _, s in R["phases"] + R["partners"] + R["funding"] if s} | {s for *_, s in R["timeline"] if s} \
+        | {s for _, _, ss in R["wfd_rows"] for s in ss}
+    assert cited <= set(roadmap.SOURCES)
+    assert all(v["url"] is None or v["url"].startswith("https://") for v in roadmap.SOURCES.values())
+    # texts exist in six languages
+    keys = [f"rm_{i}_t" for i, _ in R["phases"]] + [f"rm_{i}" for _, i, _ in R["timeline"]] + [f"rm_{i}" for i, _ in R["partners"] + R["funding"]] \
+        + [f"rm_when_{w}" for w, *_ in R["timeline"]] + [f"wf_{r}_{c}" for r, *_ in R["wfd_rows"] for c in ("el", "ro", "lw")]
+    for k in keys:
+        assert k in UI and all(UI[k].values()), k
+    assert "target" in UI["rm_partners"]["en"] and "to check" in UI["rm_funding"]["en"]
+    # the pilot money comes from the cost page's prices
+    P = R["pilot"]
+    vals = {p["id"]: p["value"] for p in b["costs"]["prices"]}
+    one = costs.per_lake_year(vals, 1)
+    assert P["first_year"] == P["hardware"] + one["total"]["buoys"] - one["lines"]["buoys"]["hardware"]
+    assert R["wfd_min_freq"] == {"phytoplankton": 6, "physico_chemical": 3}
+    for page in ("roadmap.html", "wfd.html"):
+        html = (ROOT / page).read_text(encoding="utf-8")
+        assert 'src="data/bundle.js"' in html and 'src="assets/info-pages.js"' in html
+        assert "http" not in re.sub(r"<!--.*?-->", "", html, flags=re.S)
+    ui = (ROOT / "assets" / "lakewatch-ui.js").read_text(encoding="utf-8")
+    assert "roadmap.html" in ui and "wfd.html" in ui
+
+
+def test_authority_view_marks_unconfirmed_basins_and_example_owners():
+    from lakewatch_data import roadmap
+    from lakewatch_data.ui_text import UI
+    A = bundle()["roadmap"]["authority"]
+    ids = [L["id"] for L in A["lakes"]]
+    assert ids == ["brates", "zaghen", "snagov"]
+    for L in A["lakes"]:
+        assert L["source"] in roadmap.SOURCES and roadmap.SOURCES[L["source"]]["url"].startswith("https://")
+    # only Brateș is confirmed by a source naming the lake
+    assert [L["id"] for L in A["lakes"] if L["confirmed"]] == ["brates"]
+    assert set(A["owner"]) == {"red", "yellow"}
+    for k in [k for k in UI if k.startswith("au_")]:
+        assert all(UI[k].values()), k
+    assert "example" in UI["au_ex_note"]["en"].lower() and "not a real record" in UI["au_ex_note"]["en"]
+    assert "to confirm" == UI["au_confirm"]["en"]
+    html = (ROOT / "authority.html").read_text(encoding="utf-8")
+    assert 'src="data/bundle.js"' in html and 'src="data/onboarded/snagov.js"' in html and 'src="assets/info-pages.js"' in html
+    assert "http" not in re.sub(r"<!--.*?-->", "", html, flags=re.S)
+    assert "authority.html" in (ROOT / "assets" / "lakewatch-ui.js").read_text(encoding="utf-8")

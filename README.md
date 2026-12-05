@@ -224,3 +224,74 @@ A yellow **Ask the lake** button on the dashboard opens a chat. You can type in 
 - **What a month answer holds:** the number of clear passes; for each zone, how many passes were red, amber and green, and the highest chlorophyll-a against the usual value for that month; the worst moment; and the cases opened in that month.
 - **"Today"** means the dashboard's date (22 Aug 2026). Swimming questions add that the information comes from the satellite and is not an official bathing-water decision.
 - **Tests:** `pipeline/tests/ask_cases.js` runs the engine under Node. `test_dashboard.py` checks 22 questions in six languages and checks that the August numbers match the bundle.
+
+### From alert to closed case (section G, part 1)
+
+Under the decision buttons on tab 1, a five-step track follows case A-17:
+1. **Alert sent**, from the alert table.
+2. **Decision:** Confirm, Dismiss or Send team.
+3. **Sample at S1**, with one button.
+4. **Lab result:** chlorophyll-a, plus total phosphorus if you have it.
+5. **Case closed**, as a confirmed bloom or as a false alarm.
+
+- **The lab result moves the confidence**, with the same rule as the case in `build_bundle.py`. A value above the zone's usual one confirms the alert, and the confidence goes from 0.87 to 0.99; a lower value contradicts it, and the confidence drops to 0.75.
+- **Dismissing the alert** closes the case as a false alarm.
+- **Times use a demo clock** that starts at the dashboard's moment, so the story stays in August 2026.
+- **Storage:** every step is kept in this browser (`localStorage`, key `lakewatch-lifecycle`), and *Start the demo again* clears it.
+- **Export:** the Researcher view's local CSV includes the sample, the lab rows (in the `lab_result` shape) and the closing of the case.
+
+### Presentation mode (section G, part 2)
+
+`present.html`, linked as ▶ *Present* in the dashboard footer, tells the A-17 story in 12 screens with large text: a title screen, then
+1. the problem (2 of 7 episodes found by routine visits);
+2. the alert;
+3. where to sample first;
+4. the next 5 days;
+5. alert to closed case;
+6. the public view;
+7. the impact;
+8. the cost;
+9. any lake in 5 minutes;
+10. asking the lake;
+11. questions.
+
+- **Numbers come from the bundle**, so they match the app.
+- **Navigation:** use ← → or the space bar, F for full screen, and the *Next* button. `?lang=ro&s=3` opens slide 3 in Romanian.
+- **Links back to the app:** each slide has *Show it in the app*.
+- **Offline**, in six languages.
+
+### The road after the hackathon (section G, part 3)
+
+`roadmap.html` is linked from the Researcher view, the cost page and the last slide. It shows:
+- **The plan:** three phases (software only, then a pilot on Lake Brateș, then six lakes) and the hardware timeline, both from our technical annex and our product concept.
+- **The move to the cloud:** from GitHub Pages to Google Cloud.
+- **What the pilot costs:** Brateș with 3 buoys costs €19,379 in the first year; six lakes by satellite only cost €16,704 a year. Both numbers are computed from the cost page's prices.
+- **Partners and funding:** the target partners and the possible funding, each with a source.
+
+Partners and dates are marked as targets, not agreements. The structure and the links are in `pipeline/lakewatch_data/roadmap.py`.
+
+### LakeWatch and the Water Framework Directive (section G, part 4)
+
+`wfd.html` sets the Directive's Annex V quality elements for lakes against two things: Romania's classification method (from Apele Române's Annex 6.1) and what LakeWatch gives. Each row is marked *supports*, *partly*, *through the lab* or *not covered*.
+
+The page then compares how often each one looks at the lake. The Directive's minimum is phytoplankton every 6 months and physico-chemical elements every 3 months. LakeWatch had 86 clear passes at Brateș in a year, and its buoys read every 15 minutes.
+
+It also explains how LakeWatch relates to:
+- the Bathing Water Directive (Article 8, cyanobacteria);
+- the authority's own monitoring database.
+
+The page states plainly that LakeWatch does not replace the official classification by accredited labs.
+
+### Basin authority view (section G, part 5)
+
+`authority.html` shows LakeWatch as a water authority (Apele Române) would see it. A filter picks one basin authority or all of them. The page shows:
+- four headline numbers: lakes watched, open cases, closed cases and median days to close;
+- every lake with its basin authority, how it is watched, its usable satellite days, its last clear pass and its cases;
+- every case with who opened it (LakeWatch, by satellite or by the simulated buoys), its owner, when it closed and how many days it stayed open;
+- a table per institution: LakeWatch's automatic alerts, the water management office and the lake manager.
+
+Brateș's basin (ABA Prut-Bârlad, SGA Galați) comes from an Apele Române document. Zaghen (ABA Dobrogea-Litoral) and Snagov (ABA Buzău-Ialomița) are our reading of the basin documents and are marked *to confirm*.
+
+No institution has used LakeWatch yet, so case owners follow an example rule: red cases go to the water office for a sample, amber ones to the lake manager. The page says this. The cases, dates and levels are the real ones. A-17 follows the dashboard's case lifecycle: close it there and it shows as closed here.
+
+The structure is `AUTHORITY_*` in `pipeline/lakewatch_data/roadmap.py`; the texts are `au_*` in `ui_text.py`.

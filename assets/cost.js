@@ -271,7 +271,8 @@
     LANGS.forEach(l => { const o = el("option", "", l.toUpperCase()); o.value = l; o.selected = l === lang; sel.append(o); });
     sel.addEventListener("change", () => { lang = sel.value; try { localStorage.setItem("lakewatch-lang", lang.toUpperCase()); } catch (e) {} render(); });
     const ll = el("label"); ll.append(t("al_lang") + " ", sel);
-    bar.append(back, needs, add, el("span", "sp"), ll);
+    const road = el("a", "", t("rm_link")); road.href = `roadmap.html?lang=${lang}`;
+    bar.append(back, needs, add, road, el("span", "sp"), ll);
 
     main.replaceChildren(el("div", "eye", t("co_eye")), el("h1", "", t("co_title")), el("p", "lead", t("co_lead")));
     const ctl = el("div", "ctl");
