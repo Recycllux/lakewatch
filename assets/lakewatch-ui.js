@@ -8,6 +8,9 @@
 //   21  the simulated SMS / e-mail alert of the case (footer link)
 //   22  link to the monthly report (report.html, printable to PDF)
 //   23  "SIMULATED DATA" badges on every screen
+//   24  bloom risk for the next 5 days per zone (tab 4, experimental; live with Open-Meteo)
+//   25  impact counter in the footer: episodes, days earlier, samples and money saved
+//   26  "with and without LakeWatch": the same year, routine monthly visits against our alerts
 // Every string built here is registered with the page's translator in all six languages.
 (() => {
   "use strict";
@@ -825,6 +828,353 @@
     U.alert_msg_now = msgOf(caseOf[caseId]);
     openBtn.addEventListener("click", () => { build(); dlg.showModal(); });
     dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  }
+
+  // ---------- 24: bloom risk for the next 5 days (tab 4), experimental ----------
+  const LOC = { en: "en-GB", ro: "ro-RO", el: "el-GR", hr: "hr-HR", no: "nb-NO", cs: "cs-CZ" };
+  const numPer = (n, opts) => Object.fromEntries(LANGS.map(l => [l, Number(n).toLocaleString(LOC[l], opts)]));
+  const EUR = { style: "currency", currency: "EUR", maximumFractionDigits: 0 };
+  const FC = D.forecast;
+  const fcCard = document.querySelector("#tab-forecast > .dark-card");
+  if (FC && fcCard) {
+    const fcss = document.createElement("style");
+    fcss.textContent = `
+      .lw-seg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:#0a101b;border:1px solid rgba(255,255,255,.10);align-self:flex-start;flex-shrink:0;flex-wrap:wrap}
+      .lw-seg button{padding:5px 12px;border-radius:9px;font-size:14px;font-weight:700;color:#94a3b8;background:none;border:0;cursor:pointer}
+      .lw-seg button[aria-pressed=true]{background:#facc15;color:#0b111b}
+      .lw-seg button:not([aria-pressed=true]):hover{color:#fff}
+      .lw-fc{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0;overflow-y:auto}
+      .lw-fc .modes{display:flex;flex-wrap:wrap;gap:6px}
+      .lw-fc .modes button{padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.16);background:#172030;color:#cbd5e1;cursor:pointer}
+      .lw-fc .modes button[aria-pressed=true]{border-color:#facc15;color:#fde68a;background:rgba(250,204,21,.12)}
+      .lw-grid{display:grid;grid-template-columns:minmax(110px,1.3fr) repeat(5,minmax(58px,1fr));gap:4px}
+      .lw-grid .hd{font-size:13px;color:#94a3b8;font-weight:600;text-align:center;line-height:1.25;padding:2px 0}
+      .lw-grid .hd b{display:block;color:#e2e8f0;font-size:14px}
+      .lw-grid .zn{font-size:14px;color:#e2e8f0;font-weight:600;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
+      .lw-grid .zn span{font-size:12px;color:#94a3b8;font-weight:500}
+      .lw-cell{border-radius:8px;border:1px solid;text-align:center;padding:6px 2px;font-size:13px;font-weight:700;line-height:1.2;cursor:help}
+      .lw-cell small{display:block;font-size:12px;font-weight:600;opacity:.8}
+      .lw-cell.high{background:rgba(244,63,94,.22);border-color:rgba(244,63,94,.55);color:#fecdd3}
+      .lw-cell.medium{background:rgba(245,158,11,.18);border-color:rgba(245,158,11,.5);color:#fde68a}
+      .lw-cell.low{background:rgba(16,185,129,.10);border-color:rgba(16,185,129,.3);color:#a7f3d0}
+      .lw-cell.case{outline:2px solid #fff;outline-offset:1px}
+      .lw-hit{border-left:3px solid #facc15;padding:6px 10px;background:rgba(250,204,21,.08);border-radius:0 8px 8px 0;font-size:14px;color:#fde68a;line-height:1.4}
+      .lw-fc details{font-size:14px;color:#cbd5e1;line-height:1.45}
+      .lw-fc summary{cursor:pointer;font-weight:700;color:#e2e8f0}
+      .lw-fc details p{margin:6px 0 0}
+    `;
+    document.head.appendChild(fcss);
+    const R = FC.rule, H = R.horizon, NR = R.rain_days;
+    const clip = x => Math.max(0, Math.min(1, x));
+    // the same rule as pipeline/lakewatch_data/bloom_risk.py risk()
+    const riskOf = (inp, tmax, rain, k) => {
+      const w = R.weights, fade = Math.exp(-k / R.decay_days);
+      const level = clip((inp.score || 0) / R.level_full) * fade;
+      const trend = clip((inp.rise || 0) / R.trend_full) * fade;
+      const t = tmax.slice(0, k).filter(x => x != null);
+      const warm = t.length ? clip((t.reduce((a, b) => a + b, 0) / t.length - R.warm_from) / (R.warm_to - R.warm_from)) : 0;
+      const r = rain.slice(k - 1, k - 1 + NR).filter(x => x != null);
+      const dry = r.length ? 1 - clip(r.reduce((a, b) => a + b, 0) / R.dry_mm) : 0;
+      const value = w.level * level + w.trend * trend + w.warm * warm + w.dry * dry;
+      const rd = x => Math.round(x * 100) / 100;
+      return { risk: rd(value), level: value >= R.high ? "high" : value >= R.medium ? "medium" : "low",
+        parts: { level: rd(w.level * level), trend: rd(w.trend * trend), warm: rd(w.warm * warm), dry: rd(w.dry * dry) } };
+    };
+
+    const original = [...fcCard.children];
+    const seg = el("div", "lw-seg");
+    const bChart = el("button", "", T("fc_tab_chart")), bRisk = el("button", "", T("fc_tab_risk"));
+    [bChart, bRisk].forEach(b => { b.type = "button"; seg.append(b); });
+    const panel = el("div", "lw-fc");
+    fcCard.prepend(seg);
+    fcCard.append(panel);
+    const setView = v => {
+      original.forEach(c => { c.style.display = v === "risk" ? "none" : ""; });
+      panel.style.display = v === "risk" ? "" : "none";
+      bChart.setAttribute("aria-pressed", String(v !== "risk"));
+      bRisk.setAttribute("aria-pressed", String(v === "risk"));
+    };
+    bChart.addEventListener("click", () => setView("chart"));
+    bRisk.addEventListener("click", () => { setView("risk"); render(); });
+
+    const top = el("div");
+    const eh = el("div", "lw-row");
+    const exp = badge("fc_experimental", "sim"); exp.title = T("fc_experimental_tip");
+    eh.append(el("div", "eyebrow", T("fc_eyebrow")), exp);
+    top.append(eh, el("h2", "text-xl font-bold text-white", T("fc_title")));
+    const modes = el("div", "modes");
+    const MODES = [["replay", T("fc_mode_replay", { date: dateOf(FC.replay.issued, false) })],
+                   ["today", T("fc_mode_today", { date: dateOf(FC.today.issued, false) })],
+                   ["live", T("fc_mode_live")]];
+    let mode = "replay";
+    const mButtons = MODES.map(([m, label]) => {
+      const b = el("button", "", label); b.type = "button";
+      b.addEventListener("click", () => { mode = m; render(); });
+      modes.append(b); return b;
+    });
+    const issued = el("div", "lw-note"), body = el("div");
+    const legend = el("div", "lw-row");
+    ["low", "medium", "high"].forEach(k => {
+      const c = el("span", "lw-cell " + k, T("fc_" + k)); c.style.cssText = "padding:2px 10px;cursor:default"; legend.append(c);
+    });
+    const det = el("details");
+    const bt = FC.backtest;
+    det.append(el("summary", "", T("fc_method_title")), el("p", "", T("fc_method")),
+      el("p", "", T("fc_backtest", { right: bt.warnings_right, warn: bt.warnings, p: Math.round(1 / bt.precision),
+        b: Math.round(1 / bt.base_rate), rec: Math.round(bt.recall * 100) })));
+    panel.append(top, modes, issued, body, legend, det);
+
+    let live = null, liveState = "idle";
+    const fetchLive = () => {
+      liveState = "loading";
+      const L = FC.live;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${L.lat}&longitude=${L.lon}` +
+        `&daily=temperature_2m_max,precipitation_sum&past_days=${NR - 1}&forecast_days=${H + 1}&timezone=Europe%2FBucharest`;
+      const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 9000);
+      fetch(url, { signal: ctl.signal }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => {
+        const t = j.daily.time, i0 = NR - 1;
+        const tmax = j.daily.temperature_2m_max.slice(i0 + 1, i0 + 1 + H);
+        const rain = j.daily.precipitation_sum.slice(1, i0 + 1 + H);
+        const iss = t[i0], zones = {};
+        Object.entries(L.inputs).forEach(([zid, inp0]) => {
+          const old = !inp0.pass_day || (Date.parse(iss) - Date.parse(inp0.pass_day)) / 864e5 > R.pass_window_days;
+          const inp = old ? { score: null, rise: null, pass_day: inp0.pass_day } : inp0;
+          zones[zid] = { inputs: inp, old, days: Array.from({ length: H }, (_, k) => riskOf(inp, tmax, rain, k + 1)) };
+        });
+        live = { issued: iss, days: t.slice(i0 + 1, i0 + 1 + H), tmax, rain: rain.slice(NR - 1), zones };
+        liveState = "ok";
+      }).catch(() => { liveState = "offline"; }).finally(() => { clearTimeout(to); if (mode === "live") render(); });
+    };
+
+    const caseZone = codeOf(D.case.zone_id), caseDay = (D.cases.find(c => c.id === D.case.id) || D.case).opened_at;
+    const caseLocal = new Date(caseDay).toLocaleDateString("sv-SE", { timeZone: "Europe/Bucharest" });
+    const render = () => {
+      mButtons.forEach((b, i) => b.setAttribute("aria-pressed", String(MODES[i][0] === mode)));
+      if (mode === "live" && liveState === "idle") fetchLive();
+      const f = mode === "replay" ? FC.replay : mode === "today" ? FC.today : live;
+      if (!f) {
+        issued.textContent = T(liveState === "offline" ? "fc_live_offline" : "fc_live_loading");
+        body.replaceChildren();
+        return;
+      }
+      const first = Object.values(f.zones)[0];
+      if (mode === "replay") issued.textContent = T("fc_issued_replay", { date: dateOf(f.issued), id: D.case.id });
+      else if (mode === "today") issued.textContent = T("fc_issued_today", { date: dateOf(f.issued) });
+      else issued.textContent = T("fc_issued_live", { date: dateOf(f.issued), pass: dateOf(first.inputs.pass_day) }) +
+        (first.old ? " " + T("fc_live_old") : "");
+      const g = el("div", "lw-grid");
+      g.append(el("div", "hd", T("fc_zone")));
+      f.days.forEach((d, i) => {
+        const h = el("div", "hd");
+        const b = el("b", "", T("fc_day", { date: dateOf(d, false) }));
+        const w = el("span", "", `${f.tmax[i] == null ? "–" : Math.round(f.tmax[i])} °C · ${f.rain[i] == null ? "–" : Math.round(f.rain[i])} mm`);
+        w.setAttribute("translate", "no");
+        h.append(b, w); g.append(h);
+      });
+      Object.entries(f.zones).forEach(([zid, z]) => {
+        const code = codeOf(zid);
+        const zn = el("div", "zn");
+        zn.append(document.createTextNode(code), el("span", "", U["zone_" + code] ? T("zone_" + code) : ""));
+        g.append(zn);
+        z.days.forEach((r, i) => {
+          const c = el("div", "lw-cell " + r.level);
+          c.append(el("span", "", T("fc_" + r.level)));
+          const n = el("small", "", numPer(r.risk, { minimumFractionDigits: 2 })[lang()]); n.setAttribute("translate", "no");
+          c.append(n);
+          const p = r.parts, nf = x => numPer(x, { minimumFractionDigits: 2 });
+          c.title = T("fc_cell_tip", { risk: nf(r.risk), a: nf(p.level), b: nf(p.trend), c: nf(p.warm), d: nf(p.dry) });
+          if (mode === "replay" && code === caseZone && f.days[i] === caseLocal) c.classList.add("case");
+          g.append(c);
+        });
+      });
+      const parts = [g];
+      if (mode === "replay") {
+        const z = f.zones[D.case.zone_id];
+        const i = z ? z.days.findIndex(r => r.level === "high") : -1;
+        if (i >= 0 && f.days[i] <= caseLocal) parts.push(el("div", "lw-hit", T("fc_hit", { id: D.case.id, date: dateOf(caseLocal),
+          zone: per("zone_" + caseZone), from: dateOf(f.days[i], false) })));
+      }
+      body.replaceChildren(...parts);
+      body.style.cssText = "display:flex;flex-direction:column;gap:10px";
+    };
+    // numbers in the cells follow the language
+    document.addEventListener("lakewatch:lang", () => { if (panel.style.display !== "none") render(); });
+    setView("chart");
+  }
+
+  // ---------- 25 / 26: impact counter (footer) and "with and without LakeWatch" ----------
+  const IM = D.impact;
+  const fLeft = document.querySelector("footer > div.truncate");
+  if (IM && fLeft) {
+    const icss = document.createElement("style");
+    icss.textContent = `
+      .lw-imp{display:inline-flex;align-items:baseline;gap:6px;background:none;border:0;padding:0;font:inherit;color:#94a3b8;cursor:pointer;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+      .lw-imp b{color:#fde68a;font-weight:800;font-variant-numeric:tabular-nums}
+      .lw-imp:hover b{color:#facc15}
+      .lw-imp:hover .lb{color:#e2e8f0}
+      .lw-cmp svg{width:100%;height:auto;display:block;background:#0a101b;border:1px solid rgba(255,255,255,.08);border-radius:14px}
+      .lw-cmp .tbls{display:grid;grid-template-columns:1fr;gap:14px}
+      @media (min-width:760px){.lw-cmp .tbls{grid-template-columns:1fr 1fr}}
+      .lw-cmp table{width:100%;border-collapse:collapse;font-size:14px}
+      .lw-cmp caption{text-align:left;font-weight:700;color:#e2e8f0;padding-bottom:6px;font-size:14px}
+      .lw-cmp th,.lw-cmp td{padding:5px 8px;border-top:1px solid rgba(255,255,255,.07);text-align:right;white-space:nowrap}
+      .lw-cmp th{color:#94a3b8;font-weight:600}
+      .lw-cmp td:first-child,.lw-cmp th:first-child{text-align:left;color:#cbd5e1;white-space:normal}
+      .lw-cmp td.lw{color:#fde68a;font-weight:700}
+      .lw-cmp tr.saved td{color:#6ee7b7;font-weight:800;font-size:15px}
+      .lw-cmp .lg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:#94a3b8;align-items:center}
+      .lw-cmp .lg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+    `;
+    document.head.appendChild(icss);
+    const TD = IM.to_date;
+    const ITEMS = [["episodes", TD.episodes, "im_episodes"], ["days", TD.days_earlier, "im_days"],
+                   ["samples", TD.samples_routine - TD.samples_targeted, "im_samples"], ["eur", TD.saved, "im_saved"]];
+    const btn = el("button", "lw-imp"); btn.type = "button";
+    btn.title = T("im_tip");
+    btn.append(el("span", "lb", T("im_since", { date: dateOf(IM.first_day) })));
+    const nums = ITEMS.map(([k, n, key], i) => {
+      if (i) btn.append(el("span", "", "·"));
+      const b = el("b"); b.setAttribute("translate", "no");
+      btn.append(b, el("span", "lb", T(key)));
+      return [b, n, k === "eur"];
+    });
+    const show = f => nums.forEach(([b, n, eur]) => {
+      const v = Math.round(n * f);
+      b.textContent = eur ? v.toLocaleString(LOC[lang()], EUR) : v.toLocaleString(LOC[lang()]);
+    });
+    fLeft.replaceChildren(btn);
+    const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) show(1);
+    else {
+      const t0 = performance.now(), dur = 1600;
+      const step = now => { const x = Math.min(1, (now - t0) / dur); show(1 - Math.pow(1 - x, 3)); if (x < 1) requestAnimationFrame(step); };
+      show(0); requestAnimationFrame(step);
+    }
+    document.addEventListener("lakewatch:lang", () => show(1));
+
+    // the comparison dialog
+    const dlg = el("dialog", "lw-dlg lw-cmp");
+    document.body.append(dlg);
+    const NS = "http://www.w3.org/2000/svg";
+    const S = (tag, attrs, text) => {
+      const e = document.createElementNS(NS, tag);
+      Object.entries(attrs || {}).forEach(([k, v]) => e.setAttribute(k, v));
+      if (text != null) e.textContent = text;
+      return e;
+    };
+    const monthPer = iso => { const [y, m] = iso.split("-").map(Number); return Object.fromEntries(LANGS.map(l => [l, `${U.months[l][m - 1]} ${y}`])); };
+    const textOf = obj => { register(LANGS.map(l => obj[l])); return obj.en; };
+    const fmt = (n, eur) => numPer(n, eur ? EUR : undefined);
+    const build = () => {
+      const inner = el("div", "in");
+      const hd = el("div", "hd");
+      const h = el("div", "lw-row");
+      h.append(el("div", "lw-h2", T("cmp_title")));
+      const x = el("button", "lw-btn dismiss", T("close")); x.type = "button";
+      x.addEventListener("click", () => dlg.close());
+      hd.append(h, x);
+      inner.append(hd, el("div", "lw-note", T("cmp_sub", { from: dateOf(IM.first_day), to: dateOf(IM.last_day) })));
+
+      // timeline
+      const W = 960, X0 = 182, X1 = 944, Y = { ep: 82, rt: 150, lw: 214 }, HGT = 290;
+      const d0 = Date.parse(IM.first_day), d1 = Date.parse(IM.last_day);
+      const xOf = iso => X0 + (Date.parse(iso.slice(0, 10)) - d0) / (d1 - d0) * (X1 - X0);
+      const dayW = (X1 - X0) / ((d1 - d0) / 864e5);
+      const svg = S("svg", { viewBox: `0 0 ${W} ${HGT}`, role: "img", "aria-label": T("cmp_title") });
+      [["ep", "cmp_lane_ep"], ["rt", "cmp_lane_routine"], ["lw", "cmp_lane_lw"]].forEach(([k, key]) => {
+        svg.append(S("line", { x1: X0, x2: X1, y1: Y[k], y2: Y[k], stroke: "rgba(255,255,255,.10)" }));
+        svg.append(S("text", { x: 14, y: Y[k] + 5, fill: "#cbd5e1", "font-size": 14, "font-weight": 600 }, T(key)));
+      });
+      // months
+      const start = new Date(IM.first_day);
+      for (let m = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + 1, 1)); m <= d1; m.setUTCMonth(m.getUTCMonth() + 1)) {
+        const iso = m.toISOString().slice(0, 10), xx = xOf(iso);
+        svg.append(S("line", { x1: xx, x2: xx, y1: 30, y2: HGT - 34, stroke: "rgba(255,255,255,.06)" }));
+        const lab = m.getUTCMonth() === 0 ? monthPer(iso) : Object.fromEntries(LANGS.map(l => [l, U.months[l][m.getUTCMonth()]]));
+        svg.append(S("text", { x: xx + 3, y: HGT - 14, fill: "#64748b", "font-size": 12 }, textOf(lab)));
+      }
+      // stagger labels that would overlap
+      const used = {};
+      const rowFor = (lane, xx, w = 40) => {
+        const rows = used[lane] = used[lane] || [];
+        let r = 0;
+        while ((rows[r] || []).some(([a, b]) => xx < b && xx + w > a)) r++;
+        (rows[r] = rows[r] || []).push([xx, xx + w]);
+        return r;
+      };
+      const COL = { red: "#f43f5e", yellow: "#f59e0b" };
+      IM.episodes.forEach(e => {
+        const xa = xOf(e.first_day), wd = Math.max(4, xOf(e.last_day) - xa + dayW);
+        const col = COL[e.level] || "#f59e0b";
+        const r = rowFor("ep", xa);
+        svg.append(S("rect", e.simulated
+          ? { x: xa, y: Y.ep - 9, width: wd, height: 18, rx: 4, fill: "none", stroke: col, "stroke-dasharray": "4 3", "stroke-width": 1.5 }
+          : { x: xa, y: Y.ep - 9, width: wd, height: 18, rx: 4, fill: col, "fill-opacity": .75 }));
+        const t = S("text", { x: xa, y: Y.ep - 15 - r * 15, fill: e.simulated ? "#94a3b8" : "#f8fafc", "font-size": 12, "font-weight": 700 }, e.id);
+        svg.append(t);
+        if (e.simulated) svg.append(S("text", { x: xa, y: Y.ep + 24, fill: "#94a3b8", "font-size": 11 }, T("cmp_sim")));
+        // LakeWatch: from the day it is found to the end of the episode
+        const xd = xOf(e.detected);
+        svg.append(S("rect", { x: xd, y: Y.lw - 7, width: Math.max(4, xOf(e.last_day) - xd + dayW), height: 14, rx: 4,
+          fill: e.simulated ? "none" : "#facc15", stroke: "#facc15", "stroke-dasharray": e.simulated ? "4 3" : "none" }));
+        const rr = rowFor("lw", xd);
+        svg.append(S("text", { x: xd, y: Y.lw + 23 + rr * 14, fill: e.simulated ? "#94a3b8" : "#fde68a", "font-size": 12, "font-weight": 700 },
+          T("cmp_days", { n: e.days_earlier })));
+      });
+      IM.visits.forEach(v => {
+        const xx = xOf(v.day);
+        svg.append(S("circle", v.episode
+          ? { cx: xx, cy: Y.rt, r: 7, fill: "#6ee7b7", stroke: "#0a101b", "stroke-width": 2 }
+          : { cx: xx, cy: Y.rt, r: 6, fill: "none", stroke: "#64748b", "stroke-width": 2 }));
+        if (v.episode) svg.append(S("text", { x: xx, y: Y.rt - 13, fill: "#6ee7b7", "font-size": 12, "font-weight": 700, "text-anchor": "middle" }, v.episode));
+      });
+      const xn = xOf(D.as_of_local.slice(0, 10));
+      svg.append(S("line", { x1: xn, x2: xn, y1: 22, y2: HGT - 34, stroke: "#e2e8f0", "stroke-dasharray": "3 4", "stroke-width": 1.2 }));
+      svg.append(S("text", { x: xn, y: 16, "text-anchor": "middle", fill: "#e2e8f0", "font-size": 12, "font-weight": 700 }, T("cmp_now")));
+      inner.append(svg);
+      const lg = el("div", "lg");
+      const li1 = el("span"); const i1 = el("i"); i1.style.background = "#6ee7b7"; li1.append(i1, el("span", "", T("cmp_caught")));
+      const li2 = el("span"); const i2 = el("i"); i2.style.border = "2px solid #64748b"; li2.append(i2, el("span", "", T("cmp_missed")));
+      lg.append(li1, li2);
+      inner.append(lg);
+
+      // totals
+      const tbls = el("div", "tbls");
+      const table = (capKey, vals, P) => {
+        const t = el("table"); t.append(el("caption", "", T(capKey, vals)));
+        const hr = el("tr"); hr.append(el("th", "", ""), el("th", "", T("cmp_col_routine")), el("th", "", T("cmp_lane_lw")));
+        const th = el("thead"); th.append(hr); t.append(th);
+        const tb = el("tbody");
+        const row = (key, a, b, cls) => {
+          const tr_ = el("tr", cls || "");
+          const ta = el("td", "", a), tb_ = el("td", "lw", b);
+          ta.setAttribute("translate", "no"); tb_.setAttribute("translate", "no");
+          tr_.append(el("td", "", T(key)), ta, tb_); tb.append(tr_);
+        };
+        const L = lang();
+        row("cmp_row_found", `${P.caught_by_routine} / ${P.episodes}`, `${P.episodes} / ${P.episodes}`);
+        row("cmp_row_days", "–", "+" + fmt(P.days_earlier)[L]);
+        row("cmp_row_visits", fmt(P.visits)[L], fmt(P.episodes)[L]);
+        row("cmp_row_samples", fmt(P.samples_routine)[L], fmt(P.samples_targeted)[L]);
+        row("cmp_row_cost", fmt(P.cost_routine, true)[L], fmt(P.cost_targeted, true)[L]);
+        const sv = el("tr", "saved");
+        const s1 = el("td", "", ""), s2 = el("td", "", fmt(P.saved, true)[L]); s2.setAttribute("translate", "no");
+        sv.append(el("td", "", T("cmp_row_saved")), s1, s2); tb.append(sv);
+        t.append(tb); return t;
+      };
+      const v0 = IM.visits[0].day, vN = IM.visits[IM.visits.length - 1].day;
+      tbls.append(table("cmp_to_date", { date: dateOf(D.as_of_local.slice(0, 10)) }, IM.to_date),
+                  table("cmp_year", { from: monthPer(v0), to: monthPer(vN) }, IM.year));
+      inner.append(tbls);
+      inner.append(el("div", "lw-note", T("cmp_assume", { n: IM.routine_points })));
+      inner.append(el("div", "lw-note", T("im_cost_note", { visit: fmt(IM.costs.field_visit), sample: fmt(IM.costs.lab_sample) })));
+      const sim = IM.episodes.find(e => e.simulated);
+      if (sim) inner.append(el("div", "lw-note", T("cmp_count_note", { id: sim.id })));
+      dlg.replaceChildren(inner);
+    };
+    btn.addEventListener("click", () => { build(); dlg.showModal(); });
+    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+    document.addEventListener("lakewatch:lang", () => { if (dlg.open) build(); });
   }
 
   // index.html?lake=Zaghen: open that lake on the map (links from the report and the new-lake page)

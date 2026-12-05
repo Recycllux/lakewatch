@@ -151,3 +151,58 @@ def test_zaghen_in_the_bundle_and_pages():
     page = (ROOT / "new-lake.html").read_text(encoding="utf-8")
     assert '<script src="data/bundle.js"></script>' in page and "onboard_zaghen.py" in page
     assert 'LW.lakes.zaghen' in INDEX.read_text(encoding="utf-8")
+
+
+def test_bloom_risk_forecast_in_bundle():
+    f = bundle()["forecast"]
+    assert f["rule"]["horizon"] == 5 and f["zones"] == ["Z1", "Z2", "Z3", "Z4", "Z5"]
+    for view in ("replay", "today"):
+        v = f[view]
+        assert len(v["days"]) == 5 and len(v["tmax"]) == 5 and len(v["rain"]) == 5
+        for z in v["zones"].values():
+            assert [d["level"] for d in z["days"]] and all(d["level"] in ("low", "medium", "high") for d in z["days"])
+    # issued two days before case A-17, and Z1 is already high risk before the case opens (21 Aug)
+    r = f["replay"]
+    assert r["issued"] == "2026-08-19"
+    z1 = r["zones"]["brates-z1"]["days"]
+    assert z1[0]["level"] == "high" and r["days"][0] < "2026-08-21"
+    # the backtest is reported, and is better than chance
+    bt = f["backtest"]
+    assert bt["warnings"] > 0 and bt["precision"] > bt["base_rate"]
+    assert set(f["live"]) >= {"lat", "lon", "inputs"}
+
+
+def test_bloom_risk_rule():
+    sys.path.insert(0, str(ROOT / "pipeline"))
+    from lakewatch_data import bloom_risk as br
+    hot, wet = [32.0] * 5, [0.0] * 7
+    hi = br.risk({"score": 3.5, "rise": 2.0}, hot, wet, 1)
+    lo = br.risk({"score": None, "rise": None}, [10.0] * 5, [20.0] * 7, 1)
+    assert hi["level"] == "high" and lo["level"] == "low" and lo["risk"] == 0.0
+    # satellite part fades with the days, weather part does not
+    assert br.risk({"score": 3.5, "rise": 2.0}, hot, wet, 5)["parts"]["level"] < hi["parts"]["level"]
+    assert abs(sum(hi["parts"].values()) - hi["risk"]) < 0.02
+
+
+def test_impact_counts_only_real_episodes_and_adds_up():
+    im = bundle()["impact"]
+    real = [e for e in im["episodes"] if not e["simulated"]]
+    assert any(e["simulated"] for e in im["episodes"])  # A-17 is shown, not counted
+    c = im["costs"]
+    for key in ("to_date", "year"):
+        t = im[key]
+        assert t["cost_routine"] == t["visits"] * c["field_visit"] + t["samples_routine"] * c["lab_sample"]
+        assert t["cost_targeted"] == t["episodes"] * (c["field_visit"] + c["lab_sample"])
+        assert t["saved"] == t["cost_routine"] - t["cost_targeted"]
+        assert t["samples_routine"] == t["visits"] * im["routine_points"]
+    assert im["year"]["episodes"] == len(real)
+    assert im["year"]["days_earlier"] == sum(e["days_earlier"] for e in real)
+    assert all(v["day"].endswith("-15") for v in im["visits"])
+    for e in real:
+        assert e["detected"] <= e["next_visit"]
+
+
+def test_forecast_and_impact_screens_exist():
+    js = (ROOT / "assets" / "lakewatch-ui.js").read_text(encoding="utf-8")
+    for needle in ("api.open-meteo.com", "lw-imp", "cmp_title", "fc_backtest", "im_cost_note"):
+        assert needle in js

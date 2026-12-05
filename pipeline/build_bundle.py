@@ -29,6 +29,7 @@ from lakewatch_data.dashboard_text import MONTH, POINT_NAMES, Texts  # noqa: E40
 from lakewatch_data.geo import point_in_ring  # noqa: E402
 from lakewatch_data.messages import LANGS, ZONE_NAMES  # noqa: E402
 from lakewatch_data.ui_text import UI, ui_texts  # noqa: E402
+from lakewatch_data import bloom_risk, costs  # noqa: E402
 from lakewatch_data.tables import DATA, ROOT, read_rows  # noqa: E402
 
 OUT = DATA / "bundle.js"
@@ -388,6 +389,8 @@ def build() -> dict:
         "chart": chart,
         "lake": lake,
         "lakes": _other_lakes(t, tx, get_bl, as_of),
+        "forecast": _forecast(t, lake_zones, as_of, case),
+        "impact": _impact(t, as_of),
         "timeline": _timeline(t, lake_zones, get_bl, day),
         "reviews": [r for r in t["review"] if r["case_id"] == cid],
         "exports": build_exports.manifest(build_exports.build()),
@@ -403,6 +406,71 @@ def build() -> dict:
         "ui": ui_texts(),
         "i18n": tx.i18n(),
     }
+
+
+def _forecast(t, lake_zones, as_of: datetime, case: dict) -> dict:
+    """Bloom risk for the next 5 days (experimental): a replay before the case, the dashboard's day, and
+    what the browser needs to compute it live with Open-Meteo weather."""
+    ids = [z["id"] for z in lake_zones]
+    status = [r for r in t["zone_status"] if r["zone_id"] in ids]
+    weather: dict[str, dict] = {}
+    for o in t["observation"]:
+        if o["source"] == "noaa_ghcn":
+            weather.setdefault(o["observed_at"][:10], {})[o["parameter"]] = o["value"]
+    opened = local(ts(case["opened_at"])).date()
+    last_day = max(r["day"] for r in status)
+    passes = bloom_risk.pass_scores(status)
+    last = datetime.fromisoformat(last_day).date()
+    return {
+        "rule": bloom_risk.RULE,
+        "zones": [z["code"] for z in lake_zones],
+        "replay": bloom_risk.forecast(status, weather, ids, opened - timedelta(days=2)),
+        "today": bloom_risk.forecast(status, weather, ids, as_of.date()),
+        "backtest": bloom_risk.backtest(status, weather, ids),
+        "live": {"lat": 45.48, "lon": 28.06, "from_day": last_day,
+                 "inputs": {z: bloom_risk.inputs(passes.get(z, {}), last) for z in ids}},
+    }
+
+
+def _impact(t, as_of: datetime) -> dict:
+    """With and without LakeWatch: monthly routine visits against the cases, for Lake Brateș."""
+    from analyse import ROUTINE_DAY, ROUTINE_POINTS, next_routine
+    zcode = {z["id"]: z["code"] for z in t["zone"]}
+    days = sorted({r["day"] for r in t["zone_status"] if r["zone_id"].startswith(LAKE_ID + "-")})
+    first, last = datetime.fromisoformat(days[0]).date(), datetime.fromisoformat(days[-1]).date()
+    eps = []
+    for c in sorted((c for c in t["case"] if c["lake_id"] == LAKE_ID), key=lambda c: c["opened_at"]):
+        mo = c["model_output"]
+        det = local(ts(c["opened_at"])).date()
+        f, l = datetime.fromisoformat(mo["first_day"]).date(), datetime.fromisoformat(mo["last_day"]).date()
+        visit = next_routine(det)
+        caught = [d for d in (f + timedelta(days=i) for i in range((l - f).days + 1)) if d.day == ROUTINE_DAY]
+        eps.append({"id": c["id"], "zone": zcode[c["zone_id"]], "level": c["level"], "trigger": mo["trigger"],
+                    "simulated": mo["trigger"] != "satellite", "first_day": f.isoformat(), "last_day": l.isoformat(),
+                    "detected": det.isoformat(), "next_visit": visit.isoformat(),
+                    "routine_caught": caught[0].isoformat() if caught else None,
+                    "days_earlier": (visit - det).days})
+    visits = []
+    d = next_routine(first)
+    while d <= last:
+        hit = next((e["id"] for e in eps if e["first_day"] <= d.isoformat() <= e["last_day"]), None)
+        visits.append({"day": d.isoformat(), "episode": hit})
+        d = next_routine(d + timedelta(days=1))
+
+    c = costs.COSTS_EUR
+
+    def totals(upto: str) -> dict:
+        real = [e for e in eps if not e["simulated"] and e["detected"] <= upto]
+        v = [x for x in visits if x["day"] <= upto]
+        routine = len(v) * (c["field_visit"] + ROUTINE_POINTS * c["lab_sample"])
+        targeted = len(real) * (c["field_visit"] + c["lab_sample"])
+        return {"episodes": len(real), "caught_by_routine": sum(1 for e in real if e["routine_caught"]),
+                "days_earlier": sum(e["days_earlier"] for e in real), "visits": len(v),
+                "samples_routine": len(v) * ROUTINE_POINTS, "samples_targeted": len(real),
+                "cost_routine": routine, "cost_targeted": targeted, "saved": routine - targeted}
+    return {"costs": c, "cost_note": costs.NOTE, "routine_day": ROUTINE_DAY, "routine_points": ROUTINE_POINTS,
+            "first_day": first.isoformat(), "last_day": last.isoformat(), "episodes": eps, "visits": visits,
+            "to_date": totals(as_of.date().isoformat()), "year": totals(last.isoformat())}
 
 
 def _other_lakes(t, tx, get_bl, as_of: datetime) -> dict:
