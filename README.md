@@ -17,13 +17,37 @@ python pipeline/serve.py
 
 On Windows you can also double-click `start.bat`. The app opens at http://127.0.0.1:8000/app/ (the concept dashboard is at http://127.0.0.1:8000/). It works offline except for the satellite base map.
 
-To rebuild the data and run the checks:
+To rebuild the data and run the checks (offline, from the files in `data/raw/`):
 
 ```
 pip install -r requirements.txt
 python pipeline/build_all.py
 python -m pytest pipeline/tests
 ```
+
+To fetch fresh data (needs internet; no accounts or keys):
+
+```
+pip install -r requirements-ingest.txt
+python pipeline/ingest_sentinel2.py      # new Sentinel-2 scenes since the last run
+python pipeline/ingest_weather.py        # Galați weather station (or --source open_meteo)
+python pipeline/import_organiser.py      # organiser files in data/raw/organiser/
+python pipeline/simulate_buoy.py         # buoy scenario A-17
+python pipeline/build_all.py             # rebuild and validate everything
+```
+
+## Data sources
+
+| Source | Script | Real or simulated | Rows |
+|---|---|---|---|
+| Sentinel-2 L2A, tile 35TNL, Dec 2025 to Dec 2026 (AWS Open Data COGs) | `ingest_sentinel2.py` | real; chlorophyll and turbidity are uncalibrated estimates | one value per zone, parameter and pass (NDCI, chl_a, turbidity) |
+| Galați weather station, WMO 15310 (NOAA GHCN-Daily) | `ingest_weather.py` | real, measured | daily air temperature (mean, max, min) and rain |
+| Open-Meteo archive (option) | `ingest_weather.py --source open_meteo` | real, modelled (ERA5) | adds wind and solar radiation |
+| Organiser files (WP1, ICRA/PANGAEA) | `import_organiser.py` | real when we receive them | any parameter, units normalised |
+| PelaNode buoys PN-01..03 | `simulate_buoy.py` | **simulated** | 15-minute readings and camera events for 16-22 Aug 2026 |
+| Copernicus Lake Water Quality | `check_copernicus_lwq.py` | not used for now | see [docs/decisions/copernicus-lwq.md](docs/decisions/copernicus-lwq.md) |
+
+**Scenario A-17** is built on a real signal: on 22 Aug 2026 Sentinel-2 saw chlorophyll in the north-east bay (Z1) at about 2.5 times its summer median, after 34 °C at the Galați station on 20-21 Aug. The simulated buoy PN-02 in Z1 sees the same bloom from the afternoon of 20 Aug.
 
 ## Layout
 
@@ -32,7 +56,7 @@ index.html              concept dashboard (unchanged, served at the site root)
 app/                    static web app (Leaflet map + data tables)
   js/data.js            loads data/tables/*.json, no API
 data/
-  raw/                  source files as downloaded (OSM lake outline, later Sentinel-2, weather...)
+  raw/                  source files as downloaded (OSM outline, Sentinel-2 zone stats, weather, organiser)
   tables/               one file per future PostgreSQL table  <- the app reads these
   schema/               JSON Schema per table (generated)
 pipeline/               Python scripts that produce data/tables/
@@ -42,7 +66,12 @@ pipeline/               Python scripts that produce data/tables/
     geo.py              small geometry helpers (area, clip, point in polygon)
   build_schemas.py      model.py -> data/schema/, docs/sql/schema.sql, docs/data-model.md
   build_geometry.py     lake outline, 5 zones, 3 sampling points, 3 buoys
-  make_sample_data.py   sample rows for case A-17 (replaced by later steps)
+  ingest_sentinel2.py   Sentinel-2 zone medians (cache in data/raw/sentinel2/)
+  ingest_weather.py     Galați weather
+  import_organiser.py   organiser CSV files + mapping (example in pipeline/examples/)
+  check_copernicus_lwq.py  is Brateș in the Copernicus lake product?
+  simulate_buoy.py      buoys PN-01..03 with the A-17 bloom
+  make_sample_data.py   placeholder case A-17 (replaced by the case engine, step 12)
   validate_data.py      schema, foreign key and geometry checks
   build_all.py          runs all of the above in order
   serve.py              local web server for the app

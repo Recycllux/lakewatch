@@ -81,7 +81,7 @@ CREATE TABLE observation (
   geom geometry(Point, 4326),
   FOREIGN KEY (lake_id) REFERENCES lake (id),
   FOREIGN KEY (zone_id) REFERENCES zone (id),
-  CHECK (source IN ('sentinel2', 'copernicus_lwq', 'organiser', 'open_meteo', 'buoy', 'lab')),
+  CHECK (source IN ('sentinel2', 'copernicus_lwq', 'organiser', 'open_meteo', 'noaa_ghcn', 'buoy', 'lab')),
   CHECK (quality IN ('ok', 'cloudy', 'suspect', 'rejected'))
 );
 CREATE INDEX ON observation USING gist (geom);
@@ -96,6 +96,7 @@ CREATE TABLE node_reading (
   ph double precision,
   conductivity_us_cm double precision,
   turbidity_ntu double precision,
+  chlorophyll_ug_l double precision,
   simulated boolean NOT NULL DEFAULT false,
   FOREIGN KEY (node_id) REFERENCES node (id)
 );
@@ -106,12 +107,14 @@ CREATE TABLE node_event (
   node_id text NOT NULL,
   observed_at timestamptz NOT NULL,
   kind text NOT NULL,
+  camera text,
   label text NOT NULL,
   confidence double precision,
   image_url text,
   simulated boolean NOT NULL DEFAULT false,
   FOREIGN KEY (node_id) REFERENCES node (id),
-  CHECK (kind IN ('camera', 'sensor_alarm', 'battery', 'position'))
+  CHECK (kind IN ('camera', 'sensor_alarm', 'battery', 'position')),
+  CHECK (camera IN ('surface', 'underwater'))
 );
 
 -- An anomaly the system opened for a person to check.

@@ -29,6 +29,7 @@
           "node_id",
           "observed_at",
           "kind",
+          "camera",
           "label",
           "confidence",
           "image_url",
@@ -57,6 +58,18 @@
               "position"
             ],
             "description": "Event type."
+          },
+          "camera": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "surface",
+              "underwater",
+              null
+            ],
+            "description": "Which camera, for camera events."
           },
           "label": {
             "type": "string",

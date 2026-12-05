@@ -33,6 +33,7 @@
           "ph",
           "conductivity_us_cm",
           "turbidity_ntu",
+          "chlorophyll_ug_l",
           "simulated"
         ],
         "properties": {
@@ -83,6 +84,13 @@
               "null"
             ],
             "description": "Turbidity, NTU."
+          },
+          "chlorophyll_ug_l": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Chlorophyll-a from the optional fluorometer pod, ug/L."
           },
           "simulated": {
             "type": "boolean",

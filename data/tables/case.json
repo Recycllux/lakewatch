@@ -1,8 +1,8 @@
 {
   "$schema": "../schema/case.schema.json",
   "table": "case",
-  "meta": {"generated_by": "pipeline/make_sample_data.py", "note": "Simulated sample rows for the foundation; replaced by plan steps 5-15."},
+  "meta": {"generated_by": "pipeline/make_sample_data.py", "note": "Placeholder rows; the case engine (plan step 12) will compute these."},
   "rows": [
-    {"id":"A-17","lake_id":"brates","zone_id":"brates-z1","opened_at":"2026-08-18T09:30:00Z","level":"red","score":4.2,"status":"open","title":"Algae bloom in the north-east bay","recommended_action":"Take a water sample at S1 within 48 h (chlorophyll-a, nutrients).","model_output":{"scores":{"sentinel2":3.9,"buoy":4.4,"camera":0.87},"baseline_chl_a_ug_l":16.0,"ratio_to_baseline":3.6},"closed_at":null,"simulated":true}
+    {"id":"A-17","lake_id":"brates","zone_id":"brates-z1","opened_at":"2026-08-22T10:30:00Z","level":"red","score":4.1,"status":"open","title":"Algae bloom in the north-east bay","recommended_action":"Take a water sample at S1 within 48 h (chlorophyll-a, nutrients).","model_output":{"placeholder":true,"satellite_chl_a_ug_l":43.8,"buoy_min_do_mg_l":3.45,"camera":"surface_scum"},"closed_at":null,"simulated":true}
   ]
 }

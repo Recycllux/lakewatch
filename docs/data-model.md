@@ -80,7 +80,7 @@ One value of one parameter from any outside source (satellite, organisers, weath
 | `id` | text |  | Primary key. |
 | `lake_id` | text |  | Lake. → `lake.id` |
 | `zone_id` | text | yes | Zone the value is aggregated over; null for lake-wide values such as weather. → `zone.id` |
-| `source` | text |  | Data source. One of: `sentinel2`, `copernicus_lwq`, `organiser`, `open_meteo`, `buoy`, `lab`. |
+| `source` | text |  | Data source. One of: `sentinel2`, `copernicus_lwq`, `organiser`, `open_meteo`, `noaa_ghcn`, `buoy`, `lab`. |
 | `source_ref` | text | yes | Identifier at the source, for example the Sentinel-2 product name. |
 | `parameter` | text |  | Parameter code, for example ndci, chl_a, turbidity, air_temp, precipitation, wind_speed. |
 | `value` | float |  | Value in the unit below. |
@@ -106,6 +106,7 @@ Sensor readings from a buoy, one row per 15-minute interval.
 | `ph` | float | yes | pH. |
 | `conductivity_us_cm` | float | yes | Conductivity, uS/cm. |
 | `turbidity_ntu` | float | yes | Turbidity, NTU. |
+| `chlorophyll_ug_l` | float | yes | Chlorophyll-a from the optional fluorometer pod, ug/L. |
 | `simulated` | bool |  | True when the row was generated for the demo, not measured. |
 
 ## `node_event`  (node_event.json)
@@ -118,6 +119,7 @@ Something a buoy noticed, such as a camera classification.
 | `node_id` | text |  | Buoy. → `node.id` |
 | `observed_at` | timestamp |  | Time of the event. |
 | `kind` | text |  | Event type. One of: `camera`, `sensor_alarm`, `battery`, `position`. |
+| `camera` | text | yes | Which camera, for camera events. One of: `surface`, `underwater`. |
 | `label` | text |  | Class or message, for example surface_scum or clear_water. |
 | `confidence` | float | yes | Model confidence between 0 and 1. |
 | `image_url` | text | yes | Path to the photo, relative to the site root. |
