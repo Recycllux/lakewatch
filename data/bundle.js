@@ -86,6 +86,34 @@ window.LAKEWATCH_DATA = {
   "public": "amber"
  },
  "confidence_pct": 87,
+ "lifecycle": {
+  "case_id": "A-17",
+  "zone": "Z1",
+  "point": "S1",
+  "point_name": {
+   "en": "North-east bay",
+   "ro": "Golful de nord-est"
+  },
+  "usual_chl": 18.2,
+  "parts": [
+   1.0,
+   1.0,
+   0.98
+  ],
+  "lab_done": false,
+  "confidence": 0.87,
+  "alerts": [
+   {
+    "channel": "sms",
+    "sent_at": "2026-08-21T04:05:00Z"
+   },
+   {
+    "channel": "email",
+    "sent_at": "2026-08-21T04:05:00Z"
+   }
+  ],
+  "rule": "Lab chlorophyll-a above the zone's usual value for the month confirms (1), at or below contradicts (0); confidence = mean of the other parts and the lab part, as on the case."
+ },
  "calibration": {
   "reduced_pct": 90,
   "method": "Mean error of the satellite chlorophyll estimate against the buoy, before and after a linear correction learned from the other buoy matchups (leave-one-out, 9 matchups within 1 h of a clear pass). Buoy values are simulated."
@@ -20401,6 +20429,630 @@ window.LAKEWATCH_DATA = {
    "hr": "Vi",
    "no": "Du",
    "cs": "Vy"
+  },
+  "lc_title": {
+   "en": "From alert to closed case",
+   "ro": "De la alertă la caz închis",
+   "el": "Από την ειδοποίηση στο κλείσιμο της περίπτωσης",
+   "hr": "Od upozorenja do zatvorenog slučaja",
+   "no": "Fra varsel til lukket sak",
+   "cs": "Od upozornění k uzavřenému případu"
+  },
+  "lc_demo_clock": {
+   "en": "Demo clock: the times follow the dashboard's date. Saved on this computer only.",
+   "ro": "Ceas de demonstrație: orele urmează data panoului. Salvat doar pe acest calculator.",
+   "el": "Ρολόι επίδειξης: οι ώρες ακολουθούν την ημερομηνία του πίνακα. Αποθηκεύεται μόνο σε αυτόν τον υπολογιστή.",
+   "hr": "Demo sat: vremena prate datum nadzorne ploče. Spremljeno samo na ovom računalu.",
+   "no": "Demoklokke: tidene følger oversiktens dato. Lagres bare på denne datamaskinen.",
+   "cs": "Ukázkové hodiny: časy se řídí datem přehledu. Uloženo jen v tomto počítači."
+  },
+  "lc_s1": {
+   "en": "Alert sent",
+   "ro": "Alertă trimisă",
+   "el": "Ειδοποίηση στάλθηκε",
+   "hr": "Upozorenje poslano",
+   "no": "Varsel sendt",
+   "cs": "Upozornění odesláno"
+  },
+  "lc_at": {
+   "en": "{date}",
+   "ro": "{date}",
+   "el": "{date}",
+   "hr": "{date}",
+   "no": "{date}",
+   "cs": "{date}"
+  },
+  "lc_s2": {
+   "en": "Decision",
+   "ro": "Decizie",
+   "el": "Απόφαση",
+   "hr": "Odluka",
+   "no": "Beslutning",
+   "cs": "Rozhodnutí"
+  },
+  "lc_s2_wait": {
+   "en": "Waiting for your decision above",
+   "ro": "Se așteaptă decizia ta de mai sus",
+   "el": "Αναμένεται η απόφασή σας παραπάνω",
+   "hr": "Čeka se vaša odluka iznad",
+   "no": "Venter på beslutningen din over",
+   "cs": "Čeká se na vaše rozhodnutí výše"
+  },
+  "lc_s3": {
+   "en": "Sample at {point}",
+   "ro": "Probă la {point}",
+   "el": "Δείγμα στο {point}",
+   "hr": "Uzorak na {point}",
+   "no": "Prøve ved {point}",
+   "cs": "Vzorek v {point}"
+  },
+  "lc_s3_btn": {
+   "en": "Sample taken at {point}",
+   "ro": "Proba a fost luată la {point}",
+   "el": "Το δείγμα πάρθηκε στο {point}",
+   "hr": "Uzorak uzet na {point}",
+   "no": "Prøve tatt ved {point}",
+   "cs": "Vzorek odebrán v {point}"
+  },
+  "lc_s3_done": {
+   "en": "Taken at {point} · {date} · chlorophyll-a and total phosphorus",
+   "ro": "Luată la {point} · {date} · clorofilă-a și fosfor total",
+   "el": "Πάρθηκε στο {point} · {date} · χλωροφύλλη-α και ολικός φώσφορος",
+   "hr": "Uzet na {point} · {date} · klorofil-a i ukupni fosfor",
+   "no": "Tatt ved {point} · {date} · klorofyll-a og totalfosfor",
+   "cs": "Odebrán v {point} · {date} · chlorofyl-a a celkový fosfor"
+  },
+  "lc_after_decision": {
+   "en": "After the decision",
+   "ro": "După decizie",
+   "el": "Μετά την απόφαση",
+   "hr": "Nakon odluke",
+   "no": "Etter beslutningen",
+   "cs": "Po rozhodnutí"
+  },
+  "lc_s4": {
+   "en": "Lab result",
+   "ro": "Rezultat de laborator",
+   "el": "Αποτέλεσμα εργαστηρίου",
+   "hr": "Laboratorijski nalaz",
+   "no": "Laboratoriesvar",
+   "cs": "Laboratorní výsledek"
+  },
+  "lc_chl": {
+   "en": "Chlorophyll-a, µg/L",
+   "ro": "Clorofilă-a, µg/L",
+   "el": "Χλωροφύλλη-α, µg/L",
+   "hr": "Klorofil-a, µg/L",
+   "no": "Klorofyll-a, µg/L",
+   "cs": "Chlorofyl-a, µg/L"
+  },
+  "lc_tp": {
+   "en": "Total phosphorus, mg/L (optional)",
+   "ro": "Fosfor total, mg/L (opțional)",
+   "el": "Ολικός φώσφορος, mg/L (προαιρετικό)",
+   "hr": "Ukupni fosfor, mg/L (neobavezno)",
+   "no": "Totalfosfor, mg/L (valgfritt)",
+   "cs": "Celkový fosfor, mg/L (nepovinné)"
+  },
+  "lc_save": {
+   "en": "Save result",
+   "ro": "Salvează rezultatul",
+   "el": "Αποθήκευση αποτελέσματος",
+   "hr": "Spremi nalaz",
+   "no": "Lagre svaret",
+   "cs": "Uložit výsledek"
+  },
+  "lc_confirms": {
+   "en": "{chl} µg/L, {x}× the usual {usual} for this zone: the lab confirms the alert.",
+   "ro": "{chl} µg/L, de {x}× valoarea obișnuită {usual} pentru zonă: laboratorul confirmă alerta.",
+   "el": "{chl} µg/L, {x}× η συνήθης τιμή {usual} της ζώνης: το εργαστήριο επιβεβαιώνει την ειδοποίηση.",
+   "hr": "{chl} µg/L, {x}× uobičajene vrijednosti {usual} za zonu: laboratorij potvrđuje upozorenje.",
+   "no": "{chl} µg/L, {x}× den vanlige verdien {usual} for sonen: laboratoriet bekrefter varselet.",
+   "cs": "{chl} µg/L, {x}× obvyklá hodnota {usual} pro zónu: laboratoř upozornění potvrzuje."
+  },
+  "lc_contradicts": {
+   "en": "{chl} µg/L, not above the usual {usual} for this zone: the lab contradicts the alert.",
+   "ro": "{chl} µg/L, nu peste valoarea obișnuită {usual} pentru zonă: laboratorul infirmă alerta.",
+   "el": "{chl} µg/L, όχι πάνω από τη συνήθη τιμή {usual} της ζώνης: το εργαστήριο διαψεύδει την ειδοποίηση.",
+   "hr": "{chl} µg/L, nije iznad uobičajenih {usual} za zonu: laboratorij opovrgava upozorenje.",
+   "no": "{chl} µg/L, ikke over den vanlige verdien {usual} for sonen: laboratoriet avkrefter varselet.",
+   "cs": "{chl} µg/L, ne nad obvyklou hodnotou {usual} pro zónu: laboratoř upozornění vyvrací."
+  },
+  "lc_conf": {
+   "en": "Confidence {from} → {to}",
+   "ro": "Încredere {from} → {to}",
+   "el": "Βεβαιότητα {from} → {to}",
+   "hr": "Pouzdanost {from} → {to}",
+   "no": "Sikkerhet {from} → {to}",
+   "cs": "Spolehlivost {from} → {to}"
+  },
+  "lc_after_sample": {
+   "en": "After the sample",
+   "ro": "După probă",
+   "el": "Μετά το δείγμα",
+   "hr": "Nakon uzorka",
+   "no": "Etter prøven",
+   "cs": "Po odběru"
+  },
+  "lc_s5": {
+   "en": "Case closed",
+   "ro": "Caz închis",
+   "el": "Η περίπτωση έκλεισε",
+   "hr": "Slučaj zatvoren",
+   "no": "Sak lukket",
+   "cs": "Případ uzavřen"
+  },
+  "lc_close_bloom": {
+   "en": "Close: bloom confirmed",
+   "ro": "Închide: înflorire confirmată",
+   "el": "Κλείσιμο: επιβεβαιωμένη άνθιση",
+   "hr": "Zatvori: cvjetanje potvrđeno",
+   "no": "Lukk: oppblomstring bekreftet",
+   "cs": "Uzavřít: květ potvrzen"
+  },
+  "lc_close_false": {
+   "en": "Close: false alarm",
+   "ro": "Închide: alarmă falsă",
+   "el": "Κλείσιμο: ψευδής συναγερμός",
+   "hr": "Zatvori: lažna uzbuna",
+   "no": "Lukk: falsk alarm",
+   "cs": "Uzavřít: planý poplach"
+  },
+  "lc_closed_bloom": {
+   "en": "Closed as a confirmed bloom by {who} · {date}",
+   "ro": "Închis ca înflorire confirmată de {who} · {date}",
+   "el": "Έκλεισε ως επιβεβαιωμένη άνθιση από {who} · {date}",
+   "hr": "Zatvoren kao potvrđeno cvjetanje, {who} · {date}",
+   "no": "Lukket som bekreftet oppblomstring av {who} · {date}",
+   "cs": "Uzavřen jako potvrzený květ, {who} · {date}"
+  },
+  "lc_closed_false": {
+   "en": "Closed as a false alarm by {who} · {date}",
+   "ro": "Închis ca alarmă falsă de {who} · {date}",
+   "el": "Έκλεισε ως ψευδής συναγερμός από {who} · {date}",
+   "hr": "Zatvoren kao lažna uzbuna, {who} · {date}",
+   "no": "Lukket som falsk alarm av {who} · {date}",
+   "cs": "Uzavřen jako planý poplach, {who} · {date}"
+  },
+  "lc_closed_dismissed": {
+   "en": "Closed when the alert was dismissed · {date}",
+   "ro": "Închis când alerta a fost infirmată · {date}",
+   "el": "Έκλεισε όταν απορρίφθηκε η ειδοποίηση · {date}",
+   "hr": "Zatvoren kad je upozorenje odbačeno · {date}",
+   "no": "Lukket da varselet ble avvist · {date}",
+   "cs": "Uzavřen při zamítnutí upozornění · {date}"
+  },
+  "lc_after_bloom": {
+   "en": "The public view keeps the warning for this zone until a clear satellite pass shows it green again.",
+   "ro": "Vederea publică păstrează avertismentul pentru zonă până când o trecere fără nori o arată din nou verde.",
+   "el": "Η δημόσια προβολή κρατά την προειδοποίηση για τη ζώνη μέχρι μια καθαρή διέλευση να τη δείξει ξανά πράσινη.",
+   "hr": "Javni prikaz zadržava upozorenje za zonu dok je vedri prelet ponovno ne pokaže zelenom.",
+   "no": "Den offentlige visningen beholder varselet for sonen til en skyfri passering viser den grønn igjen.",
+   "cs": "Veřejné zobrazení ponechá varování pro zónu, dokud ji bezoblačný přelet neukáže opět zeleně."
+  },
+  "lc_after_false": {
+   "en": "The public warning for this zone is lifted, and the case is kept to tune the thresholds.",
+   "ro": "Avertismentul public pentru zonă este ridicat, iar cazul este păstrat pentru ajustarea pragurilor.",
+   "el": "Η δημόσια προειδοποίηση για τη ζώνη αίρεται και η περίπτωση κρατείται για ρύθμιση των ορίων.",
+   "hr": "Javno upozorenje za zonu se ukida, a slučaj se čuva za podešavanje pragova.",
+   "no": "Det offentlige varselet for sonen oppheves, og saken beholdes for å justere tersklene.",
+   "cs": "Veřejné varování pro zónu se ruší a případ se uchová pro ladění prahů."
+  },
+  "lc_after_lab": {
+   "en": "After the lab result",
+   "ro": "După rezultatul de laborator",
+   "el": "Μετά το αποτέλεσμα εργαστηρίου",
+   "hr": "Nakon laboratorijskog nalaza",
+   "no": "Etter laboratoriesvaret",
+   "cs": "Po laboratorním výsledku"
+  },
+  "lc_reset": {
+   "en": "Start the demo again",
+   "ro": "Reia demonstrația",
+   "el": "Επανεκκίνηση επίδειξης",
+   "hr": "Ponovno pokreni prikaz",
+   "no": "Start demoen på nytt",
+   "cs": "Spustit ukázku znovu"
+  },
+  "lc_suggested": {
+   "en": "suggested",
+   "ro": "recomandat",
+   "el": "προτείνεται",
+   "hr": "preporučeno",
+   "no": "foreslått",
+   "cs": "doporučeno"
+  },
+  "pr_title": {
+   "en": "LakeWatch · presentation",
+   "ro": "LakeWatch · prezentare",
+   "el": "LakeWatch · παρουσίαση",
+   "hr": "LakeWatch · prezentacija",
+   "no": "LakeWatch · presentasjon",
+   "cs": "LakeWatch · prezentace"
+  },
+  "pr_open": {
+   "en": "Present",
+   "ro": "Prezentare",
+   "el": "Παρουσίαση",
+   "hr": "Prezentacija",
+   "no": "Presenter",
+   "cs": "Prezentace"
+  },
+  "pr_next": {
+   "en": "Next",
+   "ro": "Următorul",
+   "el": "Επόμενο",
+   "hr": "Sljedeće",
+   "no": "Neste",
+   "cs": "Další"
+  },
+  "pr_back": {
+   "en": "Back",
+   "ro": "Înapoi",
+   "el": "Πίσω",
+   "hr": "Natrag",
+   "no": "Tilbake",
+   "cs": "Zpět"
+  },
+  "pr_full": {
+   "en": "Full screen",
+   "ro": "Ecran complet",
+   "el": "Πλήρης οθόνη",
+   "hr": "Cijeli zaslon",
+   "no": "Fullskjerm",
+   "cs": "Celá obrazovka"
+  },
+  "pr_keys": {
+   "en": "← → or space to move · F for full screen",
+   "ro": "← → sau spațiu pentru navigare · F pentru ecran complet",
+   "el": "← → ή διάστημα για μετακίνηση · F για πλήρη οθόνη",
+   "hr": "← → ili razmak za kretanje · F za cijeli zaslon",
+   "no": "← → eller mellomrom for å bla · F for fullskjerm",
+   "cs": "← → nebo mezerník pro posun · F pro celou obrazovku"
+  },
+  "pr_show": {
+   "en": "Show it in the app",
+   "ro": "Arată în aplicație",
+   "el": "Δείξτε το στην εφαρμογή",
+   "hr": "Pokaži u aplikaciji",
+   "no": "Vis det i appen",
+   "cs": "Ukázat v aplikaci"
+  },
+  "pr_sim": {
+   "en": "simulated",
+   "ro": "simulat",
+   "el": "προσομοίωση",
+   "hr": "simulirano",
+   "no": "simulert",
+   "cs": "simulováno"
+  },
+  "pr_exit": {
+   "en": "Back to the dashboard",
+   "ro": "Înapoi la panou",
+   "el": "Πίσω στον πίνακα",
+   "hr": "Natrag na nadzornu ploču",
+   "no": "Tilbake til oversikten",
+   "cs": "Zpět na přehled"
+  },
+  "pr_1_eye": {
+   "en": "PELANODE LAKEWATCH · LAKE BRATEȘ, GALAȚI",
+   "ro": "PELANODE LAKEWATCH · LACUL BRATEȘ, GALAȚI",
+   "el": "PELANODE LAKEWATCH · ΛΙΜΝΗ BRATEȘ, ΓΚΑΛΑΤΣΙ",
+   "hr": "PELANODE LAKEWATCH · JEZERO BRATEȘ, GALAȚI",
+   "no": "PELANODE LAKEWATCH · BRATEȘ-SJØEN, GALAȚI",
+   "cs": "PELANODE LAKEWATCH · JEZERO BRATEȘ, GALAȚI"
+  },
+  "pr_1_h": {
+   "en": "Early warnings for a lake, from space, the surface and below",
+   "ro": "Avertizări timpurii pentru un lac, din spațiu, de la suprafață și de sub apă",
+   "el": "Έγκαιρες προειδοποιήσεις για μια λίμνη, από το διάστημα, την επιφάνεια και κάτω από το νερό",
+   "hr": "Rana upozorenja za jezero, iz svemira, s površine i ispod nje",
+   "no": "Tidlige varsler for en innsjø, fra verdensrommet, overflaten og under vann",
+   "cs": "Včasná varování pro jezero, z vesmíru, z hladiny i pod ní"
+  },
+  "pr_1_sub": {
+   "en": "A year of real Sentinel-2 data. The buoys, the camera and the alerts are simulated for this demo.",
+   "ro": "Un an de date Sentinel-2 reale. Geamandurile, camera și alertele sunt simulate pentru această demonstrație.",
+   "el": "Ένας χρόνος πραγματικών δεδομένων Sentinel-2. Οι σημαδούρες, η κάμερα και οι ειδοποιήσεις είναι προσομοιωμένες για την επίδειξη.",
+   "hr": "Godina stvarnih podataka Sentinel-2. Plutače, kamera i upozorenja simulirani su za ovaj prikaz.",
+   "no": "Et år med ekte Sentinel-2-data. Bøyene, kameraet og varslene er simulert for denne demoen.",
+   "cs": "Rok skutečných dat Sentinel-2. Bóje, kamera a upozornění jsou pro tuto ukázku simulované."
+  },
+  "pr_2_eye": {
+   "en": "THE PROBLEM",
+   "ro": "PROBLEMA",
+   "el": "ΤΟ ΠΡΟΒΛΗΜΑ",
+   "hr": "PROBLEM",
+   "no": "PROBLEMET",
+   "cs": "PROBLÉM"
+  },
+  "pr_2_h": {
+   "en": "A monthly boat visit found {caught} of {n} algae episodes",
+   "ro": "O vizită lunară cu barca a găsit {caught} din {n} episoade de alge",
+   "el": "Μια μηνιαία επίσκεψη με βάρκα βρήκε {caught} από {n} επεισόδια φυκιών",
+   "hr": "Mjesečni posjet brodom pronašao je {caught} od {n} epizoda algi",
+   "no": "Et månedlig båtbesøk fant {caught} av {n} algeepisoder",
+   "cs": "Měsíční návštěva lodí našla {caught} z {n} epizod řas"
+  },
+  "pr_2_sub": {
+   "en": "Lake Brateș, {from} – {to}. The other {missed} came and went between two visits.",
+   "ro": "Lacul Brateș, {from} – {to}. Celelalte {missed} au venit și au trecut între două vizite.",
+   "el": "Λίμνη Brateș, {from} – {to}. Τα άλλα {missed} ήρθαν και πέρασαν ανάμεσα σε δύο επισκέψεις.",
+   "hr": "Jezero Brateș, {from} – {to}. Ostalih {missed} došlo je i prošlo između dva posjeta.",
+   "no": "Brateș-sjøen, {from} – {to}. De andre {missed} kom og gikk mellom to besøk.",
+   "cs": "Jezero Brateș, {from} – {to}. Zbylých {missed} přišlo a odešlo mezi dvěma návštěvami."
+  },
+  "pr_3_eye": {
+   "en": "{date} · CASE {id}",
+   "ro": "{date} · CAZUL {id}",
+   "el": "{date} · ΠΕΡΙΠΤΩΣΗ {id}",
+   "hr": "{date} · SLUČAJ {id}",
+   "no": "{date} · SAK {id}",
+   "cs": "{date} · PŘÍPAD {id}"
+  },
+  "pr_3_h": {
+   "en": "The {zone} turns red",
+   "ro": "{zone} devine roșu",
+   "el": "{zone} γίνεται κόκκινος",
+   "hr": "{zone} postaje crven",
+   "no": "{zone} blir rød",
+   "cs": "{zone} zčervená"
+  },
+  "pr_3_big": {
+   "en": "{chl} µg/L chlorophyll-a, {x}× the usual",
+   "ro": "{chl} µg/L clorofilă-a, de {x}× peste obișnuit",
+   "el": "{chl} µg/L χλωροφύλλη-α, {x}× το συνηθισμένο",
+   "hr": "{chl} µg/L klorofila-a, {x}× više od uobičajenog",
+   "no": "{chl} µg/L klorofyll-a, {x}× det vanlige",
+   "cs": "{chl} µg/L chlorofylu-a, {x}× víc než obvykle"
+  },
+  "pr_3_sub": {
+   "en": "{n} sources agree: satellite, buoy probe, buoy camera and weather. Confidence {conf}. An SMS and an e-mail go to the lake manager on duty.",
+   "ro": "{n} surse sunt de acord: satelit, sonda geamandurii, camera geamandurii și vremea. Încredere {conf}. Un SMS și un e-mail pleacă la managerul lacului de serviciu.",
+   "el": "{n} πηγές συμφωνούν: δορυφόρος, αισθητήρας σημαδούρας, κάμερα σημαδούρας και καιρός. Βεβαιότητα {conf}. Ένα SMS και ένα e-mail πηγαίνουν στον υπεύθυνο βάρδιας.",
+   "hr": "{n} izvora se slaže: satelit, sonda plutače, kamera plutače i vrijeme. Pouzdanost {conf}. SMS i e-mail odlaze dežurnom upravitelju jezera.",
+   "no": "{n} kilder er enige: satellitt, bøyesonde, bøyekamera og vær. Sikkerhet {conf}. En SMS og en e-post går til innsjøforvalteren på vakt.",
+   "cs": "{n} zdroje se shodují: satelit, sonda bóje, kamera bóje a počasí. Spolehlivost {conf}. SMS a e-mail jdou správci jezera ve službě."
+  },
+  "pr_4_eye": {
+   "en": "WHAT TO DO FIRST",
+   "ro": "CE FACEM ÎNTÂI",
+   "el": "ΤΙ ΚΑΝΟΥΜΕ ΠΡΩΤΑ",
+   "hr": "ŠTO PRVO",
+   "no": "HVA VI GJØR FØRST",
+   "cs": "CO NEJDŘÍV"
+  },
+  "pr_4_h": {
+   "en": "Take a water sample at {point} within 48 hours",
+   "ro": "Luăm o probă de apă la {point} în 48 de ore",
+   "el": "Παίρνουμε δείγμα νερού στο {point} μέσα σε 48 ώρες",
+   "hr": "Uzimamo uzorak vode na {point} u roku od 48 sati",
+   "no": "Ta en vannprøve ved {point} innen 48 timer",
+   "cs": "Odebrat vzorek vody v {point} do 48 hodin"
+  },
+  "pr_4_sub": {
+   "en": "{point} is closest to the drainage canal inflow. The points are ordered by the anomaly in each zone, so the team goes where it matters.",
+   "ro": "{point} este cel mai aproape de intrarea canalului de drenaj. Punctele sunt ordonate după anomalia din fiecare zonă, deci echipa merge unde contează.",
+   "el": "Το {point} είναι πιο κοντά στην είσοδο του καναλιού αποστράγγισης. Τα σημεία ταξινομούνται κατά την ανωμαλία κάθε ζώνης, ώστε η ομάδα να πηγαίνει όπου μετράει.",
+   "hr": "{point} je najbliža ulazu odvodnog kanala. Točke su poredane prema anomaliji u svakoj zoni, pa tim ide tamo gdje je važno.",
+   "no": "{point} ligger nærmest innløpet fra dreneringskanalen. Punktene sorteres etter avviket i hver sone, så laget drar dit det betyr noe.",
+   "cs": "{point} je nejblíž přítoku odvodňovacího kanálu. Místa jsou seřazena podle anomálie v každé zóně, takže tým jede tam, kde na tom záleží."
+  },
+  "pr_5_eye": {
+   "en": "NEXT 5 DAYS · EXPERIMENTAL",
+   "ro": "URMĂTOARELE 5 ZILE · EXPERIMENTAL",
+   "el": "ΕΠΟΜΕΝΕΣ 5 ΗΜΕΡΕΣ · ΠΕΙΡΑΜΑΤΙΚΟ",
+   "hr": "SLJEDEĆIH 5 DANA · EKSPERIMENTALNO",
+   "no": "NESTE 5 DAGER · EKSPERIMENTELT",
+   "cs": "DALŠÍCH 5 DNÍ · EXPERIMENTÁLNÍ"
+  },
+  "pr_5_h": {
+   "en": "Bloom risk stays high until {date}",
+   "ro": "Riscul de înflorire rămâne ridicat până pe {date}",
+   "el": "Ο κίνδυνος άνθισης μένει υψηλός έως {date}",
+   "hr": "Rizik cvjetanja ostaje visok do {date}",
+   "no": "Risikoen for oppblomstring er høy til {date}",
+   "cs": "Riziko květu zůstává vysoké do {date}"
+  },
+  "pr_5_sub": {
+   "en": "Hot, dry days keep it up; {rain} mm of rain on {rain_day} brings it down. A simple open rule, not a trained model.",
+   "ro": "Zilele calde și secetoase îl țin sus; {rain} mm de ploaie pe {rain_day} îl coboară. O regulă simplă și deschisă, nu un model antrenat.",
+   "el": "Οι ζεστές, ξηρές μέρες τον κρατούν ψηλά· {rain} mm βροχής στις {rain_day} τον ρίχνουν. Απλός ανοιχτός κανόνας, όχι εκπαιδευμένο μοντέλο.",
+   "hr": "Vrući, suhi dani drže ga visoko; {rain} mm kiše dana {rain_day} ga spušta. Jednostavno otvoreno pravilo, a ne istrenirani model.",
+   "no": "Varme, tørre dager holder den oppe; {rain} mm regn den {rain_day} tar den ned. En enkel, åpen regel, ikke en trent modell.",
+   "cs": "Horké suché dny ho drží nahoře; {rain} mm deště dne {rain_day} ho sníží. Jednoduché otevřené pravidlo, ne natrénovaný model."
+  },
+  "pr_6_eye": {
+   "en": "FROM ALERT TO CLOSED CASE",
+   "ro": "DE LA ALERTĂ LA CAZ ÎNCHIS",
+   "el": "ΑΠΟ ΤΗΝ ΕΙΔΟΠΟΙΗΣΗ ΣΤΟ ΚΛΕΙΣΙΜΟ",
+   "hr": "OD UPOZORENJA DO ZATVORENOG SLUČAJA",
+   "no": "FRA VARSEL TIL LUKKET SAK",
+   "cs": "OD UPOZORNĚNÍ K UZAVŘENÍ"
+  },
+  "pr_6_h": {
+   "en": "Alert, decision, sample, lab result, closed",
+   "ro": "Alertă, decizie, probă, rezultat de laborator, închis",
+   "el": "Ειδοποίηση, απόφαση, δείγμα, αποτέλεσμα εργαστηρίου, κλείσιμο",
+   "hr": "Upozorenje, odluka, uzorak, laboratorijski nalaz, zatvoreno",
+   "no": "Varsel, beslutning, prøve, laboratoriesvar, lukket",
+   "cs": "Upozornění, rozhodnutí, vzorek, laboratorní výsledek, uzavřeno"
+  },
+  "pr_6_sub": {
+   "en": "The lake manager records each step in the app. A lab value above the usual {usual} µg/L confirms the alert and raises the confidence from {from} to {to}.",
+   "ro": "Managerul lacului înregistrează fiecare pas în aplicație. O valoare de laborator peste cea obișnuită de {usual} µg/L confirmă alerta și ridică încrederea de la {from} la {to}.",
+   "el": "Ο υπεύθυνος καταγράφει κάθε βήμα στην εφαρμογή. Τιμή εργαστηρίου πάνω από τη συνήθη {usual} µg/L επιβεβαιώνει την ειδοποίηση και ανεβάζει τη βεβαιότητα από {from} σε {to}.",
+   "hr": "Upravitelj jezera bilježi svaki korak u aplikaciji. Laboratorijska vrijednost iznad uobičajenih {usual} µg/L potvrđuje upozorenje i podiže pouzdanost s {from} na {to}.",
+   "no": "Innsjøforvalteren registrerer hvert steg i appen. En laboratorieverdi over den vanlige {usual} µg/L bekrefter varselet og øker sikkerheten fra {from} til {to}.",
+   "cs": "Správce jezera zaznamenává každý krok v aplikaci. Laboratorní hodnota nad obvyklými {usual} µg/L upozornění potvrdí a zvýší spolehlivost z {from} na {to}."
+  },
+  "pr_7_eye": {
+   "en": "FOR THE PUBLIC",
+   "ro": "PENTRU PUBLIC",
+   "el": "ΓΙΑ ΤΟ ΚΟΙΝΟ",
+   "hr": "ZA JAVNOST",
+   "no": "FOR PUBLIKUM",
+   "cs": "PRO VEŘEJNOST"
+  },
+  "pr_7_h": {
+   "en": "People see each zone in colour, and what to do",
+   "ro": "Oamenii văd fiecare zonă colorată și ce au de făcut",
+   "el": "Ο κόσμος βλέπει κάθε ζώνη με χρώμα και τι να κάνει",
+   "hr": "Ljudi vide svaku zonu u boji i što trebaju učiniti",
+   "no": "Folk ser hver sone i farge, og hva de skal gjøre",
+   "cs": "Lidé vidí každou zónu barevně a co mají dělat"
+  },
+  "pr_7_sub": {
+   "en": "Subscribers get the warning; anyone can report foam, smell or dead fish, and each report is checked against the satellite.",
+   "ro": "Abonații primesc avertismentul; oricine poate raporta spumă, miros sau pești morți, iar fiecare raport e verificat cu satelitul.",
+   "el": "Οι συνδρομητές λαμβάνουν την προειδοποίηση· οποιοσδήποτε μπορεί να αναφέρει αφρό, μυρωδιά ή νεκρά ψάρια, και κάθε αναφορά ελέγχεται με τον δορυφόρο.",
+   "hr": "Pretplatnici dobivaju upozorenje; svatko može prijaviti pjenu, miris ili uginule ribe, a svaka se prijava provjerava satelitom.",
+   "no": "Abonnenter får varselet; alle kan melde skum, lukt eller død fisk, og hver melding sjekkes mot satellitten.",
+   "cs": "Odběratelé dostanou varování; kdokoli může nahlásit pěnu, zápach nebo uhynulé ryby a každé hlášení se ověří satelitem."
+  },
+  "pr_8_eye": {
+   "en": "IMPACT SO FAR",
+   "ro": "IMPACTUL PÂNĂ ACUM",
+   "el": "Ο ΑΝΤΙΚΤΥΠΟΣ ΜΕΧΡΙ ΤΩΡΑ",
+   "hr": "UČINAK DOSAD",
+   "no": "EFFEKTEN SÅ LANGT",
+   "cs": "DOSAVADNÍ DOPAD"
+  },
+  "pr_8_a": {
+   "en": "episodes found",
+   "ro": "episoade găsite",
+   "el": "επεισόδια βρέθηκαν",
+   "hr": "pronađenih epizoda",
+   "no": "episoder funnet",
+   "cs": "nalezených epizod"
+  },
+  "pr_8_b": {
+   "en": "days earlier",
+   "ro": "zile mai devreme",
+   "el": "ημέρες νωρίτερα",
+   "hr": "dana ranije",
+   "no": "dager tidligere",
+   "cs": "dní dříve"
+  },
+  "pr_8_c": {
+   "en": "saved",
+   "ro": "economisiți",
+   "el": "εξοικονόμηση",
+   "hr": "ušteđeno",
+   "no": "spart",
+   "cs": "ušetřeno"
+  },
+  "pr_8_sub": {
+   "en": "Lake Brateș since {date}, against a routine visit on the 15th of each month. Only episodes found in real satellite data are counted.",
+   "ro": "Lacul Brateș din {date}, față de o vizită de rutină pe 15 ale fiecărei luni. Se numără doar episoadele găsite în date reale de satelit.",
+   "el": "Λίμνη Brateș από {date}, έναντι τακτικής επίσκεψης στις 15 κάθε μήνα. Μετράνε μόνο επεισόδια από πραγματικά δορυφορικά δεδομένα.",
+   "hr": "Jezero Brateș od {date}, u odnosu na redoviti posjet 15. u mjesecu. Broje se samo epizode pronađene u stvarnim satelitskim podacima.",
+   "no": "Brateș-sjøen siden {date}, mot et rutinebesøk den 15. hver måned. Bare episoder funnet i ekte satellittdata telles.",
+   "cs": "Jezero Brateș od {date}, oproti pravidelné návštěvě 15. dne každého měsíce. Počítají se jen epizody nalezené ve skutečných satelitních datech."
+  },
+  "pr_9_eye": {
+   "en": "COST PER LAKE PER YEAR",
+   "ro": "COST PE LAC PE AN",
+   "el": "ΚΟΣΤΟΣ ΑΝΑ ΛΙΜΝΗ ΑΝΑ ΕΤΟΣ",
+   "hr": "TROŠAK PO JEZERU GODIŠNJE",
+   "no": "KOSTNAD PER INNSJØ PER ÅR",
+   "cs": "NÁKLADY NA JEZERO ROČNĚ"
+  },
+  "pr_9_a": {
+   "en": "classic monitoring",
+   "ro": "monitorizare clasică",
+   "el": "κλασική παρακολούθηση",
+   "hr": "klasično praćenje",
+   "no": "klassisk overvåking",
+   "cs": "klasické sledování"
+  },
+  "pr_9_b": {
+   "en": "LakeWatch, satellite only",
+   "ro": "LakeWatch, doar satelit",
+   "el": "LakeWatch, μόνο δορυφόρος",
+   "hr": "LakeWatch, samo satelit",
+   "no": "LakeWatch, kun satellitt",
+   "cs": "LakeWatch, jen satelit"
+  },
+  "pr_9_c": {
+   "en": "LakeWatch with buoys",
+   "ro": "LakeWatch cu geamanduri",
+   "el": "LakeWatch με σημαδούρες",
+   "hr": "LakeWatch s plutačama",
+   "no": "LakeWatch med bøyer",
+   "cs": "LakeWatch s bójemi"
+  },
+  "pr_9_sub": {
+   "en": "With 10 lakes, satellite only drops to {s10} per lake. Every price has a source or is marked as an assumption.",
+   "ro": "La 10 lacuri, varianta doar cu satelit scade la {s10} pe lac. Fiecare preț are o sursă sau e marcat ca presupunere.",
+   "el": "Με 10 λίμνες, η επιλογή μόνο με δορυφόρο πέφτει στα {s10} ανά λίμνη. Κάθε τιμή έχει πηγή ή σημειώνεται ως υπόθεση.",
+   "hr": "Uz 10 jezera samo satelit pada na {s10} po jezeru. Svaka cijena ima izvor ili je označena kao pretpostavka.",
+   "no": "Med 10 innsjøer faller kun satellitt til {s10} per innsjø. Hver pris har en kilde eller er merket som antakelse.",
+   "cs": "Při 10 jezerech klesne varianta jen se satelitem na {s10} na jezero. Každá cena má zdroj, nebo je označena jako předpoklad."
+  },
+  "pr_10_eye": {
+   "en": "ANY LAKE, IN 5 MINUTES",
+   "ro": "ORICE LAC, ÎN 5 MINUTE",
+   "el": "ΟΠΟΙΑΔΗΠΟΤΕ ΛΙΜΝΗ, ΣΕ 5 ΛΕΠΤΑ",
+   "hr": "BILO KOJE JEZERO, ZA 5 MINUTA",
+   "no": "HVILKEN SOM HELST INNSJØ, PÅ 5 MINUTTER",
+   "cs": "JAKÉKOLI JEZERO, ZA 5 MINUT"
+  },
+  "pr_10_h": {
+   "en": "Lake Snagov: {clear} clear passes in a year, read in the browser",
+   "ro": "Lacul Snagov: {clear} treceri fără nori într-un an, citite în browser",
+   "el": "Λίμνη Snagov: {clear} καθαρές διελεύσεις σε ένα χρόνο, διαβασμένες στον περιηγητή",
+   "hr": "Jezero Snagov: {clear} vedrih preleta u godini, učitanih u pregledniku",
+   "no": "Snagov-sjøen: {clear} skyfrie passeringer på et år, lest i nettleseren",
+   "cs": "Jezero Snagov: {clear} bezoblačných přeletů za rok, načtených v prohlížeči"
+  },
+  "pr_10_sub": {
+   "en": "Draw the shore, and the browser reads Sentinel-2 from the free archive. Median chlorophyll-a {median} µg/L, highest {max} µg/L on {date}.",
+   "ro": "Desenezi malul, iar browserul citește Sentinel-2 din arhiva gratuită. Clorofila-a mediană {median} µg/L, maximă {max} µg/L pe {date}.",
+   "el": "Σχεδιάζετε την όχθη και ο περιηγητής διαβάζει το Sentinel-2 από το δωρεάν αρχείο. Διάμεση χλωροφύλλη-α {median} µg/L, μέγιστη {max} µg/L στις {date}.",
+   "hr": "Nacrtate obalu, a preglednik čita Sentinel-2 iz besplatne arhive. Medijan klorofila-a {median} µg/L, najviši {max} µg/L dana {date}.",
+   "no": "Tegn bredden, så leser nettleseren Sentinel-2 fra det gratis arkivet. Median klorofyll-a {median} µg/L, høyest {max} µg/L den {date}.",
+   "cs": "Nakreslíte břeh a prohlížeč načte Sentinel-2 z bezplatného archivu. Medián chlorofylu-a {median} µg/L, nejvyšší {max} µg/L dne {date}."
+  },
+  "pr_11_eye": {
+   "en": "ASK THE LAKE",
+   "ro": "ÎNTREABĂ LACUL",
+   "el": "ΡΩΤΗΣΤΕ ΤΗ ΛΙΜΝΗ",
+   "hr": "PITAJTE JEZERO",
+   "no": "SPØR INNSJØEN",
+   "cs": "ZEPTEJTE SE JEZERA"
+  },
+  "pr_11_sub": {
+   "en": "Answered from the data, offline, in six languages; every answer says what it used.",
+   "ro": "Răspuns din date, fără internet, în șase limbi; fiecare răspuns spune ce a folosit.",
+   "el": "Απάντηση από τα δεδομένα, χωρίς σύνδεση, σε έξι γλώσσες· κάθε απάντηση λέει τι χρησιμοποίησε.",
+   "hr": "Odgovor iz podataka, bez interneta, na šest jezika; svaki odgovor kaže što je koristio.",
+   "no": "Svar fra dataene, uten nett, på seks språk; hvert svar sier hva det brukte.",
+   "cs": "Odpověď z dat, bez internetu, v šesti jazycích; každá odpověď uvádí, z čeho vychází."
+  },
+  "pr_12_eye": {
+   "en": "THANK YOU",
+   "ro": "MULȚUMIM",
+   "el": "ΕΥΧΑΡΙΣΤΟΥΜΕ",
+   "hr": "HVALA",
+   "no": "TAKK",
+   "cs": "DĚKUJEME"
+  },
+  "pr_12_h": {
+   "en": "Questions?",
+   "ro": "Întrebări?",
+   "el": "Ερωτήσεις;",
+   "hr": "Pitanja?",
+   "no": "Spørsmål?",
+   "cs": "Otázky?"
+  },
+  "pr_12_sub": {
+   "en": "PelaNode by Recycllux · the app, the data and the code are open.",
+   "ro": "PelaNode by Recycllux · aplicația, datele și codul sunt deschise.",
+   "el": "PelaNode by Recycllux · η εφαρμογή, τα δεδομένα και ο κώδικας είναι ανοιχτά.",
+   "hr": "PelaNode by Recycllux · aplikacija, podaci i kod su otvoreni.",
+   "no": "PelaNode by Recycllux · appen, dataene og koden er åpne.",
+   "cs": "PelaNode by Recycllux · aplikace, data i kód jsou otevřené."
   },
   "chl_detail": {
    "en": "Chlorophyll-a {v} µg/L (usual {u})",

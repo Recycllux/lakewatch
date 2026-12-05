@@ -391,3 +391,27 @@ def test_ask_the_lake_numbers_come_from_the_bundle():
     assert page.index('src="assets/lakewatch-ui.js"') < page.index('src="assets/ask.js"')
     js = (ROOT / "assets" / "ask.js").read_text(encoding="utf-8")
     assert "fetch(" not in js and "XMLHttpRequest" not in js   # answers never leave the browser
+
+
+def test_case_lifecycle_inputs_match_the_case_confidence():
+    b = bundle()
+    lc = b["lifecycle"]
+    assert lc["case_id"] == b["case"]["id"] and lc["point"] == "S1" and not lc["lab_done"]
+    # with no lab yet the lab part counts 0.5, as on the case
+    assert round((sum(lc["parts"]) + 0.5) / (len(lc["parts"]) + 1), 2) == b["case"]["confidence"]
+    assert lc["usual_chl"] and len(lc["alerts"]) >= 1
+    js = (ROOT / "assets" / "lakewatch-ui.js").read_text(encoding="utf-8")
+    for step in ('"lc_s1"', '"lc_s2"', '"lc_s3"', '"lc_s4"', '"lc_s5"', "lakewatch-lifecycle", "lifeRows()"):
+        assert step in js
+
+
+def test_presentation_mode_is_offline_and_linked():
+    page = (ROOT / "present.html").read_text(encoding="utf-8")
+    for src in ("data/bundle.js", "data/onboarded/snagov.js", "assets/ask.js", "assets/present.js"):
+        assert f'src="{src}"' in page and (ROOT / src).exists()
+    assert "http" not in re.sub(r"<!--.*?-->", "", page, flags=re.S)
+    js = (ROOT / "assets" / "present.js").read_text(encoding="utf-8")
+    keys = set(re.findall(r'"(pr_\d+_[a-z]+)"', js))
+    from lakewatch_data.ui_text import UI
+    assert len(keys) >= 25 and all(k in UI for k in keys)
+    assert "present.html" in (ROOT / "assets" / "lakewatch-ui.js").read_text(encoding="utf-8")

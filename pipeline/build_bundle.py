@@ -242,6 +242,9 @@ def build() -> dict:
     else:
         parts.append(0.5)
     confidence = round(sum(parts) / len(parts), 2) if parts else None
+    # what the case lifecycle (sample -> lab -> close) needs to recompute the confidence in the browser
+    lab_done = bool(lab_chl and usual_chl)
+    life_parts = parts[:-1] if parts else []
 
     # --- sampling priorities ---
     prio = sorted((p for p in t["sampling_priority"] if p["case_id"] == cid), key=lambda p: p["rank"])[:3]
@@ -385,6 +388,13 @@ def build() -> dict:
         "priorities": priorities,
         "levels": {"case": clevel, "public": public_color},
         "confidence_pct": round(confidence * 100) if confidence is not None else None,
+        "lifecycle": {"case_id": cid, "zone": ccode, "point": first_point["code"] if first_point else None,
+                      "point_name": ({"en": first_point.get("name_en"), "ro": first_point.get("name_ro")} if first_point else None),
+                      "usual_chl": usual_chl, "parts": [round(x, 3) for x in life_parts], "lab_done": lab_done,
+                      "confidence": confidence,
+                      "alerts": [{k: a[k] for k in ("channel", "sent_at")} for a in alerts],
+                      "rule": "Lab chlorophyll-a above the zone's usual value for the month confirms (1), at or below "
+                              "contradicts (0); confidence = mean of the other parts and the lab part, as on the case."},
         "calibration": calibration,
         "chart": chart,
         "lake": lake,

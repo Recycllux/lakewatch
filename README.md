@@ -224,3 +224,38 @@ A yellow **Ask the lake** button on the dashboard opens a chat. You can type in 
 - **What a month answer holds:** the number of clear passes; for each zone, how many passes were red, amber and green, and the highest chlorophyll-a against the usual value for that month; the worst moment; and the cases opened in that month.
 - **"Today"** means the dashboard's date (22 Aug 2026). Swimming questions add that the information comes from the satellite and is not an official bathing-water decision.
 - **Tests:** `pipeline/tests/ask_cases.js` runs the engine under Node. `test_dashboard.py` checks 22 questions in six languages and checks that the August numbers match the bundle.
+
+### From alert to closed case (section G, part 1)
+
+Under the decision buttons on tab 1, a five-step track follows case A-17:
+1. **Alert sent**, from the alert table.
+2. **Decision:** Confirm, Dismiss or Send team.
+3. **Sample at S1**, with one button.
+4. **Lab result:** chlorophyll-a, plus total phosphorus if you have it.
+5. **Case closed**, as a confirmed bloom or as a false alarm.
+
+- **The lab result moves the confidence**, with the same rule as the case in `build_bundle.py`. A value above the zone's usual one confirms the alert, and the confidence goes from 0.87 to 0.99; a lower value contradicts it, and the confidence drops to 0.75.
+- **Dismissing the alert** closes the case as a false alarm.
+- **Times use a demo clock** that starts at the dashboard's moment, so the story stays in August 2026.
+- **Storage:** every step is kept in this browser (`localStorage`, key `lakewatch-lifecycle`), and *Start the demo again* clears it.
+- **Export:** the Researcher view's local CSV includes the sample, the lab rows (in the `lab_result` shape) and the closing of the case.
+
+### Presentation mode (section G, part 2)
+
+`present.html`, linked as ▶ *Present* in the dashboard footer, tells the A-17 story in 12 screens with large text: a title screen, then
+1. the problem (2 of 7 episodes found by routine visits);
+2. the alert;
+3. where to sample first;
+4. the next 5 days;
+5. alert to closed case;
+6. the public view;
+7. the impact;
+8. the cost;
+9. any lake in 5 minutes;
+10. asking the lake;
+11. questions.
+
+- **Numbers come from the bundle**, so they match the app.
+- **Navigation:** use ← → or the space bar, F for full screen, and the *Next* button. `?lang=ro&s=3` opens slide 3 in Romanian.
+- **Links back to the app:** each slide has *Show it in the app*.
+- **Offline**, in six languages.
