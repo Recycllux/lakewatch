@@ -680,7 +680,9 @@
     qL.append(meth);
     const nl = el("a", "lw-go", T("rep_new_lake") + " →"); nl.href = "new-lake.html";
     nl.style.alignSelf = "flex-start"; nl.style.textDecoration = "none";
-    qL.append(nl);
+    const al = el("a", "lw-go", T("al_title") + " →"); al.href = "add-lake.html";
+    al.style.alignSelf = "flex-start"; al.style.textDecoration = "none";
+    qL.append(nl, al);
 
     // daily zone status explorer
     qR.append(el("div", "lw-h2", T("res_explore")));

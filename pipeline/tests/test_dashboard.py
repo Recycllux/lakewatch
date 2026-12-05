@@ -244,3 +244,42 @@ def test_map_layer_screens_exist():
     js = (ROOT / "assets" / "lakewatch-ui.js").read_text(encoding="utf-8")
     for needle in ("function satCheck", "ml_layer_sources", "ml_layer_reports", "satCheckText(chk)"):
         assert needle in js
+
+
+def test_sentinel2_tile_of_a_point():
+    sys.path.insert(0, str(ROOT / "pipeline"))
+    from lakewatch_data.mgrs import tile_of
+    assert tile_of(28.07, 45.48) == "35TNL"   # Brateș, as ingest_sentinel2.py
+    assert tile_of(28.83, 45.175) == "35TPL"  # Zaghen, as onboard_zaghen.py
+    assert tile_of(26.17, 44.71) == "35TMK"   # Snagov
+
+
+def test_onboard_lake_rules():
+    sys.path.insert(0, str(ROOT / "pipeline"))
+    import onboard_lake as ol
+    def st(day, ndci, clear=100, water=100, nir=0.02):
+        return {"scene": day, "datetime": day + "T09:00:00Z", "tile_cloud": 5, "pixels": 100, "clear": clear,
+                "water": water, "ndci": ndci, "nir": nir}
+    stats = [st(f"2026-06-{d:02d}", 0.05) for d in (1, 8, 15, 22, 29)] + [st("2026-06-18", 0.30),
+             st("2026-06-11", 0.05, clear=30), st("2026-06-12", 0.05, nir=0.2), st("2026-06-13", 0.05, water=5),
+             {"scene": "x", "datetime": "2026-06-14T09:00:00Z", "tile_cloud": 90, "skipped": True}]
+    ps = {p["day"]: p for p in ol.passes_from(stats)}
+    assert "2026-06-13" not in ps and "2026-06-14" not in ps        # too little water; skipped for cloud
+    assert ps["2026-06-11"]["quality"] == "cloudy" and ps["2026-06-12"]["quality"] == "suspect"
+    assert ps["2026-06-18"]["level"] == "red" and ps["2026-06-01"]["level"] == "green"
+    assert ol.summary(list(ps.values()))["red"] == 1
+
+
+def test_add_lake_page_and_recorded_run():
+    page = (ROOT / "add-lake.html").read_text(encoding="utf-8")
+    for src in ("data/bundle.js", "assets/vendor/leaflet-1.9.4/leaflet.js", "assets/vendor/geotiff-2.1.3.min.js",
+                "data/onboarded/snagov.js", "assets/add-lake.js"):
+        assert f'src="{src}"' in page and (ROOT / src).exists()
+    rec = json.loads((ROOT / "data" / "onboarded" / "snagov.json").read_text(encoding="utf-8"))
+    js = (ROOT / "data" / "onboarded" / "snagov.js").read_text(encoding="utf-8")
+    assert json.dumps(rec, ensure_ascii=False) in js
+    assert rec["tile"] == "35TMK" and rec["summary"]["clear_passes"] == sum(p["quality"] == "ok" for p in rec["passes"])
+    assert "add-lake.html" in (ROOT / "new-lake.html").read_text(encoding="utf-8")
+    assert "add-lake.html" in (ROOT / "assets" / "lakewatch-ui.js").read_text(encoding="utf-8")
+    eng = (ROOT / "assets" / "add-lake.js").read_text(encoding="utf-8")
+    assert "sentinel-cogs.s3.us-west-2.amazonaws.com" in eng and "MIN_WATER_PIXELS = 15" in eng
