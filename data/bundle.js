@@ -17300,6 +17300,14 @@ window.LAKEWATCH_DATA = {
    "no": "Sonene i dag",
    "cs": "Zóny dnes"
   },
+  "pub_map_cap": {
+   "en": "The lake split into five zones, coloured by today's safety status. The list shows each zone by name.",
+   "ro": "Lacul împărțit în cinci zone, colorate după starea de siguranță de azi. Lista arată fiecare zonă după nume.",
+   "el": "Η λίμνη χωρισμένη σε πέντε ζώνες, χρωματισμένες με τη σημερινή κατάσταση ασφάλειας. Η λίστα δείχνει κάθε ζώνη με το όνομά της.",
+   "hr": "Jezero podijeljeno u pet zona, obojenih prema današnjem stanju sigurnosti. Popis prikazuje svaku zonu po imenu.",
+   "no": "Innsjøen delt i fem soner, farget etter dagens sikkerhetsstatus. Listen viser hver sone med navn.",
+   "cs": "Jezero rozdělené do pěti zón, obarvených podle dnešního stavu bezpečnosti. Seznam uvádí každou zónu jménem."
+  },
   "sub_title": {
    "en": "Get an alert",
    "ro": "Primește o alertă",

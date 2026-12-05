@@ -95,6 +95,12 @@ UI_VIEWS = {
                "el": "Καμία ειδική οδηγία σήμερα. Αναφέρετε παρακάτω ό,τι ασυνήθιστο.", "hr": "Danas nema posebnih savjeta. Prijavite ispod sve neobično.",
                "no": "Ingen spesielle råd i dag. Meld fra om noe uvanlig nedenfor.", "cs": "Dnes žádná zvláštní doporučení. Cokoli neobvyklého nahlaste níže."},
     "pub_map": {"en": "Zones today", "ro": "Zonele azi", "el": "Οι ζώνες σήμερα", "hr": "Zone danas", "no": "Sonene i dag", "cs": "Zóny dnes"},
+    "pub_map_cap": {"en": "The lake split into five zones, coloured by today's safety status. The list shows each zone by name.",
+                    "ro": "Lacul împărțit în cinci zone, colorate după starea de siguranță de azi. Lista arată fiecare zonă după nume.",
+                    "el": "Η λίμνη χωρισμένη σε πέντε ζώνες, χρωματισμένες με τη σημερινή κατάσταση ασφάλειας. Η λίστα δείχνει κάθε ζώνη με το όνομά της.",
+                    "hr": "Jezero podijeljeno u pet zona, obojenih prema današnjem stanju sigurnosti. Popis prikazuje svaku zonu po imenu.",
+                    "no": "Innsjøen delt i fem soner, farget etter dagens sikkerhetsstatus. Listen viser hver sone med navn.",
+                    "cs": "Jezero rozdělené do pěti zón, obarvených podle dnešního stavu bezpečnosti. Seznam uvádí každou zónu jménem."},
     # 19b: subscribe and report
     "sub_title": {"en": "Get an alert", "ro": "Primește o alertă", "el": "Λάβετε ειδοποίηση", "hr": "Primite upozorenje",
                   "no": "Få varsel", "cs": "Dostávat výstrahy"},

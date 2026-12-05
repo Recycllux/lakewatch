@@ -567,11 +567,15 @@
     .lw-status.g{background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.45)}
     .lw-status .big{font-size:24px;font-weight:800}
     .lw-status.y .big{color:#fcd34d}.lw-status.g .big{color:#6ee7b7}
-    .lw-svgmap{width:100%;max-height:300px;background:#0d1520;border-radius:14px;border:1px solid rgba(255,255,255,.08)}
-    .lw-svgmap text{font:800 30px Inter Variable,Inter,sans-serif;fill:#fff;paint-order:stroke;stroke:#0b111b;stroke-width:6px}
+    .lw-zwrap{flex-shrink:0;container-type:inline-size;display:flex;flex-direction:column;gap:10px}
+    .lw-zgrid{display:grid;grid-template-columns:1fr;gap:14px;align-items:center}
+    @container (min-width:520px){.lw-zgrid{grid-template-columns:minmax(220px,42%) 1fr}}
+    .lw-svgmap{display:block;width:100%;height:clamp(240px,34vh,340px);background:#0d1520;border-radius:14px;border:1px solid rgba(255,255,255,.08)}
+    .lw-svgmap text{font:800 44px Inter Variable,Inter,sans-serif;fill:#fff;paint-order:stroke;stroke:#0b111b;stroke-width:9px}
     .lw-key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:#cbd5e1}
-    .lw-key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-    .lw-zl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}
+    .lw-key span{display:inline-flex;align-items:center;gap:6px}
+    .lw-zl{display:grid;grid-template-columns:auto auto 1fr;gap:8px 10px;font-size:15px;align-items:center}
+    .lw-zl i,.lw-key i{display:inline-block;width:14px;height:14px;border-radius:4px}
     .lw-zl b{font-weight:700}
     .lw-adv{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:15px;color:#e2e8f0}
     .lw-box{padding:14px 16px;border-radius:14px;background:#172030;border:1px solid rgba(255,255,255,.10);display:flex;flex-direction:column;gap:10px}
@@ -662,6 +666,7 @@
     pL.append(st);
 
     // the lake drawn from the zone outlines
+    let zMap = null;
     const shapes = (D.lake && D.lake.zoneShapes) || [];
     if (shapes.length === ZCODES.length) {
       const pts = shapes.flatMap(z => z.latlngs);
@@ -681,27 +686,38 @@
       shapes.forEach((z, k) => {
         const poly = document.createElementNS(NS, "polygon");
         poly.setAttribute("points", z.latlngs.map(P).join(" "));
-        poly.setAttribute("fill", FILL[lvNow[k]]); poly.setAttribute("fill-opacity", ".55");
-        poly.setAttribute("stroke", "#0b111b"); poly.setAttribute("stroke-width", "2");
+        poly.setAttribute("fill", FILL[lvNow[k]]); poly.setAttribute("fill-opacity", ".8");
+        poly.setAttribute("stroke", "#0b111b"); poly.setAttribute("stroke-width", "4");
         svg.append(poly);
       });
-      (D.lake.zones || []).forEach((z, k) => {
-        if (!z.coords) return;
-        const [x, y] = P(z.coords).split(",").map(Number);
+      // label at the middle of each zone outline, so it never sits on the edge
+      shapes.forEach((z, k) => {
+        const xy = z.latlngs.map(p => P(p).split(",").map(Number));
+        const x = (Math.min(...xy.map(q => q[0])) + Math.max(...xy.map(q => q[0]))) / 2;
+        const y = (Math.min(...xy.map(q => q[1])) + Math.max(...xy.map(q => q[1]))) / 2 + 15;
         const t = document.createElementNS(NS, "text");
         t.setAttribute("x", x); t.setAttribute("y", y); t.setAttribute("text-anchor", "middle");
         t.textContent = ZCODES[k];
         svg.append(t);
       });
-      pL.append(el("div", "lw-h2", T("pub_map")), svg);
+      zMap = svg;
     }
+    const swatch = lv => { const i = el("i"); i.style.background = FILL[lv]; i.setAttribute("aria-hidden", "true"); return i; };
     const zl = el("div", "lw-zl");
     ZCODES.forEach((c, k) => {
       const lv = lvNow[k];
       const b = el("b", "lw-" + lv, T(PUB[lv]));
-      zl.append(el("span", "", `${c} · ${T("zone_" + c)}`), b);
+      zl.append(swatch(lv), el("span", "", `${c} · ${T("zone_" + c)}`), b);
     });
-    pL.append(zl);
+    const zKey = el("div", "lw-key");
+    ["r", "y", "g"].forEach(lv => { const s = el("span"); s.append(swatch(lv), el("span", "", T(PUB[lv]))); zKey.append(s); });
+    const zWrap = el("div", "lw-zwrap");
+    zWrap.append(el("div", "lw-h2", T("pub_map")), el("p", "lw-p", T("pub_map_cap")), zKey);
+    const zGrid = el("div", "lw-zgrid");
+    if (zMap) zGrid.append(zMap);
+    zGrid.append(zl);
+    zWrap.append(zGrid);
+    pL.append(zWrap);
     pL.append(el("div", "lw-h2", T("pub_advice")));
     const adv = el("ul", "lw-adv");
     (anyBad ? ["adv_1", "adv_2", "adv_3"] : ["adv_ok"]).forEach(k => adv.append(el("li", "", T(k))));
@@ -1222,7 +1238,7 @@
       .lw-imp b{color:#fde68a;font-weight:800;font-variant-numeric:tabular-nums}
       .lw-imp:hover b{color:#facc15}
       .lw-imp:hover .lb{color:#e2e8f0}
-      .lw-pres{margin-left:14px;color:#fde68a;font-weight:700;text-decoration:none;white-space:nowrap}
+      .lw-pres{margin-left:14px;color:#fde68a;font-weight:700;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
       .lw-pres:hover{color:#facc15;text-decoration:underline}
       .lw-cmp svg{width:100%;height:auto;display:block;background:#0a101b;border:1px solid rgba(255,255,255,.08);border-radius:14px}
       .lw-cmp .tbls{display:grid;grid-template-columns:1fr;gap:14px}
@@ -1258,7 +1274,9 @@
     // presentation mode for the projector
     const pres = el("a", "lw-pres"); pres.href = "present.html"; pres.title = T("pr_title");
     pres.addEventListener("click", () => { pres.href = "present.html?lang=" + lang(); });
-    const pi = el("span", "", "▶ "); pi.setAttribute("translate", "no");
+    const pi = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    pi.setAttribute("viewBox", "0 0 24 24"); pi.setAttribute("width", "14"); pi.setAttribute("height", "14");
+    pi.setAttribute("aria-hidden", "true"); pi.innerHTML = '<path d="M7 4.5v15l13-7.5z" fill="currentColor"/>';
     pres.append(pi, el("span", "", T("pr_open")));
     fLeft.append(pres);
     const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
