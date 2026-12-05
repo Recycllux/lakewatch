@@ -390,7 +390,8 @@ def build() -> dict:
         "lake": lake,
         "lakes": _other_lakes(t, tx, get_bl, as_of),
         "forecast": _forecast(t, lake_zones, as_of, case),
-        "impact": _impact(t, as_of),
+        "impact": (impact := _impact(t, as_of)),
+        "costs": _costs(impact),
         "map_layers": _map_layers(t, lake_zones),
         "timeline": _timeline(t, lake_zones, get_bl, day),
         "reviews": [r for r in t["review"] if r["case_id"] == cid],
@@ -431,6 +432,17 @@ def _forecast(t, lake_zones, as_of: datetime, case: dict) -> dict:
         "live": {"lat": 45.48, "lon": 28.06, "from_day": last_day,
                  "inputs": {z: bloom_risk.inputs(passes.get(z, {}), last) for z in ids}},
     }
+
+
+def _costs(impact: dict) -> dict:
+    """Cost per lake per year (cost.html): the prices from costs.py, with the episodes a year taken from the
+    impact counter so the two pages agree."""
+    eps = impact["year"]["episodes"]
+    prices = [dict(p, value=eps) if p["id"] == "episodes" else dict(p) for p in costs.PRICES]
+    vals = {p["id"]: p["value"] for p in prices}
+    return {"prices": prices, "one": costs.per_lake_year(vals, 1), "ten": costs.per_lake_year(vals, 10),
+            "impact_year": {k: impact["year"][k] for k in ("episodes", "caught_by_routine", "days_earlier")},
+            "first_day": impact["first_day"], "last_day": impact["last_day"]}
 
 
 def _map_layers(t, lake_zones) -> dict:

@@ -374,7 +374,8 @@
     LANGS.forEach(l => { const o = el("option", "", l.toUpperCase()); o.value = l; o.selected = l === lang; sel.append(o); });
     sel.addEventListener("change", () => { lang = sel.value; try { localStorage.setItem("lakewatch-lang", lang.toUpperCase()); } catch (e) {} history.replaceState(null, "", "?lang=" + lang); render(); });
     const ll = el("label"); ll.append(t("al_lang") + " ", sel);
-    bar.append(back, needs, el("span", "sp"), ll);
+    const cost = el("a", "", t("co_link")); cost.href = `cost.html?lang=${lang}`;
+    bar.append(back, needs, cost, el("span", "sp"), ll);
     document.getElementById("head").replaceChildren(el("div", "eye", t("al_eye")), el("h1", "", t("al_title")), el("p", "lead", t("al_lead")));
     offBadge.textContent = t("al_map_offline");
 
