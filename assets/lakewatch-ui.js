@@ -554,7 +554,7 @@
     @media (min-width:1024px){.lw-view{grid-template-columns:1.1fr 1fr}}
     html.lw-v-public #lw-public,html.lw-v-research #lw-research{display:grid}
     html.lw-v-public .tab-panel,html.lw-v-research .tab-panel{display:none!important}
-    html.lw-v-public [role=tablist],html.lw-v-research [role=tablist]{display:none!important}
+    @media (max-width:1023px){html.lw-v-public [role=tablist],html.lw-v-research [role=tablist]{display:none!important}}@media (min-width:1024px){html.lw-v-public [role=tablist],html.lw-v-research [role=tablist]{visibility:hidden!important}}
     @media (max-width:767px){#roleChips{display:flex!important}}
     @media (max-width:1023px){.lw-view{height:auto}}
     .lw-view>.dark-card{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
