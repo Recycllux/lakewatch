@@ -67,8 +67,8 @@ UI = {
 
 UI_VIEWS = {
     # 19: public view
-    "pub_eyebrow": {"en": "FOR CITIZENS · LAKE BRATEȘ", "ro": "PENTRU CETĂȚENI · LACUL BRATEȘ", "el": "ΓΙΑ ΤΟΥΣ ΠΟΛΙΤΕΣ · ΛΙΜΝΗ BRATEȘ",
-                    "hr": "ZA GRAĐANE · JEZERO BRATEȘ", "no": "FOR INNBYGGERE · BRATEȘ-SJØEN", "cs": "PRO OBČANY · JEZERO BRATEȘ"},
+    "pub_eyebrow": {"en": "FOR CITIZENS · LAKE {lake}", "ro": "PENTRU CETĂȚENI · LACUL {lake}", "el": "ΓΙΑ ΤΟΥΣ ΠΟΛΙΤΕΣ · ΛΙΜΝΗ {lake}",
+                    "hr": "ZA GRAĐANE · JEZERO {lake}", "no": "FOR INNBYGGERE · INNSJØEN {lake}", "cs": "PRO OBČANY · JEZERO {lake}"},
     "pub_title": {"en": "Is the lake safe today?", "ro": "Este lacul sigur azi?", "el": "Είναι ασφαλής η λίμνη σήμερα;",
                   "hr": "Je li jezero danas sigurno?", "no": "Er sjøen trygg i dag?", "cs": "Je jezero dnes bezpečné?"},
     "pub_updated": {"en": "Updated {date}", "ro": "Actualizat pe {date}", "el": "Ενημέρωση {date}",
@@ -95,6 +95,18 @@ UI_VIEWS = {
                "el": "Καμία ειδική οδηγία σήμερα. Αναφέρετε παρακάτω ό,τι ασυνήθιστο.", "hr": "Danas nema posebnih savjeta. Prijavite ispod sve neobično.",
                "no": "Ingen spesielle råd i dag. Meld fra om noe uvanlig nedenfor.", "cs": "Dnes žádná zvláštní doporučení. Cokoli neobvyklého nahlaste níže."},
     "pub_map": {"en": "Zones today", "ro": "Zonele azi", "el": "Οι ζώνες σήμερα", "hr": "Zone danas", "no": "Sonene i dag", "cs": "Zóny dnes"},
+    "pub_map_cap": {"en": "The lake's monitored zones, coloured by today's safety status. The list shows each zone by name.",
+                    "ro": "Zonele monitorizate ale lacului, colorate după starea de siguranță de azi. Lista arată fiecare zonă după nume.",
+                    "el": "Οι ζώνες παρακολούθησης της λίμνης, χρωματισμένες με τη σημερινή κατάσταση ασφάλειας. Η λίστα δείχνει κάθε ζώνη με το όνομά της.",
+                    "hr": "Praćene zone jezera, obojene prema današnjem stanju sigurnosti. Popis prikazuje svaku zonu po imenu.",
+                    "no": "Innsjøens overvåkede soner, farget etter dagens sikkerhetsstatus. Listen viser hver sone med navn.",
+                    "cs": "Sledované zóny jezera, obarvené podle dnešního stavu bezpečnosti. Seznam uvádí každou zónu jménem."},
+    # zone names of the four demo lakes, for the public view
+    "pz_east_shelf": {"en": "East shelf", "ro": "Platforma de est", "el": "Ανατολική ρηχή ζώνη", "hr": "Istočni plićak", "no": "Østre grunnområde", "cs": "Východní mělčina"},
+    "pz_central_basin": {"en": "Central basin", "ro": "Bazinul central", "el": "Κεντρική λεκάνη", "hr": "Središnji bazen", "no": "Sentralbassenget", "cs": "Centrální pánev"},
+    "pz_main_basin": {"en": "Main basin", "ro": "Bazinul principal", "el": "Κύρια λεκάνη", "hr": "Glavni bazen", "no": "Hovedbassenget", "cs": "Hlavní pánev"},
+    "pz_west_bank": {"en": "West bank", "ro": "Malul de vest", "el": "Δυτική όχθη", "hr": "Zapadna obala", "no": "Vestbredden", "cs": "Západní břeh"},
+    "pz_east_basin": {"en": "East basin", "ro": "Bazinul de est", "el": "Ανατολική λεκάνη", "hr": "Istočni bazen", "no": "Østbassenget", "cs": "Východní pánev"},
     # 19b: subscribe and report
     "sub_title": {"en": "Get an alert", "ro": "Primește o alertă", "el": "Λάβετε ειδοποίηση", "hr": "Primite upozorenje",
                   "no": "Få varsel", "cs": "Dostávat výstrahy"},
