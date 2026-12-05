@@ -178,3 +178,25 @@ Two more layers on the map of Lake Brateș (tab 2), each with its own switch. Bo
   
   The places are drawn on the shore the source describes, not at surveyed outlets, and every popup says so. The zone a source affects is the zone nearest to it, computed from the zone polygons; the fishery affects every zone.
 - **Citizen reports, checked by satellite**: the reports from the Public view, plus six marked examples, placed near the centre of their zone. Each report is checked against the clear Sentinel-2 pass of its zone nearest in time, at most 5 days before or after. A score of 2 or more is *the satellite agrees*; lower is *not seen*. Dead fish, smell and other things a satellite cannot see get *cannot see*, still with the zone's level. The other answers are *no clear image* (clouds) and *waiting for the next pass*. The Public view shows the same check under each report sent from that computer. The examples live only in the bundle; the `citizen_report` table stays empty.
+
+### Add a lake in 5 minutes (section F, part 3)
+
+`add-lake.html` (linked from *What a new lake needs* and from the Researcher view). You draw the shore of any lake on the map, then your browser reads a year of Sentinel-2 L2A for it, directly from the AWS Open Data archive. That archive (`sentinel-cogs`) allows reading from any web page, so there is no server and no account.
+
+- **Steps:**
+  1. The Sentinel-2 tile is computed from the outline.
+  2. Every product of the period is listed.
+  3. Products above the chosen cloud cover are skipped.
+  4. For each remaining product, a small window around the lake is read from 5 bands: SCL, B03, B04, B05 and B08.
+  5. The clear open-water pixels inside the outline give a median NDCI, which is converted to chlorophyll-a.
+  6. Each clear pass is scored against the lake's own normal for that time of year, with the same thresholds as Brateș.
+  
+  The result is a chart pass by pass, a CSV and `lake.json`. Twelve months take about a minute; three months take about 15 seconds.
+- **The same steps in the pipeline:** `python pipeline/onboard_lake.py lake.json` writes `data/onboarded/<id>.json` and `.js`. On Lake Snagov in June 2026, the browser and the pipeline give the same chlorophyll within 0.2 µg/L. The small difference comes from averaging the 10 m bands to 20 m.
+- **Offline:** *Watch the recorded run* (or `add-lake.html?demo=1`) replays the run for Lake Snagov made with `python pipeline/onboard_lake.py --demo`. That run found 308 products, read 145, and kept 38 clear passes, with a median of 40.2 µg/L and 5 amber passes.
+- **Libraries:** Leaflet 1.9.4 (BSD-2) and geotiff.js 2.1.3 (MIT), both kept in `assets/vendor/`, so the page needs nothing from a CDN.
+- **Limits:**
+  - The chlorophyll formula is not calibrated for a new lake, so read it as change against the lake's own normal.
+  - Only one tile is read, so a lake on the edge of a tile may be cut.
+  - The browser refuses outlines over 60 km²; use the pipeline for those.
+  - Adding the lake to the dashboard, with zones, daily levels and a report, still follows the Zaghen steps.
