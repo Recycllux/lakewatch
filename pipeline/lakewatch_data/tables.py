@@ -65,3 +65,35 @@ def read_rows(name: str) -> list[dict]:
         return obj["rows"]
     return [{table.primary_key: f["id"], **f["properties"], "geometry": f["geometry"]}
             for f in obj["features"]]
+
+
+def read_meta(name: str) -> dict | None:
+    path = table_path(name)
+    if not path.exists():
+        return None
+    return json.loads(path.read_text(encoding="utf-8")).get("meta")
+
+
+def replace_rows(name: str, rows: list[dict], id_prefix: str, meta_key: str | None = None,
+                 meta_value: dict | None = None, sort_key: str | None = None) -> Path:
+    """Replace only the rows whose id starts with id_prefix, keep everything else.
+
+    Several scripts write into one table (observation gets Sentinel-2, weather,
+    organiser data and the demo scenario), each owning its own id prefix.
+    meta_key/meta_value record where that part came from in the file's meta.
+    """
+    for r in rows:
+        if not r["id"].startswith(id_prefix):
+            raise ValueError(f"{name}: id {r['id']} does not start with {id_prefix}")
+    path = table_path(name)
+    old = read_rows(name) if path.exists() else []
+    merged = [r for r in old if not r["id"].startswith(id_prefix)] + rows
+    if sort_key:
+        merged.sort(key=lambda r: (r[sort_key], r["id"]))
+    meta = dict(read_meta(name) or {})
+    meta.pop("generated_by", None)
+    meta.pop("note", None)
+    if meta_key:
+        meta.setdefault("parts", {})[meta_key] = meta_value or {}
+        meta["parts"] = dict(sorted(meta["parts"].items()))
+    return write_rows(name, merged, meta=meta or None)

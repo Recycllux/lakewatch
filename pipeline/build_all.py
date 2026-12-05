@@ -1,6 +1,10 @@
-"""Rebuild everything in order: schemas, geometry, sample data, then validate.
+"""Rebuild every table from the files in data/raw/, then validate. Works offline.
 
 Run:  python pipeline/build_all.py
+
+To fetch new data first (needs internet):
+    python pipeline/ingest_sentinel2.py     new Sentinel-2 scenes (needs requirements-ingest.txt)
+    python pipeline/ingest_weather.py       new weather days
 """
 from __future__ import annotations
 
@@ -11,12 +15,28 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import build_geometry  # noqa: E402
 import build_schemas  # noqa: E402
+import import_organiser  # noqa: E402
+import ingest_sentinel2  # noqa: E402
+import ingest_weather  # noqa: E402
 import make_sample_data  # noqa: E402
+import simulate_buoy  # noqa: E402
 import validate_data  # noqa: E402
+from lakewatch_data.tables import RAW_DIR  # noqa: E402
+
+STEPS = [
+    (build_schemas, []),
+    (build_geometry, []),
+    (ingest_sentinel2, ["--offline"]),
+    (ingest_weather, ["--from-file", str(RAW_DIR / "noaa_ghcn" / "ROE00108895.csv")]),
+    (import_organiser, []),
+    (simulate_buoy, []),
+    (make_sample_data, []),
+]
 
 if __name__ == "__main__":
-    for step in (build_schemas, build_geometry, make_sample_data):
-        print(f"== {step.__name__}")
-        step.main()
+    for module, argv in STEPS:
+        print(f"== {module.__name__} {' '.join(argv)}")
+        sys.argv = [module.__file__, *argv]
+        module.main()
     print("== validate_data")
     sys.exit(validate_data.main())

@@ -55,7 +55,7 @@ ID = C("id", "text", "text PRIMARY KEY", "Primary key.")
 SIMULATED = C("simulated", "bool", "boolean NOT NULL DEFAULT false",
               "True when the row was generated for the demo, not measured.")
 
-SOURCES = ("sentinel2", "copernicus_lwq", "organiser", "open_meteo", "buoy", "lab")
+SOURCES = ("sentinel2", "copernicus_lwq", "organiser", "open_meteo", "noaa_ghcn", "buoy", "lab")
 LEVELS = ("green", "yellow", "red")
 
 TABLES: tuple[Table, ...] = (
@@ -124,6 +124,7 @@ TABLES: tuple[Table, ...] = (
         C("ph", "float", "double precision", "pH.", nullable=True),
         C("conductivity_us_cm", "float", "double precision", "Conductivity, uS/cm.", nullable=True),
         C("turbidity_ntu", "float", "double precision", "Turbidity, NTU.", nullable=True),
+        C("chlorophyll_ug_l", "float", "double precision", "Chlorophyll-a from the optional fluorometer pod, ug/L.", nullable=True),
         SIMULATED,
     )),
 
@@ -132,6 +133,7 @@ TABLES: tuple[Table, ...] = (
         C("node_id", "text", "text NOT NULL", "Buoy.", references="node.id"),
         C("observed_at", "timestamp", "timestamptz NOT NULL", "Time of the event."),
         C("kind", "text", "text NOT NULL", "Event type.", enum=("camera", "sensor_alarm", "battery", "position")),
+        C("camera", "text", "text", "Which camera, for camera events.", nullable=True, enum=("surface", "underwater")),
         C("label", "text", "text NOT NULL", "Class or message, for example surface_scum or clear_water."),
         C("confidence", "float", "double precision", "Model confidence between 0 and 1.", nullable=True),
         C("image_url", "text", "text", "Path to the photo, relative to the site root.", nullable=True),

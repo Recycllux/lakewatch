@@ -1,9 +1,9 @@
 {
   "$schema": "../schema/alert.schema.json",
   "table": "alert",
-  "meta": {"generated_by": "pipeline/make_sample_data.py", "note": "Simulated sample rows for the foundation; replaced by plan steps 5-15."},
+  "meta": {"generated_by": "pipeline/make_sample_data.py", "note": "Placeholder rows; the case engine (plan step 12) will compute these."},
   "rows": [
-    {"id":"A-17-sms","case_id":"A-17","channel":"sms","recipient":"Lake manager (on duty)","sent_at":"2026-08-18T09:31:00Z","message":"LakeWatch RED, Brateș NE bay (Z1): algae bloom likely. Sample S1 within 48 h. Case A-17.","status":"simulated","simulated":true},
-    {"id":"A-17-email","case_id":"A-17","channel":"email","recipient":"Lake manager (on duty)","sent_at":"2026-08-18T09:31:00Z","message":"LakeWatch RED, Brateș NE bay (Z1): algae bloom likely. Sample S1 within 48 h. Case A-17.","status":"simulated","simulated":true}
+    {"id":"A-17-sms","case_id":"A-17","channel":"sms","recipient":"Lake manager (on duty)","sent_at":"2026-08-22T10:31:00Z","message":"LakeWatch RED, Brateș NE bay (Z1): algae bloom likely. Sample S1 within 48 h. Case A-17.","status":"simulated","simulated":true},
+    {"id":"A-17-email","case_id":"A-17","channel":"email","recipient":"Lake manager (on duty)","sent_at":"2026-08-22T10:31:00Z","message":"LakeWatch RED, Brateș NE bay (Z1): algae bloom likely. Sample S1 within 48 h. Case A-17.","status":"simulated","simulated":true}
   ]
 }

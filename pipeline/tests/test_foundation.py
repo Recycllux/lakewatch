@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build_geometry  # noqa: E402
 import build_schemas  # noqa: E402
 import make_sample_data  # noqa: E402
+import simulate_buoy  # noqa: E402
 import validate_data  # noqa: E402
 from lakewatch_data import geo  # noqa: E402
 from lakewatch_data.model import TABLES  # noqa: E402
@@ -51,8 +52,8 @@ def test_three_sampling_points_inside_their_zone():
     assert points[0]["zone_id"] == "brates-z1"
 
 
-def test_geometry_and_sample_data_are_reproducible():
-    built = {**build_geometry.build(), **make_sample_data.build()}
+def test_geometry_buoy_and_sample_data_are_reproducible():
+    built = {**build_geometry.build(), **simulate_buoy.build(), **make_sample_data.build()}
     for name, rows in built.items():
         on_disk = json.loads(json.dumps(read_rows(name)))
         assert json.loads(json.dumps(rows)) == on_disk, f"{name} differs: run python pipeline/build_all.py"
@@ -66,5 +67,8 @@ def test_a17_case_has_evidence_from_two_sources():
 
 
 def test_everything_generated_is_marked_simulated():
-    for name in ("node", "observation", "node_reading", "node_event", "case", "lab_result", "alert"):
+    for name in ("node", "node_reading", "node_event", "case", "lab_result", "alert"):
         assert all(r["simulated"] for r in read_rows(name)), name
+    for r in read_rows("observation"):
+        if r["source"] in ("sentinel2", "noaa_ghcn", "open_meteo"):
+            assert r["simulated"] is False, r["id"]

@@ -78,6 +78,7 @@
                   "copernicus_lwq",
                   "organiser",
                   "open_meteo",
+                  "noaa_ghcn",
                   "buoy",
                   "lab"
                 ],
