@@ -206,3 +206,41 @@ def test_forecast_and_impact_screens_exist():
     js = (ROOT / "assets" / "lakewatch-ui.js").read_text(encoding="utf-8")
     for needle in ("api.open-meteo.com", "lw-imp", "cmp_title", "fc_backtest", "im_cost_note"):
         assert needle in js
+
+
+def test_pollution_sources_name_their_zone_and_reference():
+    m = bundle()["map_layers"]
+    codes = {"Z1", "Z2", "Z3", "Z4", "Z5"}
+    assert set(m["centroids"]) == codes
+    for s in m["sources"]:
+        assert s["approximate"] is True and s["ref"].startswith("https://") and s["ref_title"]
+        assert s["affects"] and set(s["affects"]) <= codes
+    ghimia = next(s for s in m["sources"] if s["id"] == "src-ghimia")
+    assert ghimia["affects"] == ["Z1"]  # the inflow is at the north-east bay
+    ui = bundle()["ui"]
+    for s in m["sources"]:
+        for part in ("t", "d"):
+            assert f"ml_src_{s['kind']}_{part}" in ui
+        assert f"ml_act_{s['kind']}" in ui
+
+
+def test_citizen_report_satellite_check():
+    sys.path.insert(0, str(ROOT / "pipeline"))
+    from lakewatch_data import map_layers as ml
+    passes = [["2026-08-17", 0.9], ["2026-08-22", 5.7], ["2026-09-30", 0.1]]
+    assert ml.check(passes, "green_water", "2026-08-21", "2026-12-06")["result"] == "confirmed"
+    assert ml.check(passes, "green_water", "2026-08-21", "2026-12-06")["pass_day"] == "2026-08-22"  # nearest
+    assert ml.check(passes, "scum", "2026-09-29", "2026-12-06")["result"] == "not_seen"
+    assert ml.check(passes, "dead_fish", "2026-08-22", "2026-12-06")["result"] == "cannot_see"
+    assert ml.check(passes, "green_water", "2026-07-01", "2026-12-06")["result"] == "no_image"
+    assert ml.check(passes, "green_water", "2026-12-05", "2026-12-06")["result"] == "pending"
+    # the examples in the bundle are marked, and show every kind of answer except pending
+    samples = bundle()["map_layers"]["samples"]
+    assert all(r["example"] for r in samples)
+    assert {r["check"]["result"] for r in samples} >= {"confirmed", "not_seen", "no_image", "cannot_see"}
+
+
+def test_map_layer_screens_exist():
+    js = (ROOT / "assets" / "lakewatch-ui.js").read_text(encoding="utf-8")
+    for needle in ("function satCheck", "ml_layer_sources", "ml_layer_reports", "satCheckText(chk)"):
+        assert needle in js

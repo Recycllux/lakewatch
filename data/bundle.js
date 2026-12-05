@@ -7783,6 +7783,1546 @@ window.LAKEWATCH_DATA = {
    "saved": 3860
   }
  },
+ "map_layers": {
+  "sources": [
+   {
+    "id": "src-ghimia",
+    "kind": "inflow",
+    "lonlat": [
+     28.1,
+     45.504
+    ],
+    "affects": [
+     "Z1"
+    ],
+    "distance_m": 96,
+    "approximate": true,
+    "ref": "https://www.limnology.ro/water2012/Proceedings/029.pdf",
+    "ref_title": "Water resources and wetlands, 2012: Brateș is connected with the Prut by the valley of the Ghimia brook"
+   },
+   {
+    "id": "src-farmland",
+    "kind": "agriculture",
+    "lonlat": [
+     28.056,
+     45.507
+    ],
+    "affects": [
+     "Z2"
+    ],
+    "distance_m": 255,
+    "approximate": true,
+    "ref": "https://financiarul.ro/actuale/lacul-brates-o-importanta-baza-de-pescuit-din-judetul-galati/",
+    "ref_title": "Financiarul: works in 1947-1949 turned part of the lake into arable land"
+   },
+   {
+    "id": "src-fishery",
+    "kind": "fishery",
+    "lonlat": [
+     28.07,
+     45.483
+    ],
+    "affects": [
+     "Z1",
+     "Z2",
+     "Z3",
+     "Z4",
+     "Z5"
+    ],
+    "distance_m": null,
+    "approximate": true,
+    "ref": "https://financiarul.ro/actuale/lacul-brates-o-importanta-baza-de-pescuit-din-judetul-galati/",
+    "ref_title": "Financiarul: the lake is leased for fish farming and restocked with fingerlings"
+   },
+   {
+    "id": "src-city",
+    "kind": "urban",
+    "lonlat": [
+     28.06,
+     45.4605
+    ],
+    "affects": [
+     "Z4"
+    ],
+    "distance_m": 390,
+    "approximate": true,
+    "ref": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3415155/",
+    "ref_title": "Galați wastewater study: sewage stations with only mechanical separation"
+   }
+  ],
+  "centroids": {
+   "Z1": [
+    45.496,
+    28.08746
+   ],
+   "Z2": [
+    45.49637,
+    28.05788
+   ],
+   "Z3": [
+    45.48109,
+    28.0714
+   ],
+   "Z4": [
+    45.4693,
+    28.05933
+   ],
+   "Z5": [
+    45.46802,
+    28.08452
+   ]
+  },
+  "passes": {
+   "Z1": [
+    [
+     "2025-12-05",
+     1.02
+    ],
+    [
+     "2025-12-19",
+     1.93
+    ],
+    [
+     "2025-12-29",
+     1.07
+    ],
+    [
+     "2025-12-30",
+     1.94
+    ],
+    [
+     "2026-01-01",
+     2.51
+    ],
+    [
+     "2026-01-09",
+     -0.19
+    ],
+    [
+     "2026-01-16",
+     -0.7
+    ],
+    [
+     "2026-02-03",
+     -1.19
+    ],
+    [
+     "2026-03-05",
+     2.95
+    ],
+    [
+     "2026-03-07",
+     13.23
+    ],
+    [
+     "2026-03-09",
+     12.03
+    ],
+    [
+     "2026-03-10",
+     6.21
+    ],
+    [
+     "2026-03-12",
+     5.03
+    ],
+    [
+     "2026-03-25",
+     1.74
+    ],
+    [
+     "2026-04-08",
+     -0.49
+    ],
+    [
+     "2026-04-16",
+     -0.82
+    ],
+    [
+     "2026-04-19",
+     -0.81
+    ],
+    [
+     "2026-04-26",
+     -0.22
+    ],
+    [
+     "2026-04-28",
+     0.6
+    ],
+    [
+     "2026-05-04",
+     -0.88
+    ],
+    [
+     "2026-05-06",
+     -1.19
+    ],
+    [
+     "2026-05-11",
+     -0.54
+    ],
+    [
+     "2026-05-18",
+     1.64
+    ],
+    [
+     "2026-05-26",
+     1.83
+    ],
+    [
+     "2026-05-28",
+     1.56
+    ],
+    [
+     "2026-06-03",
+     1.18
+    ],
+    [
+     "2026-06-08",
+     -0.58
+    ],
+    [
+     "2026-06-10",
+     0.88
+    ],
+    [
+     "2026-06-15",
+     0.11
+    ],
+    [
+     "2026-06-17",
+     0.69
+    ],
+    [
+     "2026-06-20",
+     0.58
+    ],
+    [
+     "2026-06-25",
+     -0.61
+    ],
+    [
+     "2026-06-27",
+     -0.3
+    ],
+    [
+     "2026-06-28",
+     -0.25
+    ],
+    [
+     "2026-06-30",
+     0.35
+    ],
+    [
+     "2026-07-05",
+     -0.72
+    ],
+    [
+     "2026-07-10",
+     -0.24
+    ],
+    [
+     "2026-07-15",
+     1.03
+    ],
+    [
+     "2026-07-17",
+     1.55
+    ],
+    [
+     "2026-07-18",
+     -0.5
+    ],
+    [
+     "2026-07-30",
+     -1.16
+    ],
+    [
+     "2026-08-02",
+     -1.35
+    ],
+    [
+     "2026-08-04",
+     -0.94
+    ],
+    [
+     "2026-08-06",
+     -1.02
+    ],
+    [
+     "2026-08-14",
+     0.03
+    ],
+    [
+     "2026-08-16",
+     -0.08
+    ],
+    [
+     "2026-08-17",
+     0.89
+    ],
+    [
+     "2026-08-22",
+     5.66
+    ],
+    [
+     "2026-08-29",
+     0.49
+    ],
+    [
+     "2026-09-05",
+     1.31
+    ],
+    [
+     "2026-09-06",
+     -0.38
+    ],
+    [
+     "2026-09-08",
+     0.01
+    ],
+    [
+     "2026-09-11",
+     0.47
+    ],
+    [
+     "2026-09-15",
+     0.12
+    ],
+    [
+     "2026-09-16",
+     -0.99
+    ],
+    [
+     "2026-09-18",
+     -0.51
+    ],
+    [
+     "2026-09-23",
+     0.86
+    ],
+    [
+     "2026-10-03",
+     2.7
+    ],
+    [
+     "2026-10-05",
+     -1.61
+    ],
+    [
+     "2026-10-06",
+     -2.94
+    ],
+    [
+     "2026-10-08",
+     -0.21
+    ],
+    [
+     "2026-10-11",
+     1.36
+    ],
+    [
+     "2026-11-04",
+     -0.16
+    ],
+    [
+     "2026-11-05",
+     -0.2
+    ],
+    [
+     "2026-11-07",
+     0.27
+    ],
+    [
+     "2026-11-17",
+     -0.22
+    ],
+    [
+     "2026-11-22",
+     -0.35
+    ],
+    [
+     "2026-12-02",
+     -1.12
+    ]
+   ],
+   "Z2": [
+    [
+     "2025-12-19",
+     4.0
+    ],
+    [
+     "2025-12-30",
+     2.37
+    ],
+    [
+     "2026-01-01",
+     3.32
+    ],
+    [
+     "2026-01-09",
+     -0.74
+    ],
+    [
+     "2026-02-03",
+     -2.21
+    ],
+    [
+     "2026-03-07",
+     4.84
+    ],
+    [
+     "2026-03-09",
+     4.65
+    ],
+    [
+     "2026-03-10",
+     4.55
+    ],
+    [
+     "2026-03-12",
+     8.45
+    ],
+    [
+     "2026-03-17",
+     4.23
+    ],
+    [
+     "2026-03-20",
+     0.89
+    ],
+    [
+     "2026-03-25",
+     1.79
+    ],
+    [
+     "2026-04-06",
+     0.42
+    ],
+    [
+     "2026-04-11",
+     -0.72
+    ],
+    [
+     "2026-04-16",
+     -1.0
+    ],
+    [
+     "2026-04-18",
+     -0.85
+    ],
+    [
+     "2026-04-19",
+     -0.79
+    ],
+    [
+     "2026-04-26",
+     -0.49
+    ],
+    [
+     "2026-04-28",
+     -0.23
+    ],
+    [
+     "2026-05-04",
+     -0.96
+    ],
+    [
+     "2026-05-06",
+     -0.38
+    ],
+    [
+     "2026-05-11",
+     0.04
+    ],
+    [
+     "2026-05-16",
+     1.06
+    ],
+    [
+     "2026-05-18",
+     3.05
+    ],
+    [
+     "2026-05-26",
+     3.83
+    ],
+    [
+     "2026-06-03",
+     2.94
+    ],
+    [
+     "2026-06-05",
+     1.39
+    ],
+    [
+     "2026-06-10",
+     -0.94
+    ],
+    [
+     "2026-06-15",
+     0.37
+    ],
+    [
+     "2026-06-17",
+     1.03
+    ],
+    [
+     "2026-06-20",
+     -0.13
+    ],
+    [
+     "2026-06-23",
+     -0.45
+    ],
+    [
+     "2026-06-25",
+     -0.79
+    ],
+    [
+     "2026-06-27",
+     -0.13
+    ],
+    [
+     "2026-06-28",
+     0.27
+    ],
+    [
+     "2026-06-30",
+     0.59
+    ],
+    [
+     "2026-07-05",
+     -0.75
+    ],
+    [
+     "2026-07-07",
+     -0.88
+    ],
+    [
+     "2026-07-10",
+     -0.41
+    ],
+    [
+     "2026-07-15",
+     0.41
+    ],
+    [
+     "2026-07-17",
+     0.59
+    ],
+    [
+     "2026-07-18",
+     -0.62
+    ],
+    [
+     "2026-07-25",
+     1.98
+    ],
+    [
+     "2026-07-30",
+     -1.48
+    ],
+    [
+     "2026-08-02",
+     -1.84
+    ],
+    [
+     "2026-08-04",
+     -0.93
+    ],
+    [
+     "2026-08-06",
+     -1.17
+    ],
+    [
+     "2026-08-14",
+     1.73
+    ],
+    [
+     "2026-08-16",
+     0.27
+    ],
+    [
+     "2026-08-17",
+     1.77
+    ],
+    [
+     "2026-08-22",
+     4.38
+    ],
+    [
+     "2026-08-29",
+     -0.29
+    ],
+    [
+     "2026-09-05",
+     0.34
+    ],
+    [
+     "2026-09-06",
+     0.25
+    ],
+    [
+     "2026-09-08",
+     -0.22
+    ],
+    [
+     "2026-09-11",
+     0.3
+    ],
+    [
+     "2026-09-15",
+     0.43
+    ],
+    [
+     "2026-09-16",
+     -0.61
+    ],
+    [
+     "2026-09-18",
+     -0.62
+    ],
+    [
+     "2026-09-23",
+     1.0
+    ],
+    [
+     "2026-10-03",
+     2.45
+    ],
+    [
+     "2026-10-05",
+     -1.29
+    ],
+    [
+     "2026-10-06",
+     -1.81
+    ],
+    [
+     "2026-10-08",
+     0.18
+    ],
+    [
+     "2026-10-11",
+     1.5
+    ],
+    [
+     "2026-11-04",
+     -0.12
+    ],
+    [
+     "2026-11-05",
+     -0.27
+    ],
+    [
+     "2026-11-17",
+     -0.1
+    ],
+    [
+     "2026-11-22",
+     -0.51
+    ],
+    [
+     "2026-12-02",
+     -1.01
+    ]
+   ],
+   "Z3": [
+    [
+     "2025-12-05",
+     0.8
+    ],
+    [
+     "2025-12-19",
+     1.84
+    ],
+    [
+     "2025-12-30",
+     1.44
+    ],
+    [
+     "2026-01-01",
+     1.82
+    ],
+    [
+     "2026-01-09",
+     -1.32
+    ],
+    [
+     "2026-03-07",
+     2.59
+    ],
+    [
+     "2026-03-09",
+     2.75
+    ],
+    [
+     "2026-03-10",
+     3.08
+    ],
+    [
+     "2026-03-12",
+     11.32
+    ],
+    [
+     "2026-03-17",
+     -0.48
+    ],
+    [
+     "2026-03-20",
+     -0.62
+    ],
+    [
+     "2026-04-16",
+     -1.35
+    ],
+    [
+     "2026-04-26",
+     -0.68
+    ],
+    [
+     "2026-04-28",
+     -0.09
+    ],
+    [
+     "2026-05-04",
+     0.01
+    ],
+    [
+     "2026-05-06",
+     -0.21
+    ],
+    [
+     "2026-05-11",
+     0.05
+    ],
+    [
+     "2026-05-16",
+     1.98
+    ],
+    [
+     "2026-05-18",
+     3.19
+    ],
+    [
+     "2026-06-03",
+     2.46
+    ],
+    [
+     "2026-06-08",
+     2.19
+    ],
+    [
+     "2026-06-10",
+     -1.45
+    ],
+    [
+     "2026-06-15",
+     -0.14
+    ],
+    [
+     "2026-06-17",
+     0.44
+    ],
+    [
+     "2026-06-20",
+     -0.02
+    ],
+    [
+     "2026-06-23",
+     -0.56
+    ],
+    [
+     "2026-06-25",
+     -0.71
+    ],
+    [
+     "2026-06-27",
+     0.8
+    ],
+    [
+     "2026-06-28",
+     0.59
+    ],
+    [
+     "2026-06-30",
+     0.15
+    ],
+    [
+     "2026-07-05",
+     -0.88
+    ],
+    [
+     "2026-07-10",
+     0.07
+    ],
+    [
+     "2026-07-15",
+     0.99
+    ],
+    [
+     "2026-07-17",
+     0.67
+    ],
+    [
+     "2026-07-18",
+     -0.64
+    ],
+    [
+     "2026-07-30",
+     -0.61
+    ],
+    [
+     "2026-08-02",
+     -1.59
+    ],
+    [
+     "2026-08-04",
+     -0.42
+    ],
+    [
+     "2026-08-06",
+     -1.02
+    ],
+    [
+     "2026-08-16",
+     -0.6
+    ],
+    [
+     "2026-08-17",
+     0.08
+    ],
+    [
+     "2026-08-22",
+     4.7
+    ],
+    [
+     "2026-08-29",
+     3.7
+    ],
+    [
+     "2026-09-01",
+     -0.42
+    ],
+    [
+     "2026-09-03",
+     -0.37
+    ],
+    [
+     "2026-09-05",
+     0.61
+    ],
+    [
+     "2026-09-06",
+     0.94
+    ],
+    [
+     "2026-09-08",
+     0.97
+    ],
+    [
+     "2026-09-11",
+     0.86
+    ],
+    [
+     "2026-09-15",
+     1.54
+    ],
+    [
+     "2026-09-16",
+     -0.2
+    ],
+    [
+     "2026-09-18",
+     -0.72
+    ],
+    [
+     "2026-09-23",
+     1.25
+    ],
+    [
+     "2026-10-03",
+     1.34
+    ],
+    [
+     "2026-10-05",
+     -1.1
+    ],
+    [
+     "2026-10-06",
+     -1.83
+    ],
+    [
+     "2026-10-08",
+     -1.1
+    ],
+    [
+     "2026-10-11",
+     0.22
+    ],
+    [
+     "2026-11-05",
+     0.53
+    ],
+    [
+     "2026-11-07",
+     0.58
+    ],
+    [
+     "2026-11-17",
+     -0.35
+    ],
+    [
+     "2026-11-22",
+     -0.41
+    ],
+    [
+     "2026-12-02",
+     -1.12
+    ]
+   ],
+   "Z4": [
+    [
+     "2025-12-29",
+     3.44
+    ],
+    [
+     "2025-12-30",
+     3.57
+    ],
+    [
+     "2026-01-01",
+     4.07
+    ],
+    [
+     "2026-01-09",
+     0.12
+    ],
+    [
+     "2026-02-03",
+     -2.01
+    ],
+    [
+     "2026-03-07",
+     8.95
+    ],
+    [
+     "2026-03-09",
+     8.56
+    ],
+    [
+     "2026-03-10",
+     9.63
+    ],
+    [
+     "2026-03-12",
+     8.21
+    ],
+    [
+     "2026-03-17",
+     1.76
+    ],
+    [
+     "2026-03-20",
+     -0.03
+    ],
+    [
+     "2026-04-06",
+     0.23
+    ],
+    [
+     "2026-04-16",
+     -1.03
+    ],
+    [
+     "2026-04-26",
+     -0.39
+    ],
+    [
+     "2026-04-28",
+     -0.5
+    ],
+    [
+     "2026-05-04",
+     0.75
+    ],
+    [
+     "2026-05-06",
+     -0.77
+    ],
+    [
+     "2026-05-11",
+     0.25
+    ],
+    [
+     "2026-05-16",
+     -0.13
+    ],
+    [
+     "2026-05-18",
+     2.08
+    ],
+    [
+     "2026-06-03",
+     3.5
+    ],
+    [
+     "2026-06-05",
+     -0.55
+    ],
+    [
+     "2026-06-08",
+     1.85
+    ],
+    [
+     "2026-06-10",
+     -1.3
+    ],
+    [
+     "2026-06-15",
+     -0.15
+    ],
+    [
+     "2026-06-17",
+     0.1
+    ],
+    [
+     "2026-06-20",
+     0.77
+    ],
+    [
+     "2026-06-23",
+     -0.45
+    ],
+    [
+     "2026-06-25",
+     2.74
+    ],
+    [
+     "2026-06-27",
+     2.31
+    ],
+    [
+     "2026-06-28",
+     1.07
+    ],
+    [
+     "2026-06-30",
+     -0.03
+    ],
+    [
+     "2026-07-05",
+     -1.15
+    ],
+    [
+     "2026-07-08",
+     -0.94
+    ],
+    [
+     "2026-07-10",
+     0.16
+    ],
+    [
+     "2026-07-15",
+     0.67
+    ],
+    [
+     "2026-07-17",
+     -0.11
+    ],
+    [
+     "2026-07-18",
+     -0.49
+    ],
+    [
+     "2026-07-20",
+     -0.16
+    ],
+    [
+     "2026-07-30",
+     -1.04
+    ],
+    [
+     "2026-08-02",
+     -1.43
+    ],
+    [
+     "2026-08-04",
+     -0.61
+    ],
+    [
+     "2026-08-06",
+     -0.52
+    ],
+    [
+     "2026-08-14",
+     6.93
+    ],
+    [
+     "2026-08-16",
+     2.76
+    ],
+    [
+     "2026-08-17",
+     1.65
+    ],
+    [
+     "2026-08-22",
+     2.05
+    ],
+    [
+     "2026-08-29",
+     3.05
+    ],
+    [
+     "2026-09-01",
+     -0.45
+    ],
+    [
+     "2026-09-03",
+     1.24
+    ],
+    [
+     "2026-09-05",
+     0.06
+    ],
+    [
+     "2026-09-06",
+     0.21
+    ],
+    [
+     "2026-09-08",
+     0.32
+    ],
+    [
+     "2026-09-11",
+     0.09
+    ],
+    [
+     "2026-09-15",
+     1.52
+    ],
+    [
+     "2026-09-16",
+     -0.17
+    ],
+    [
+     "2026-09-18",
+     -0.82
+    ],
+    [
+     "2026-10-03",
+     0.82
+    ],
+    [
+     "2026-10-05",
+     -1.38
+    ],
+    [
+     "2026-10-06",
+     -1.18
+    ],
+    [
+     "2026-10-08",
+     -1.05
+    ],
+    [
+     "2026-10-11",
+     0.67
+    ],
+    [
+     "2026-11-05",
+     1.01
+    ],
+    [
+     "2026-11-07",
+     1.04
+    ],
+    [
+     "2026-11-17",
+     -0.99
+    ],
+    [
+     "2026-11-20",
+     0.64
+    ],
+    [
+     "2026-11-22",
+     -0.42
+    ],
+    [
+     "2026-11-24",
+     -0.02
+    ],
+    [
+     "2026-11-25",
+     -0.32
+    ],
+    [
+     "2026-12-02",
+     -1.22
+    ]
+   ],
+   "Z5": [
+    [
+     "2025-12-05",
+     0.87
+    ],
+    [
+     "2025-12-19",
+     2.43
+    ],
+    [
+     "2025-12-30",
+     1.77
+    ],
+    [
+     "2026-01-01",
+     1.78
+    ],
+    [
+     "2026-02-03",
+     -5.86
+    ],
+    [
+     "2026-03-07",
+     7.07
+    ],
+    [
+     "2026-03-09",
+     7.88
+    ],
+    [
+     "2026-03-10",
+     9.52
+    ],
+    [
+     "2026-03-12",
+     16.31
+    ],
+    [
+     "2026-03-17",
+     3.12
+    ],
+    [
+     "2026-04-06",
+     -0.2
+    ],
+    [
+     "2026-04-16",
+     -0.59
+    ],
+    [
+     "2026-04-26",
+     -0.67
+    ],
+    [
+     "2026-04-28",
+     -0.58
+    ],
+    [
+     "2026-05-04",
+     0.65
+    ],
+    [
+     "2026-05-06",
+     -1.71
+    ],
+    [
+     "2026-05-11",
+     -1.08
+    ],
+    [
+     "2026-05-16",
+     1.2
+    ],
+    [
+     "2026-05-18",
+     2.12
+    ],
+    [
+     "2026-05-24",
+     1.12
+    ],
+    [
+     "2026-06-03",
+     1.7
+    ],
+    [
+     "2026-06-08",
+     2.66
+    ],
+    [
+     "2026-06-10",
+     -0.27
+    ],
+    [
+     "2026-06-15",
+     -0.53
+    ],
+    [
+     "2026-06-17",
+     -0.1
+    ],
+    [
+     "2026-06-20",
+     1.0
+    ],
+    [
+     "2026-06-25",
+     1.62
+    ],
+    [
+     "2026-06-27",
+     2.21
+    ],
+    [
+     "2026-06-28",
+     0.82
+    ],
+    [
+     "2026-06-30",
+     -0.43
+    ],
+    [
+     "2026-07-05",
+     -0.64
+    ],
+    [
+     "2026-07-08",
+     -0.99
+    ],
+    [
+     "2026-07-10",
+     0.09
+    ],
+    [
+     "2026-07-15",
+     0.39
+    ],
+    [
+     "2026-07-17",
+     -0.28
+    ],
+    [
+     "2026-07-18",
+     -0.74
+    ],
+    [
+     "2026-07-20",
+     -0.65
+    ],
+    [
+     "2026-07-30",
+     -0.71
+    ],
+    [
+     "2026-08-02",
+     -1.12
+    ],
+    [
+     "2026-08-04",
+     -0.1
+    ],
+    [
+     "2026-08-06",
+     -0.41
+    ],
+    [
+     "2026-08-14",
+     2.09
+    ],
+    [
+     "2026-08-16",
+     2.7
+    ],
+    [
+     "2026-08-17",
+     1.34
+    ],
+    [
+     "2026-08-22",
+     1.58
+    ],
+    [
+     "2026-08-29",
+     1.97
+    ],
+    [
+     "2026-09-01",
+     -0.53
+    ],
+    [
+     "2026-09-03",
+     0.95
+    ],
+    [
+     "2026-09-05",
+     0.1
+    ],
+    [
+     "2026-09-06",
+     -0.57
+    ],
+    [
+     "2026-09-08",
+     0.01
+    ],
+    [
+     "2026-09-11",
+     -0.22
+    ],
+    [
+     "2026-09-15",
+     1.03
+    ],
+    [
+     "2026-09-16",
+     -0.11
+    ],
+    [
+     "2026-09-18",
+     -0.56
+    ],
+    [
+     "2026-09-23",
+     0.67
+    ],
+    [
+     "2026-10-03",
+     0.82
+    ],
+    [
+     "2026-10-05",
+     -0.91
+    ],
+    [
+     "2026-10-06",
+     -1.34
+    ],
+    [
+     "2026-10-11",
+     -0.54
+    ],
+    [
+     "2026-11-05",
+     0.5
+    ],
+    [
+     "2026-11-17",
+     -0.61
+    ],
+    [
+     "2026-11-22",
+     -0.97
+    ],
+    [
+     "2026-11-25",
+     -0.23
+    ],
+    [
+     "2026-12-02",
+     -0.89
+    ]
+   ]
+  },
+  "last_day": "2026-12-06",
+  "check_days": 5,
+  "amber": 2.0,
+  "red": 3.5,
+  "visible": [
+   "green_water",
+   "scum"
+  ],
+  "samples": [
+   {
+    "id": "ex-1",
+    "zone": "Z1",
+    "reported_at": "2026-08-21T15:30:00Z",
+    "kind": "green_water",
+    "zone_id": "brates-z1",
+    "example": true,
+    "check": {
+     "result": "confirmed",
+     "pass_day": "2026-08-22",
+     "score": 5.66,
+     "level": "red"
+    }
+   },
+   {
+    "id": "ex-2",
+    "zone": "Z2",
+    "reported_at": "2026-10-03T07:10:00Z",
+    "kind": "scum",
+    "zone_id": "brates-z2",
+    "example": true,
+    "check": {
+     "result": "confirmed",
+     "pass_day": "2026-10-03",
+     "score": 2.45,
+     "level": "yellow"
+    }
+   },
+   {
+    "id": "ex-3",
+    "zone": "Z3",
+    "reported_at": "2026-07-12T16:00:00Z",
+    "kind": "green_water",
+    "zone_id": "brates-z3",
+    "example": true,
+    "check": {
+     "result": "not_seen",
+     "pass_day": "2026-07-10",
+     "score": 0.07,
+     "level": "green"
+    }
+   },
+   {
+    "id": "ex-4",
+    "zone": "Z4",
+    "reported_at": "2026-08-15T06:45:00Z",
+    "kind": "dead_fish",
+    "zone_id": "brates-z4",
+    "example": true,
+    "check": {
+     "result": "cannot_see",
+     "pass_day": "2026-08-14",
+     "score": 6.93,
+     "level": "red"
+    }
+   },
+   {
+    "id": "ex-5",
+    "zone": "Z5",
+    "reported_at": "2026-01-24T11:00:00Z",
+    "kind": "green_water",
+    "zone_id": "brates-z5",
+    "example": true,
+    "check": {
+     "result": "no_image",
+     "pass_day": null,
+     "score": null,
+     "level": null
+    }
+   },
+   {
+    "id": "ex-6",
+    "zone": "Z3",
+    "reported_at": "2026-12-04T10:20:00Z",
+    "kind": "smell",
+    "zone_id": "brates-z3",
+    "example": true,
+    "check": {
+     "result": "cannot_see",
+     "pass_day": "2026-12-02",
+     "score": -1.12,
+     "level": "green"
+    }
+   }
+  ]
+ },
  "timeline": {
   "zones": [
    "Z1",
@@ -16432,7 +17972,7 @@ window.LAKEWATCH_DATA = {
   },
   "fc_backtest": {
    "en": "Tested on every green zone-day of the past year: {right} of {warn} high-risk warnings were followed by amber or red within 5 days, about 1 in {p}, against about 1 in {b} by chance. {rec}% of the changes to amber or red were warned.",
-   "ro": "Testat pe fiecare zi verde a fiecărei zone din ultimul an: {right} din {warn} avertizări de risc ridicat au fost urmate de galben sau roșu în 5 zile, cam 1 din {p}, față de cam 1 din {b} la întâmplare. {rec}% dintre trecerile la galben sau roșu au fost avertizate.",
+   "ro": "Testat pe fiecare zi verde a fiecărei zone din ultimul an: {right} din {warn} avertizări de risc ridicat au fost urmate de portocaliu sau roșu în 5 zile, cam 1 din {p}, față de cam 1 din {b} la întâmplare. {rec}% dintre trecerile la portocaliu sau roșu au fost avertizate.",
    "el": "Δοκιμάστηκε σε κάθε πράσινη ημέρα κάθε ζώνης του περασμένου έτους: {right} από τις {warn} προειδοποιήσεις υψηλού κινδύνου ακολουθήθηκαν από πορτοκαλί ή κόκκινο μέσα σε 5 ημέρες, περίπου 1 στις {p}, έναντι περίπου 1 στις {b} τυχαία. Το {rec}% των μεταβάσεων σε πορτοκαλί ή κόκκινο είχε προειδοποιηθεί.",
    "hr": "Testirano na svakom zelenom danu svake zone u protekloj godini: {right} od {warn} upozorenja o visokom riziku slijedilo je žuto ili crveno unutar 5 dana, otprilike 1 od {p}, naspram otprilike 1 od {b} slučajno. Upozoreno je {rec} % prelazaka na žuto ili crveno.",
    "no": "Testet på hver grønne sonedag det siste året: {right} av {warn} varsler om høy risiko ble fulgt av gult eller rødt innen 5 dager, omtrent 1 av {p}, mot omtrent 1 av {b} ved tilfeldighet. {rec} % av skiftene til gult eller rødt ble varslet.",
@@ -16661,6 +18201,222 @@ window.LAKEWATCH_DATA = {
    "hr": "Broje se samo epizode pronađene u stvarnim podacima Sentinel-2. {id} dolazi sa simuliranih plutača, pa je prikazan, ali se ne broji.",
    "no": "Bare episoder funnet i de ekte Sentinel-2-dataene telles. {id} kommer fra de simulerte bøyene, så den vises, men telles ikke.",
    "cs": "Počítají se jen epizody nalezené ve skutečných datech Sentinel-2. {id} pochází ze simulovaných bójí, proto je zobrazen, ale nepočítá se."
+  },
+  "ml_layer_sources": {
+   "en": "Pollution sources (approximate)",
+   "ro": "Surse de poluare (aproximative)",
+   "el": "Πηγές ρύπανσης (κατά προσέγγιση)",
+   "hr": "Izvori onečišćenja (približno)",
+   "no": "Forurensningskilder (omtrentlig)",
+   "cs": "Zdroje znečištění (přibližně)"
+  },
+  "ml_layer_reports": {
+   "en": "Citizen reports, checked by satellite",
+   "ro": "Rapoartele cetățenilor, verificate din satelit",
+   "el": "Αναφορές πολιτών, ελεγμένες από δορυφόρο",
+   "hr": "Prijave građana, provjerene satelitom",
+   "no": "Innbyggermeldinger, sjekket med satellitt",
+   "cs": "Hlášení občanů, ověřená satelitem"
+  },
+  "ml_src_inflow_t": {
+   "en": "Ghimia brook, water from the Prut",
+   "ro": "Pârâul Ghimia, apă din Prut",
+   "el": "Ρέμα Ghimia, νερό από τον Προύθο",
+   "hr": "Potok Ghimia, voda iz Pruta",
+   "no": "Ghimia-bekken, vann fra Prut",
+   "cs": "Potok Ghimia, voda z Prutu"
+  },
+  "ml_src_inflow_d": {
+   "en": "The lake is connected with the Prut through the valley of the Ghimia brook. River water brings in the nutrients of the farmland upstream.",
+   "ro": "Lacul este legat de Prut prin valea pârâului Ghimia. Apa râului aduce nutrienții din terenurile agricole din amonte.",
+   "el": "Η λίμνη συνδέεται με τον Προύθο μέσω της κοιλάδας του ρέματος Ghimia. Το νερό του ποταμού φέρνει τα θρεπτικά συστατικά των καλλιεργειών ανάντη.",
+   "hr": "Jezero je s Prutom povezano dolinom potoka Ghimia. Riječna voda donosi hranjive tvari s poljoprivrednih površina uzvodno.",
+   "no": "Innsjøen er forbundet med Prut gjennom dalen til Ghimia-bekken. Elvevannet tar med seg næringsstoffer fra jordbruket lenger opp.",
+   "cs": "Jezero je s Prutem spojeno údolím potoka Ghimia. Říční voda přináší živiny ze zemědělské půdy proti proudu."
+  },
+  "ml_src_agriculture_t": {
+   "en": "Farmland on the drained lake bed",
+   "ro": "Teren agricol pe fosta albie a lacului",
+   "el": "Καλλιέργειες στον αποξηραμένο πυθμένα",
+   "hr": "Poljoprivredno zemljište na isušenom dnu jezera",
+   "no": "Jordbruksland på den drenerte innsjøbunnen",
+   "cs": "Zemědělská půda na vysušeném dně jezera"
+  },
+  "ml_src_agriculture_d": {
+   "en": "Works in 1947 to 1949 turned part of the lake into arable land. Rain washes fertiliser (nitrogen, phosphorus) and soil from the fields into the lake.",
+   "ro": "Lucrările din 1947–1949 au transformat o parte din lac în teren arabil. Ploile spală îngrășămintele (azot, fosfor) și solul de pe câmpuri în lac.",
+   "el": "Έργα του 1947 έως 1949 μετέτρεψαν μέρος της λίμνης σε καλλιεργήσιμη γη. Η βροχή παρασύρει λιπάσματα (άζωτο, φώσφορο) και χώμα από τα χωράφια στη λίμνη.",
+   "hr": "Radovi od 1947. do 1949. pretvorili su dio jezera u oranice. Kiša s polja ispire gnojivo (dušik, fosfor) i tlo u jezero.",
+   "no": "Arbeid i 1947–1949 gjorde en del av innsjøen til dyrket mark. Regn vasker gjødsel (nitrogen, fosfor) og jord fra åkrene ut i innsjøen.",
+   "cs": "Práce v letech 1947 až 1949 proměnily část jezera v ornou půdu. Déšť splachuje hnojiva (dusík, fosfor) a půdu z polí do jezera."
+  },
+  "ml_src_fishery_t": {
+   "en": "Fish farming, whole lake",
+   "ro": "Piscicultură, tot lacul",
+   "el": "Ιχθυοκαλλιέργεια, όλη η λίμνη",
+   "hr": "Uzgoj ribe, cijelo jezero",
+   "no": "Fiskeoppdrett, hele innsjøen",
+   "cs": "Chov ryb, celé jezero"
+  },
+  "ml_src_fishery_d": {
+   "en": "The lake is leased for fish farming and restocked with young fish. Feed and fish waste can add nutrients everywhere.",
+   "ro": "Lacul este concesionat pentru piscicultură și repopulat cu puiet. Furajele și dejecțiile peștilor pot adăuga nutrienți peste tot.",
+   "el": "Η λίμνη έχει μισθωθεί για ιχθυοκαλλιέργεια και εμπλουτίζεται με γόνο. Η τροφή και τα απόβλητα των ψαριών μπορούν να προσθέσουν θρεπτικά παντού.",
+   "hr": "Jezero je dano u zakup za uzgoj ribe i poribljava se mlađi. Hrana i riblji otpad mogu posvuda dodati hranjive tvari.",
+   "no": "Innsjøen er leid ut til fiskeoppdrett og settes ut med yngel. Fôr og fiskeavfall kan tilføre næringsstoffer overalt.",
+   "cs": "Jezero je pronajato pro chov ryb a zarybňuje se plůdkem. Krmivo a rybí odpad mohou všude přidávat živiny."
+  },
+  "ml_src_urban_t": {
+   "en": "Galați city edge",
+   "ro": "Marginea orașului Galați",
+   "el": "Άκρη της πόλης Γκαλάτσι",
+   "hr": "Rub grada Galațija",
+   "no": "Bykanten av Galați",
+   "cs": "Okraj města Galați"
+  },
+  "ml_src_urban_d": {
+   "en": "Storm water and sewer overflows from the city can reach the south shore after heavy rain; the city's sewage stations only separate solids.",
+   "ro": "Apa pluvială și deversările din canalizarea orașului pot ajunge pe malul sudic după ploi puternice; stațiile de canalizare ale orașului doar separă mecanic.",
+   "el": "Όμβρια και υπερχειλίσεις αποχέτευσης της πόλης μπορούν να φτάσουν στη νότια όχθη μετά από έντονη βροχή· οι σταθμοί λυμάτων της πόλης κάνουν μόνο μηχανικό διαχωρισμό.",
+   "hr": "Oborinska voda i preljevi kanalizacije iz grada mogu nakon jake kiše doći do južne obale; gradske crpne stanice samo mehanički odvajaju.",
+   "no": "Overvann og overløp fra byens avløp kan nå sørbredden etter kraftig regn; byens avløpsstasjoner skiller bare ut faste stoffer.",
+   "cs": "Dešťová voda a přepady kanalizace z města se po silném dešti mohou dostat k jižnímu břehu; městské čerpací stanice jen mechanicky oddělují."
+  },
+  "ml_act_inflow": {
+   "en": "When the bay turns amber, also sample the inflow water: it shows whether the nutrients come in from the Prut.",
+   "ro": "Când golful trece la portocaliu, prelevați și apa care intră: arată dacă nutrienții vin din Prut.",
+   "el": "Όταν ο κόλπος γίνει πορτοκαλί, πάρτε δείγμα και από το νερό εισροής: δείχνει αν τα θρεπτικά έρχονται από τον Προύθο.",
+   "hr": "Kad uvala postane žuta, uzorkujte i dotočnu vodu: pokazuje dolaze li hranjive tvari iz Pruta.",
+   "no": "Når bukta blir gul, ta også prøve av innløpsvannet: det viser om næringsstoffene kommer fra Prut.",
+   "cs": "Když záliv zežloutne, odeberte vzorek i z přitékající vody: ukáže, zda živiny přicházejí z Prutu."
+  },
+  "ml_act_agriculture": {
+   "en": "After heavy rain in spring and autumn, watch this shore: fertiliser is washed off the fields then.",
+   "ro": "După ploi puternice primăvara și toamna, urmăriți acest mal: atunci se spală îngrășămintele de pe câmpuri.",
+   "el": "Μετά από έντονη βροχή την άνοιξη και το φθινόπωρο, παρακολουθήστε αυτή την όχθη: τότε ξεπλένονται τα λιπάσματα από τα χωράφια.",
+   "hr": "Nakon jake kiše u proljeće i jesen pratite ovu obalu: tada se gnojivo ispire s polja.",
+   "no": "Følg med på denne bredden etter kraftig regn om våren og høsten: da vaskes gjødsel av åkrene.",
+   "cs": "Po silném dešti na jaře a na podzim sledujte tento břeh: tehdy se z polí splachují hnojiva."
+  },
+  "ml_act_fishery": {
+   "en": "During a bloom, ask the fishery to pause feeding in the affected zone.",
+   "ro": "În timpul unei înfloriri, cereți fermei piscicole să oprească hrănirea în zona afectată.",
+   "el": "Κατά τη διάρκεια μιας άνθισης, ζητήστε από την ιχθυοκαλλιέργεια να σταματήσει την τροφοδοσία στη ζώνη που επηρεάζεται.",
+   "hr": "Tijekom cvjetanja zamolite ribnjačare da obustave hranjenje u pogođenoj zoni.",
+   "no": "Under en oppblomstring, be fiskeoppdretteren stanse fôringen i den berørte sonen.",
+   "cs": "Během květu požádejte rybáře, aby v postižené zóně přestali krmit."
+  },
+  "ml_act_urban": {
+   "en": "After a storm, check the south shore for sewage smell or scum, and tell the water company.",
+   "ro": "După o furtună, verificați malul sudic pentru miros de canalizare sau spumă și anunțați compania de apă.",
+   "el": "Μετά από καταιγίδα, ελέγξτε τη νότια όχθη για οσμή λυμάτων ή αφρό και ενημερώστε την εταιρεία ύδρευσης.",
+   "hr": "Nakon oluje provjerite južnu obalu zbog mirisa kanalizacije ili pjene i obavijestite vodovod.",
+   "no": "Etter et uvær, sjekk sørbredden for kloakklukt eller skum, og si fra til vannverket.",
+   "cs": "Po bouřce zkontrolujte jižní břeh, zda tam není zápach kanalizace nebo pěna, a dejte vědět vodárnám."
+  },
+  "ml_affects": {
+   "en": "Affects: {zones}",
+   "ro": "Afectează: {zones}",
+   "el": "Επηρεάζει: {zones}",
+   "hr": "Utječe na: {zones}",
+   "no": "Påvirker: {zones}",
+   "cs": "Ovlivňuje: {zones}"
+  },
+  "ml_zone_now": {
+   "en": "{zone} on {date}: {level}",
+   "ro": "{zone} pe {date}: {level}",
+   "el": "{zone} στις {date}: {level}",
+   "hr": "{zone} {date}: {level}",
+   "no": "{zone} {date}: {level}",
+   "cs": "{zone} dne {date}: {level}"
+  },
+  "ml_approx": {
+   "en": "Approximate place on the shore the source describes, not a surveyed outlet.",
+   "ro": "Loc aproximativ pe malul descris de sursă, nu un punct de deversare măsurat.",
+   "el": "Κατά προσέγγιση θέση στην όχθη που περιγράφει η πηγή, όχι αποτυπωμένη εκβολή.",
+   "hr": "Približno mjesto na obali koju opisuje izvor, a ne izmjereni ispust.",
+   "no": "Omtrentlig sted på bredden som kilden beskriver, ikke et oppmålt utløp.",
+   "cs": "Přibližné místo na břehu, který zdroj popisuje, ne zaměřená výpust."
+  },
+  "ml_source": {
+   "en": "Source",
+   "ro": "Sursa",
+   "el": "Πηγή",
+   "hr": "Izvor",
+   "no": "Kilde",
+   "cs": "Zdroj"
+  },
+  "ml_rep_when": {
+   "en": "Reported {date}",
+   "ro": "Raportat pe {date}",
+   "el": "Αναφέρθηκε {date}",
+   "hr": "Prijavljeno {date}",
+   "no": "Meldt {date}",
+   "cs": "Nahlášeno {date}"
+  },
+  "ml_mine": {
+   "en": "Reported on this computer",
+   "ro": "Raportat de pe acest calculator",
+   "el": "Αναφέρθηκε από αυτόν τον υπολογιστή",
+   "hr": "Prijavljeno s ovog računala",
+   "no": "Meldt fra denne datamaskinen",
+   "cs": "Nahlášeno z tohoto počítače"
+  },
+  "ml_res_confirmed": {
+   "en": "✓ The satellite agrees: {level} on the pass of {date}",
+   "ro": "✓ Satelitul confirmă: {level} la trecerea din {date}",
+   "el": "✓ Ο δορυφόρος συμφωνεί: {level} στη διέλευση της {date}",
+   "hr": "✓ Satelit potvrđuje: {level} na preletu {date}",
+   "no": "✓ Satellitten er enig: {level} på passeringen {date}",
+   "cs": "✓ Satelit souhlasí: {level} při přeletu {date}"
+  },
+  "ml_res_not_seen": {
+   "en": "Not seen by the satellite: the zone looked normal on the pass of {date}",
+   "ro": "Nevăzut din satelit: zona arăta normal la trecerea din {date}",
+   "el": "Δεν φάνηκε από τον δορυφόρο: η ζώνη έδειχνε κανονική στη διέλευση της {date}",
+   "hr": "Satelit to nije vidio: zona je izgledala normalno na preletu {date}",
+   "no": "Ikke sett av satellitten: sonen så normal ut på passeringen {date}",
+   "cs": "Satelit nic neviděl: zóna při přeletu {date} vypadala normálně"
+  },
+  "ml_res_no_image": {
+   "en": "No clear satellite image within 5 days (clouds)",
+   "ro": "Nicio imagine satelitară clară în 5 zile (nori)",
+   "el": "Καμία καθαρή δορυφορική εικόνα μέσα σε 5 ημέρες (σύννεφα)",
+   "hr": "Nema jasne satelitske snimke unutar 5 dana (oblaci)",
+   "no": "Ingen skyfri satellittbilde innen 5 dager (skyer)",
+   "cs": "Žádný jasný satelitní snímek do 5 dnů (oblačnost)"
+  },
+  "ml_res_pending": {
+   "en": "Waiting for the next clear satellite pass",
+   "ro": "Se așteaptă următoarea trecere fără nori a satelitului",
+   "el": "Αναμονή για την επόμενη καθαρή διέλευση δορυφόρου",
+   "hr": "Čeka se sljedeći vedri prelet satelita",
+   "no": "Venter på neste skyfrie satellittpassering",
+   "cs": "Čeká se na další bezoblačný přelet satelitu"
+  },
+  "ml_res_cannot_see": {
+   "en": "A satellite cannot see this; the zone was {level} on the pass of {date}",
+   "ro": "Un satelit nu poate vedea asta; zona era {level} la trecerea din {date}",
+   "el": "Ένας δορυφόρος δεν μπορεί να το δει αυτό· η ζώνη ήταν {level} στη διέλευση της {date}",
+   "hr": "Satelit to ne može vidjeti; zona je bila {level} na preletu {date}",
+   "no": "En satellitt kan ikke se dette; sonen var {level} på passeringen {date}",
+   "cs": "Tohle satelit nevidí; zóna byla při přeletu {date} {level}"
+  },
+  "ml_res_cannot_see_none": {
+   "en": "A satellite cannot see this, and there was no clear image within 5 days",
+   "ro": "Un satelit nu poate vedea asta și nu a existat nicio imagine clară în 5 zile",
+   "el": "Ένας δορυφόρος δεν μπορεί να το δει αυτό και δεν υπήρξε καθαρή εικόνα μέσα σε 5 ημέρες",
+   "hr": "Satelit to ne može vidjeti, a unutar 5 dana nije bilo jasne snimke",
+   "no": "En satellitt kan ikke se dette, og det fantes ikke noe skyfritt bilde innen 5 dager",
+   "cs": "Tohle satelit nevidí a do 5 dnů nebyl žádný jasný snímek"
+  },
+  "ml_check_note": {
+   "en": "Each report is checked against the clear Sentinel-2 pass of its zone nearest in time, at most 5 days before or after. Example reports are marked.",
+   "ro": "Fiecare raport este comparat cu cea mai apropiată trecere Sentinel-2 fără nori a zonei sale, cu cel mult 5 zile înainte sau după. Rapoartele de exemplu sunt marcate.",
+   "el": "Κάθε αναφορά ελέγχεται με την πλησιέστερη χρονικά καθαρή διέλευση Sentinel-2 της ζώνης της, έως 5 ημέρες πριν ή μετά. Οι αναφορές-παραδείγματα σημειώνονται.",
+   "hr": "Svaka se prijava provjerava prema vremenski najbližem vedrom preletu Sentinel-2 iznad njezine zone, najviše 5 dana prije ili poslije. Primjeri prijava su označeni.",
+   "no": "Hver melding sjekkes mot den skyfrie Sentinel-2-passeringen over sonen som er nærmest i tid, høyst 5 dager før eller etter. Eksempelmeldinger er merket.",
+   "cs": "Každé hlášení se ověřuje podle časově nejbližšího bezoblačného přeletu Sentinel-2 nad jeho zónou, nejvýše 5 dní před nebo po. Ukázková hlášení jsou označena."
   },
   "chl_detail": {
    "en": "Chlorophyll-a {v} µg/L (usual {u})",
