@@ -1,0 +1,129 @@
+# PelaNode LakeWatch: plan de implementare și stadiu
+
+Actualizat: sâmbătă, 5 decembrie 2026, 16:00 (ora României)
+Site live: https://recycllux.github.io/lakewatch/
+Repository: https://github.com/recycllux/lakewatch
+Documentație tehnică detaliată: `docs/FUNCTIONALITATI.md`
+
+Legendă: ✅ gata (pe `main`) · ⏳ în așteptare (depinde de altcineva) · ⬜ de făcut
+
+---
+
+## 1. Planul inițial de implementare
+
+### A. Fundație ✅
+| # | Pas | Stadiu | PR |
+|---|---|---|---|
+| 1 | Structura proiectului în repository-ul lakewatch | ✅ | PR 1 |
+| 2 | Scripturi Python și aplicație statică, pornire cu o comandă (`start.bat`) | ✅ | PR 1 |
+| 3 | Conturul real al Brateșului (OSM), 5 zone (aproximative) și 3 puncte de prelevare | ✅ | PR 1 |
+| 4 | Fișiere JSON cu aceeași structură ca viitoarele tabele PostgreSQL | ✅ | PR 1 |
+
+### B. Date ✅ (fără 7b)
+| # | Pas | Stadiu | PR |
+|---|---|---|---|
+| 5 | Sentinel-2 pe 12 luni (176 de zile cu imagini, 86 utilizabile; înflorirea reală din 22 aug 2026) | ✅ | PR 2 |
+| 6 | Produsul Copernicus nu ajută pentru Brateș; rămânem pe procesarea proprie | ✅ | PR 2 |
+| 7 | Importul datelor organizatorilor: 150 de valori publicate | ✅ | PR 3 |
+| 7b | Datele confidențiale (42 de probe, 2020–2023, fosfor și azot) | ⏳ acordul lui Alexandru | – |
+| 8 | Vremea măsurată la Galați | ✅ | PR 2 |
+| 9 | Simulatorul de geamanduri, cu scenariul A-17 | ✅ | PR 2 |
+
+### C. Analiză ✅
+| # | Pas | Stadiu | PR |
+|---|---|---|---|
+| 10 | Nivelul normal pe zonă și sezon | ✅ | PR 4 |
+| 11 | Scorul verde, galben sau roșu | ✅ | PR 4 |
+| 12 | Cazul deschis automat, cu dovezi (6 limbi) | ✅ | PR 4 |
+| 13 | Pasul următor recomandat (6 limbi) | ✅ | PR 4 |
+| 14 | Ordinea punctelor de prelevare | ✅ | PR 4 |
+| 15 | „Satelitul învață de la geamandură” (eroare 8,3 → 0,8 µg/L; simulat) | ✅ | PR 4 |
+| 15b | Cifra de impact (7 episoade față de 2, cu 16 zile mai devreme, 7 probe în loc de 36) | ✅ | PR 4 |
+
+### D. Legătura cu interfața ✅
+| # | Pas | Stadiu | PR |
+|---|---|---|---|
+| 16 | Dashboard-ul citește datele din JSON; A-17 mutat pe 22 august | ✅ | PR 5 |
+
+### E. Interfață ✅
+| # | Pas | Stadiu | PR |
+|---|---|---|---|
+| 17 | Harta managerului, cu slider de timp | ✅ | PR 6 |
+| 18 | Fișa de caz: Confirmă, Infirmă, Trimite echipa | ✅ | PR 6 |
+| 19 | Vederea publică | ✅ | PR 8 |
+| 19b | Abonare la alerte și raportare cu poză | ✅ | PR 8 |
+| 20 | Vederea pentru cercetători, cu export CSV | ✅ | PR 8 |
+| 21 | Alerta SMS / e-mail, simulată | ✅ | PR 9 |
+| 22 | Raportul lunar PDF, pe lac, în 6 limbi | ✅ | PR 9 |
+| 23 | Insigna „DATE SIMULATE” pe fiecare ecran | ✅ | PR 6 |
+| 23b | Al doilea lac (Zaghen) și pagina „Ce îi trebuie unui lac nou” | ✅ | PR 9 |
+
+### F. Livrare ⬜
+| # | Pas | Stadiu |
+|---|---|---|
+| 24 | Scriptul demo A-17, sub 3 minute (acum include și prognoza, impactul, costurile, „adaugă un lac”) | ⬜ |
+| 25 | Testele finale, cap-coadă, inclusiv offline | ⬜ |
+| 26 | Publicarea pe GitHub Pages ✅ + copia offline pe laptopul de demo ⬜ | parțial |
+| 27 | Video de rezervă de 3 minute | ⬜ |
+| 28 | Ghidul de pornire pentru echipă | ⬜ |
+| 28b | Slide-uri: echipă, impact, costuri, parteneri, finanțare | ⬜ |
+
+### G. După hackathon ⬜
+| # | Pas | Stadiu |
+|---|---|---|
+| 29 | Datele trec din JSON în PostgreSQL + PostGIS (schema SQL e pregătită) | ⬜ |
+| 30 | API și mutarea în GCP (Cloud SQL, Cloud Run) | ⬜ |
+
+---
+
+## 2. Îmbunătățiri suplimentare (pentru punctaj)
+
+### Setul 1 ✅
+| # | Îmbunătățire | Criteriu | Stadiu | PR |
+|---|---|---|---|---|
+| 1 | Prognoza riscului de înflorire pe 5 zile (experimentală) | Inovație, Impact | ✅ | PR 10 |
+| 2 | Contorul de impact (6 episoade, 101 zile, 21 probe, 2.640 €) | Impact | ✅ | PR 10 |
+| 3 | Comparația „cu și fără LakeWatch” | Impact | ✅ | PR 10 |
+| 4 | Harta surselor de poluare (poziții aproximative) | Impact, Utilizatori | ✅ | PR 11 |
+| 5 | Rapoartele cetățenilor, verificate din satelit | Utilizatori, Inovație | ✅ | PR 11 |
+| 6 | Costul pe lac pe an (clasic 6.240 €, satelit 3.364 €, cu geamanduri 9.059 €) | Continuitate, Scalabilitate | ✅ | PR 13 |
+| 7 | „Adaugă un lac în 5 minute” | Scalabilitate | ✅ | PR 12 |
+| 8 | Asistentul „Întreabă lacul” (offline, fără cheie API) | Inovație | ✅ | PR 14 |
+
+### Setul 2 ✅
+| # | Îmbunătățire | Criteriu | Stadiu | PR |
+|---|---|---|---|---|
+| 1 | Pagina „După hackathon” | Continuitate | ✅ | PR 15 |
+| 2 | Vederea pentru autoritatea de bazin (Apele Române) | Continuitate | ✅ | PR 15 |
+| 3 | Ciclul complet al cazului (alertă → probă → laborator → închis) | Utilizatori | ✅ | PR 15 |
+| 4 | Modul de prezentare pentru proiector | Utilizatori, demo | ✅ | PR 15 |
+| 5 | Legătura cu Directiva Cadru Apă | Impact | ✅ | PR 15 |
+
+### Alte lucrări făcute
+- Verificarea automată de pe GitHub scoasă (pica din cauza facturării); testele rulează local (PR 7).
+- Documentația tehnică completă: `docs/FUNCTIONALITATI.md` (PR 16).
+- Validare UI/UX cu ui-ux-pro-max: ⬜ pornește când laptopul e online sau după ce skill-ul e urcat în claude.ai.
+
+---
+
+## 3. Ce mai trebuie, pe scurt
+
+**Echipa (de construit)**
+- Secțiunea F: scriptul demo, testele finale, copia offline, video-ul de rezervă, ghidul, slide-urile.
+- Validarea UI/UX.
+
+**De la Alin**
+- Ședința cu Alexandru, luni dimineață.
+- Adresa de e-mail a lui Alexandru, ca să plece e-mailul pregătit.
+- Problema de facturare GitHub.
+
+**De la Alexandru / organizatori**
+- Acordul pentru datele confidențiale (7b).
+- Coordonatele punctelor „Costi village” și „lake dam” și ale surselor de poluare.
+- Clorofilă măsurată în Brateș, pentru calibrarea satelitului.
+- Confirmarea bazinelor pentru Zaghen și Snagov.
+
+**De la Sorina** (vezi `lakewatch-todo/lista-sorina.md`)
+- Prețurile reale PelaNode: geamandură, sondă, cameră, întreținere.
+
+**Estimare punctaj** (estimare internă, nu a juriului): cam 81 din 100 acum; 87–90 cu slide-urile despre parteneri și finanțare, un citat de la un utilizator real și un demo fără greșeli.
