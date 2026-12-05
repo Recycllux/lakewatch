@@ -32,6 +32,7 @@ pip install -r requirements-ingest.txt
 python pipeline/ingest_sentinel2.py      # new Sentinel-2 scenes since the last run
 python pipeline/ingest_weather.py        # Galați weather station (or --source open_meteo)
 python pipeline/import_organiser.py      # organiser files in data/raw/organiser/
+python pipeline/import_pcl_database.py data/private/Database_PCL_HackatonVersion.xlsx
 python pipeline/simulate_buoy.py         # buoy scenario A-17
 python pipeline/build_all.py             # rebuild and validate everything
 ```
@@ -43,7 +44,8 @@ python pipeline/build_all.py             # rebuild and validate everything
 | Sentinel-2 L2A, tile 35TNL, Dec 2025 to Dec 2026 (AWS Open Data COGs) | `ingest_sentinel2.py` | real; chlorophyll and turbidity are uncalibrated estimates | one value per zone, parameter and pass (NDCI, chl_a, turbidity) |
 | Galați weather station, WMO 15310 (NOAA GHCN-Daily) | `ingest_weather.py` | real, measured | daily air temperature (mean, max, min) and rain |
 | Open-Meteo archive (option) | `ingest_weather.py --source open_meteo` | real, modelled (ERA5) | adds wind and solar radiation |
-| Organiser files (WP1, ICRA/PANGAEA) | `import_organiser.py` | real when we receive them | any parameter, units normalised |
+| ProCleanLakes hackathon database (Excel from the organisers, Dec 2026) | `import_pcl_database.py` | real; published studies only, confidential rows left out | Brateș water samples 2010-2023 |
+| Other organiser files (WP1, ICRA/PANGAEA) | `import_organiser.py` | real when we receive them | any parameter, units normalised |
 | PelaNode buoys PN-01..03 | `simulate_buoy.py` | **simulated** | 15-minute readings and camera events for 16-22 Aug 2026 |
 | Copernicus Lake Water Quality | `check_copernicus_lwq.py` | not used for now | see [docs/decisions/copernicus-lwq.md](docs/decisions/copernicus-lwq.md) |
 
@@ -91,6 +93,8 @@ Each file in `data/tables/` is one table with the same columns the PostgreSQL ta
 - `simulated: true` marks every generated value.
 
 To change a column, edit `pipeline/lakewatch_data/model.py` and run `python pipeline/build_all.py`; the tests fail if the generated files are stale.
+
+The organisers' Excel file is kept in `data/private/`, which git ignores: it contains unpublished, confidential monitoring data, and everything in `data/tables/` is public on GitHub Pages.
 
 ## Geometry of Lake Brateș
 

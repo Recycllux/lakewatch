@@ -5,3 +5,6 @@ __pycache__/
 venv/
 .DS_Store
 Thumbs.db
+
+# organiser files we may not publish
+data/private/
