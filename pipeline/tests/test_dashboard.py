@@ -89,3 +89,34 @@ def test_interface_script_is_loaded():
     assert '<script src="assets/lakewatch-ui.js"></script>' in html
     assert html.index('src="data/bundle.js"') < html.index('src="assets/lakewatch-ui.js"')
     assert "window.LakeWatchAddRows" in html
+
+
+def test_exports_are_current_and_listed():
+    import build_exports
+    built = build_exports.build()
+    for name, (text, n, _) in built.items():
+        path = build_exports.OUT_DIR / name
+        assert path.read_text(encoding="utf-8") == text, "run pipeline/build_exports.py"
+        assert text.count("\n") == n + 1
+    assert [x["file"] for x in bundle()["exports"]] == [f"data/exports/{n}" for n in built]
+
+
+def test_exports_hold_no_confidential_rows():
+    text = " ".join(p.read_text(encoding="utf-8").lower() for p in (ROOT / "data" / "exports").glob("*.csv"))
+    assert "confidential" not in text
+
+
+def test_browser_only_tables_stay_empty_in_the_repository():
+    # subscriptions hold phone numbers and e-mail addresses; reports may hold photos of people
+    for name in ("subscription", "citizen_report"):
+        rows = json.loads((ROOT / "data" / "tables" / f"{name}.json").read_text(encoding="utf-8"))["rows"]
+        assert rows == [], f"{name} must not be committed with rows"
+
+
+def test_public_and_researcher_views_exist():
+    js = (ROOT / "assets" / "lakewatch-ui.js").read_text(encoding="utf-8")
+    for needle in ('"lw-public"', '"lw-research"', "lakewatch-subscriptions", "lakewatch-reports", "image/jpeg"):
+        assert needle in js
+    ui = bundle()["ui"]
+    for key in ("pub_title", "sub_title", "rep_title", "res_title", "res_explore"):
+        assert key in ui

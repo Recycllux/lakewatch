@@ -1,0 +1,9 @@
+id,zone_id,opened_at,closed_at,level,score,status,title,recommended_action,simulated
+A-11,brates-z2,2025-12-19T09:08:03Z,2025-12-27T00:00:00Z,red,4.0,closed,Possible algae bloom: North-west,"Satellite only: check the nearest buoy, then sample at S1 within 72 h.",False
+A-12,brates-z4,2025-12-29T09:08:07Z,2026-01-09T00:00:00Z,red,4.07,closed,Possible algae bloom: South-west shore,"Satellite only: check the nearest buoy, then sample at S1 within 72 h.",False
+A-13,brates-z2,2026-03-07T09:07:47Z,2026-03-25T00:00:00Z,red,8.45,closed,Possible algae bloom: North-west,"Satellite only: check the nearest buoy, then sample at S1 within 72 h.",False
+A-14,brates-z2,2026-05-18T09:08:02Z,2026-06-13T00:00:00Z,red,3.83,closed,Possible algae bloom: North-west,"Satellite only: check the nearest buoy, then sample at S1 within 72 h.",False
+A-15,brates-z4,2026-06-25T09:07:45Z,2026-07-01T00:00:00Z,yellow,2.74,closed,Possible algae bloom: South-west shore,Watch: compare with the next satellite pass and the buoy readings before sampling.,False
+A-16,brates-z4,2026-08-14T09:07:45Z,2026-08-20T00:00:00Z,red,6.93,closed,Possible algae bloom: South-west shore,"Satellite only: check the nearest buoy, then sample at S3 within 72 h.",False
+A-17,brates-z1,2026-08-21T04:00:00Z,,red,11.2,open,Possible algae bloom: North-east bay,"Take a water sample at S1 within 48 h (chlorophyll-a, nutrients).",True
+A-18,brates-z1,2026-10-03T09:07:48Z,2026-10-08T00:00:00Z,yellow,2.7,closed,Possible algae bloom: North-east bay,Watch: compare with the next satellite pass and the buoy readings before sampling.,False

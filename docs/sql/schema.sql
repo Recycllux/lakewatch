@@ -161,6 +161,33 @@ CREATE TABLE review (
   CHECK (decision IN ('confirm', 'dismiss', 'send_team'))
 );
 
+-- Something a member of the public saw at the lake. In the demo the browser keeps reports locally.
+CREATE TABLE citizen_report (
+  id text PRIMARY KEY,
+  lake_id text NOT NULL,
+  zone_id text,
+  reported_at timestamptz NOT NULL,
+  kind text NOT NULL,
+  comment text,
+  photo text,
+  FOREIGN KEY (lake_id) REFERENCES lake (id),
+  FOREIGN KEY (zone_id) REFERENCES zone (id),
+  CHECK (kind IN ('green_water', 'scum', 'dead_fish', 'smell', 'other'))
+);
+
+-- A person who wants an alert when a zone turns red. In the demo it never leaves the browser.
+CREATE TABLE subscription (
+  id text PRIMARY KEY,
+  lake_id text NOT NULL,
+  zone_id text,
+  channel text NOT NULL,
+  contact text NOT NULL,
+  created_at timestamptz NOT NULL,
+  FOREIGN KEY (lake_id) REFERENCES lake (id),
+  FOREIGN KEY (zone_id) REFERENCES zone (id),
+  CHECK (channel IN ('sms', 'email'))
+);
+
 -- A laboratory result for a water sample.
 CREATE TABLE lab_result (
   id text PRIMARY KEY,
