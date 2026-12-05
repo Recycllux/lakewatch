@@ -6882,6 +6882,907 @@ window.LAKEWATCH_DATA = {
    }
   }
  },
+ "forecast": {
+  "rule": {
+   "weights": {
+    "level": 0.35,
+    "trend": 0.25,
+    "warm": 0.25,
+    "dry": 0.15
+   },
+   "decay_days": 6,
+   "level_full": 3.5,
+   "trend_full": 2.0,
+   "warm_from": 20.0,
+   "warm_to": 30.0,
+   "dry_mm": 10.0,
+   "rain_days": 3,
+   "pass_window_days": 20,
+   "high": 0.5,
+   "medium": 0.4,
+   "horizon": 5
+  },
+  "zones": [
+   "Z1",
+   "Z2",
+   "Z3",
+   "Z4",
+   "Z5"
+  ],
+  "replay": {
+   "issued": "2026-08-19",
+   "days": [
+    "2026-08-20",
+    "2026-08-21",
+    "2026-08-22",
+    "2026-08-23",
+    "2026-08-24"
+   ],
+   "tmax": [
+    34.1,
+    33.6,
+    32.9,
+    31.9,
+    30.8
+   ],
+   "rain": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "zones": {
+    "brates-z1": {
+     "inputs": {
+      "score": 0.89,
+      "rise": 0.97,
+      "pass_day": "2026-08-17"
+     },
+     "days": [
+      {
+       "risk": 0.58,
+       "level": "high",
+       "parts": {
+        "level": 0.08,
+        "trend": 0.1,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.55,
+       "level": "high",
+       "parts": {
+        "level": 0.06,
+        "trend": 0.09,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.53,
+       "level": "high",
+       "parts": {
+        "level": 0.05,
+        "trend": 0.07,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.51,
+       "level": "high",
+       "parts": {
+        "level": 0.05,
+        "trend": 0.06,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.49,
+       "level": "medium",
+       "parts": {
+        "level": 0.04,
+        "trend": 0.05,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      }
+     ]
+    },
+    "brates-z2": {
+     "inputs": {
+      "score": 1.77,
+      "rise": 1.5,
+      "pass_day": "2026-08-17"
+     },
+     "days": [
+      {
+       "risk": 0.71,
+       "level": "high",
+       "parts": {
+        "level": 0.15,
+        "trend": 0.16,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.66,
+       "level": "high",
+       "parts": {
+        "level": 0.13,
+        "trend": 0.13,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.62,
+       "level": "high",
+       "parts": {
+        "level": 0.11,
+        "trend": 0.11,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.59,
+       "level": "high",
+       "parts": {
+        "level": 0.09,
+        "trend": 0.1,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.56,
+       "level": "high",
+       "parts": {
+        "level": 0.08,
+        "trend": 0.08,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      }
+     ]
+    },
+    "brates-z3": {
+     "inputs": {
+      "score": 0.08,
+      "rise": 0.68,
+      "pass_day": "2026-08-17"
+     },
+     "days": [
+      {
+       "risk": 0.48,
+       "level": "medium",
+       "parts": {
+        "level": 0.01,
+        "trend": 0.07,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.47,
+       "level": "medium",
+       "parts": {
+        "level": 0.01,
+        "trend": 0.06,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.46,
+       "level": "medium",
+       "parts": {
+        "level": 0.0,
+        "trend": 0.05,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.45,
+       "level": "medium",
+       "parts": {
+        "level": 0.0,
+        "trend": 0.04,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.44,
+       "level": "medium",
+       "parts": {
+        "level": 0.0,
+        "trend": 0.04,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      }
+     ]
+    },
+    "brates-z4": {
+     "inputs": {
+      "score": 1.65,
+      "rise": -1.11,
+      "pass_day": "2026-08-17"
+     },
+     "days": [
+      {
+       "risk": 0.54,
+       "level": "high",
+       "parts": {
+        "level": 0.14,
+        "trend": 0.0,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.52,
+       "level": "high",
+       "parts": {
+        "level": 0.12,
+        "trend": 0.0,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.5,
+       "level": "high",
+       "parts": {
+        "level": 0.1,
+        "trend": 0.0,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.48,
+       "level": "medium",
+       "parts": {
+        "level": 0.08,
+        "trend": 0.0,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.47,
+       "level": "medium",
+       "parts": {
+        "level": 0.07,
+        "trend": 0.0,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      }
+     ]
+    },
+    "brates-z5": {
+     "inputs": {
+      "score": 1.34,
+      "rise": -1.36,
+      "pass_day": "2026-08-17"
+     },
+     "days": [
+      {
+       "risk": 0.51,
+       "level": "high",
+       "parts": {
+        "level": 0.11,
+        "trend": 0.0,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.5,
+       "level": "medium",
+       "parts": {
+        "level": 0.1,
+        "trend": 0.0,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.48,
+       "level": "medium",
+       "parts": {
+        "level": 0.08,
+        "trend": 0.0,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.47,
+       "level": "medium",
+       "parts": {
+        "level": 0.07,
+        "trend": 0.0,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.46,
+       "level": "medium",
+       "parts": {
+        "level": 0.06,
+        "trend": 0.0,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      }
+     ]
+    }
+   }
+  },
+  "today": {
+   "issued": "2026-08-22",
+   "days": [
+    "2026-08-23",
+    "2026-08-24",
+    "2026-08-25",
+    "2026-08-26",
+    "2026-08-27"
+   ],
+   "tmax": [
+    31.9,
+    30.8,
+    31.5,
+    25.3,
+    24.1
+   ],
+   "rain": [
+    0.0,
+    0.0,
+    0.0,
+    18.0,
+    2.0
+   ],
+   "zones": {
+    "brates-z1": {
+     "inputs": {
+      "score": 5.66,
+      "rise": 4.77,
+      "pass_day": "2026-08-22"
+     },
+     "days": [
+      {
+       "risk": 0.91,
+       "level": "high",
+       "parts": {
+        "level": 0.3,
+        "trend": 0.21,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.83,
+       "level": "high",
+       "parts": {
+        "level": 0.25,
+        "trend": 0.18,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.76,
+       "level": "high",
+       "parts": {
+        "level": 0.21,
+        "trend": 0.15,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.55,
+       "level": "high",
+       "parts": {
+        "level": 0.18,
+        "trend": 0.13,
+        "warm": 0.25,
+        "dry": 0.0
+       }
+      },
+      {
+       "risk": 0.48,
+       "level": "medium",
+       "parts": {
+        "level": 0.15,
+        "trend": 0.11,
+        "warm": 0.22,
+        "dry": 0.0
+       }
+      }
+     ]
+    },
+    "brates-z2": {
+     "inputs": {
+      "score": 4.38,
+      "rise": 2.61,
+      "pass_day": "2026-08-22"
+     },
+     "days": [
+      {
+       "risk": 0.91,
+       "level": "high",
+       "parts": {
+        "level": 0.3,
+        "trend": 0.21,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.83,
+       "level": "high",
+       "parts": {
+        "level": 0.25,
+        "trend": 0.18,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.76,
+       "level": "high",
+       "parts": {
+        "level": 0.21,
+        "trend": 0.15,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.55,
+       "level": "high",
+       "parts": {
+        "level": 0.18,
+        "trend": 0.13,
+        "warm": 0.25,
+        "dry": 0.0
+       }
+      },
+      {
+       "risk": 0.48,
+       "level": "medium",
+       "parts": {
+        "level": 0.15,
+        "trend": 0.11,
+        "warm": 0.22,
+        "dry": 0.0
+       }
+      }
+     ]
+    },
+    "brates-z3": {
+     "inputs": {
+      "score": 4.7,
+      "rise": 4.62,
+      "pass_day": "2026-08-22"
+     },
+     "days": [
+      {
+       "risk": 0.91,
+       "level": "high",
+       "parts": {
+        "level": 0.3,
+        "trend": 0.21,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.83,
+       "level": "high",
+       "parts": {
+        "level": 0.25,
+        "trend": 0.18,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.76,
+       "level": "high",
+       "parts": {
+        "level": 0.21,
+        "trend": 0.15,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.55,
+       "level": "high",
+       "parts": {
+        "level": 0.18,
+        "trend": 0.13,
+        "warm": 0.25,
+        "dry": 0.0
+       }
+      },
+      {
+       "risk": 0.48,
+       "level": "medium",
+       "parts": {
+        "level": 0.15,
+        "trend": 0.11,
+        "warm": 0.22,
+        "dry": 0.0
+       }
+      }
+     ]
+    },
+    "brates-z4": {
+     "inputs": {
+      "score": 2.05,
+      "rise": 0.4,
+      "pass_day": "2026-08-22"
+     },
+     "days": [
+      {
+       "risk": 0.62,
+       "level": "high",
+       "parts": {
+        "level": 0.17,
+        "trend": 0.04,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.58,
+       "level": "high",
+       "parts": {
+        "level": 0.15,
+        "trend": 0.04,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.55,
+       "level": "high",
+       "parts": {
+        "level": 0.12,
+        "trend": 0.03,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.38,
+       "level": "low",
+       "parts": {
+        "level": 0.11,
+        "trend": 0.03,
+        "warm": 0.25,
+        "dry": 0.0
+       }
+      },
+      {
+       "risk": 0.33,
+       "level": "low",
+       "parts": {
+        "level": 0.09,
+        "trend": 0.02,
+        "warm": 0.22,
+        "dry": 0.0
+       }
+      }
+     ]
+    },
+    "brates-z5": {
+     "inputs": {
+      "score": 1.58,
+      "rise": 0.24,
+      "pass_day": "2026-08-22"
+     },
+     "days": [
+      {
+       "risk": 0.56,
+       "level": "high",
+       "parts": {
+        "level": 0.13,
+        "trend": 0.03,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.53,
+       "level": "high",
+       "parts": {
+        "level": 0.11,
+        "trend": 0.02,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.51,
+       "level": "high",
+       "parts": {
+        "level": 0.1,
+        "trend": 0.02,
+        "warm": 0.25,
+        "dry": 0.15
+       }
+      },
+      {
+       "risk": 0.34,
+       "level": "low",
+       "parts": {
+        "level": 0.08,
+        "trend": 0.02,
+        "warm": 0.25,
+        "dry": 0.0
+       }
+      },
+      {
+       "risk": 0.3,
+       "level": "low",
+       "parts": {
+        "level": 0.07,
+        "trend": 0.01,
+        "warm": 0.22,
+        "dry": 0.0
+       }
+      }
+     ]
+    }
+   }
+  },
+  "backtest": {
+   "zone_days": 1640,
+   "warnings": 140,
+   "warnings_right": 48,
+   "onsets": 145,
+   "onsets_warned": 48,
+   "precision": 0.34,
+   "recall": 0.33,
+   "base_rate": 0.088
+  },
+  "live": {
+   "lat": 45.48,
+   "lon": 28.06,
+   "from_day": "2026-12-06",
+   "inputs": {
+    "brates-z1": {
+     "score": -1.12,
+     "rise": -0.77,
+     "pass_day": "2026-12-02"
+    },
+    "brates-z2": {
+     "score": -1.01,
+     "rise": -0.5,
+     "pass_day": "2026-12-02"
+    },
+    "brates-z3": {
+     "score": -1.12,
+     "rise": -0.71,
+     "pass_day": "2026-12-02"
+    },
+    "brates-z4": {
+     "score": -1.22,
+     "rise": -0.9,
+     "pass_day": "2026-12-02"
+    },
+    "brates-z5": {
+     "score": -0.89,
+     "rise": -0.66,
+     "pass_day": "2026-12-02"
+    }
+   }
+  }
+ },
+ "impact": {
+  "costs": {
+   "field_visit": 250,
+   "lab_sample": 90
+  },
+  "cost_note": "Assumed prices, to be replaced with the lake manager's: field visit (boat, two people, half a day) EUR 250, lab analysis per sample (chlorophyll-a, N, P) EUR 90. LakeWatch's own cost is not subtracted.",
+  "routine_day": 15,
+  "routine_points": 3,
+  "first_day": "2025-12-05",
+  "last_day": "2026-12-06",
+  "episodes": [
+   {
+    "id": "A-11",
+    "zone": "Z2",
+    "level": "red",
+    "trigger": "satellite",
+    "simulated": false,
+    "first_day": "2025-12-19",
+    "last_day": "2025-12-23",
+    "detected": "2025-12-19",
+    "next_visit": "2026-01-15",
+    "routine_caught": null,
+    "days_earlier": 27
+   },
+   {
+    "id": "A-12",
+    "zone": "Z4",
+    "level": "red",
+    "trigger": "satellite",
+    "simulated": false,
+    "first_day": "2025-12-29",
+    "last_day": "2026-01-05",
+    "detected": "2025-12-29",
+    "next_visit": "2026-01-15",
+    "routine_caught": null,
+    "days_earlier": 17
+   },
+   {
+    "id": "A-13",
+    "zone": "Z2",
+    "level": "red",
+    "trigger": "satellite",
+    "simulated": false,
+    "first_day": "2026-03-05",
+    "last_day": "2026-03-21",
+    "detected": "2026-03-07",
+    "next_visit": "2026-03-15",
+    "routine_caught": "2026-03-15",
+    "days_earlier": 8
+   },
+   {
+    "id": "A-14",
+    "zone": "Z2",
+    "level": "red",
+    "trigger": "satellite",
+    "simulated": false,
+    "first_day": "2026-05-18",
+    "last_day": "2026-06-09",
+    "detected": "2026-05-18",
+    "next_visit": "2026-06-15",
+    "routine_caught": null,
+    "days_earlier": 28
+   },
+   {
+    "id": "A-15",
+    "zone": "Z4",
+    "level": "yellow",
+    "trigger": "satellite",
+    "simulated": false,
+    "first_day": "2026-06-25",
+    "last_day": "2026-06-27",
+    "detected": "2026-06-25",
+    "next_visit": "2026-07-15",
+    "routine_caught": null,
+    "days_earlier": 20
+   },
+   {
+    "id": "A-16",
+    "zone": "Z4",
+    "level": "red",
+    "trigger": "satellite",
+    "simulated": false,
+    "first_day": "2026-08-14",
+    "last_day": "2026-08-16",
+    "detected": "2026-08-14",
+    "next_visit": "2026-08-15",
+    "routine_caught": "2026-08-15",
+    "days_earlier": 1
+   },
+   {
+    "id": "A-17",
+    "zone": "Z1",
+    "level": "red",
+    "trigger": "buoy",
+    "simulated": true,
+    "first_day": "2026-08-21",
+    "last_day": "2026-08-31",
+    "detected": "2026-08-21",
+    "next_visit": "2026-09-15",
+    "routine_caught": null,
+    "days_earlier": 25
+   },
+   {
+    "id": "A-18",
+    "zone": "Z1",
+    "level": "yellow",
+    "trigger": "satellite",
+    "simulated": false,
+    "first_day": "2026-10-03",
+    "last_day": "2026-10-04",
+    "detected": "2026-10-03",
+    "next_visit": "2026-10-15",
+    "routine_caught": null,
+    "days_earlier": 12
+   }
+  ],
+  "visits": [
+   {
+    "day": "2025-12-15",
+    "episode": null
+   },
+   {
+    "day": "2026-01-15",
+    "episode": null
+   },
+   {
+    "day": "2026-02-15",
+    "episode": null
+   },
+   {
+    "day": "2026-03-15",
+    "episode": "A-13"
+   },
+   {
+    "day": "2026-04-15",
+    "episode": null
+   },
+   {
+    "day": "2026-05-15",
+    "episode": null
+   },
+   {
+    "day": "2026-06-15",
+    "episode": null
+   },
+   {
+    "day": "2026-07-15",
+    "episode": null
+   },
+   {
+    "day": "2026-08-15",
+    "episode": "A-16"
+   },
+   {
+    "day": "2026-09-15",
+    "episode": null
+   },
+   {
+    "day": "2026-10-15",
+    "episode": null
+   },
+   {
+    "day": "2026-11-15",
+    "episode": null
+   }
+  ],
+  "to_date": {
+   "episodes": 6,
+   "caught_by_routine": 2,
+   "days_earlier": 101,
+   "visits": 9,
+   "samples_routine": 27,
+   "samples_targeted": 6,
+   "cost_routine": 4680,
+   "cost_targeted": 2040,
+   "saved": 2640
+  },
+  "year": {
+   "episodes": 7,
+   "caught_by_routine": 2,
+   "days_earlier": 113,
+   "visits": 12,
+   "samples_routine": 36,
+   "samples_targeted": 7,
+   "cost_routine": 6240,
+   "cost_targeted": 2380,
+   "saved": 3860
+  }
+ },
  "timeline": {
   "zones": [
    "Z1",
@@ -15336,6 +16237,430 @@ window.LAKEWATCH_DATA = {
    "hr": "Istočni bazen",
    "no": "Østbassenget",
    "cs": "Východní pánev"
+  },
+  "fc_tab_chart": {
+   "en": "Chlorophyll chart",
+   "ro": "Graficul clorofilei",
+   "el": "Διάγραμμα χλωροφύλλης",
+   "hr": "Grafikon klorofila",
+   "no": "Klorofyllgraf",
+   "cs": "Graf chlorofylu"
+  },
+  "fc_tab_risk": {
+   "en": "Bloom risk, next 5 days",
+   "ro": "Risc de înflorire, următoarele 5 zile",
+   "el": "Κίνδυνος άνθισης, επόμενες 5 ημέρες",
+   "hr": "Rizik cvjetanja, idućih 5 dana",
+   "no": "Oppblomstringsrisiko, neste 5 dager",
+   "cs": "Riziko květu, příštích 5 dní"
+  },
+  "fc_eyebrow": {
+   "en": "LAKE BRATEȘ · ALGAL BLOOM FORECAST",
+   "ro": "LACUL BRATEȘ · PROGNOZA ÎNFLORIRII ALGALE",
+   "el": "ΛΙΜΝΗ BRATEȘ · ΠΡΟΓΝΩΣΗ ΑΝΘΙΣΗΣ ΦΥΚΩΝ",
+   "hr": "JEZERO BRATEȘ · PROGNOZA CVJETANJA ALGI",
+   "no": "BRATEȘ-SJØEN · VARSEL FOR ALGEOPPBLOMSTRING",
+   "cs": "JEZERO BRATEȘ · PŘEDPOVĚĎ KVĚTU ŘAS"
+  },
+  "fc_title": {
+   "en": "Bloom risk by zone, next 5 days",
+   "ro": "Riscul de înflorire pe zone, următoarele 5 zile",
+   "el": "Κίνδυνος άνθισης ανά ζώνη, επόμενες 5 ημέρες",
+   "hr": "Rizik cvjetanja po zonama, idućih 5 dana",
+   "no": "Oppblomstringsrisiko per sone, neste 5 dager",
+   "cs": "Riziko květu podle zón, příštích 5 dní"
+  },
+  "fc_experimental": {
+   "en": "EXPERIMENTAL",
+   "ro": "EXPERIMENTAL",
+   "el": "ΠΕΙΡΑΜΑΤΙΚΟ",
+   "hr": "EKSPERIMENTALNO",
+   "no": "EKSPERIMENTELL",
+   "cs": "EXPERIMENTÁLNÍ"
+  },
+  "fc_experimental_tip": {
+   "en": "A simple open rule, not a trained model. Use it to plan field work, not to close the beach.",
+   "ro": "O regulă simplă și deschisă, nu un model antrenat. Folosiți-o pentru a planifica munca pe teren, nu pentru a închide plaja.",
+   "el": "Ένας απλός, ανοιχτός κανόνας, όχι εκπαιδευμένο μοντέλο. Χρησιμοποιήστε τον για να σχεδιάσετε την εργασία πεδίου, όχι για να κλείσετε την παραλία.",
+   "hr": "Jednostavno otvoreno pravilo, a ne istrenirani model. Koristite ga za planiranje terenskog rada, a ne za zatvaranje plaže.",
+   "no": "En enkel, åpen regel, ikke en trent modell. Bruk den til å planlegge feltarbeid, ikke til å stenge stranden.",
+   "cs": "Jednoduché otevřené pravidlo, ne natrénovaný model. Použijte ho k plánování terénní práce, ne k zavření pláže."
+  },
+  "fc_mode_replay": {
+   "en": "Replay: issued {date}",
+   "ro": "Reluare: emisă pe {date}",
+   "el": "Αναπαραγωγή: έκδοση {date}",
+   "hr": "Ponavljanje: izdano {date}",
+   "no": "Avspilling: utstedt {date}",
+   "cs": "Přehrání: vydáno {date}"
+  },
+  "fc_mode_today": {
+   "en": "Dashboard date, {date}",
+   "ro": "Data panoului, {date}",
+   "el": "Ημερομηνία πίνακα, {date}",
+   "hr": "Datum ploče, {date}",
+   "no": "Dato i oversikten, {date}",
+   "cs": "Datum přehledu, {date}"
+  },
+  "fc_mode_live": {
+   "en": "Live (Open-Meteo)",
+   "ro": "Live (Open-Meteo)",
+   "el": "Ζωντανά (Open-Meteo)",
+   "hr": "Uživo (Open-Meteo)",
+   "no": "Direkte (Open-Meteo)",
+   "cs": "Živě (Open-Meteo)"
+  },
+  "fc_issued_replay": {
+   "en": "Issued {date}, two days before case {id}. Weather: as it was measured at Galați (NOAA), so this is a best case for the weather part.",
+   "ro": "Emisă pe {date}, cu două zile înainte de cazul {id}. Vremea: cea măsurată la Galați (NOAA), deci un caz ideal pentru partea de vreme.",
+   "el": "Έκδοση {date}, δύο ημέρες πριν από την περίπτωση {id}. Καιρός: όπως μετρήθηκε στο Γκαλάτσι (NOAA), άρα η καλύτερη περίπτωση για το σκέλος του καιρού.",
+   "hr": "Izdano {date}, dva dana prije slučaja {id}. Vrijeme: kako je izmjereno u Galațiju (NOAA), dakle najbolji slučaj za dio o vremenu.",
+   "no": "Utstedt {date}, to dager før sak {id}. Vær: slik det ble målt i Galați (NOAA), altså et beste tilfelle for værdelen.",
+   "cs": "Vydáno {date}, dva dny před případem {id}. Počasí: jak bylo naměřeno v Galați (NOAA), tedy nejlepší případ pro část o počasí."
+  },
+  "fc_issued_today": {
+   "en": "Issued {date}, the dashboard date. Weather: as it was measured at Galați (NOAA).",
+   "ro": "Emisă pe {date}, data panoului. Vremea: cea măsurată la Galați (NOAA).",
+   "el": "Έκδοση {date}, η ημερομηνία του πίνακα. Καιρός: όπως μετρήθηκε στο Γκαλάτσι (NOAA).",
+   "hr": "Izdano {date}, datum ploče. Vrijeme: kako je izmjereno u Galațiju (NOAA).",
+   "no": "Utstedt {date}, datoen i oversikten. Vær: slik det ble målt i Galați (NOAA).",
+   "cs": "Vydáno {date}, datum přehledu. Počasí: jak bylo naměřeno v Galați (NOAA)."
+  },
+  "fc_issued_live": {
+   "en": "Issued {date} with the Open-Meteo weather forecast. Satellite input: the clear pass of {pass}.",
+   "ro": "Emisă pe {date} cu prognoza meteo Open-Meteo. Date satelitare: trecerea fără nori din {pass}.",
+   "el": "Έκδοση {date} με την πρόγνωση καιρού του Open-Meteo. Δορυφορικά δεδομένα: η καθαρή διέλευση της {pass}.",
+   "hr": "Izdano {date} s vremenskom prognozom Open-Meteo. Satelitski ulaz: vedri prelet od {pass}.",
+   "no": "Utstedt {date} med værvarselet fra Open-Meteo. Satellittdata: den skyfrie passeringen {pass}.",
+   "cs": "Vydáno {date} s předpovědí počasí Open-Meteo. Satelitní vstup: bezoblačný přelet z {pass}."
+  },
+  "fc_live_old": {
+   "en": "That pass is more than 20 days old, so only the weather counts.",
+   "ro": "Trecerea are mai mult de 20 de zile, deci contează doar vremea.",
+   "el": "Η διέλευση είναι παλαιότερη από 20 ημέρες, οπότε μετράει μόνο ο καιρός.",
+   "hr": "Taj je prelet stariji od 20 dana, pa se računa samo vrijeme.",
+   "no": "Passeringen er over 20 dager gammel, så bare været teller.",
+   "cs": "Ten přelet je starší než 20 dní, takže se počítá jen počasí."
+  },
+  "fc_live_loading": {
+   "en": "Fetching the weather forecast…",
+   "ro": "Se încarcă prognoza meteo…",
+   "el": "Λήψη της πρόγνωσης καιρού…",
+   "hr": "Dohvaćanje vremenske prognoze…",
+   "no": "Henter værvarselet…",
+   "cs": "Načítá se předpověď počasí…"
+  },
+  "fc_live_offline": {
+   "en": "No connection to Open-Meteo, so there is no live forecast. The replay and the dashboard date work offline.",
+   "ro": "Nu există conexiune la Open-Meteo, deci nu există prognoză live. Reluarea și data panoului merg și fără internet.",
+   "el": "Δεν υπάρχει σύνδεση με το Open-Meteo, άρα δεν υπάρχει ζωντανή πρόγνωση. Η αναπαραγωγή και η ημερομηνία του πίνακα λειτουργούν χωρίς σύνδεση.",
+   "hr": "Nema veze s Open-Meteom, pa nema prognoze uživo. Ponavljanje i datum ploče rade i bez interneta.",
+   "no": "Ingen forbindelse til Open-Meteo, så det finnes ikke noe direktevarsel. Avspillingen og datoen i oversikten virker uten nett.",
+   "cs": "Bez spojení s Open-Meteo, takže živá předpověď není. Přehrání a datum přehledu fungují i offline."
+  },
+  "fc_day": {
+   "en": "{date}",
+   "ro": "{date}",
+   "el": "{date}",
+   "hr": "{date}",
+   "no": "{date}",
+   "cs": "{date}"
+  },
+  "fc_zone": {
+   "en": "Zone",
+   "ro": "Zona",
+   "el": "Ζώνη",
+   "hr": "Zona",
+   "no": "Sone",
+   "cs": "Zóna"
+  },
+  "fc_low": {
+   "en": "Low",
+   "ro": "Scăzut",
+   "el": "Χαμηλός",
+   "hr": "Nizak",
+   "no": "Lav",
+   "cs": "Nízké"
+  },
+  "fc_medium": {
+   "en": "Medium",
+   "ro": "Mediu",
+   "el": "Μέτριος",
+   "hr": "Srednji",
+   "no": "Middels",
+   "cs": "Střední"
+  },
+  "fc_high": {
+   "en": "High",
+   "ro": "Ridicat",
+   "el": "Υψηλός",
+   "hr": "Visok",
+   "no": "Høy",
+   "cs": "Vysoké"
+  },
+  "fc_cell_tip": {
+   "en": "Risk {risk} = satellite level {a} + rise {b} + warm days {c} + dry days {d}",
+   "ro": "Risc {risk} = nivel satelit {a} + creștere {b} + zile calde {c} + zile secetoase {d}",
+   "el": "Κίνδυνος {risk} = δορυφορικό επίπεδο {a} + άνοδος {b} + ζεστές ημέρες {c} + ξηρές ημέρες {d}",
+   "hr": "Rizik {risk} = satelitska razina {a} + porast {b} + topli dani {c} + suhi dani {d}",
+   "no": "Risiko {risk} = satellittnivå {a} + økning {b} + varme dager {c} + tørre dager {d}",
+   "cs": "Riziko {risk} = úroveň ze satelitu {a} + nárůst {b} + teplé dny {c} + suché dny {d}"
+  },
+  "fc_hit": {
+   "en": "Case {id} (simulated buoy data) opened on {date} in {zone}. This forecast already had {zone} at high risk from {from}.",
+   "ro": "Cazul {id} (date simulate de la geamanduri) s-a deschis pe {date} în {zone}. Această prognoză arăta deja {zone} cu risc ridicat din {from}.",
+   "el": "Η περίπτωση {id} (προσομοιωμένα δεδομένα σημαδούρας) άνοιξε στις {date} στη ζώνη {zone}. Αυτή η πρόγνωση έδειχνε ήδη υψηλό κίνδυνο στη ζώνη {zone} από τις {from}.",
+   "hr": "Slučaj {id} (simulirani podaci plutače) otvoren je {date} u zoni {zone}. Ova prognoza već je imala visok rizik za {zone} od {from}.",
+   "no": "Sak {id} (simulerte bøyedata) ble åpnet {date} i {zone}. Dette varselet viste allerede høy risiko for {zone} fra {from}.",
+   "cs": "Případ {id} (simulovaná data z bóje) byl otevřen {date} v zóně {zone}. Tato předpověď už od {from} ukazovala pro {zone} vysoké riziko."
+  },
+  "fc_method_title": {
+   "en": "How it is computed",
+   "ro": "Cum se calculează",
+   "el": "Πώς υπολογίζεται",
+   "hr": "Kako se izračunava",
+   "no": "Slik regnes det ut",
+   "cs": "Jak se počítá"
+  },
+  "fc_method": {
+   "en": "Risk = 0.35 × the latest satellite level of the zone + 0.25 × its rise since the pass before (both fade over the days) + 0.25 × warm days (20 °C gives 0, 30 °C gives 1) + 0.15 × dry days (less than 10 mm of rain in 3 days). High from 0.50, medium from 0.40.",
+   "ro": "Risc = 0,35 × ultimul nivel satelitar al zonei + 0,25 × creșterea față de trecerea anterioară (ambele scad cu zilele) + 0,25 × zile calde (20 °C dă 0, 30 °C dă 1) + 0,15 × zile secetoase (sub 10 mm de ploaie în 3 zile). Ridicat de la 0,50, mediu de la 0,40.",
+   "el": "Κίνδυνος = 0,35 × το τελευταίο δορυφορικό επίπεδο της ζώνης + 0,25 × η άνοδός του από την προηγούμενη διέλευση (και τα δύο εξασθενούν με τις ημέρες) + 0,25 × ζεστές ημέρες (20 °C δίνει 0, 30 °C δίνει 1) + 0,15 × ξηρές ημέρες (λιγότερο από 10 mm βροχής σε 3 ημέρες). Υψηλός από 0,50, μέτριος από 0,40.",
+   "hr": "Rizik = 0,35 × posljednja satelitska razina zone + 0,25 × njezin porast od prethodnog preleta (oboje slabi s danima) + 0,25 × topli dani (20 °C daje 0, 30 °C daje 1) + 0,15 × suhi dani (manje od 10 mm kiše u 3 dana). Visok od 0,50, srednji od 0,40.",
+   "no": "Risiko = 0,35 × sonens siste satellittnivå + 0,25 × økningen siden forrige passering (begge svekkes over dagene) + 0,25 × varme dager (20 °C gir 0, 30 °C gir 1) + 0,15 × tørre dager (under 10 mm regn på 3 dager). Høy fra 0,50, middels fra 0,40.",
+   "cs": "Riziko = 0,35 × poslední satelitní úroveň zóny + 0,25 × její nárůst od předchozího přeletu (obojí s dny slábne) + 0,25 × teplé dny (20 °C dává 0, 30 °C dává 1) + 0,15 × suché dny (méně než 10 mm deště za 3 dny). Vysoké od 0,50, střední od 0,40."
+  },
+  "fc_backtest": {
+   "en": "Tested on every green zone-day of the past year: {right} of {warn} high-risk warnings were followed by amber or red within 5 days, about 1 in {p}, against about 1 in {b} by chance. {rec}% of the changes to amber or red were warned.",
+   "ro": "Testat pe fiecare zi verde a fiecărei zone din ultimul an: {right} din {warn} avertizări de risc ridicat au fost urmate de galben sau roșu în 5 zile, cam 1 din {p}, față de cam 1 din {b} la întâmplare. {rec}% dintre trecerile la galben sau roșu au fost avertizate.",
+   "el": "Δοκιμάστηκε σε κάθε πράσινη ημέρα κάθε ζώνης του περασμένου έτους: {right} από τις {warn} προειδοποιήσεις υψηλού κινδύνου ακολουθήθηκαν από πορτοκαλί ή κόκκινο μέσα σε 5 ημέρες, περίπου 1 στις {p}, έναντι περίπου 1 στις {b} τυχαία. Το {rec}% των μεταβάσεων σε πορτοκαλί ή κόκκινο είχε προειδοποιηθεί.",
+   "hr": "Testirano na svakom zelenom danu svake zone u protekloj godini: {right} od {warn} upozorenja o visokom riziku slijedilo je žuto ili crveno unutar 5 dana, otprilike 1 od {p}, naspram otprilike 1 od {b} slučajno. Upozoreno je {rec} % prelazaka na žuto ili crveno.",
+   "no": "Testet på hver grønne sonedag det siste året: {right} av {warn} varsler om høy risiko ble fulgt av gult eller rødt innen 5 dager, omtrent 1 av {p}, mot omtrent 1 av {b} ved tilfeldighet. {rec} % av skiftene til gult eller rødt ble varslet.",
+   "cs": "Otestováno na každém zeleném dni každé zóny za poslední rok: po {right} z {warn} varování před vysokým rizikem přišla do 5 dnů žlutá nebo červená, zhruba 1 z {p}, proti zhruba 1 z {b} náhodou. Varováno bylo {rec} % přechodů na žlutou nebo červenou."
+  },
+  "im_since": {
+   "en": "Since {date}:",
+   "ro": "Din {date}:",
+   "el": "Από {date}:",
+   "hr": "Od {date}:",
+   "no": "Siden {date}:",
+   "cs": "Od {date}:"
+  },
+  "im_episodes": {
+   "en": "episodes found",
+   "ro": "episoade găsite",
+   "el": "επεισόδια εντοπίστηκαν",
+   "hr": "pronađenih epizoda",
+   "no": "episoder funnet",
+   "cs": "nalezených epizod"
+  },
+  "im_days": {
+   "en": "days earlier",
+   "ro": "zile mai devreme",
+   "el": "ημέρες νωρίτερα",
+   "hr": "dana ranije",
+   "no": "dager tidligere",
+   "cs": "dní dříve"
+  },
+  "im_samples": {
+   "en": "lab samples saved",
+   "ro": "probe de laborator economisite",
+   "el": "εργαστηριακά δείγματα λιγότερα",
+   "hr": "ušteđenih laboratorijskih uzoraka",
+   "no": "laboratorieprøver spart",
+   "cs": "ušetřených laboratorních vzorků"
+  },
+  "im_saved": {
+   "en": "saved",
+   "ro": "economisiți",
+   "el": "εξοικονόμηση",
+   "hr": "ušteđeno",
+   "no": "spart",
+   "cs": "ušetřeno"
+  },
+  "im_tip": {
+   "en": "Compared with a routine field visit on the 15th of each month. Click to see both side by side.",
+   "ro": "Comparat cu o vizită de rutină pe teren în ziua de 15 a fiecărei luni. Clic pentru a le vedea alăturat.",
+   "el": "Σε σύγκριση με μια τακτική επίσκεψη πεδίου στις 15 κάθε μήνα. Κάντε κλικ για να τα δείτε δίπλα δίπλα.",
+   "hr": "U usporedbi s redovnim terenskim posjetom 15. u mjesecu. Kliknite da ih vidite jedno uz drugo.",
+   "no": "Sammenlignet med et rutinemessig feltbesøk den 15. hver måned. Klikk for å se dem side om side.",
+   "cs": "Ve srovnání s pravidelnou návštěvou v terénu 15. dne každého měsíce. Klikněte a uvidíte obojí vedle sebe."
+  },
+  "im_cost_note": {
+   "en": "Assumed prices, to be replaced with the lake manager's: field visit (boat, two people, half a day) €{visit}, lab analysis per sample (chlorophyll-a, N, P) €{sample}. LakeWatch's own cost is not subtracted.",
+   "ro": "Prețuri presupuse, de înlocuit cu cele ale administratorului lacului: vizită pe teren (barcă, două persoane, o jumătate de zi) {visit} €, analiză de laborator pe probă (clorofilă-a, N, P) {sample} €. Costul LakeWatch nu este scăzut.",
+   "el": "Υποθετικές τιμές, προς αντικατάσταση με εκείνες του διαχειριστή της λίμνης: επίσκεψη πεδίου (βάρκα, δύο άτομα, μισή ημέρα) {visit} €, εργαστηριακή ανάλυση ανά δείγμα (χλωροφύλλη-a, N, P) {sample} €. Το κόστος του ίδιου του LakeWatch δεν αφαιρείται.",
+   "hr": "Pretpostavljene cijene, treba ih zamijeniti cijenama upravitelja jezera: terenski posjet (čamac, dvije osobe, pola dana) {visit} €, laboratorijska analiza po uzorku (klorofil-a, N, P) {sample} €. Trošak samog LakeWatcha nije oduzet.",
+   "no": "Antatte priser, som skal byttes ut med sjøforvalterens: feltbesøk (båt, to personer, en halv dag) {visit} €, laboratorieanalyse per prøve (klorofyll-a, N, P) {sample} €. LakeWatchs egen kostnad er ikke trukket fra.",
+   "cs": "Předpokládané ceny, které je třeba nahradit cenami správce jezera: návštěva v terénu (loď, dva lidé, půl dne) {visit} €, laboratorní rozbor na vzorek (chlorofyl-a, N, P) {sample} €. Vlastní náklady LakeWatch nejsou odečteny."
+  },
+  "cmp_title": {
+   "en": "With and without LakeWatch",
+   "ro": "Cu și fără LakeWatch",
+   "el": "Με και χωρίς το LakeWatch",
+   "hr": "S LakeWatchom i bez njega",
+   "no": "Med og uten LakeWatch",
+   "cs": "S LakeWatch a bez něj"
+  },
+  "cmp_sub": {
+   "en": "Lake Brateș, {from} to {to}. The same episodes, found by a routine monthly visit or by LakeWatch.",
+   "ro": "Lacul Brateș, {from} – {to}. Aceleași episoade, găsite de o vizită lunară de rutină sau de LakeWatch.",
+   "el": "Λίμνη Brateș, {from} έως {to}. Τα ίδια επεισόδια, όπως τα βρίσκει μια τακτική μηνιαία επίσκεψη ή το LakeWatch.",
+   "hr": "Jezero Brateș, {from} – {to}. Iste epizode, kako ih pronalazi redovni mjesečni posjet ili LakeWatch.",
+   "no": "Brateș-sjøen, {from} til {to}. De samme episodene, funnet av et rutinemessig månedlig besøk eller av LakeWatch.",
+   "cs": "Jezero Brateș, {from} až {to}. Tytéž epizody, jak je najde pravidelná měsíční návštěva nebo LakeWatch."
+  },
+  "cmp_lane_ep": {
+   "en": "Episodes (satellite)",
+   "ro": "Episoade (satelit)",
+   "el": "Επεισόδια (δορυφόρος)",
+   "hr": "Epizode (satelit)",
+   "no": "Episoder (satellitt)",
+   "cs": "Epizody (satelit)"
+  },
+  "cmp_lane_routine": {
+   "en": "Routine visit on the 15th",
+   "ro": "Vizită de rutină pe 15",
+   "el": "Τακτική επίσκεψη στις 15",
+   "hr": "Redovni posjet 15.",
+   "no": "Rutinebesøk den 15.",
+   "cs": "Pravidelná návštěva 15."
+  },
+  "cmp_lane_lw": {
+   "en": "LakeWatch",
+   "ro": "LakeWatch",
+   "el": "LakeWatch",
+   "hr": "LakeWatch",
+   "no": "LakeWatch",
+   "cs": "LakeWatch"
+  },
+  "cmp_days": {
+   "en": "+{n} d",
+   "ro": "+{n} z",
+   "el": "+{n} ημ.",
+   "hr": "+{n} d",
+   "no": "+{n} d",
+   "cs": "+{n} d"
+  },
+  "cmp_now": {
+   "en": "Dashboard date",
+   "ro": "Data panoului",
+   "el": "Ημερομηνία πίνακα",
+   "hr": "Datum ploče",
+   "no": "Dato i oversikten",
+   "cs": "Datum přehledu"
+  },
+  "cmp_caught": {
+   "en": "Caught by the routine visit",
+   "ro": "Prins de vizita de rutină",
+   "el": "Εντοπίστηκε στην τακτική επίσκεψη",
+   "hr": "Uhvaćeno redovnim posjetom",
+   "no": "Fanget opp av rutinebesøket",
+   "cs": "Zachyceno pravidelnou návštěvou"
+  },
+  "cmp_missed": {
+   "en": "Visit with nothing to find",
+   "ro": "Vizită fără nimic de găsit",
+   "el": "Επίσκεψη χωρίς εύρημα",
+   "hr": "Posjet bez nalaza",
+   "no": "Besøk uten funn",
+   "cs": "Návštěva bez nálezu"
+  },
+  "cmp_sim": {
+   "en": "simulated, not counted",
+   "ro": "simulat, nu se numără",
+   "el": "προσομοίωση, δεν μετράει",
+   "hr": "simulirano, ne broji se",
+   "no": "simulert, telles ikke",
+   "cs": "simulováno, nepočítá se"
+  },
+  "cmp_col_routine": {
+   "en": "Routine visits",
+   "ro": "Vizite de rutină",
+   "el": "Τακτικές επισκέψεις",
+   "hr": "Redovni posjeti",
+   "no": "Rutinebesøk",
+   "cs": "Pravidelné návštěvy"
+  },
+  "cmp_to_date": {
+   "en": "Up to {date}",
+   "ro": "Până la {date}",
+   "el": "Έως {date}",
+   "hr": "Do {date}",
+   "no": "Til og med {date}",
+   "cs": "Do {date}"
+  },
+  "cmp_year": {
+   "en": "12 months, {from} to {to}",
+   "ro": "12 luni, {from} – {to}",
+   "el": "12 μήνες, {from} έως {to}",
+   "hr": "12 mjeseci, {from} – {to}",
+   "no": "12 måneder, {from} til {to}",
+   "cs": "12 měsíců, {from} až {to}"
+  },
+  "cmp_row_found": {
+   "en": "Episodes found",
+   "ro": "Episoade găsite",
+   "el": "Επεισόδια που εντοπίστηκαν",
+   "hr": "Pronađene epizode",
+   "no": "Episoder funnet",
+   "cs": "Nalezené epizody"
+  },
+  "cmp_row_days": {
+   "en": "Days earlier, in total",
+   "ro": "Zile mai devreme, în total",
+   "el": "Ημέρες νωρίτερα, συνολικά",
+   "hr": "Dana ranije, ukupno",
+   "no": "Dager tidligere, totalt",
+   "cs": "Dní dříve, celkem"
+  },
+  "cmp_row_visits": {
+   "en": "Field visits",
+   "ro": "Vizite pe teren",
+   "el": "Επισκέψεις πεδίου",
+   "hr": "Terenski posjeti",
+   "no": "Feltbesøk",
+   "cs": "Návštěvy v terénu"
+  },
+  "cmp_row_samples": {
+   "en": "Lab samples",
+   "ro": "Probe de laborator",
+   "el": "Εργαστηριακά δείγματα",
+   "hr": "Laboratorijski uzorci",
+   "no": "Laboratorieprøver",
+   "cs": "Laboratorní vzorky"
+  },
+  "cmp_row_cost": {
+   "en": "Cost",
+   "ro": "Cost",
+   "el": "Κόστος",
+   "hr": "Trošak",
+   "no": "Kostnad",
+   "cs": "Náklady"
+  },
+  "cmp_row_saved": {
+   "en": "Saved",
+   "ro": "Economisit",
+   "el": "Εξοικονόμηση",
+   "hr": "Ušteđeno",
+   "no": "Spart",
+   "cs": "Ušetřeno"
+  },
+  "cmp_assume": {
+   "en": "Routine: one visit on the 15th of each month with {n} sampling points; it finds an episode only if the episode is still going on that day. LakeWatch: one targeted visit with one sample per episode, on the day it is found. Days earlier: from that day to the next routine visit. This assumes targeted visits replace the routine ones; any legal minimum sampling still applies.",
+   "ro": "Rutină: o vizită pe 15 a fiecărei luni, cu {n} puncte de prelevare; găsește un episod doar dacă acesta mai durează în ziua respectivă. LakeWatch: o vizită țintită cu o probă pe episod, în ziua în care este găsit. Zile mai devreme: de la acea zi până la următoarea vizită de rutină. Se presupune că vizitele țintite le înlocuiesc pe cele de rutină; orice minim legal de prelevare rămâne valabil.",
+   "el": "Τακτική: μία επίσκεψη στις 15 κάθε μήνα με {n} σημεία δειγματοληψίας· εντοπίζει ένα επεισόδιο μόνο αν αυτό συνεχίζεται εκείνη την ημέρα. LakeWatch: μία στοχευμένη επίσκεψη με ένα δείγμα ανά επεισόδιο, την ημέρα που εντοπίζεται. Ημέρες νωρίτερα: από εκείνη την ημέρα έως την επόμενη τακτική επίσκεψη. Υποτίθεται ότι οι στοχευμένες επισκέψεις αντικαθιστούν τις τακτικές· κάθε νόμιμη ελάχιστη δειγματοληψία εξακολουθεί να ισχύει.",
+   "hr": "Redovno: jedan posjet 15. u mjesecu s {n} točke uzorkovanja; epizodu pronalazi samo ako ona tog dana još traje. LakeWatch: jedan ciljani posjet s jednim uzorkom po epizodi, na dan kad je pronađena. Dana ranije: od tog dana do sljedećeg redovnog posjeta. Pretpostavlja se da ciljani posjeti zamjenjuju redovne; svako zakonski propisano minimalno uzorkovanje i dalje vrijedi.",
+   "no": "Rutine: ett besøk den 15. hver måned med {n} prøvepunkter; det finner en episode bare hvis den fortsatt pågår den dagen. LakeWatch: ett målrettet besøk med én prøve per episode, den dagen den blir funnet. Dager tidligere: fra den dagen til neste rutinebesøk. Det antas at målrettede besøk erstatter rutinebesøkene; et eventuelt lovpålagt minimum av prøvetaking gjelder fortsatt.",
+   "cs": "Pravidelně: jedna návštěva 15. dne každého měsíce s {n} odběrnými místy; epizodu najde jen tehdy, pokud ten den ještě trvá. LakeWatch: jedna cílená návštěva s jedním vzorkem na epizodu v den, kdy je nalezena. Dní dříve: od toho dne do příští pravidelné návštěvy. Předpokládá se, že cílené návštěvy nahradí pravidelné; případný zákonný minimální odběr platí dál."
+  },
+  "cmp_count_note": {
+   "en": "Only episodes found by the real Sentinel-2 record are counted. {id} comes from the simulated buoys, so it is shown but not counted.",
+   "ro": "Se numără doar episoadele găsite în datele reale Sentinel-2. {id} vine de la geamandurile simulate, deci este arătat, dar nu se numără.",
+   "el": "Μετρούν μόνο τα επεισόδια που βρέθηκαν στα πραγματικά δεδομένα Sentinel-2. Το {id} προέρχεται από τις προσομοιωμένες σημαδούρες, γι' αυτό εμφανίζεται αλλά δεν μετράει.",
+   "hr": "Broje se samo epizode pronađene u stvarnim podacima Sentinel-2. {id} dolazi sa simuliranih plutača, pa je prikazan, ali se ne broji.",
+   "no": "Bare episoder funnet i de ekte Sentinel-2-dataene telles. {id} kommer fra de simulerte bøyene, så den vises, men telles ikke.",
+   "cs": "Počítají se jen epizody nalezené ve skutečných datech Sentinel-2. {id} pochází ze simulovaných bójí, proto je zobrazen, ale nepočítá se."
   },
   "chl_detail": {
    "en": "Chlorophyll-a {v} µg/L (usual {u})",
