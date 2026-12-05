@@ -1,6 +1,6 @@
 # PelaNode LakeWatch: plan de implementare și stadiu
 
-Actualizat: sâmbătă, 5 decembrie 2026, 16:00 (ora României)
+Actualizat: duminică, 6 decembrie 2026, 01:30 (ora României), după PR 26
 Site live: https://recycllux.github.io/lakewatch/
 Repository: https://github.com/recycllux/lakewatch
 Documentație tehnică detaliată: `docs/FUNCTIONALITATI.md`
@@ -62,11 +62,11 @@ Legendă: ✅ gata (pe `main`) · ⏳ în așteptare (depinde de altcineva) · �
 | # | Pas | Stadiu |
 |---|---|---|
 | 24 | Scriptul demo A-17, 2:40 (prognoza, ciclul cazului, public, impact, costuri, „adaugă un lac”, „întreabă lacul”): `docs/DEMO_SCRIPT.md` | ✅ |
-| 25 | Testele finale cap-coadă, fără internet: 12 pagini × 6 limbi × file:// și http://, plus povestea A-17 (`pipeline/tests/e2e_offline.js`) | ✅ |
-| 26 | Publicarea pe GitHub Pages ✅ + pachetul offline (zip, `pipeline/make_offline_package.py`) ✅; copierea pe laptopul de demo ⬜ (Alin) | parțial |
-| 27 | Video de rezervă, 2:37, EN și RO, înregistrat offline (`pipeline/record_demo.js`) | ✅ |
+| 25 | Testele finale cap-coadă, fără internet: 12 pagini × 6 limbi × file:// și http://, plus povestea A-17 (`pipeline/tests/e2e_offline.js`); refăcute după PR 26 | ✅ |
+| 26 | Publicarea pe GitHub Pages ✅ + pachetul offline (zip, `pipeline/make_offline_package.py`, refăcut din `main` după PR 26) ✅; copierea pe laptopul de demo ⬜ (Alin) | parțial |
+| 27 | Video de rezervă, EN și RO, înregistrat offline (`pipeline/record_demo.js`); reînregistrat cu interfața de după PR 26 | ✅ |
 | 28 | Ghidul de pornire pentru echipă: `docs/GHID_PORNIRE.md` | ✅ |
-| 28b | Slide-uri (10, EN): echipă, problemă, impact, costuri, scalare, drum, parteneri și finanțare (ținte), real vs simulat | ✅ |
+| 28b | Slide-uri (10, EN): echipă, problemă, impact, costuri, scalare, drum, parteneri și finanțare (ținte), real vs simulat; capturi noi și „orice ecran, 6 lacuri” după PR 26 | ✅ |
 
 ### G. După hackathon ⬜
 | # | Pas | Stadiu |
@@ -99,23 +99,37 @@ Legendă: ✅ gata (pe `main`) · ⏳ în așteptare (depinde de altcineva) · �
 | 4 | Modul de prezentare pentru proiector | Utilizatori, demo | ✅ | PR 15 |
 | 5 | Legătura cu Directiva Cadru Apă | Impact | ✅ | PR 15 |
 
+### Setul 3: ecrane, accesibilitate, căutare ✅
+| # | Îmbunătățire | Criteriu | Stadiu | PR |
+|---|---|---|---|---|
+| 1 | Responsiv pe toate paginile, de la telefon de 360 px la proiector de 1920 px | Utilizatori | ✅ | PR 19 |
+| 2 | Derulare ușoară pe telefon (harta nu mai prinde degetul), navigare compactă | Utilizatori | ✅ | PR 20 |
+| 3 | Auditul ui-ux-pro-max: contrast, ținte de 44 px, etichete, pictograme SVG, „Sari la conținut”, potrivire pe proiector (13 din 13 rezolvate) | Utilizatori, Fezabilitate | ✅ | PR 21 |
+| 4 | SEO și AEO: titluri și descrieri, `hreflang` pe 6 limbi, JSON-LD, `sitemap.xml`, text citibil de motoare, `404.html` | Scalabilitate, Sustenabilitate | ✅ | PR 22 |
+| 5 | Rolurile Manager / Cercetător / Public fixe în dreapta, fără salt la schimbare | Utilizatori | ✅ | PR 23, 24 |
+| 6 | Vederea publică pentru fiecare din cele 6 lacuri, cu harta zonelor mare, legendă și explicație; filtrele Cercetătorului aliniate | Utilizatori, Scalabilitate | ✅ | PR 25 |
+| 7 | Vederea publică fără scroll în card pe laptop și proiector | Utilizatori | ✅ | PR 26 |
+
 ### Alte lucrări făcute
 - Verificarea automată de pe GitHub scoasă (pica din cauza facturării); testele rulează local (PR 7).
 - Documentația tehnică completă: `docs/FUNCTIONALITATI.md` (PR 16).
-- Validare UI/UX cu ui-ux-pro-max: ⬜ pornește când laptopul e online sau după ce skill-ul e urcat în claude.ai.
+- Validarea UI/UX cu ui-ux-pro-max: ✅ toate cele 13 observații rezolvate (PR 21).
+- Documentele, slide-urile, capturile, video-urile de rezervă și zip-ul offline refăcute după PR 26.
 
 ---
 
 ## 3. Ce mai trebuie, pe scurt
 
-**Echipa (de construit)**
-- Secțiunea F: scriptul demo, testele finale, copia offline, video-ul de rezervă, ghidul, slide-urile.
-- Validarea UI/UX.
+**Echipa**
+- Nimic de construit pentru demo. Rămân repetițiile: de 3 ori cu cronometrul, o dată fără internet.
 
 **De la Alin**
 - Ședința cu Alexandru, luni dimineață.
 - Adresa de e-mail a lui Alexandru, ca să plece e-mailul pregătit.
 - Problema de facturare GitHub.
+- Copierea zip-ului offline și a video-urilor pe laptopul de demo și pe un stick.
+- Trimiterea `https://recycllux.github.io/lakewatch/sitemap.xml` în Google Search Console.
+- Opțional: linkuri sociale și un contact pentru datele structurate (Organization).
 
 **De la Alexandru / organizatori**
 - Acordul pentru datele confidențiale (7b).
@@ -126,4 +140,4 @@ Legendă: ✅ gata (pe `main`) · ⏳ în așteptare (depinde de altcineva) · �
 **De la Sorina** (vezi `lakewatch-todo/lista-sorina.md`)
 - Prețurile reale PelaNode: geamandură, sondă, cameră, întreținere.
 
-**Estimare punctaj** (estimare internă, nu a juriului): cam 81 din 100 acum; 87–90 cu slide-urile despre parteneri și finanțare, un citat de la un utilizator real și un demo fără greșeli.
+**Estimare punctaj** (estimare internă, nu a juriului, detalii în `ESTIMARE_PUNCTAJ.md`): 83 din 100 acum, interval 80–87; 87–90 cu o scrisoare sau un citat de la un utilizator real, acordul pentru datele confidențiale și un consilier științific numit.

@@ -29,7 +29,7 @@ const C = {
     decide: "The manager sends the team. The sample is taken at S1.",
     lab: "The lab finds 41.2 µg/L, above the usual 18.2: the alert is confirmed and confidence rises to 0.99.",
     close: "The case closes as a confirmed bloom. Every step is stored in the case file.",
-    public: "Citizens see if the lake is safe today, get alerts and report what they see. Nothing leaves the browser.",
+    public: "Citizens see if each of the six lakes is safe today, zone by zone, on any phone. Alerts and reports stay in the browser.",
     impact: "Over 12 months: 7 bloom episodes found, against 2 by monthly visits, with 7 lab samples instead of 36.",
     cost: "Per lake per year: classic €6,240, LakeWatch by satellite €3,364. The prices are on the page, with sources.",
     add: "Any lake in 5 minutes: draw its shore, the browser reads a year of free Sentinel-2. Recorded run: Lake Snagov.",
@@ -46,7 +46,7 @@ const C = {
     decide: "Managerul trimite echipa. Proba se ia la S1.",
     lab: "Laboratorul găsește 41,2 µg/L, peste valoarea obișnuită de 18,2: alerta e confirmată, încrederea crește la 0,99.",
     close: "Cazul se închide ca înflorire confirmată. Fiecare pas rămâne în dosarul cazului.",
-    public: "Cetățenii văd dacă lacul e sigur azi, primesc alerte și raportează ce văd. Nimic nu pleacă din browser.",
+    public: "Cetățenii văd dacă fiecare din cele șase lacuri e sigur azi, zonă cu zonă, pe orice telefon. Alertele și rapoartele rămân în browser.",
     impact: "În 12 luni: 7 episoade de înflorire găsite, față de 2 cu vizitele lunare, cu 7 probe de laborator în loc de 36.",
     cost: "Pe lac pe an: clasic 6.240 €, LakeWatch din satelit 3.364 €. Prețurile sunt pe pagină, cu surse.",
     add: "Orice lac în 5 minute: desenezi malul, iar browserul citește un an de Sentinel-2 gratuit. Rularea înregistrată: Snagov.",
@@ -158,7 +158,10 @@ const OVERLAY = () => {
   scene("public");
   await say(C.public);
   await p.evaluate(() => window.scrollTo(0, 0));
-  await click(".role-chip >> nth=2", 9000);
+  await click(".role-chip >> nth=2", 5500);
+  // the public view follows the lake picked at the top: show Zaghen, then back to Brateș
+  await click('.lake-pill[data-lake="Zaghen"]', 3000);
+  await click('.lake-pill[data-lake="Brateș"]', 500);
   await click(".role-chip >> nth=0", 600);
   // 8. impact (1:47)
   scene("impact");
