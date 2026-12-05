@@ -1266,6 +1266,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
   html body .lw-filt label.cb input { width: 20px; height: 20px; }
   /* The Manager / Researcher / Public switch stays on the right at every width and in every view */
   #roleChips { margin-left: auto; justify-content: flex-end; }
+  /* Switching role never moves the switch: on wide screens the (hidden) tab list keeps its space,
+     on phones and tablets the switch is the first row of the bar, above the tabs */
+  @media (max-width: 1023px) {
+    .viewport-shell > div:nth-child(2) { flex-wrap: wrap; }
+    #roleChips { order: -1; width: 100%; flex-basis: 100%; padding-top: 0 !important; }
+  }
   /* Respect reduced-motion everywhere (tabs, pulses, tooltips, hovers, map flights) */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
