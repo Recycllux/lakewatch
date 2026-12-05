@@ -195,7 +195,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", type=Path, help="parse one mapping and report, without writing")
     args = ap.parse_args()
-    lake_id = read_rows("lake")[0]["id"]
+    lake_id = "brates"
     zones = read_rows("zone")
 
     if args.check:

@@ -65,7 +65,7 @@ def test_ui_texts_have_six_languages_and_same_placeholders():
     from lakewatch_data.messages import LANGS
     ui = bundle()["ui"]
     for key, by_lang in ui.items():
-        if key == "months":
+        if key in ("months", "months_full"):
             assert all(len(by_lang[lang]) == 12 for lang in LANGS)
             continue
         assert set(by_lang) == set(LANGS), key
@@ -120,3 +120,34 @@ def test_public_and_researcher_views_exist():
     ui = bundle()["ui"]
     for key in ("pub_title", "sub_title", "rep_title", "res_title", "res_explore"):
         assert key in ui
+
+
+def test_alerts_and_cases_in_bundle_have_every_language():
+    from lakewatch_data.messages import LANGS
+    b = bundle()
+    ids = {c["id"] for c in b["cases"]}
+    assert b["alerts"] and all(a["case_id"] in ids for a in b["alerts"])
+    for c in b["cases"]:
+        assert set(c["title"]) == set(LANGS) and all(c["title"].values())
+        assert set(c["action"]) == set(LANGS)
+
+
+def test_monthly_report_page_and_ready_pdfs():
+    html = (ROOT / "report.html").read_text(encoding="utf-8")
+    assert '<script src="data/bundle.js"></script>' in html and "window.print()" in html
+    reports = bundle()["reports"]
+    assert reports, "run node pipeline/print_reports.js 2026-08"
+    for f in reports:
+        data = (ROOT / f).read_bytes()
+        assert data.startswith(b"%PDF") and len(data) > 20_000
+
+
+def test_zaghen_in_the_bundle_and_pages():
+    b = bundle()
+    zg = b["lakes"]["zaghen"]
+    assert zg["zone_codes"] == ["Z1", "Z2"] and zg["map"]["buoys"] == [] and len(zg["map"]["zoneShapes"]) == 2
+    assert len(zg["timeline"]["days"]) > 300 and zg["clear_days"] > 20
+    assert any(f.startswith("data/reports/lakewatch-zaghen-") for f in b["reports"])
+    page = (ROOT / "new-lake.html").read_text(encoding="utf-8")
+    assert '<script src="data/bundle.js"></script>' in page and "onboard_zaghen.py" in page
+    assert 'LW.lakes.zaghen' in INDEX.read_text(encoding="utf-8")

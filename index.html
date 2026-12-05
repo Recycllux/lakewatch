@@ -2329,6 +2329,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
     // Map: Lake Brateș zones, buoys and sampling points from the tables
     if (LW.lake && LAKES_DATA["Brateș"]) Object.assign(LAKES_DATA["Brateș"], LW.lake);
+    // lakes watched by satellite only (Zaghen): real outline, zones and last clear pass
+    if (LW.lakes && LW.lakes.zaghen && LAKES_DATA["Zaghen"]) Object.assign(LAKES_DATA["Zaghen"], LW.lakes.zaghen.map);
 
     // Chlorophyll-a chart: satellite passes, normal range, simple 7-day forecast
     const box = document.getElementById("lwChart");

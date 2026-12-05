@@ -237,8 +237,9 @@ def main() -> None:
     args = ap.parse_args()
     start, end = date.fromisoformat(args.start), date.fromisoformat(args.end)
 
-    lake = read_rows("lake")[0]
-    zones = read_rows("zone")
+    # tile 35TNL is Lake Brateș; Zaghen has its own script (onboard_zaghen.py)
+    lake = next(r for r in read_rows("lake") if r["id"] == "brates")
+    zones = [z for z in read_rows("zone") if z["lake_id"] == "brates"]
     cache = load_cache()
 
     if not args.offline:

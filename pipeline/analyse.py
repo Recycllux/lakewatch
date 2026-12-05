@@ -46,6 +46,7 @@ WINDOW_DAYS = 45
 EXCLUDE_DAYS = 5
 MIN_REF = 8
 SAT_VALID_DAYS = 5
+LAKE_ID = "brates"
 QUIET_DAYS = 4
 YELLOW, RED = 2.0, 3.5
 BUOY_BASE_HOURS = 72
@@ -543,11 +544,12 @@ def report(baselines, cases, kpi_rows, readings, nodes, zones) -> str:
 # --- main -------------------------------------------------------------------------
 
 def build() -> tuple[dict[str, list[dict]], str]:
-    lake_id = read_rows("lake")[0]["id"]
-    zones = read_rows("zone")
-    points = read_rows("sampling_point")
+    # Lake Brateș, the lake with buoys; other lakes (Zaghen) get their own script
+    lake_id = LAKE_ID
+    zones = [z for z in read_rows("zone") if z["lake_id"] == lake_id]
+    points = [p for p in read_rows("sampling_point") if p["lake_id"] == lake_id]
     nodes = read_rows("node")
-    obs = read_rows("observation")
+    obs = [o for o in read_rows("observation") if o.get("lake_id") in (lake_id, None)]
     readings = read_rows("node_reading")
     events = read_rows("node_event")
 
@@ -580,8 +582,13 @@ def build() -> tuple[dict[str, list[dict]], str]:
 
 def main() -> None:
     tables, text = build()
+    # baseline and zone_status also hold other lakes' rows (prefix "zg-"): replace only ours
+    own_prefix = {"baseline": "bl-", "zone_status": "st-"}
     for name, rows in tables.items():
-        path = write_rows(name, rows, meta=META)
+        if name in own_prefix:
+            path = write_rows(name, [r for r in read_rows(name) if not r["id"].startswith(own_prefix[name])] + rows, meta=META)
+        else:
+            path = write_rows(name, rows, meta=META)
         print(f"{path.relative_to(ROOT)}: {len(rows)} rows")
     out = ROOT / "docs" / "analysis" / "README.md"
     out.parent.mkdir(parents=True, exist_ok=True)

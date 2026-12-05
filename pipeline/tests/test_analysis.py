@@ -12,8 +12,10 @@ from lakewatch_data.tables import ROOT, read_rows  # noqa: E402
 
 def test_analysis_output_is_current():
     tables, text = analyse.build()
+    own = {"baseline": "bl-", "zone_status": "st-"}  # these two tables also hold Zaghen rows ("zg-")
     for name, rows in tables.items():
-        assert json.loads(json.dumps(rows)) == json.loads(json.dumps(read_rows(name))), f"{name}: run pipeline/analyse.py"
+        disk = [r for r in read_rows(name) if name not in own or r["id"].startswith(own[name])]
+        assert json.loads(json.dumps(rows)) == json.loads(json.dumps(disk)), f"{name}: run pipeline/analyse.py"
     assert (ROOT / "docs" / "analysis" / "README.md").read_text(encoding="utf-8") == text
 
 
@@ -35,9 +37,12 @@ def test_baselines_cover_every_zone_in_summer():
 
 
 def test_zone_status_is_daily_and_complete():
-    rows = read_rows("zone_status")
+    rows = [r for r in read_rows("zone_status") if r["zone_id"].startswith("brates-")]
     days = sorted({r["day"] for r in rows})
     assert len(rows) == 5 * len(days) and len(days) > 360
+    zg = [r for r in read_rows("zone_status") if r["zone_id"].startswith("zaghen-")]
+    zg_days = sorted({r["day"] for r in zg})
+    assert len(zg) == 2 * len(zg_days) and len(zg_days) > 300
 
 
 def test_a17_is_the_open_red_case_confirmed_by_the_buoy():
