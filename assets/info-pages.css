@@ -61,3 +61,6 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .lv.amber { background: rgba(250,204,21,.14); color: #fde68a; }
 .lv.red { background: rgba(239,68,68,.16); color: #fca5a5; }
 .note.ex { border-left: 3px solid #facc15; padding-left: 10px; }
+/* long words (Norwegian, Greek, Czech) must break instead of widening the page on phones */
+h1, h2, h3, .lead, td, th { overflow-wrap: break-word; hyphens: auto; }
+@media (max-width: 600px) { h1 { font-size: 26px; } main { padding: 16px 12px 40px; } }

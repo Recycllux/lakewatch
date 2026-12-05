@@ -74,6 +74,9 @@
   .btn { padding: 6px 14px; border-radius: 10px; font: inherit; font-size: 14px; font-weight: 700; border: 1px solid rgba(255,255,255,.16); background: #172030; color: #e2e8f0; cursor: pointer; }
   .btn:disabled { opacity: .45; cursor: default; }
   code { background: #172030; padding: 1px 6px; border-radius: 6px; font-size: 13px; }
+  /* long words must break instead of widening the page on phones */
+  h1, h2, h3, p, td, th, li { overflow-wrap: break-word; hyphens: auto; }
+  @media (max-width: 600px) { h1 { font-size: 26px; } }
 </style>
 </head>
 <body>
