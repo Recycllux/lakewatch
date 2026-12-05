@@ -5,6 +5,8 @@ Run:  python pipeline/build_all.py
 To fetch new data first (needs internet):
     python pipeline/ingest_sentinel2.py     new Sentinel-2 scenes (needs requirements-ingest.txt)
     python pipeline/ingest_weather.py       new weather days
+
+The last step writes data/bundle.js, the data the dashboard (index.html) shows.
 """
 from __future__ import annotations
 
@@ -14,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import analyse  # noqa: E402
+import build_bundle  # noqa: E402
 import build_geometry  # noqa: E402
 import build_schemas  # noqa: E402
 import import_organiser  # noqa: E402
@@ -37,6 +40,7 @@ STEPS = [
     (simulate_buoy, []),
     (make_sample_data, []),
     (analyse, []),
+    (build_bundle, []),
 ]
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@ Early detection of algae anomalies on Lake Brateș (Galați) for the ProCleanLak
 
 The repository holds two things:
 
-- **Concept dashboard** (`index.html`): the polished, single-file presentation dashboard. Live at https://recycllux.github.io/lakewatch/
+- **Dashboard** (`index.html`): the presentation dashboard, now showing the real data for Lake Brateș from `data/bundle.js`. Live at https://recycllux.github.io/lakewatch/
 - **LakeWatch app** (`app/` + `data/` + `pipeline/`): the working demo, built step by step. Python scripts write the data as JSON files, and a static web app reads those files directly. No database, no server code, no Docker. Live at https://recycllux.github.io/lakewatch/app/ once merged to `main`.
 
 ## Start the app on your laptop
@@ -54,12 +54,13 @@ python pipeline/build_all.py             # rebuild and validate everything
 ## Layout
 
 ```
-index.html              concept dashboard (unchanged, served at the site root)
+index.html              dashboard (served at the site root), reads data/bundle.js
 app/                    static web app (Leaflet map + data tables)
   js/data.js            loads data/tables/*.json, no API
 data/
   raw/                  source files as downloaded (OSM outline, Sentinel-2 zone stats, weather, organiser)
   tables/               one file per future PostgreSQL table  <- the app reads these
+  bundle.js             what the dashboard shows, built from tables/ (generated)
   schema/               JSON Schema per table (generated)
 pipeline/               Python scripts that produce data/tables/
   lakewatch_data/
@@ -125,3 +126,15 @@ The JSON tables load one-to-one into PostgreSQL + PostGIS (`docs/sql/schema.sql`
 - Keys: `1`–`4` switch tabs, `←`/`→` move between tabs, `Esc` closes menus
 - Languages: EN, RO, EL, HR, NO, CS (the choice is remembered on that computer)
 - Designed for a 1920×1080 projector
+
+### Where the dashboard's numbers come from
+
+`pipeline/build_bundle.py` (last step of `build_all.py`) turns `data/tables/` into `data/bundle.js`, which `index.html` loads with a plain `<script src>`. That also works when the file is opened straight from disk, where a browser refuses to fetch JSON. Without `data/bundle.js` the page falls back to its built-in example values.
+
+- The moment shown is the open case **A-17 on 22 August 2026**, one hour after the Sentinel-2 pass (12:17 local time) that confirmed it. The buoy raised it on 21 August, 29 hours earlier; the SMS and e-mail alert went out then.
+- Tab 1: case, next action, evidence and confidence from `case`, `case_evidence`, `node_reading`, `node_event`, `lab_result`; *Where to look first* from `sampling_priority`; the public notice from the zone levels in `zone_status`.
+- Tab 2: the five zones drawn from `zone`, coloured by the chlorophyll-a of that pass and outlined by their level; buoys and sampling points from `node` and `sampling_point`. WP1 stations, ICRA points and the canal stay illustrative until the organisers' data is in.
+- Tab 3: PN-02 at 13:00 local time; dissolved oxygen shows last night's minimum against the buoy's first three nights. Phycocyanin, which the buoy does not measure, is replaced by its chlorophyll-a probe.
+- Tab 4: the chart shows real Sentinel-2 passes for the North-east bay, the monthly normal range (p10 to p90 from `baseline`) and a simple trend forecast (the buoy's 48 h trend, fading over 3 days; not a trained model). The calibration card is `kpi-calibration`. The other five lakes are still example values.
+- Confidence = mean of satellite score / 3.5 and buoy score / 3.5 (each capped at 1), the camera's label confidence, and the lab (1 confirms, 0 contradicts, 0.5 while no result has arrived).
+- Every string the bundle adds carries its five translations (`pipeline/lakewatch_data/dashboard_text.py`); times are local time in Galați.

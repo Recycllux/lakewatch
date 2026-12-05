@@ -1136,6 +1136,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   .buoy-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,12,22,0.35) 0%, transparent 28%, transparent 62%, rgba(7,12,22,0.8) 100%); pointer-events: none; }
 </style>
+<style>.lw-only{display:none}html.lw-data .lw-only{display:inline}#tab-alert>.dark-card{overflow-y:auto}</style>
 </head>
 <body>
 
@@ -1289,7 +1290,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
           <line x1="12" y1="16" x2="12" y2="12"/>
           <line x1="12" y1="8" x2="12.01" y2="8"/>
         </svg>
-        <span>Concept mock-up · simulated data</span>
+        <span data-lw="mockBadge">Concept mock-up · simulated data</span>
       </div>
     </div>
   </header>
@@ -1302,7 +1303,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <button class="nav-tab active" type="button" role="tab" id="t-tab-alert" aria-controls="tab-alert" aria-selected="true" data-tab="tab-alert">
         <span class="tab-num">1</span>
         <span>Alert & Next Action</span>
-        <span class="px-1.5 py-0.5 rounded-md text-[15px] font-bold bg-rose-950/90 text-rose-300 border border-rose-500/40">A-17</span>
+        <span data-lw="tabCase" class="px-1.5 py-0.5 rounded-md text-[15px] font-bold bg-rose-950/90 text-rose-300 border border-rose-500/40">A-17</span>
       </button>
 
       <button class="nav-tab" type="button" role="tab" id="t-tab-map" aria-controls="tab-map" aria-selected="false" tabindex="-1" data-tab="tab-map">
@@ -1353,22 +1354,22 @@ svg.leaflet-image-layer.leaflet-interactive path {
           <!-- Top Meta Row -->
           <div class="flex flex-wrap items-center gap-2.5">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-bold bg-rose-500/15 text-rose-300 border border-rose-500/40">
-              <span aria-hidden="true">▲</span> NE bay · RED
+              <span aria-hidden="true">▲</span> <span data-lw="caseBadge">NE bay · RED</span>
             </span>
 
             <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full text-sm text-slate-300 bg-[#172030] border border-white/10">
-              <span data-tip="Agreement across satellite, buoy camera, water probe, and lab history">Confidence 0.91</span>
+              <span data-tip="Agreement across satellite, buoy camera, water probe, and lab history" data-lw="caseConfidence">Confidence 0.91</span>
               <span class="w-10 h-1.5 rounded-full bg-slate-700 overflow-hidden inline-block">
-                <span class="block h-full w-[91%] bg-emerald-400 rounded-full"></span>
+                <span id="lwConfBar" class="block h-full w-[91%] bg-emerald-400 rounded-full"></span>
               </span>
-              <span class="text-slate-400">· 4 linked sources</span>
+              <span class="text-slate-400" data-lw="caseSources">· 4 linked sources</span>
             </div>
           </div>
 
           <!-- Case Title -->
           <div>
-            <div class="eyebrow mb-1">CASE FILE A-17</div>
-            <h1 class="text-[clamp(2rem,2.6vw,3rem)] font-bold text-white tracking-tight leading-tight">
+            <div class="eyebrow mb-1" data-lw="caseFile">CASE FILE A-17</div>
+            <h1 data-lw="caseTitle" class="text-[clamp(2rem,2.6vw,3rem)] font-bold text-white tracking-tight leading-tight">
               Rapid algae growth in NE bay
             </h1>
           </div>
@@ -1384,10 +1385,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
             </div>
             <div class="min-w-0">
               <div class="text-[15px] font-bold uppercase tracking-wider text-rose-400">NEXT ACTION</div>
-              <div class="text-[clamp(1.5rem,1.9vw,2.1rem)] font-bold text-white leading-snug">
+              <div data-lw="caseAction" class="text-[clamp(1.5rem,1.9vw,2.1rem)] font-bold text-white leading-snug">
                 Take a sample at S1 within 48 h
               </div>
-              <div class="text-sm sm:text-[15px] text-slate-400 mt-0.5">
+              <div data-lw="caseWhere" class="text-sm sm:text-[15px] text-slate-400 mt-0.5">
                 North-east bay near farm runoff inflow canal
               </div>
             </div>
@@ -1402,14 +1403,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
             </svg>
             <p class="text-base sm:text-[19px] text-slate-200 leading-relaxed">
               <span class="font-bold text-[#facc15]">In plain words:</span>
-              Algae are growing much faster than usual in the north-east bay, close to the inflow canal. Satellite, buoy camera and probe agree. Oxygen may drop further in 3–5 days.
+              <span data-lw="casePlain">Algae are growing much faster than usual in the north-east bay, close to the inflow canal. Satellite, buoy camera and probe agree. Oxygen may drop further in 3–5 days.</span>
             </p>
           </div>
         </div>
 
         <!-- 4 Linked Evidence Sources 2x2 Grid -->
         <div>
-          <div class="eyebrow mb-2">EVIDENCE · 4 LINKED SOURCES</div>
+          <div class="eyebrow mb-2" data-lw="evidenceHead">EVIDENCE · 4 LINKED SOURCES</div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div class="inset-tile px-5 py-6 flex items-center gap-4">
               <div class="w-12 h-12 rounded-xl bg-[#252318] border border-amber-400/25 text-[#facc15] flex items-center justify-center shrink-0">
@@ -1418,7 +1419,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
               <div class="min-w-0">
                 <div class="text-base sm:text-[19px] font-bold text-white">Satellite</div>
                 <div class="text-[17px] text-slate-400">
-                  <span data-tip="Green pigment showing algae concentration" class="text-slate-300">Chlorophyll-a</span> 3.6× the August baseline
+                  <span data-tip="Green pigment showing algae concentration" class="text-slate-300">Chlorophyll-a</span> <span data-lw="evSat">3.6× the August baseline</span>
                 </div>
               </div>
             </div>
@@ -1429,7 +1430,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
               </div>
               <div class="min-w-0">
                 <div class="text-base sm:text-[19px] font-bold text-white">Buoy camera</div>
-                <div class="text-[17px] text-slate-400">
+                <div class="text-[17px] text-slate-400" data-lw="evCam">
                   Surface scum, low clarity · confirms
                 </div>
               </div>
@@ -1441,7 +1442,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
               </div>
               <div class="min-w-0">
                 <div class="text-base sm:text-[19px] font-bold text-white">Probe</div>
-                <div class="text-[17px] text-slate-400">
+                <div class="text-[17px] text-slate-400" data-lw="evProbe">
                   Oxygen falling at night
                 </div>
               </div>
@@ -1453,7 +1454,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
               </div>
               <div class="min-w-0">
                 <div class="text-base sm:text-[19px] font-bold text-white">Lab (<span data-tip="Catalan Institute for Water Research">ICRA</span>)</div>
-                <div class="text-[17px] text-slate-400">
+                <div class="text-[17px] text-slate-400" data-lw="evLab">
                   No recent <span data-tip="Persistent synthetic chemicals tested in labs" class="text-slate-300">PFAS</span> data → sample S1
                 </div>
               </div>
@@ -1470,7 +1471,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
             <h2 class="text-xl sm:text-xl font-bold text-white">Where to look first</h2>
           </div>
 
-          <ol class="flex-1 grid grid-rows-3 gap-4 min-h-0 max-h-[560px]">
+          <ol id="lwPriorities" class="flex-1 grid grid-rows-3 gap-4 min-h-0 max-h-[560px]">
             <!-- Priority 1 -->
             <li class="inset-tile relative overflow-hidden px-6 py-4 flex items-center gap-5">
               <div class="absolute top-0 bottom-0 left-0 w-1 bg-[#f43f5e]"></div>
@@ -1517,10 +1518,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
               <span class="text-base font-bold text-white">Public view · for citizens</span>
               <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[15px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
                 <span class="w-2 h-2 rounded-[2px] bg-amber-400"></span>
-                amber
+                <span data-lw="publicColor">amber</span>
               </span>
             </div>
-            <p class="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
+            <p data-lw="publicText" class="text-sm sm:text-[15px] text-slate-300 leading-relaxed">
               Lake Brateș this week: amber. Algae are blooming in the north-east bay, so avoid swimming and fishing there. The rest of the lake looks normal.
             </p>
           </div>
@@ -1682,7 +1683,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
           </div>
           <div class="inline-flex items-center gap-2 text-sm font-medium text-slate-300">
             <span class="buoy-pulse-dot w-2.5 h-2.5 rounded-full bg-rose-500 ring-4 ring-rose-500/20" aria-hidden="true"></span>
-            <span>18 Aug 11:40</span>
+            <span data-lw="camTime">18 Aug 11:40</span>
           </div>
         </div>
 
@@ -1694,8 +1695,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
           <!-- Top-Left Overlaid Tag -->
           <div class="absolute top-3.5 left-3.5 px-3 py-1.5 rounded-xl bg-[#0b111b]/85 backdrop-blur-md border border-white/15 text-sm font-semibold text-slate-200 shadow-lg">
             <span class="text-slate-400 font-bold uppercase mr-1.5">ABOVE</span>
-            <span>surface scum</span>
-            <span class="text-rose-400 font-bold ml-1">0.87</span>
+            <span data-lw="camAboveLabel">surface scum</span>
+            <span class="text-rose-400 font-bold ml-1" data-lw="camAboveValue">0.87</span>
           </div>
 
           <!-- Bottom-Left Caption -->
@@ -1706,8 +1707,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
           <!-- Bottom-Right Overlaid Tag -->
           <div class="absolute bottom-3.5 right-3.5 px-3 py-1.5 rounded-xl bg-[#0b111b]/85 backdrop-blur-md border border-white/15 text-sm font-semibold text-slate-200 shadow-lg">
             <span class="text-slate-400 font-bold uppercase mr-1.5">BELOW</span>
-            <span>visibility</span>
-            <span class="text-rose-400 font-bold ml-1">0.6 m</span>
+            <span data-lw="camBelowLabel">visibility</span>
+            <span class="text-rose-400 font-bold ml-1" data-lw="camBelowValue">0.6 m</span>
           </div>
         </div>
       </div>
@@ -1732,12 +1733,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
             </div>
 
             <div class="my-auto">
-              <span class="text-[clamp(2.75rem,3.6vw,4rem)] font-bold text-[#fb7185] tracking-tight">5.1</span>
+              <span class="text-[clamp(2.75rem,3.6vw,4rem)] font-bold text-[#fb7185] tracking-tight" data-lw="probeDo">5.1</span>
               <span class="text-xl font-semibold text-slate-400 ml-1.5">mg/L</span>
+              <div class="text-sm text-slate-400 mt-1" data-lw="probeDoNote"></div>
             </div>
 
             <div>
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-sm font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/35">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-sm font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/35" data-lw="probeDoTrend">
                 ↓ falling
               </span>
             </div>
@@ -1753,12 +1755,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
             </div>
 
             <div class="my-auto">
-              <span class="text-[clamp(2.75rem,3.6vw,4rem)] font-bold text-[#facc15] tracking-tight">24.6</span>
+              <span class="text-[clamp(2.75rem,3.6vw,4rem)] font-bold text-[#facc15] tracking-tight" data-lw="probeTemp">24.6</span>
               <span class="text-xl font-semibold text-slate-400 ml-1.5">°C</span>
             </div>
 
             <div>
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-sm font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/35">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-sm font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/35" data-lw="probeTempTrend">
                 ↑ rising
               </span>
             </div>
@@ -1776,7 +1778,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
             </div>
 
             <div class="my-auto">
-              <span class="text-[clamp(2.75rem,3.6vw,4rem)] font-bold text-white tracking-tight">18</span>
+              <span class="text-[clamp(2.75rem,3.6vw,4rem)] font-bold text-white tracking-tight" data-lw="probeTurb">18</span>
               <span class="text-xl font-semibold text-slate-400 ml-1.5">NTU</span>
             </div>
 
@@ -1787,7 +1789,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
           <div class="rounded-2xl bg-gradient-to-b from-[#231622] to-[#141a26] border border-rose-500/35 p-5 flex flex-col justify-between min-h-0">
             <div class="flex items-center justify-between">
               <span class="text-sm sm:text-base font-medium text-slate-300">
-                <span data-tip="Blue-green algae pigment">Phycocyanin</span>
+                <span data-tip="Blue-green algae pigment" data-lw="probeChlLabel">Phycocyanin</span>
               </span>
               <span class="w-11 h-11 rounded-xl bg-[#0d121c] border border-white/10 text-rose-400 flex items-center justify-center">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
@@ -1795,11 +1797,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
             </div>
 
             <div class="my-auto">
-              <span class="text-[clamp(2.75rem,3.6vw,4rem)] font-bold text-[#fb7185] tracking-tight">High</span>
+              <span class="text-[clamp(2.75rem,3.6vw,4rem)] font-bold text-[#fb7185] tracking-tight" data-lw="probeChl">High</span>
+              <span class="text-xl font-semibold text-slate-400 ml-1.5 lw-only">µg/L</span>
             </div>
 
             <div>
-              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-sm font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/35">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-sm font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/35" data-lw="probeChlTrend">
                 ↑ rising
               </span>
             </div>
@@ -1816,7 +1819,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <div class="dark-card p-5 flex flex-col justify-between gap-3 min-h-0">
         <div class="flex flex-wrap items-end justify-between gap-2 shrink-0">
           <div>
-            <div class="eyebrow mb-0.5">NE BAY · MG/L</div>
+            <div class="eyebrow mb-0.5" data-lw="chartEyebrow">NE BAY · MG/L</div>
             <h2 class="text-xl font-bold text-white">Chlorophyll-a & 7-day forecast</h2>
           </div>
 
@@ -1837,7 +1840,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         </div>
 
         <!-- Dark Chart Container -->
-        <div class="flex-1 min-h-0 rounded-2xl bg-[#0a101b] border border-white/8 p-3 flex items-center justify-center">
+        <div id="lwChart" class="flex-1 min-h-0 rounded-2xl bg-[#0a101b] border border-white/8 p-3 flex items-center justify-center">
           <svg viewBox="0 0 820 580" preserveAspectRatio="xMidYMid meet" class="w-full h-full max-h-full" role="img" aria-label="Chlorophyll-a chart showing measured data, normal range, anomaly flag, and 7-day forecast with uncertainty">
             <defs>
               <linearGradient id="areaUnderCurve" x1="0" y1="0" x2="0" y2="1">
@@ -1925,7 +1928,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
                 <span class="px-1.5 py-0.5 rounded bg-white/8 text-[12px] font-bold text-slate-400">RO</span>
               </div>
               <div>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-sm font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-sm font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30" data-lw="networkBrates">
                   ▲ 1 high anomaly
                 </span>
               </div>
@@ -2006,23 +2009,24 @@ svg.leaflet-image-layer.leaflet-interactive path {
                 <svg class="text-[#facc15]" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
                 <span>The buoy teaches the satellite</span>
               </div>
-              <div class="text-[17px] text-slate-400 mt-1">Learned from 6 lakes · 140 verified events</div>
+              <div class="text-[17px] text-slate-400 mt-1" data-lw="calibSub">Learned from 6 lakes · 140 verified events</div>
             </div>
 
             <div class="text-xl sm:text-2xl font-bold whitespace-nowrap">
-              <span class="text-slate-400">68%</span>
+              <span class="text-slate-400" data-lw="calibBefore">68%</span>
               <span class="text-[#facc15] mx-1">→</span>
-              <span class="text-[#facc15]">87%</span>
+              <span class="text-[#facc15]" data-lw="calibAfter">87%</span>
+              <span class="text-base text-slate-400 lw-only">µg/L</span>
             </div>
           </div>
 
           <div class="space-y-1">
             <div class="w-full h-2.5 bg-[#0b101b] rounded-full overflow-hidden p-[1px]">
-              <div class="h-full bg-gradient-to-r from-amber-500 to-[#facc15] rounded-full" style="width: 87%;"></div>
+              <div id="lwCalibBar" class="h-full bg-gradient-to-r from-amber-500 to-[#facc15] rounded-full" style="width: 87%;"></div>
             </div>
             <div class="flex justify-between text-[15px] text-slate-500">
-              <span>0%</span>
-              <span>100%</span>
+              <span data-lw="calibLeft">0%</span>
+              <span data-lw="calibRight">100%</span>
             </div>
           </div>
         </div>
@@ -2041,12 +2045,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <line x1="22" y1="2" x2="11" y2="13"/>
         <polygon points="22 2 15 22 11 13 2 9 22 2"/>
       </svg>
-      <span>Alert sent 08:00 by SMS and e-mail · monthly PDF report</span>
+      <span data-lw="footerAlert">Alert sent 08:00 by SMS and e-mail · monthly PDF report</span>
     </div>
   </footer>
 
 </div>
 
+<!-- Numbers and texts from data/tables/, built by pipeline/build_bundle.py. A plain
+     <script src> also loads when the page is opened from disk; without it the
+     dashboard falls back to the built-in example values. -->
+<script src="data/bundle.js"></script>
 <script>
   // =========================================================================
   // REAL INTERACTIVE LEAFLET MAP DATA FOR ALL 6 PROCLEANLAKES SITES
@@ -2275,6 +2283,100 @@ svg.leaflet-image-layer.leaflet-interactive path {
     }
   };
 
+  // =========================================================================
+  // REAL DATA: data/bundle.js (window.LAKEWATCH_DATA) replaces the example
+  // values for Lake Brateș. Built from data/tables/ by pipeline/build_bundle.py.
+  // Without the bundle the page keeps its built-in example values.
+  // =========================================================================
+  const LW = window.LAKEWATCH_DATA || null;
+  (() => {
+    if (!LW) return;
+    document.documentElement.classList.add("lw-data");
+    const T = LW.text || {};
+    document.querySelectorAll("[data-lw]").forEach(el => {
+      const v = T[el.dataset.lw];
+      if (typeof v === "string") el.textContent = v;
+    });
+    const confBar = document.getElementById("lwConfBar");
+    if (confBar && LW.confidence_pct != null) { confBar.classList.remove("w-[91%]"); confBar.style.width = LW.confidence_pct + "%"; }
+    const calBar = document.getElementById("lwCalibBar");
+    if (calBar && LW.calibration) calBar.style.width = LW.calibration.reduced_pct + "%";
+    const chlLabel = document.querySelector('[data-lw="probeChlLabel"]');
+    if (chlLabel) chlLabel.dataset.tip = "Green pigment showing algae concentration";
+
+    // "Where to look first": the ranked sampling points of the open case
+    const ol = document.getElementById("lwPriorities");
+    if (ol && LW.priorities && LW.priorities.length) {
+      const tone = [
+        ["#f43f5e", "bg-rose-500/15 border-rose-500/40 text-rose-300"],
+        ["#f59e0b", "bg-amber-500/15 border-amber-500/40 text-amber-300"],
+        ["#10b981", "bg-emerald-500/15 border-emerald-500/40 text-emerald-300"]
+      ];
+      ol.innerHTML = "";
+      LW.priorities.slice(0, 3).forEach((p, i) => {
+        const li = document.createElement("li");
+        li.className = "inset-tile relative overflow-hidden px-6 py-4 flex items-center gap-5";
+        li.innerHTML = `<div class="absolute top-0 bottom-0 left-0 w-1" style="background:${tone[i][0]}"></div>
+          <span class="w-12 h-12 rounded-xl border font-bold text-xl flex items-center justify-center shrink-0 ${tone[i][1]}"></span>
+          <div class="min-w-0"><div class="text-[21px] font-bold text-white leading-snug"></div>
+          <div class="text-[17px] text-slate-400 mt-1"></div></div>`;
+        li.querySelector("span").textContent = String(p.rank);
+        li.querySelector(".text-white").textContent = p.title;
+        li.querySelector(".text-slate-400").textContent = p.sub;
+        ol.appendChild(li);
+      });
+    }
+
+    // Map: Lake Brateș zones, buoys and sampling points from the tables
+    if (LW.lake && LAKES_DATA["Brateș"]) Object.assign(LAKES_DATA["Brateș"], LW.lake);
+
+    // Chlorophyll-a chart: satellite passes, normal range, simple 7-day forecast
+    const box = document.getElementById("lwChart");
+    const C = LW.chart;
+    if (box && C && C.measured.length) {
+      const W = 820, H = 580, X0 = 56, X1 = 795, Y0 = 70, Y1 = 520;
+      const t0 = Date.parse(C.start), t1 = Date.parse(C.end), tNow = Date.parse(C.as_of);
+      const vals = C.measured.map(m => m.v).concat(C.forecast.map(f => f.hi), C.band.map(b => b.hi));
+      const step = [5, 10, 20, 25, 30, 40, 50, 100].find(k => k * 3 >= Math.max(...vals)) || 100, top = step * 3;
+      const x = t => X0 + (X1 - X0) * (Date.parse(t) - t0) / (t1 - t0);
+      const y = v => Y1 - (Y1 - Y0) * v / top;
+      const f1 = n => n.toFixed(1);
+      const day = s => s.length === 10 ? s + "T12:00:00Z" : s;
+      const parts = [];
+      parts.push(`<g stroke="rgba(255,255,255,0.07)" stroke-width="1">` +
+        [0, 1, 2, 3].map(i => `<line x1="${X0}" y1="${f1(Y0 + (Y1 - Y0) * i / 3)}" x2="${X1}" y2="${f1(Y0 + (Y1 - Y0) * i / 3)}"/>`).join("") + `</g>`);
+      parts.push(`<g fill="#94a3b8" font-size="16" text-anchor="end">` +
+        [0, 1, 2, 3].map(i => `<text x="44" y="${f1(Y0 + (Y1 - Y0) * i / 3 + 6)}">${Math.round(top - top * i / 3)}</text>`).join("") + `</g>`);
+      if (C.band.length) {
+        const up = C.band.map(b => `${f1(x(day(b.t)))},${f1(y(b.hi))}`);
+        const dn = C.band.slice().reverse().map(b => `${f1(x(day(b.t)))},${f1(y(b.lo))}`);
+        parts.push(`<polygon points="${up.concat(dn).join(" ")}" fill="rgba(16, 185, 129, 0.14)"/>`);
+        const mid = C.band[Math.floor(C.band.length * 0.3)];
+        parts.push(`<text x="${f1(x(day(mid.t)))}" y="${f1(y((mid.lo + mid.hi) / 2) + 6)}" text-anchor="middle" fill="#34d399" font-size="16" font-weight="600">Normal range</text>`);
+      }
+      const xn = f1(x(C.as_of));
+      parts.push(`<line x1="${xn}" y1="${Y0}" x2="${xn}" y2="${Y1}" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="4 4"/>`);
+      parts.push(`<text x="${f1((x(C.as_of) + X1) / 2)}" y="${Y0 + 22}" text-anchor="middle" fill="#eab308" font-size="14" font-weight="700" letter-spacing="1.4">FORECAST</text>`);
+      const fc = C.forecast;
+      parts.push(`<polygon points="${fc.map(f => `${f1(x(f.t))},${f1(y(f.hi))}`).concat(fc.slice().reverse().map(f => `${f1(x(f.t))},${f1(y(f.lo))}`)).join(" ")}" fill="rgba(250, 204, 21, 0.18)"/>`);
+      const pts = C.measured.map(m => `${f1(x(m.t))},${f1(y(m.v))}`);
+      parts.push(`<polygon points="${pts[0].split(",")[0]},${Y1} ${pts.join(" ")} ${pts[pts.length - 1].split(",")[0]},${Y1}" fill="rgba(248,250,252,0.07)"/>`);
+      parts.push(`<polyline points="${pts.join(" ")}" fill="none" stroke="#f8fafc" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>`);
+      parts.push(`<polyline points="${fc.map(f => `${f1(x(f.t))},${f1(y(f.v))}`).join(" ")}" fill="none" stroke="#facc15" stroke-width="3.2" stroke-dasharray="6 5" stroke-linecap="round"/>`);
+      C.measured.slice(0, -1).forEach(m => parts.push(`<circle cx="${f1(x(m.t))}" cy="${f1(y(m.v))}" r="5" fill="#94a3b8" stroke="#0a101b" stroke-width="2"/>`));
+      const last = C.measured[C.measured.length - 1];
+      const lx = x(last.t), ly = y(last.v);
+      parts.push(`<circle cx="${f1(lx)}" cy="${f1(ly)}" r="12" fill="rgba(244,63,94,0.28)"/><circle cx="${f1(lx)}" cy="${f1(ly)}" r="7" fill="#f43f5e" stroke="#ffffff" stroke-width="2"/>`);
+      const bx = Math.min(Math.max(lx, X0 + 115), X1 - 115);
+      parts.push(`<rect x="${f1(bx - 115)}" y="14" width="230" height="34" rx="8" fill="#3b0d1b" stroke="#f43f5e" stroke-width="1.5"/>`);
+      parts.push(`<text x="${f1(bx)}" y="37" text-anchor="middle" fill="#fda4af" font-size="16" font-weight="700">▲ Anomaly flag</text>`);
+      parts.push(`<text x="${f1(lx + 14)}" y="${f1(ly + 5)}" fill="#fda4af" font-size="15" font-weight="700">${f1(last.v)}</text>`);
+      parts.push(`<g fill="#94a3b8" font-size="16" text-anchor="middle">` + Object.entries(C.labels).map(([t, label]) =>
+        `<text x="${f1(Math.min(Math.max(x(t), X0 + 24), X1 - 24))}" y="550"${t === C.as_of ? ' fill="#f8fafc" font-weight="700"' : ""}>${label}</text>`).join("") + `</g>`);
+      box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" class="w-full h-full max-h-full" role="img" aria-label="Chlorophyll-a chart showing measured data, normal range, anomaly flag, and 7-day forecast with uncertainty">${parts.join("")}</svg>`;
+    }
+  })();
+
   let currentLakeKey = "Brateș";
   let leafletMap = null;
   let baseSatLayer = null;
@@ -2299,7 +2401,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
       center: initialLake.center,
       zoom: initialLake.zoom,
       zoomControl: false,
-      attributionControl: true
+      attributionControl: true,
+      zoomSnap: 0.25
     });
 
     // Zoom control placed cleanly below top-left switcher pill
@@ -2380,6 +2483,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       pts.push([c[0] - dLat, c[1] - dLng], [c[0] + dLat, c[1] + dLng]);
     };
     data.plumes.forEach(p => addCircle(p.coords, p.radius));
+    (data.zoneShapes || []).forEach(z => z.latlngs.forEach(ll => pts.push(ll)));
     [data.zones, data.buoys, data.wp1, data.icra, data.samples].forEach(list => list.forEach(x => pts.push(x.coords)));
     data.pressures.forEach(pr => pts.push(pr.from, pr.to));
     if (!pts.length) pts.push(data.center);
@@ -2444,6 +2548,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
         .addTo(overlayGroups["layer-sat"]);
     });
 
+    (data.zoneShapes || []).forEach((z, i) => {
+      const lbl = data.zones[i];
+      const poly = L.polygon(z.latlngs, {
+        color: z.stroke, weight: 2, opacity: 0.9, fillColor: z.fill, fillOpacity: z.fillOpacity
+      }).addTo(overlayGroups["layer-sat"]);
+      if (lbl) poly.bindPopup(`<div class="font-bold text-white mb-0.5">${lbl.text}</div><div class="text-slate-300">${lbl.detail}</div>`);
+    });
+
     data.zones.forEach(z => {
       const styles = {
         red: "background:#4c0519;border:1.5px solid #f43f5e;color:#fda4af;",
@@ -2455,7 +2567,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
         iconSize: [0, 0],
         html: `<div style="${styles[z.level]} padding:5px 12px; border-radius:9px; font-size:15px; font-weight:700; white-space:nowrap; width:max-content; transform:translate(-50%,-50%); box-shadow:0 6px 18px rgba(0,0,0,0.65);">${z.text}</div>`
       });
-      L.marker(z.coords, { icon })
+      L.marker(z.coords, { icon, zIndexOffset: -1000 })
         .bindPopup(`<div class="font-bold text-white mb-0.5">${z.text}</div><div class="text-slate-300">${z.detail}</div>`)
         .addTo(overlayGroups["layer-sat"]);
     });
@@ -3008,7 +3120,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
     const CODES = ["RO", "EL", "HR", "NO", "CS"];
     const HTML_LANG = { EN: "en", RO: "ro", EL: "el", HR: "hr", NO: "nb", CS: "cs" };
-    const DICT = new Map(ROWS.map(r => [r[0], r.slice(1)]));
+    const DICT = new Map(ROWS.concat((window.LAKEWATCH_DATA && window.LAKEWATCH_DATA.i18n) || []).map(r => [r[0], r.slice(1)]));
     let li = -1; // -1 = English (source)
 
     const seg = x => {
