@@ -29,7 +29,7 @@ from lakewatch_data.dashboard_text import MONTH, POINT_NAMES, Texts  # noqa: E40
 from lakewatch_data.geo import point_in_ring  # noqa: E402
 from lakewatch_data.messages import LANGS, ZONE_NAMES  # noqa: E402
 from lakewatch_data.ui_text import ui_texts  # noqa: E402
-from lakewatch_data.tables import DATA, read_rows  # noqa: E402
+from lakewatch_data.tables import DATA, ROOT, read_rows  # noqa: E402
 
 OUT = DATA / "bundle.js"
 LOCAL = ZoneInfo("Europe/Bucharest")
@@ -390,8 +390,15 @@ def build() -> dict:
         "timeline": _timeline(t, lake_zones, get_bl, day),
         "reviews": [r for r in t["review"] if r["case_id"] == cid],
         "exports": build_exports.manifest(build_exports.build()),
-        "cases": [{k: c.get(k) for k in ("id", "zone_id", "opened_at", "closed_at", "level", "status")}
+        "cases": [dict({k: c.get(k) for k in ("id", "zone_id", "opened_at", "closed_at", "level", "score", "status")},
+                       title={lang: (c.get("i18n") or {}).get(lang, {}).get("title", c["title"]) for lang in LANGS},
+                       action={lang: (c.get("i18n") or {}).get(lang, {}).get("action", c.get("recommended_action") or "")
+                               for lang in LANGS})
                   for c in sorted(t["case"], key=lambda c: c["opened_at"])],
+        "alerts": [{k: a[k] for k in ("id", "case_id", "channel", "recipient", "sent_at", "status")}
+                   for a in sorted(t["alert"], key=lambda a: (a["sent_at"], a["id"]))],
+        "kpis": [{k: x.get(k) for k in ("id", "value", "value_before", "unit", "simulated", "i18n")} for x in t["kpi"]],
+        "reports": sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "data" / "reports").glob("*.pdf")),
         "ui": ui_texts(),
         "i18n": tx.i18n(),
     }

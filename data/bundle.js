@@ -9157,7 +9157,24 @@ window.LAKEWATCH_DATA = {
    "opened_at": "2025-12-19T09:08:03Z",
    "closed_at": "2025-12-27T00:00:00Z",
    "level": "red",
-   "status": "closed"
+   "score": 4.0,
+   "status": "closed",
+   "title": {
+    "en": "Possible algae bloom: North-west",
+    "ro": "Posibilă înflorire algală: Nord-vest",
+    "el": "Πιθανή άνθιση φυκιών: Βορειοδυτικά",
+    "hr": "Moguće cvjetanje algi: Sjeverozapad",
+    "no": "Mulig algeoppblomstring: Nordvest",
+    "cs": "Možný květ řas: Severozápad"
+   },
+   "action": {
+    "en": "Satellite only: check the nearest buoy, then sample at S1 within 72 h.",
+    "ro": "Doar satelitul: verificați geamandura cea mai apropiată, apoi prelevați la S1 în 72 h.",
+    "el": "Μόνο δορυφόρος: ελέγξτε την πλησιέστερη σημαδούρα και κάντε δειγματοληψία στο S1 εντός 72 ωρών.",
+    "hr": "Samo satelit: provjerite najbližu plutaču, zatim uzorkujte na S1 u roku od 72 h.",
+    "no": "Kun satellitt: sjekk nærmeste bøye, ta deretter prøve ved S1 innen 72 t.",
+    "cs": "Pouze satelit: zkontrolujte nejbližší bóji, pak odeberte vzorek v S1 do 72 h."
+   }
   },
   {
    "id": "A-12",
@@ -9165,7 +9182,24 @@ window.LAKEWATCH_DATA = {
    "opened_at": "2025-12-29T09:08:07Z",
    "closed_at": "2026-01-09T00:00:00Z",
    "level": "red",
-   "status": "closed"
+   "score": 4.07,
+   "status": "closed",
+   "title": {
+    "en": "Possible algae bloom: South-west shore",
+    "ro": "Posibilă înflorire algală: Malul de sud-vest",
+    "el": "Πιθανή άνθιση φυκιών: Νοτιοδυτική ακτή",
+    "hr": "Moguće cvjetanje algi: Jugozapadna obala",
+    "no": "Mulig algeoppblomstring: Sørvestbredden",
+    "cs": "Možný květ řas: Jihozápadní břeh"
+   },
+   "action": {
+    "en": "Satellite only: check the nearest buoy, then sample at S1 within 72 h.",
+    "ro": "Doar satelitul: verificați geamandura cea mai apropiată, apoi prelevați la S1 în 72 h.",
+    "el": "Μόνο δορυφόρος: ελέγξτε την πλησιέστερη σημαδούρα και κάντε δειγματοληψία στο S1 εντός 72 ωρών.",
+    "hr": "Samo satelit: provjerite najbližu plutaču, zatim uzorkujte na S1 u roku od 72 h.",
+    "no": "Kun satellitt: sjekk nærmeste bøye, ta deretter prøve ved S1 innen 72 t.",
+    "cs": "Pouze satelit: zkontrolujte nejbližší bóji, pak odeberte vzorek v S1 do 72 h."
+   }
   },
   {
    "id": "A-13",
@@ -9173,7 +9207,24 @@ window.LAKEWATCH_DATA = {
    "opened_at": "2026-03-07T09:07:47Z",
    "closed_at": "2026-03-25T00:00:00Z",
    "level": "red",
-   "status": "closed"
+   "score": 8.45,
+   "status": "closed",
+   "title": {
+    "en": "Possible algae bloom: North-west",
+    "ro": "Posibilă înflorire algală: Nord-vest",
+    "el": "Πιθανή άνθιση φυκιών: Βορειοδυτικά",
+    "hr": "Moguće cvjetanje algi: Sjeverozapad",
+    "no": "Mulig algeoppblomstring: Nordvest",
+    "cs": "Možný květ řas: Severozápad"
+   },
+   "action": {
+    "en": "Satellite only: check the nearest buoy, then sample at S1 within 72 h.",
+    "ro": "Doar satelitul: verificați geamandura cea mai apropiată, apoi prelevați la S1 în 72 h.",
+    "el": "Μόνο δορυφόρος: ελέγξτε την πλησιέστερη σημαδούρα και κάντε δειγματοληψία στο S1 εντός 72 ωρών.",
+    "hr": "Samo satelit: provjerite najbližu plutaču, zatim uzorkujte na S1 u roku od 72 h.",
+    "no": "Kun satellitt: sjekk nærmeste bøye, ta deretter prøve ved S1 innen 72 t.",
+    "cs": "Pouze satelit: zkontrolujte nejbližší bóji, pak odeberte vzorek v S1 do 72 h."
+   }
   },
   {
    "id": "A-14",
@@ -9181,7 +9232,24 @@ window.LAKEWATCH_DATA = {
    "opened_at": "2026-05-18T09:08:02Z",
    "closed_at": "2026-06-13T00:00:00Z",
    "level": "red",
-   "status": "closed"
+   "score": 3.83,
+   "status": "closed",
+   "title": {
+    "en": "Possible algae bloom: North-west",
+    "ro": "Posibilă înflorire algală: Nord-vest",
+    "el": "Πιθανή άνθιση φυκιών: Βορειοδυτικά",
+    "hr": "Moguće cvjetanje algi: Sjeverozapad",
+    "no": "Mulig algeoppblomstring: Nordvest",
+    "cs": "Možný květ řas: Severozápad"
+   },
+   "action": {
+    "en": "Satellite only: check the nearest buoy, then sample at S1 within 72 h.",
+    "ro": "Doar satelitul: verificați geamandura cea mai apropiată, apoi prelevați la S1 în 72 h.",
+    "el": "Μόνο δορυφόρος: ελέγξτε την πλησιέστερη σημαδούρα και κάντε δειγματοληψία στο S1 εντός 72 ωρών.",
+    "hr": "Samo satelit: provjerite najbližu plutaču, zatim uzorkujte na S1 u roku od 72 h.",
+    "no": "Kun satellitt: sjekk nærmeste bøye, ta deretter prøve ved S1 innen 72 t.",
+    "cs": "Pouze satelit: zkontrolujte nejbližší bóji, pak odeberte vzorek v S1 do 72 h."
+   }
   },
   {
    "id": "A-15",
@@ -9189,7 +9257,24 @@ window.LAKEWATCH_DATA = {
    "opened_at": "2026-06-25T09:07:45Z",
    "closed_at": "2026-07-01T00:00:00Z",
    "level": "yellow",
-   "status": "closed"
+   "score": 2.74,
+   "status": "closed",
+   "title": {
+    "en": "Possible algae bloom: South-west shore",
+    "ro": "Posibilă înflorire algală: Malul de sud-vest",
+    "el": "Πιθανή άνθιση φυκιών: Νοτιοδυτική ακτή",
+    "hr": "Moguće cvjetanje algi: Jugozapadna obala",
+    "no": "Mulig algeoppblomstring: Sørvestbredden",
+    "cs": "Možný květ řas: Jihozápadní břeh"
+   },
+   "action": {
+    "en": "Watch: compare with the next satellite pass and the buoy readings before sampling.",
+    "ro": "Urmăriți: comparați cu următoarea trecere a satelitului și cu datele geamandurii înainte de prelevare.",
+    "el": "Παρακολούθηση: συγκρίνετε με την επόμενη διέλευση του δορυφόρου και τις μετρήσεις της σημαδούρας πριν τη δειγματοληψία.",
+    "hr": "Pratite: usporedite sa sljedećim prolaskom satelita i očitanjima plutače prije uzorkovanja.",
+    "no": "Følg med: sammenlign med neste satellittpassering og bøyemålingene før prøvetaking.",
+    "cs": "Sledujte: před odběrem porovnejte s dalším přeletem satelitu a měřeními bóje."
+   }
   },
   {
    "id": "A-16",
@@ -9197,7 +9282,24 @@ window.LAKEWATCH_DATA = {
    "opened_at": "2026-08-14T09:07:45Z",
    "closed_at": "2026-08-20T00:00:00Z",
    "level": "red",
-   "status": "closed"
+   "score": 6.93,
+   "status": "closed",
+   "title": {
+    "en": "Possible algae bloom: South-west shore",
+    "ro": "Posibilă înflorire algală: Malul de sud-vest",
+    "el": "Πιθανή άνθιση φυκιών: Νοτιοδυτική ακτή",
+    "hr": "Moguće cvjetanje algi: Jugozapadna obala",
+    "no": "Mulig algeoppblomstring: Sørvestbredden",
+    "cs": "Možný květ řas: Jihozápadní břeh"
+   },
+   "action": {
+    "en": "Satellite only: check the nearest buoy, then sample at S3 within 72 h.",
+    "ro": "Doar satelitul: verificați geamandura cea mai apropiată, apoi prelevați la S3 în 72 h.",
+    "el": "Μόνο δορυφόρος: ελέγξτε την πλησιέστερη σημαδούρα και κάντε δειγματοληψία στο S3 εντός 72 ωρών.",
+    "hr": "Samo satelit: provjerite najbližu plutaču, zatim uzorkujte na S3 u roku od 72 h.",
+    "no": "Kun satellitt: sjekk nærmeste bøye, ta deretter prøve ved S3 innen 72 t.",
+    "cs": "Pouze satelit: zkontrolujte nejbližší bóji, pak odeberte vzorek v S3 do 72 h."
+   }
   },
   {
    "id": "A-17",
@@ -9205,7 +9307,24 @@ window.LAKEWATCH_DATA = {
    "opened_at": "2026-08-21T04:00:00Z",
    "closed_at": null,
    "level": "red",
-   "status": "open"
+   "score": 11.2,
+   "status": "open",
+   "title": {
+    "en": "Possible algae bloom: North-east bay",
+    "ro": "Posibilă înflorire algală: Golful de nord-est",
+    "el": "Πιθανή άνθιση φυκιών: Βορειοανατολικός κόλπος",
+    "hr": "Moguće cvjetanje algi: Sjeveroistočni zaljev",
+    "no": "Mulig algeoppblomstring: Nordøstbukta",
+    "cs": "Možný květ řas: Severovýchodní záliv"
+   },
+   "action": {
+    "en": "Take a water sample at S1 within 48 h (chlorophyll-a, nutrients).",
+    "ro": "Prelevați o probă de apă la S1 în 48 h (clorofilă a, nutrienți).",
+    "el": "Πάρτε δείγμα νερού στο S1 εντός 48 ωρών (χλωροφύλλη α, θρεπτικά).",
+    "hr": "Uzmite uzorak vode na S1 u roku od 48 h (klorofil a, nutrijenti).",
+    "no": "Ta en vannprøve ved S1 innen 48 t (klorofyll a, næringssalter).",
+    "cs": "Odeberte vzorek vody v S1 do 48 h (chlorofyl a, živiny)."
+   }
   },
   {
    "id": "A-18",
@@ -9213,8 +9332,223 @@ window.LAKEWATCH_DATA = {
    "opened_at": "2026-10-03T09:07:48Z",
    "closed_at": "2026-10-08T00:00:00Z",
    "level": "yellow",
-   "status": "closed"
+   "score": 2.7,
+   "status": "closed",
+   "title": {
+    "en": "Possible algae bloom: North-east bay",
+    "ro": "Posibilă înflorire algală: Golful de nord-est",
+    "el": "Πιθανή άνθιση φυκιών: Βορειοανατολικός κόλπος",
+    "hr": "Moguće cvjetanje algi: Sjeveroistočni zaljev",
+    "no": "Mulig algeoppblomstring: Nordøstbukta",
+    "cs": "Možný květ řas: Severovýchodní záliv"
+   },
+   "action": {
+    "en": "Watch: compare with the next satellite pass and the buoy readings before sampling.",
+    "ro": "Urmăriți: comparați cu următoarea trecere a satelitului și cu datele geamandurii înainte de prelevare.",
+    "el": "Παρακολούθηση: συγκρίνετε με την επόμενη διέλευση του δορυφόρου και τις μετρήσεις της σημαδούρας πριν τη δειγματοληψία.",
+    "hr": "Pratite: usporedite sa sljedećim prolaskom satelita i očitanjima plutače prije uzorkovanja.",
+    "no": "Følg med: sammenlign med neste satellittpassering og bøyemålingene før prøvetaking.",
+    "cs": "Sledujte: před odběrem porovnejte s dalším přeletem satelitu a měřeními bóje."
+   }
   }
+ ],
+ "alerts": [
+  {
+   "id": "A-11-email",
+   "case_id": "A-11",
+   "channel": "email",
+   "recipient": "Lake manager (on duty)",
+   "sent_at": "2025-12-19T09:13:03Z",
+   "status": "simulated"
+  },
+  {
+   "id": "A-11-sms",
+   "case_id": "A-11",
+   "channel": "sms",
+   "recipient": "Lake manager (on duty)",
+   "sent_at": "2025-12-19T09:13:03Z",
+   "status": "simulated"
+  },
+  {
+   "id": "A-12-email",
+   "case_id": "A-12",
+   "channel": "email",
+   "recipient": "Lake manager (on duty)",
+   "sent_at": "2025-12-29T09:13:07Z",
+   "status": "simulated"
+  },
+  {
+   "id": "A-12-sms",
+   "case_id": "A-12",
+   "channel": "sms",
+   "recipient": "Lake manager (on duty)",
+   "sent_at": "2025-12-29T09:13:07Z",
+   "status": "simulated"
+  },
+  {
+   "id": "A-13-email",
+   "case_id": "A-13",
+   "channel": "email",
+   "recipient": "Lake manager (on duty)",
+   "sent_at": "2026-03-07T09:12:47Z",
+   "status": "simulated"
+  },
+  {
+   "id": "A-13-sms",
+   "case_id": "A-13",
+   "channel": "sms",
+   "recipient": "Lake manager (on duty)",
+   "sent_at": "2026-03-07T09:12:47Z",
+   "status": "simulated"
+  },
+  {
+   "id": "A-14-email",
+   "case_id": "A-14",
+   "channel": "email",
+   "recipient": "Lake manager (on duty)",
+   "sent_at": "2026-05-18T09:13:02Z",
+   "status": "simulated"
+  },
+  {
+   "id": "A-14-sms",
+   "case_id": "A-14",
+   "channel": "sms",
+   "recipient": "Lake manager (on duty)",
+   "sent_at": "2026-05-18T09:13:02Z",
+   "status": "simulated"
+  },
+  {
+   "id": "A-16-email",
+   "case_id": "A-16",
+   "channel": "email",
+   "recipient": "Lake manager (on duty)",
+   "sent_at": "2026-08-14T09:12:45Z",
+   "status": "simulated"
+  },
+  {
+   "id": "A-16-sms",
+   "case_id": "A-16",
+   "channel": "sms",
+   "recipient": "Lake manager (on duty)",
+   "sent_at": "2026-08-14T09:12:45Z",
+   "status": "simulated"
+  },
+  {
+   "id": "A-17-email",
+   "case_id": "A-17",
+   "channel": "email",
+   "recipient": "Lake manager (on duty)",
+   "sent_at": "2026-08-21T04:05:00Z",
+   "status": "simulated"
+  },
+  {
+   "id": "A-17-sms",
+   "case_id": "A-17",
+   "channel": "sms",
+   "recipient": "Lake manager (on duty)",
+   "sent_at": "2026-08-21T04:05:00Z",
+   "status": "simulated"
+  }
+ ],
+ "kpis": [
+  {
+   "id": "kpi-calibration",
+   "value": 0.8,
+   "value_before": 8.3,
+   "unit": "ug/L",
+   "simulated": true,
+   "i18n": {
+    "en": "The buoy teaches the satellite: chlorophyll error",
+    "ro": "Geamandura învață satelitul: eroarea la clorofilă",
+    "el": "Η σημαδούρα διδάσκει τον δορυφόρο: σφάλμα χλωροφύλλης",
+    "hr": "Plutača uči satelit: pogreška klorofila",
+    "no": "Bøya lærer satellitten: feil i klorofyll",
+    "cs": "Bóje učí satelit: chyba chlorofylu"
+   }
+  },
+  {
+   "id": "kpi-days-earlier",
+   "value": 16.1,
+   "value_before": null,
+   "unit": "days",
+   "simulated": false,
+   "i18n": {
+    "en": "Days earlier than monthly sampling",
+    "ro": "Zile mai devreme decât prelevarea lunară",
+    "el": "Ημέρες νωρίτερα από τη μηνιαία δειγματοληψία",
+    "hr": "Dana ranije od mjesečnog uzorkovanja",
+    "no": "Dager tidligere enn månedlig prøvetaking",
+    "cs": "Dní dříve než měsíční odběr"
+   }
+  },
+  {
+   "id": "kpi-episodes-caught",
+   "value": 7,
+   "value_before": 2,
+   "unit": "episodes",
+   "simulated": false,
+   "i18n": {
+    "en": "Bloom episodes caught (routine sampling vs LakeWatch)",
+    "ro": "Episoade de înflorire prinse (prelevare de rutină vs LakeWatch)",
+    "el": "Επεισόδια άνθισης που εντοπίστηκαν (συνήθης δειγματοληψία vs LakeWatch)",
+    "hr": "Otkrivene epizode cvjetanja (rutinsko uzorkovanje vs LakeWatch)",
+    "no": "Oppblomstringer fanget opp (rutineprøver vs LakeWatch)",
+    "cs": "Zachycené epizody květu (běžný odběr vs LakeWatch)"
+   }
+  },
+  {
+   "id": "kpi-samples",
+   "value": 7,
+   "value_before": 36,
+   "unit": "samples/year",
+   "simulated": false,
+   "i18n": {
+    "en": "Samples per year (routine vs targeted)",
+    "ro": "Probe pe an (rutină vs țintite)",
+    "el": "Δείγματα ανά έτος (συνήθη vs στοχευμένα)",
+    "hr": "Uzorci godišnje (rutinski vs ciljani)",
+    "no": "Prøver per år (rutine vs målrettet)",
+    "cs": "Vzorky za rok (běžné vs cílené)"
+   }
+  },
+  {
+   "id": "kpi-buoy-lead",
+   "value": 29,
+   "value_before": null,
+   "unit": "hours",
+   "simulated": true,
+   "i18n": {
+    "en": "Hours the buoy saw A-17 before the satellite",
+    "ro": "Ore în care geamandura a văzut A-17 înaintea satelitului",
+    "el": "Ώρες που η σημαδούρα είδε το A-17 πριν από τον δορυφόρο",
+    "hr": "Sati koliko je plutača vidjela A-17 prije satelita",
+    "no": "Timer bøya så A-17 før satellitten",
+    "cs": "Hodin, o které bóje viděla A-17 dříve než satelit"
+   }
+  },
+  {
+   "id": "kpi-clear-passes",
+   "value": 86,
+   "value_before": 12,
+   "unit": "days",
+   "simulated": false,
+   "i18n": {
+    "en": "Usable satellite days in 12 months",
+    "ro": "Zile cu imagini satelitare utilizabile în 12 luni",
+    "el": "Ημέρες με αξιοποιήσιμες δορυφορικές εικόνες σε 12 μήνες",
+    "hr": "Dani s upotrebljivim satelitskim snimkama u 12 mjeseci",
+    "no": "Dager med brukbare satellittbilder på 12 måneder",
+    "cs": "Dny s použitelnými satelitními snímky za 12 měsíců"
+   }
+  }
+ ],
+ "reports": [
+  "data/reports/lakewatch-brates-2026-08-cs.pdf",
+  "data/reports/lakewatch-brates-2026-08-el.pdf",
+  "data/reports/lakewatch-brates-2026-08-en.pdf",
+  "data/reports/lakewatch-brates-2026-08-hr.pdf",
+  "data/reports/lakewatch-brates-2026-08-no.pdf",
+  "data/reports/lakewatch-brates-2026-08-ro.pdf"
  ],
  "ui": {
   "simulated": {
@@ -9944,6 +10278,492 @@ window.LAKEWATCH_DATA = {
    "hr": "Očitanja plutača svakih 15 min (simulirano)",
    "no": "Bøyemålinger hvert 15. min (simulert)",
    "cs": "Měření bójí každých 15 min (simulované)"
+  },
+  "alert_title": {
+   "en": "Alert for case {id}",
+   "ro": "Alertă pentru cazul {id}",
+   "el": "Ειδοποίηση για την περίπτωση {id}",
+   "hr": "Upozorenje za slučaj {id}",
+   "no": "Varsel for sak {id}",
+   "cs": "Upozornění k případu {id}"
+  },
+  "alert_open": {
+   "en": "Show the alert",
+   "ro": "Arată alerta",
+   "el": "Εμφάνιση ειδοποίησης",
+   "hr": "Prikaži upozorenje",
+   "no": "Vis varselet",
+   "cs": "Zobrazit upozornění"
+  },
+  "alert_sms": {
+   "en": "SMS",
+   "ro": "SMS",
+   "el": "SMS",
+   "hr": "SMS",
+   "no": "SMS",
+   "cs": "SMS"
+  },
+  "alert_email": {
+   "en": "E-mail",
+   "ro": "E-mail",
+   "el": "E-mail",
+   "hr": "E-pošta",
+   "no": "E-post",
+   "cs": "E-mail"
+  },
+  "alert_to": {
+   "en": "To: {who}",
+   "ro": "Către: {who}",
+   "el": "Προς: {who}",
+   "hr": "Prima: {who}",
+   "no": "Til: {who}",
+   "cs": "Komu: {who}"
+  },
+  "alert_sent_at": {
+   "en": "Sent {date}",
+   "ro": "Trimis pe {date}",
+   "el": "Στάλθηκε {date}",
+   "hr": "Poslano {date}",
+   "no": "Sendt {date}",
+   "cs": "Odesláno {date}"
+  },
+  "Lake manager (on duty)": {
+   "en": "Lake manager (on duty)",
+   "ro": "Managerul lacului (de serviciu)",
+   "el": "Διαχειριστής λίμνης (σε υπηρεσία)",
+   "hr": "Upravitelj jezera (dežurni)",
+   "no": "Sjøforvalter (på vakt)",
+   "cs": "Správce jezera (ve službě)"
+  },
+  "alert_msg": {
+   "en": "LakeWatch {level}, Lake Brateș, {zone}: {action} Case {id}.",
+   "ro": "LakeWatch {level}, lacul Brateș, {zone}: {action} Cazul {id}.",
+   "el": "LakeWatch {level}, λίμνη Brateș, {zone}: {action} Περίπτωση {id}.",
+   "hr": "LakeWatch {level}, jezero Brateș, {zone}: {action} Slučaj {id}.",
+   "no": "LakeWatch {level}, Brateș-sjøen, {zone}: {action} Sak {id}.",
+   "cs": "LakeWatch {level}, jezero Brateș, {zone}: {action} Případ {id}."
+  },
+  "email_subject": {
+   "en": "[LakeWatch] {level} · {title}",
+   "ro": "[LakeWatch] {level} · {title}",
+   "el": "[LakeWatch] {level} · {title}",
+   "hr": "[LakeWatch] {level} · {title}",
+   "no": "[LakeWatch] {level} · {title}",
+   "cs": "[LakeWatch] {level} · {title}"
+  },
+  "email_subject_label": {
+   "en": "Subject",
+   "ro": "Subiect",
+   "el": "Θέμα",
+   "hr": "Predmet",
+   "no": "Emne",
+   "cs": "Předmět"
+  },
+  "email_hello": {
+   "en": "Hello,",
+   "ro": "Bună ziua,",
+   "el": "Γεια σας,",
+   "hr": "Poštovani,",
+   "no": "Hei,",
+   "cs": "Dobrý den,"
+  },
+  "email_body": {
+   "en": "LakeWatch opened case {id} on {date}. Confidence {conf}%.",
+   "ro": "LakeWatch a deschis cazul {id} pe {date}. Încredere {conf}%.",
+   "el": "Το LakeWatch άνοιξε την περίπτωση {id} στις {date}. Βεβαιότητα {conf}%.",
+   "hr": "LakeWatch je otvorio slučaj {id} {date}. Pouzdanost {conf} %.",
+   "no": "LakeWatch åpnet sak {id} {date}. Sikkerhet {conf} %.",
+   "cs": "LakeWatch otevřel případ {id} dne {date}. Spolehlivost {conf} %."
+  },
+  "email_next": {
+   "en": "Next step: {action}",
+   "ro": "Pasul următor: {action}",
+   "el": "Επόμενο βήμα: {action}",
+   "hr": "Sljedeći korak: {action}",
+   "no": "Neste steg: {action}",
+   "cs": "Další krok: {action}"
+  },
+  "email_link": {
+   "en": "Open the case in LakeWatch",
+   "ro": "Deschideți cazul în LakeWatch",
+   "el": "Ανοίξτε την περίπτωση στο LakeWatch",
+   "hr": "Otvorite slučaj u LakeWatchu",
+   "no": "Åpne saken i LakeWatch",
+   "cs": "Otevřít případ v LakeWatch"
+  },
+  "email_sign": {
+   "en": "LakeWatch, automatic message",
+   "ro": "LakeWatch, mesaj automat",
+   "el": "LakeWatch, αυτόματο μήνυμα",
+   "hr": "LakeWatch, automatska poruka",
+   "no": "LakeWatch, automatisk melding",
+   "cs": "LakeWatch, automatická zpráva"
+  },
+  "alert_subs": {
+   "en": "Subscribers on this computer who would also get it: {n}",
+   "ro": "Abonați de pe acest calculator care l-ar primi și ei: {n}",
+   "el": "Συνδρομητές σε αυτόν τον υπολογιστή που θα το λάμβαναν επίσης: {n}",
+   "hr": "Pretplatnici na ovom računalu koji bi ga također dobili: {n}",
+   "no": "Abonnenter på denne datamaskinen som også ville fått det: {n}",
+   "cs": "Odběratelé v tomto počítači, kteří by ho také dostali: {n}"
+  },
+  "alert_subs_none": {
+   "en": "No subscribers on this computer yet: add one in the Public view.",
+   "ro": "Încă nu sunt abonați pe acest calculator: adăugați unul în vederea Public.",
+   "el": "Δεν υπάρχουν ακόμη συνδρομητές σε αυτόν τον υπολογιστή: προσθέστε έναν στην προβολή Κοινό.",
+   "hr": "Još nema pretplatnika na ovom računalu: dodajte jednog u prikazu Javnost.",
+   "no": "Ingen abonnenter på denne datamaskinen ennå: legg til en i visningen Publikum.",
+   "cs": "V tomto počítači zatím nejsou odběratelé: přidejte je v zobrazení Veřejnost."
+  },
+  "alert_history": {
+   "en": "All alerts",
+   "ro": "Toate alertele",
+   "el": "Όλες οι ειδοποιήσεις",
+   "hr": "Sva upozorenja",
+   "no": "Alle varsler",
+   "cs": "Všechna upozornění"
+  },
+  "close": {
+   "en": "Close",
+   "ro": "Închide",
+   "el": "Κλείσιμο",
+   "hr": "Zatvori",
+   "no": "Lukk",
+   "cs": "Zavřít"
+  },
+  "rep_doc": {
+   "en": "Monthly report",
+   "ro": "Raport lunar",
+   "el": "Μηνιαία αναφορά",
+   "hr": "Mjesečno izvješće",
+   "no": "Månedsrapport",
+   "cs": "Měsíční zpráva"
+  },
+  "rep_lake": {
+   "en": "Lake Brateș, Galați, Romania",
+   "ro": "Lacul Brateș, Galați, România",
+   "el": "Λίμνη Brateș, Γκαλάτσι, Ρουμανία",
+   "hr": "Jezero Brateș, Galați, Rumunjska",
+   "no": "Brateș-sjøen, Galați, Romania",
+   "cs": "Jezero Brateș, Galați, Rumunsko"
+  },
+  "rep_open": {
+   "en": "Monthly PDF report",
+   "ro": "Raport lunar PDF",
+   "el": "Μηνιαία αναφορά PDF",
+   "hr": "Mjesečno PDF izvješće",
+   "no": "Månedlig PDF-rapport",
+   "cs": "Měsíční zpráva PDF"
+  },
+  "rep_upto": {
+   "en": "Data up to {date}",
+   "ro": "Date până la {date}",
+   "el": "Δεδομένα έως {date}",
+   "hr": "Podaci do {date}",
+   "no": "Data til og med {date}",
+   "cs": "Data do {date}"
+  },
+  "rep_summary": {
+   "en": "The month at a glance",
+   "ro": "Luna pe scurt",
+   "el": "Ο μήνας με μια ματιά",
+   "hr": "Mjesec ukratko",
+   "no": "Måneden kort fortalt",
+   "cs": "Měsíc v kostce"
+  },
+  "rep_worst": {
+   "en": "Worst level",
+   "ro": "Cel mai rău nivel",
+   "el": "Χειρότερο επίπεδο",
+   "hr": "Najgora razina",
+   "no": "Verste nivå",
+   "cs": "Nejhorší úroveň"
+  },
+  "rep_days": {
+   "en": "Days (worst zone)",
+   "ro": "Zile (cea mai rea zonă)",
+   "el": "Ημέρες (χειρότερη ζώνη)",
+   "hr": "Dani (najgora zona)",
+   "no": "Dager (verste sone)",
+   "cs": "Dny (nejhorší zóna)"
+  },
+  "rep_passes": {
+   "en": "Clear satellite passes",
+   "ro": "Treceri clare ale satelitului",
+   "el": "Καθαρές διελεύσεις δορυφόρου",
+   "hr": "Vedri preleti satelita",
+   "no": "Skyfrie satellittpasseringer",
+   "cs": "Jasné přelety družice"
+  },
+  "rep_cases": {
+   "en": "Cases opened",
+   "ro": "Cazuri deschise",
+   "el": "Περιπτώσεις που άνοιξαν",
+   "hr": "Otvoreni slučajevi",
+   "no": "Saker åpnet",
+   "cs": "Otevřené případy"
+  },
+  "rep_alerts": {
+   "en": "Alerts sent",
+   "ro": "Alerte trimise",
+   "el": "Ειδοποιήσεις που στάλθηκαν",
+   "hr": "Poslana upozorenja",
+   "no": "Varsler sendt",
+   "cs": "Odeslaná upozornění"
+  },
+  "rep_heat": {
+   "en": "Zone level, day by day",
+   "ro": "Nivelul zonelor, zi de zi",
+   "el": "Επίπεδο ζωνών, μέρα με τη μέρα",
+   "hr": "Razina zona, dan po dan",
+   "no": "Nivå per sone, dag for dag",
+   "cs": "Úroveň zón den po dni"
+  },
+  "rep_chl": {
+   "en": "Chlorophyll-a at each satellite pass (µg/L)",
+   "ro": "Clorofila a la fiecare trecere a satelitului (µg/L)",
+   "el": "Χλωροφύλλη α σε κάθε διέλευση δορυφόρου (µg/L)",
+   "hr": "Klorofil a pri svakom preletu satelita (µg/L)",
+   "no": "Klorofyll a ved hver satellittpassering (µg/L)",
+   "cs": "Chlorofyl a při každém přeletu družice (µg/L)"
+  },
+  "rep_no_pass": {
+   "en": "No clear satellite pass this month.",
+   "ro": "Nicio trecere clară a satelitului în această lună.",
+   "el": "Καμία καθαρή διέλευση δορυφόρου αυτόν τον μήνα.",
+   "hr": "Ovaj mjesec nema vedrog preleta satelita.",
+   "no": "Ingen skyfri satellittpassering denne måneden.",
+   "cs": "Tento měsíc žádný jasný přelet družice."
+  },
+  "rep_case_tbl": {
+   "en": "Cases",
+   "ro": "Cazuri",
+   "el": "Περιπτώσεις",
+   "hr": "Slučajevi",
+   "no": "Saker",
+   "cs": "Případy"
+  },
+  "rep_none_cases": {
+   "en": "No cases this month.",
+   "ro": "Niciun caz în această lună.",
+   "el": "Καμία περίπτωση αυτόν τον μήνα.",
+   "hr": "Ovaj mjesec nema slučajeva.",
+   "no": "Ingen saker denne måneden.",
+   "cs": "Tento měsíc žádné případy."
+  },
+  "rep_alert_tbl": {
+   "en": "Alerts (simulated)",
+   "ro": "Alerte (simulate)",
+   "el": "Ειδοποιήσεις (προσομοίωση)",
+   "hr": "Upozorenja (simulirana)",
+   "no": "Varsler (simulert)",
+   "cs": "Upozornění (simulovaná)"
+  },
+  "rep_none_alerts": {
+   "en": "No alerts this month.",
+   "ro": "Nicio alertă în această lună.",
+   "el": "Καμία ειδοποίηση αυτόν τον μήνα.",
+   "hr": "Ovaj mjesec nema upozorenja.",
+   "no": "Ingen varsler denne måneden.",
+   "cs": "Tento měsíc žádná upozornění."
+  },
+  "col_opened": {
+   "en": "Opened",
+   "ro": "Deschis",
+   "el": "Άνοιξε",
+   "hr": "Otvoren",
+   "no": "Åpnet",
+   "cs": "Otevřen"
+  },
+  "col_closed": {
+   "en": "Closed",
+   "ro": "Închis",
+   "el": "Έκλεισε",
+   "hr": "Zatvoren",
+   "no": "Lukket",
+   "cs": "Uzavřen"
+  },
+  "col_what": {
+   "en": "What",
+   "ro": "Ce",
+   "el": "Τι",
+   "hr": "Što",
+   "no": "Hva",
+   "cs": "Co"
+  },
+  "col_channel": {
+   "en": "Channel",
+   "ro": "Canal",
+   "el": "Κανάλι",
+   "hr": "Kanal",
+   "no": "Kanal",
+   "cs": "Kanál"
+  },
+  "col_to": {
+   "en": "To",
+   "ro": "Către",
+   "el": "Προς",
+   "hr": "Prima",
+   "no": "Til",
+   "cs": "Komu"
+  },
+  "still_open": {
+   "en": "still open",
+   "ro": "încă deschis",
+   "el": "ακόμη ανοιχτή",
+   "hr": "još otvoren",
+   "no": "fortsatt åpen",
+   "cs": "stále otevřen"
+  },
+  "rep_kpi": {
+   "en": "Results over 12 months",
+   "ro": "Rezultate pe 12 luni",
+   "el": "Αποτελέσματα 12 μηνών",
+   "hr": "Rezultati za 12 mjeseci",
+   "no": "Resultater over 12 måneder",
+   "cs": "Výsledky za 12 měsíců"
+  },
+  "rep_notes": {
+   "en": "About the data",
+   "ro": "Despre date",
+   "el": "Σχετικά με τα δεδομένα",
+   "hr": "O podacima",
+   "no": "Om dataene",
+   "cs": "O datech"
+  },
+  "rep_print": {
+   "en": "Save as PDF",
+   "ro": "Salvează ca PDF",
+   "el": "Αποθήκευση ως PDF",
+   "hr": "Spremi kao PDF",
+   "no": "Lagre som PDF",
+   "cs": "Uložit jako PDF"
+  },
+  "rep_ready": {
+   "en": "Ready PDF",
+   "ro": "PDF gata făcut",
+   "el": "Έτοιμο PDF",
+   "hr": "Gotov PDF",
+   "no": "Ferdig PDF",
+   "cs": "Hotové PDF"
+  },
+  "rep_month_label": {
+   "en": "Month",
+   "ro": "Luna",
+   "el": "Μήνας",
+   "hr": "Mjesec",
+   "no": "Måned",
+   "cs": "Měsíc"
+  },
+  "rep_lang_label": {
+   "en": "Language",
+   "ro": "Limba",
+   "el": "Γλώσσα",
+   "hr": "Jezik",
+   "no": "Språk",
+   "cs": "Jazyk"
+  },
+  "rep_back": {
+   "en": "Back to the dashboard",
+   "ro": "Înapoi la panou",
+   "el": "Πίσω στον πίνακα",
+   "hr": "Natrag na nadzornu ploču",
+   "no": "Tilbake til oversikten",
+   "cs": "Zpět na přehled"
+  },
+  "rep_page": {
+   "en": "PelaNode LakeWatch · {month} · generated from the open data in the repository",
+   "ro": "PelaNode LakeWatch · {month} · generat din datele deschise din repository",
+   "el": "PelaNode LakeWatch · {month} · δημιουργήθηκε από τα ανοιχτά δεδομένα του αποθετηρίου",
+   "hr": "PelaNode LakeWatch · {month} · izrađeno iz otvorenih podataka u repozitoriju",
+   "no": "PelaNode LakeWatch · {month} · laget fra de åpne dataene i repositoriet",
+   "cs": "PelaNode LakeWatch · {month} · vytvořeno z otevřených dat v repozitáři"
+  },
+  "months_full": {
+   "en": [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+   ],
+   "ro": [
+    "Ianuarie",
+    "Februarie",
+    "Martie",
+    "Aprilie",
+    "Mai",
+    "Iunie",
+    "Iulie",
+    "August",
+    "Septembrie",
+    "Octombrie",
+    "Noiembrie",
+    "Decembrie"
+   ],
+   "el": [
+    "Ιανουάριος",
+    "Φεβρουάριος",
+    "Μάρτιος",
+    "Απρίλιος",
+    "Μάιος",
+    "Ιούνιος",
+    "Ιούλιος",
+    "Αύγουστος",
+    "Σεπτέμβριος",
+    "Οκτώβριος",
+    "Νοέμβριος",
+    "Δεκέμβριος"
+   ],
+   "hr": [
+    "Siječanj",
+    "Veljača",
+    "Ožujak",
+    "Travanj",
+    "Svibanj",
+    "Lipanj",
+    "Srpanj",
+    "Kolovoz",
+    "Rujan",
+    "Listopad",
+    "Studeni",
+    "Prosinac"
+   ],
+   "no": [
+    "Januar",
+    "Februar",
+    "Mars",
+    "April",
+    "Mai",
+    "Juni",
+    "Juli",
+    "August",
+    "September",
+    "Oktober",
+    "November",
+    "Desember"
+   ],
+   "cs": [
+    "Leden",
+    "Únor",
+    "Březen",
+    "Duben",
+    "Květen",
+    "Červen",
+    "Červenec",
+    "Srpen",
+    "Září",
+    "Říjen",
+    "Listopad",
+    "Prosinec"
+   ]
   },
   "chl_detail": {
    "en": "Chlorophyll-a {v} µg/L (usual {u})",

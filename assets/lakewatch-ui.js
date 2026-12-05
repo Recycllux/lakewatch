@@ -5,6 +5,8 @@
 //   19  public view: is the lake safe today, zones, advice
 //   19b subscribe to alerts and report what you see (with a photo), kept in this browser
 //   20  researcher view: CSV downloads, methods, daily zone status explorer
+//   21  the simulated SMS / e-mail alert of the case (footer link)
+//   22  link to the monthly report (report.html, printable to PDF)
 //   23  "SIMULATED DATA" badges on every screen
 // Every string built here is registered with the page's translator in all six languages.
 (() => {
@@ -38,10 +40,13 @@
     LANGS.forEach(l => { out[l] = `${d} ${U.months[l][m - 1]}${withYear ? " " + y : ""}`; });
     return out;
   };
+  // always in lake time (Europe/Bucharest), whatever the computer's time zone
+  const LAKE_TIME = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Bucharest", year: "numeric", month: "numeric",
+    day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   const dateTimeOf = date => {
+    const p = Object.fromEntries(LAKE_TIME.formatToParts(date).map(x => [x.type, x.value]));
     const out = {};
-    const hm = date.toTimeString().slice(0, 5);
-    LANGS.forEach(l => { out[l] = `${date.getDate()} ${U.months[l][date.getMonth()]} ${hm}`; });
+    LANGS.forEach(l => { out[l] = `${Number(p.day)} ${U.months[l][Number(p.month) - 1]} ${p.hour}:${p.minute}`; });
     return out;
   };
   const el = (tag, cls, text) => {
@@ -698,5 +703,106 @@
     };
     window.addEventListener("hashchange", fromHash);
     fromHash();
+  }
+
+  // ---------- 21 / 22: the alert that was sent, and the monthly report ----------
+  const footer = document.querySelector('[data-lw="footerAlert"]');
+  if (footer && D.alerts && D.cases) {
+    const acss = document.createElement("style");
+    acss.textContent = `
+      .lw-flink{background:none;border:0;padding:0;color:#cbd5e1;font:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(203,213,225,.4);text-underline-offset:3px}
+      .lw-flink:hover{color:#fff}
+      dialog.lw-dlg{margin:auto;background:#111824;color:#e2e8f0;border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:0;width:min(880px,94vw);max-height:90vh}
+      dialog.lw-dlg::backdrop{background:rgba(2,6,12,.7)}
+      .lw-dlg .in{padding:22px 24px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;max-height:90vh}
+      .lw-dlg .hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+      .lw-dlg .two{display:grid;grid-template-columns:1fr;gap:16px}
+      @media (min-width:760px){.lw-dlg .two{grid-template-columns:300px 1fr}}
+      .lw-phone{background:#0b111b;border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:18px 14px 22px;display:flex;flex-direction:column;gap:8px}
+      .lw-phone .who{font-size:13px;color:#94a3b8;text-align:center}
+      .lw-bubble{background:#1f2937;border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:15px;line-height:1.4;color:#f8fafc}
+      .lw-mail{background:#f8fafc;color:#0f172a;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.45}
+      .lw-mail .meta{font-size:13px;color:#475569;border-bottom:1px solid #e2e8f0;padding-bottom:8px}
+      .lw-mail .subj{font-weight:700;font-size:16px}
+      .lw-mail a{color:#1d4ed8;font-weight:600}
+      .lw-hist{width:100%;border-collapse:collapse;font-size:14px}
+      .lw-hist td{padding:5px 8px;border-top:1px solid rgba(255,255,255,.07);white-space:nowrap}
+      .lw-hist tr.cur td{color:#fde68a;font-weight:600}
+    `;
+    document.head.appendChild(acss);
+    // the English source (the page may already be translated when this runs)
+    const [first, second] = ((D.text && D.text.footerAlert) || footer.textContent).split(" · ");
+    const openBtn = el("button", "lw-flink", first); openBtn.type = "button";
+    const repLink = el("a", "lw-flink", second || T("rep_open"));
+    repLink.href = "report.html?month=" + D.as_of.slice(0, 7);
+    footer.replaceChildren(openBtn, el("span", "", " · "), repLink);
+
+    const caseOf = Object.fromEntries(D.cases.map(c => [c.id, c]));
+    const textOf = obj => { register(LANGS.map(l => obj[l])); return obj.en; };
+    const LEVELW = { red: "RED", yellow: "AMBER", amber: "AMBER", green: "GREEN" };
+    const perLang = f => Object.fromEntries(LANGS.map(l => [l, f(l)]));
+    const zonePer = zid => { const c = codeOf(zid); return U["zone_" + c] || perLang(() => c); };
+    const msgOf = c => perLang(l => fill(U.alert_msg[l], { level: U[LEVELW[c.level]][l], zone: zonePer(c.zone_id)[l], action: c.action[l], id: c.id }, l));
+    const dlg = el("dialog", "lw-dlg");
+    document.body.append(dlg);
+    const build = () => {
+      const c = caseOf[caseId];
+      const mine = D.alerts.filter(a => a.case_id === caseId);
+      const sent = new Date((mine[0] || D.alerts[D.alerts.length - 1]).sent_at);
+      const inner = el("div", "in");
+      const hd = el("div", "hd");
+      const h = el("div", "lw-row");
+      h.append(el("div", "lw-h2", T("alert_title", { id: caseId })), badge("simulated", "sim"));
+      const x = el("button", "lw-btn dismiss", T("close")); x.type = "button";
+      x.addEventListener("click", () => dlg.close());
+      hd.append(h, x);
+      inner.append(hd, el("div", "lw-note", T("alert_sent_at", { date: dateTimeOf(sent) }) + " · " +
+        T("alert_to", { who: per("Lake manager (on duty)") })));
+
+      const two = el("div", "two");
+      const phone = el("div", "lw-phone");
+      phone.append(el("div", "who", T("alert_sms") + " · LakeWatch"), el("div", "lw-bubble", T("alert_msg_now")));
+      const mail = el("div", "lw-mail");
+      const meta = el("div", "meta");
+      meta.append(el("div", "", T("alert_email") + " · " + T("alert_to", { who: per("Lake manager (on duty)") })),
+                  el("div", "", T("alert_sent_at", { date: dateTimeOf(sent) })));
+      const subj = el("div", "subj", T("email_subject", { level: per(LEVELW[c.level]), title: c.title }));
+      const link = el("a", "", T("email_link")); link.href = "#"; link.addEventListener("click", e => { e.preventDefault(); dlg.close(); });
+      mail.append(meta, subj, el("div", "", T("email_hello")),
+        el("div", "", T("email_body", { id: caseId, date: dateTimeOf(new Date(c.opened_at)), conf: D.confidence_pct })),
+        el("div", "", T("email_next", { action: c.action })), link, el("div", "lw-note", T("email_sign")));
+      two.append(phone, mail);
+      inner.append(two);
+
+      // who else would get it: subscribers kept in this browser (Public view)
+      const subs = store.get(SUBS).filter(r => !r.zone_id || r.zone_id === c.zone_id);
+      inner.append(el("div", "lw-p", subs.length ? T("alert_subs", { n: subs.length }) : T("alert_subs_none")));
+      if (subs.length) {
+        const ul = el("ul", "lw-list");
+        subs.forEach(r => { const li = el("li", "", `${r.channel === "sms" ? "SMS" : "E-mail"} · ${r.contact}`); li.setAttribute("translate", "no"); ul.append(li); });
+        inner.append(ul);
+      }
+
+      inner.append(el("div", "lw-eye", T("alert_history")));
+      const tbl = el("table", "lw-hist");
+      const tb = el("tbody");
+      const seen = new Set();
+      D.alerts.slice().reverse().forEach(a => {
+        if (seen.has(a.case_id)) return; seen.add(a.case_id);
+        const k = caseOf[a.case_id];
+        const tr_ = el("tr", a.case_id === caseId ? "cur" : "");
+        const chans = D.alerts.filter(b => b.case_id === a.case_id).map(b => b.channel === "sms" ? "SMS" : "E-mail").sort().reverse().join(" + ");
+        tr_.append(el("td", "", a.case_id), el("td", "", textOf(dateTimeOf(new Date(a.sent_at)))), el("td", "", chans),
+                   el("td", "lw-" + ({ red: "r", yellow: "y" }[k.level] || "g"), T(LEVELW[k.level])), el("td", "", textOf(k.title)));
+        tb.append(tr_);
+      });
+      tbl.append(tb);
+      inner.append(tbl, el("div", "lw-note", T("demo_note")));
+      dlg.replaceChildren(inner);
+    };
+    // the SMS text of the current case, in every language
+    U.alert_msg_now = msgOf(caseOf[caseId]);
+    openBtn.addEventListener("click", () => { build(); dlg.showModal(); });
+    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
   }
 })();
