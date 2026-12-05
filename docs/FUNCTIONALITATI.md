@@ -1,6 +1,6 @@
 # PelaNode LakeWatch: toate funcționalitățile, explicate funcțional și tehnic
 
-Documentul descrie tot ce e implementat în depozitul `Recycllux/lakewatch` la data de 5 decembrie 2026, după PR 15, pentru hackathonul ProCleanLakes (14 decembrie 2026, Lacul Brateș, Galați). Toate cifrele de mai jos provin din fișierele din depozit (`data/tables/`, `data/bundle.js`, `docs/analysis/README.md`). Pentru fiecare cifră spunem dacă e reală, simulată sau o ipoteză.
+Documentul descrie tot ce e implementat în depozitul `Recycllux/lakewatch` la data de 5 decembrie 2026, după PR 26, pentru hackathonul ProCleanLakes (14 decembrie 2026, Lacul Brateș, Galați). Toate cifrele de mai jos provin din fișierele din depozit (`data/tables/`, `data/bundle.js`, `docs/analysis/README.md`). Pentru fiecare cifră spunem dacă e reală, simulată sau o ipoteză.
 
 Site public: https://recycllux.github.io/lakewatch/
 
@@ -22,7 +22,7 @@ Site public: https://recycllux.github.io/lakewatch/
 12. [Prognoză, impact, hartă, lac nou, costuri, întrebări (secțiunea F)](#12-prognoză-impact-hartă-lac-nou-costuri-întrebări-secțiunea-f)
 13. [Ciclul cazului, prezentare, drum, DCA, autoritate (secțiunea G)](#13-ciclul-cazului-prezentare-drum-dca-autoritate-secțiunea-g)
 14. [Aplicația de date (`app/`)](#14-aplicația-de-date-app)
-15. [Limbi, funcționare offline, accesibilitate](#15-limbi-funcționare-offline-accesibilitate)
+15. [Limbi, offline, ecrane, accesibilitate, căutare](#15-limbi-offline-ecrane-accesibilitate-căutare)
 16. [Securitate și date confidențiale](#16-securitate-și-date-confidențiale)
 17. [Testele](#17-testele)
 18. [Cum se pornește și cum se reconstruiesc datele](#18-cum-se-pornește-și-cum-se-reconstruiesc-datele)
@@ -36,7 +36,7 @@ Site public: https://recycllux.github.io/lakewatch/
 
 LakeWatch observă un lac din satelit (Sentinel-2) și din geamanduri PelaNode, spune când o zonă a lacului iese din normal (posibilă înflorire algală) și transformă asta într-un **caz**. Cazul are un pas următor clar („ia o probă la S1 în 48 h”), o ordine de prelevare, alerte SMS și e-mail și un traseu până la închidere. Pe lângă asta există:
 
-- o vedere publică („e sigur lacul azi?”), cu formulare de abonare și de raportare;
+- o vedere publică („e sigur lacul azi?”) pentru fiecare din cele 6 lacuri, cu harta zonelor și formulare de abonare și de raportare;
 - o vedere pentru cercetători, cu exporturi CSV;
 - rapoarte lunare în PDF;
 - o prognoză de risc pe 5 zile;
@@ -54,6 +54,8 @@ LakeWatch observă un lac din satelit (Sentinel-2) și din geamanduri PelaNode, 
 - Python scrie datele ca JSON, iar paginile le citesc direct.
 - Totul merge offline, în afară de fundalul de hartă din satelit și de linkurile spre surse.
 - Șase limbi: engleză, română, greacă, croată, norvegiană și cehă.
+- Merge pe orice ecran: telefon (de la 360 px), tabletă, laptop și proiector (1920×1080), verificat pagină cu pagină.
+- Poate fi găsit de motoarele de căutare și de asistenții AI: titluri și descrieri pe pagină, `hreflang` pentru cele 6 limbi, date structurate JSON-LD, `sitemap.xml`.
 
 ---
 
@@ -115,6 +117,8 @@ new-lake.html           „De ce are nevoie un lac nou”
 add-lake.html           „Adaugă un lac în 5 minute” (Sentinel-2 citit în browser)
 cost.html               „Cât costă un lac pe an”
 present.html            modul de prezentare (12 ecrane)
+404.html                pagina „nu există” (noindex, cu linkuri înapoi)
+sitemap.xml, robots.txt harta site-ului pentru motoarele de căutare (generate de pipeline/seo.py)
 roadmap.html            „Drumul după hackathon”
 wfd.html                „LakeWatch și Directiva Cadru Apă”
 authority.html          „Vedere pentru autoritatea de bazin”
@@ -127,6 +131,7 @@ assets/
   cost.js               calculul costurilor (aceeași formulă ca în Python)
   present.js            modul de prezentare
   info-pages.js / .css  drumul după hackathon, DCA și autoritatea de bazin
+  favicon.svg, icon-180.png, icon-512.png, og-image.jpg   pictograma site-ului și imaginea pentru distribuire
   vendor/               Leaflet 1.9.4 (BSD-2), geotiff.js 2.1.3 (MIT), păstrate local
 data/
   raw/                  fișierele sursă (OSM, statistici Sentinel-2, vreme, organizatori)
@@ -139,7 +144,9 @@ data/
   private/              Excelul organizatorilor (IGNORAT de git, nu se publică)
 pipeline/               scripturile Python (vezi secțiunea 7)
   lakewatch_data/       modulele comune: model, tabele, geometrie, texte, costuri, roadmap, risc, straturi de hartă
-  tests/                69 de teste pytest + cazurile de test pentru „Întreabă lacul”
+  seo.py                scrie blocul SEO din fiecare pagină, sitemap.xml și robots.txt
+  prerender_pages.js    pune textul englezesc direct în HTML-ul paginilor de informare (pentru motoarele de căutare)
+  tests/                72 de teste pytest, testul cap-coadă offline și cazurile de test pentru „Întreabă lacul”
 docs/
   data-model.md         fiecare tabel și coloană (generat)
   sql/schema.sql        schița PostgreSQL + PostGIS
@@ -365,7 +372,10 @@ Fără `data/bundle.js`, tabloul de bord revine la valorile-exemplu încorporate
 
 ## 10. Tabloul de bord (`index.html`)
 
-Un singur fișier autonom (stiluri, fonturi, biblioteca de hartă și imaginile sunt încorporate), gândit pentru un proiector de 1920×1080.
+Un singur fișier autonom (stiluri, fonturi, biblioteca de hartă și imaginile sunt încorporate). A fost gândit pentru un proiector de 1920×1080 și se adaptează la orice ecran (vezi secțiunea 15).
+
+- **Bara de sus:** cele 6 lacuri (Brateș, Trichonis, Langvatnet, Vrana, Medard, Zaghen), limba și eticheta „Satelit real · geamanduri simulate”. Sub 1440 px lacurile trec pe un rând propriu, care se derulează orizontal pe telefon.
+- **Rolurile Manager / Cercetător / Public** stau mereu în dreapta, pe toate lățimile, și nu se mișcă atunci când schimbi rolul: aceeași poziție și aceeași mărime în toate cele trei vederi.
 
 - **Tabul 1, Alertă și pasul următor:**
   - cazul A-17, cu pasul următor și dovezile (satelit, geamandură, cameră, laborator);
@@ -410,20 +420,32 @@ Apar pe fiecare tab, cu o explicație despre ce e simulat (geamanduri, cameră, 
 
 ### Vederea publică (`index.html#public` sau rolul Public)
 
-- **E sigur lacul azi?** O hartă simplă a zonelor: „evitați contactul”, „atenție” sau „normal”, plus ce e de făcut.
-- **Primește o alertă:** e-mail sau telefon și o zonă, în formatul tabelului `subscription`.
+**Urmează lacul ales sus.** Numele lacului, starea, harta, zonele, sfaturile și listele „Unde” se schimbă când alegi alt lac din bara de sus.
+
+- **E sigur lacul azi?** Starea pe scurt („Atenție” sau „Arată normal”), cu data actualizării.
+- **Zonele azi:**
+  - o hartă mare a zonelor, colorată după starea de azi, cu etichete Z1, Z2… lizibile în mijlocul fiecărei zone;
+  - o explicație scurtă și o legendă: roșu = evitați contactul, galben = atenție, verde = normal;
+  - lista zonelor, cu un pătrățel de aceeași culoare ca pe hartă.
+  - **Ce desenăm pe fiecare lac:**
+    - Brateș (5 zone) și Zaghen (2 zone) au conturul real al zonelor și nivelurile zilnice din pachet.
+    - Trichonis, Langvatnet, Vrana și Medard nu au contur în date. Zonele lor apar ca cercurile de pe harta principală, iar numele zonelor sunt traduse în 6 limbi (`pz_*` în `ui_text.py`).
+- **Ce să faceți:** cu zone roșii, trei sfaturi (nu înotați, țineți copiii și câinii departe de spumă, spălați-vă după contact). Doar cu zone galbene, ultimele două. Altfel, „niciun sfat special azi”.
+- **Pe laptop și proiector, fără scroll în card:** lista zonelor și sfaturile stau lângă hartă, iar harta se mărește sau se micșorează după înălțimea ecranului. Pe 1920×1080 totul încape. Pe un ecran mai scund se derulează pagina întreagă, nu cardul. Pe telefon totul e pe o coloană.
+- **Primește o alertă:** e-mail sau telefon și o zonă a lacului ales, în formatul tabelului `subscription`.
 - **Raportează ce vezi:**
   - tipul observației: apă verde, spumă, pești morți, miros sau altceva;
-  - zona;
+  - zona lacului ales;
   - o fotografie, micșorată în browser la cel mult 640 px JPEG;
   - un comentariu.
   - Formatul e cel al tabelului `citizen_report`.
+- Fiecare abonare și raport își păstrează lacul (`lake_id`) și apare ca „Brateș · Z1 · Golful de nord-est”. Verificarea din satelit a raportului se face doar pe Brateș, unde avem seria zilnică pe zone.
 - Ambele formulare rămân în browser (`lakewatch-subscriptions`, `lakewatch-reports`). **Nu se trimite nimic.**
 
 ### Vederea Cercetător (`index.html#research` sau rolul Cercetător)
 
 - CSV-urile din `data/exports/`: `baseline`, `cases`, `node_readings`, `observations_field`, `observations_sentinel2`, `observations_weather` și `zone_status`, doar rânduri publice.
-- O notă de metodă și un explorator al stării zilnice pe zone, cu filtre pe dată și zonă, care descarcă rândurile selectate.
+- O notă de metodă și un explorator al stării zilnice pe zone pentru Brateș (titlul o spune), cu filtre pe dată, zonă și „doar zilele cu trecere a satelitului”, aliniate pe un rând, care descarcă rândurile selectate.
 - Un al doilea buton descarcă ce s-a păstrat în browser: decizii, rapoarte, pașii cazului.
 - Linkuri spre lacul nou, adăugarea unui lac, costuri, drumul după hackathon, DCA și autoritatea de bazin.
 
@@ -596,7 +618,7 @@ Butonul galben deschide un chat. Poți scrie în oricare dintre cele 6 limbi, de
 - CSV-ul local din vederea Cercetător include proba, rândurile de laborator (în forma `lab_result`) și închiderea.
 - Interfața JS: `window.LakeWatchLifecycle`.
 
-### G2. Modul de prezentare (`present.html`, „▶ Prezintă” în subsol)
+### G2. Modul de prezentare (`present.html`, „▶ Prezentare” în subsol)
 
 Povestea A-17 în 12 ecrane cu text mare:
 
@@ -704,21 +726,50 @@ Arată că fiecare fișier din `data/tables/` devine un tabel PostgreSQL după h
 
 ---
 
-## 15. Limbi, funcționare offline, accesibilitate
+## 15. Limbi, offline, ecrane, accesibilitate, căutare
 
 - **6 limbi** pe toate paginile: EN, RO, EL, HR, NO, CS.
-  - Alegerea e ținută în `localStorage` (`lakewatch-lang`) și poate fi forțată cu `?lang=ro`.
+  - Alegerea e ținută în `localStorage` (`lakewatch-lang`) și poate fi forțată cu `?lang=ro`, inclusiv pe `index.html`.
   - Datele și numerele sunt formatate după limbă (de exemplu „7,6” în română și „7.6” în engleză).
   - Toate textele sunt în Python (`ui_text.py`, `messages.py`, `dashboard_text.py`), cu un test care cere text completat în toate limbile.
 - **Offline:**
   - Toate paginile merg fără internet: datele sunt în `data/bundle.js`, iar bibliotecile sunt în `assets/vendor/`, fără CDN.
   - Fără internet lipsesc doar fundalul de hartă din satelit, prognoza „Live” (Open-Meteo), citirea de imagini noi în „Adaugă un lac” (rularea înregistrată merge) și linkurile spre surse.
   - Paginile merg și deschise direct de pe disc.
-- **Accesibilitate și ecrane:**
-  - ținte de atingere mari și navigare din tastatură;
-  - `aria-label` pe controale;
-  - aspect responsiv, verificat la 390 px lățime pe paginile noi;
-  - temă întunecată; culorile graficului de costuri sunt validate pentru contrast și daltonism.
+
+### Ecrane: de la telefon la proiector
+
+Toate paginile au fost verificate automat (Playwright) la 320, 360, 390, 414, 768, 1024, 1280, 1366 și 1920 px, în toate cele 6 limbi: fără depășiri orizontale și fără text tăiat.
+
+- **Proiector (≥1440 × ≥900):** ciclul cazului pe orizontală, dovezile pe 4 coloane și spațiere strânsă. Cardul cazului A-17 încape întreg la 1920×1080 în toate limbile.
+- **Laptop (1024–1439 px):** lacurile au un rând propriu, iar taburile își împart rândul și textul lor trece pe două rânduri. Contoarele din subsol trec pe rândul următor, iar butonul „Întreabă lacul” are culoarul lui și nu mai acoperă nimic.
+- **Tabletă și telefon (≤1023 px):**
+  - pagina se derulează normal, iar cardurile nu mai „prind” degetul;
+  - pe harta Leaflet un deget derulează pagina; o atingere pe hartă o activează pentru tras, iar o atingere în afara ei o eliberează (mesajul e tradus în 6 limbi);
+  - navigare compactă, cu butonul „Întreabă lacul” doar ca pictogramă; tooltip-urile se ascund la derulare.
+- **Raportul lunar:** harta de căldură se derulează orizontal pe telefon, iar bara lipicioasă e oprită acolo.
+
+### Accesibilitate (auditul ui-ux-pro-max, toate cele 13 observații rezolvate)
+
+- **Contrast:** textele mici și notele au cel puțin 4,5:1 pe fundalul închis; culorile din raport și din prezentare au fost închise sau deschise unde nu treceau.
+- **Ținte de atingere:** 44 px pe ecranele tactile și 24 px pe desktop (rolurile, taburile, butoanele, punctele din prezentare).
+- **Etichete:** `aria-label` pe câmpul de raport și pe câmpul „Întreabă lacul”; un link „Sari la conținut” spre `#main`, tradus.
+- **Pictograme SVG în loc de emoji:** în ecranele de lucru, în „Întreabă lacul”, în prezentare și pe linkul „▶ Prezentare”, care are acum spațiu față de text.
+- **Font:** cel puțin 12 px peste tot; `color-scheme: dark`, ca bara de derulare și controalele native să fie închise.
+- Temă întunecată; culorile graficului de costuri sunt validate pentru contrast și daltonism.
+
+### Motoare de căutare și de răspuns (SEO / AEO)
+
+- **`pipeline/seo.py`** scrie în fiecare pagină un bloc `<!-- seo:start -->…<!-- seo:end -->`, care se poate regenera oricând:
+  - titlu și descriere proprii pe pagină, `robots`, `theme-color`, pictograme;
+  - `hreflang` pentru cele 6 limbi plus `x-default`; adresa canonică și `og:url` urmează `?lang=`;
+  - Open Graph și Twitter card, cu `assets/og-image.jpg`;
+  - date structurate JSON-LD: WebSite, Organization (PelaNode), WebPage cu imagine, WebApplication pe `index.html` și BreadcrumbList pe celelalte pagini.
+- Același script scrie **`sitemap.xml`** (54 de adrese: 9 pagini × 6 limbi, cu alternative) și **`robots.txt`**.
+- **`pipeline/prerender_pages.js`** pune textul englezesc direct în HTML-ul paginilor `roadmap`, `wfd`, `authority`, `cost` și `new-lake`, ca să-l poată citi un robot fără JavaScript. Pagina îl înlocuiește la încărcare, deci nimic nu apare de două ori.
+- **`404.html`** e marcată `noindex` și duce înapoi la tabloul de bord.
+- Niciun e-mail în cod sau în datele structurate (verificat de test).
+- **De făcut de proprietar:** trimiterea `sitemap.xml` în Google Search Console (`robots.txt` de sub `/lakewatch/` nu e citit de motoare) și, opțional, linkuri sociale și un contact pentru Organization.
 
 ---
 
@@ -734,7 +785,7 @@ Arată că fiecare fișier din `data/tables/` devine un tabel PostgreSQL după h
 
 ## 17. Testele
 
-`python -m pytest -q pipeline/tests` rulează **69 de teste**, toate trecute la 5 dec. 2026:
+`python -m pytest -q pipeline/tests` rulează **72 de teste**, toate trecute la 5 dec. 2026:
 
 | Fișier | Teste | Ce verifică |
 |---|---|---|
@@ -742,9 +793,13 @@ Arată că fiecare fișier din `data/tables/` devine un tabel PostgreSQL după h
 | `test_data_sources.py` | 12 | Sentinel-2, vremea, importul organizatorilor, simulatorul de geamandură |
 | `test_pcl_database.py` | 3 | importul Excelului, inclusiv că rândurile confidențiale nu intră |
 | `test_analysis.py` | 9 | liniile de bază, scorurile, cazurile, KPI-urile |
+| `test_seo.py` | 3 | blocul SEO la zi pe fiecare pagină, JSON-LD valid, 7 `hreflang` pe pagină, `sitemap.xml` și `robots.txt` valide, niciun e-mail |
 | `test_dashboard.py` | 34 | pachetul, tabelele `subscription` și `citizen_report` goale, textele în 6 limbi, prognoza, impactul, costurile (Python față de JS), „Întreabă lacul” (22 de întrebări), ciclul cazului, prezentarea, drumul, DCA și autoritatea (surse, ținte, marcaje „de confirmat”) |
 
-Pe lângă teste, fiecare pagină nouă a fost verificată în Chromium (Playwright) în toate cele 6 limbi: fără chei de text netraduse, fără `NaN` sau `undefined`, fără depășiri de ecran și fără erori JS.
+Pe lângă teste:
+
+- `node pipeline/tests/e2e_offline.js` deschide fiecare pagină fără internet, în 6 limbi, și parcurge povestea A-17.
+- Fiecare pagină a fost verificată în Chromium (Playwright) în toate cele 6 limbi: fără chei de text netraduse, fără `NaN` sau `undefined`, fără depășiri de ecran și fără erori JS, la lățimile din secțiunea 15.
 
 ---
 
@@ -782,6 +837,8 @@ python pipeline/build_all.py
 
 **Rapoartele PDF:** `node pipeline/print_reports.js 2026-08`, apoi `python pipeline/build_bundle.py`.
 
+**SEO, după ce schimbi titluri sau pagini:** `python pipeline/seo.py`, apoi `NODE_PATH=$(npm root -g) node pipeline/prerender_pages.js`.
+
 ---
 
 ## 19. Limite cunoscute
@@ -793,7 +850,8 @@ python pipeline/build_all.py
 - **Prognoza de risc e o regulă simplă**, nu un model antrenat. Prinde circa 1 din 3 avertizări corect.
 - **Prețurile geamandurilor sunt ipoteze** până vin cele reale de la PelaNode.
 - **„Adaugă un lac”** citește un singur tile, refuză contururi peste 60 km² în browser și nu creează automat zone, niveluri zilnice și raport (pentru asta se urmează pașii de la Zaghen).
-- **Celelalte lacuri ProCleanLakes** (Trichonis, Langvatnet, Vrana, Medard) au încă valori-exemplu în tabul 4.
+- **Celelalte lacuri ProCleanLakes** (Trichonis, Langvatnet, Vrana, Medard) au încă valori-exemplu în tabul 4 și în vederea publică, unde zonele lor sunt cercuri, nu contururi.
+- **Exploratorul zilnic din vederea Cercetător** arată doar seria Brateș.
 - **„Întreabă lacul”** înțelege doar tiparele pe care le cunoaște. Nu e un model de limbaj.
 - **Ce introduce utilizatorul** (decizii, rapoarte, pași) rămâne pe calculatorul lui. Nu există încă un server comun.
 - **Bazinele Zaghen și Snagov** și responsabilii cazurilor sunt de confirmat sau exemple.
@@ -830,5 +888,16 @@ python pipeline/build_all.py
 | 13 | secțiunea F, partea 4: cât costă un lac pe an |
 | 14 | secțiunea F, partea 5: „Întreabă lacul” |
 | 15 | secțiunea G: ciclul cazului, modul de prezentare, drumul după hackathon, Directiva Cadru Apă, vederea autorității de bazin |
+| 16 | acest document (`docs/FUNCTIONALITATI.md`) |
+| 17 | planul și stadiul (`docs/PLAN_SI_STADIU.md`) și lista Sorinei |
+| 18 | secțiunea F de livrare: scriptul demo, testul cap-coadă offline, pachetul offline, video-ul de rezervă, ghidul echipei |
+| 19 | responsiv: fiecare pagină, de la telefon de 360 px la proiector de 1920 px |
+| 20 | telefon: derulare ușoară (harta nu mai prinde degetul) și navigare compactă |
+| 21 | auditul ui-ux-pro-max: contrast, ținte de atingere, etichete, pictograme SVG, potrivire pe proiector |
+| 22 | SEO și AEO: metadate, `hreflang`, date structurate, `sitemap.xml`, text citibil de motoare, `404.html` |
+| 23 | rolurile Manager / Cercetător / Public în dreapta, pe toate lățimile |
+| 24 | rolurile nu se mai mișcă la schimbarea vederii |
+| 25 | vederea publică urmează lacul ales; harta zonelor mare, cu legendă; filtrele Cercetătorului aliniate; spațiu la „▶ Prezentare” |
+| 26 | vederea publică fără scroll în card pe laptop și proiector |
 
 Înainte de PR 1, pe `main` exista dashboard-ul concept într-un singur fișier HTML, cu tile-uri Esri fără cheie, servit de la rădăcina site-ului și îmbunătățit pentru accesibilitate.
