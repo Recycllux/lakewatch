@@ -259,3 +259,25 @@ Under the decision buttons on tab 1, a five-step track follows case A-17:
 - **Navigation:** use ← → or the space bar, F for full screen, and the *Next* button. `?lang=ro&s=3` opens slide 3 in Romanian.
 - **Links back to the app:** each slide has *Show it in the app*.
 - **Offline**, in six languages.
+
+### The road after the hackathon (section G, part 3)
+
+`roadmap.html` is linked from the Researcher view, the cost page and the last slide. It shows:
+- **The plan:** three phases (software only, then a pilot on Lake Brateș, then six lakes) and the hardware timeline, both from our technical annex and our product concept.
+- **The move to the cloud:** from GitHub Pages to Google Cloud.
+- **What the pilot costs:** Brateș with 3 buoys costs €19,379 in the first year; six lakes by satellite only cost €16,704 a year. Both numbers are computed from the cost page's prices.
+- **Partners and funding:** the target partners and the possible funding, each with a source.
+
+Partners and dates are marked as targets, not agreements. The structure and the links are in `pipeline/lakewatch_data/roadmap.py`.
+
+### LakeWatch and the Water Framework Directive (section G, part 4)
+
+`wfd.html` sets the Directive's Annex V quality elements for lakes against two things: Romania's classification method (from Apele Române's Annex 6.1) and what LakeWatch gives. Each row is marked *supports*, *partly*, *through the lab* or *not covered*.
+
+The page then compares how often each one looks at the lake. The Directive's minimum is phytoplankton every 6 months and physico-chemical elements every 3 months. LakeWatch had 86 clear passes at Brateș in a year, and its buoys read every 15 minutes.
+
+It also explains how LakeWatch relates to:
+- the Bathing Water Directive (Article 8, cyanobacteria);
+- the authority's own monitoring database.
+
+The page states plainly that LakeWatch does not replace the official classification by accredited labs.

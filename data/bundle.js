@@ -8059,6 +8059,204 @@ window.LAKEWATCH_DATA = {
   "first_day": "2025-12-05",
   "last_day": "2026-12-06"
  },
+ "roadmap": {
+  "sources": {
+   "annex": {
+    "label": "PelaNode LakeWatch, technical annex (section 2: phased roadmap)",
+    "url": null
+   },
+   "concept": {
+    "label": "PelaNode product and venture concept (5.7 version path; funding fit)",
+    "url": null
+   },
+   "aba": {
+    "label": "Apele Române, ABA Prut-Bârlad, Galați water management system (document LI-465)",
+    "url": "https://rowater.ro/wp-content/uploads/2023/10/LI-465-A4-ABA-Prut-Barlad-Galati-2023.01.30.pdf"
+   },
+   "mission": {
+    "label": "Horizon Europe, Mission Restore our Ocean and Waters, 2027 topic OCEAN-04",
+    "url": "https://projects.research-and-innovation.ec.europa.eu/en/funding/funding-opportunities/funding-programmes-and-open-calls/horizon-europe/eu-missions-horizon-europe/restore-our-ocean-and-waters/horizon-miss-2027-03-ocean-04-towards-community-driven-business-models-coastal-and-freshwaters"
+   },
+   "life": {
+    "label": "LIFE programme, calls for proposals (CINEA)",
+    "url": "https://cinea.ec.europa.eu/life-calls-proposals-2026_en"
+   },
+   "pdd": {
+    "label": "Programul Dezvoltare Durabilă 2021–2027",
+    "url": "https://www.startupcafe.ro/fonduri-europene/proiecte-mediu-aprobare-programul-dezvoltare-durabila-2021-2027-romania.htm"
+   },
+   "wfd": {
+    "label": "Water Framework Directive 2000/60/EC, Annex V",
+    "url": "https://www.legislation.gov.uk/eudr/2000/60/annex/V/2020-12-31/data.pdf"
+   },
+   "wfd_eurlex": {
+    "label": "Directive 2000/60/EC on EUR-Lex",
+    "url": "https://eur-lex.europa.eu/eli/dir/2000/60/oj"
+   },
+   "ro_class": {
+    "label": "Apele Române, Annex 6.1: classification system for surface water bodies (Jiu basin plan; national method)",
+    "url": "https://jiu.rowater.ro/wordpress/wp-content/uploads/2021/07/ANEXA-6.1-Sistemul-de-clasificare-a-starii-corpurilor-de-apa-de-suprafata-.pdf"
+   },
+   "bathing": {
+    "label": "Bathing Water Directive 2006/7/EC (Article 8: cyanobacteria)",
+    "url": "https://eur-lex.europa.eu/eli/dir/2006/7"
+   }
+  },
+  "phases": [
+   [
+    "p1",
+    "annex"
+   ],
+   [
+    "p2",
+    "annex"
+   ],
+   [
+    "p3",
+    "annex"
+   ]
+  ],
+  "timeline": [
+   [
+    "2026-12",
+    "t1",
+    null
+   ],
+   [
+    "2027-Q1",
+    "t2",
+    "concept"
+   ],
+   [
+    "2027-Q1",
+    "t3",
+    null
+   ],
+   [
+    "2027-mid",
+    "t4",
+    "concept"
+   ],
+   [
+    "2028",
+    "t5",
+    "concept"
+   ]
+  ],
+  "partners": [
+   [
+    "pa1",
+    "aba"
+   ],
+   [
+    "pa2",
+    "annex"
+   ],
+   [
+    "pa3",
+    "annex"
+   ],
+   [
+    "pa4",
+    null
+   ],
+   [
+    "pa5",
+    null
+   ],
+   [
+    "pa6",
+    null
+   ]
+  ],
+  "funding": [
+   [
+    "f1",
+    "mission"
+   ],
+   [
+    "f2",
+    "life"
+   ],
+   [
+    "f3",
+    "pdd"
+   ],
+   [
+    "f4",
+    "concept"
+   ]
+  ],
+  "wfd_rows": [
+   [
+    "phyto",
+    "partly",
+    [
+     "wfd",
+     "ro_class"
+    ]
+   ],
+   [
+    "transp",
+    "partly",
+    [
+     "wfd"
+    ]
+   ],
+   [
+    "thermal",
+    "partly",
+    [
+     "wfd"
+    ]
+   ],
+   [
+    "oxygen",
+    "supports",
+    [
+     "wfd",
+     "ro_class"
+    ]
+   ],
+   [
+    "nutrients",
+    "lab",
+    [
+     "wfd",
+     "ro_class"
+    ]
+   ],
+   [
+    "pollutants",
+    "no",
+    [
+     "wfd",
+     "ro_class"
+    ]
+   ],
+   [
+    "hydro",
+    "no",
+    [
+     "wfd"
+    ]
+   ]
+  ],
+  "wfd_min_freq": {
+   "phytoplankton": 6,
+   "physico_chemical": 3
+  },
+  "pilot": {
+   "hardware": 12900,
+   "run": 6479.0,
+   "first_year": 19379.0,
+   "six_total": 16704.0,
+   "six_per_lake": 2784.0,
+   "pages_month": 0,
+   "cloud_month": 10,
+   "cloud_year": 120
+  }
+ },
  "map_layers": {
   "sources": [
    {
@@ -21053,6 +21251,694 @@ window.LAKEWATCH_DATA = {
    "hr": "PelaNode by Recycllux · aplikacija, podaci i kod su otvoreni.",
    "no": "PelaNode by Recycllux · appen, dataene og koden er åpne.",
    "cs": "PelaNode by Recycllux · aplikace, data i kód jsou otevřené."
+  },
+  "rm_title": {
+   "en": "The road after the hackathon",
+   "ro": "Drumul după hackathon",
+   "el": "Ο δρόμος μετά το hackathon",
+   "hr": "Put nakon hackathona",
+   "no": "Veien videre etter hackathonet",
+   "cs": "Cesta po hackathonu"
+  },
+  "rm_eye": {
+   "en": "AFTER 14 DECEMBER 2026",
+   "ro": "DUPĂ 14 DECEMBRIE 2026",
+   "el": "ΜΕΤΑ ΤΙΣ 14 ΔΕΚΕΜΒΡΙΟΥ 2026",
+   "hr": "NAKON 14. PROSINCA 2026.",
+   "no": "ETTER 14. DESEMBER 2026",
+   "cs": "PO 14. PROSINCI 2026"
+  },
+  "rm_lead": {
+   "en": "What comes next, from the software we have today to a pilot on Lake Brateș and then six lakes. Dates and partners are our targets, not agreements; the money comes from the cost page.",
+   "ro": "Ce urmează, de la aplicația de azi la un pilot pe Lacul Brateș și apoi la șase lacuri. Datele și partenerii sunt ținte, nu acorduri; sumele vin din pagina de costuri.",
+   "el": "Τι ακολουθεί, από το λογισμικό που έχουμε σήμερα σε πιλοτικό στη λίμνη Brateș και μετά σε έξι λίμνες. Οι ημερομηνίες και οι εταίροι είναι στόχοι, όχι συμφωνίες· τα ποσά προέρχονται από τη σελίδα κόστους.",
+   "hr": "Što slijedi, od softvera koji danas imamo do pilota na jezeru Brateș i zatim šest jezera. Datumi i partneri su ciljevi, a ne sporazumi; iznosi dolaze sa stranice troškova.",
+   "no": "Hva som kommer, fra programvaren vi har i dag til en pilot på Brateș-sjøen og så seks innsjøer. Datoer og partnere er mål, ikke avtaler; beløpene kommer fra kostnadssiden.",
+   "cs": "Co bude dál, od dnešního softwaru k pilotu na jezeře Brateș a pak k šesti jezerům. Data a partneři jsou cíle, ne dohody; částky pocházejí ze stránky nákladů."
+  },
+  "rm_phases": {
+   "en": "Three phases",
+   "ro": "Trei etape",
+   "el": "Τρεις φάσεις",
+   "hr": "Tri faze",
+   "no": "Tre faser",
+   "cs": "Tři fáze"
+  },
+  "rm_p1_t": {
+   "en": "Phase 1 · months 0–6 · software only",
+   "ro": "Etapa 1 · lunile 0–6 · doar software",
+   "el": "Φάση 1 · μήνες 0–6 · μόνο λογισμικό",
+   "hr": "Faza 1 · mjeseci 0–6 · samo softver",
+   "no": "Fase 1 · måned 0–6 · bare programvare",
+   "cs": "Fáze 1 · měsíce 0–6 · jen software"
+  },
+  "rm_p1_d": {
+   "en": "LakeWatch on Sentinel-2 for the six ProCleanLakes lakes: baselines, case files, zone risk and where to sample. Built together with ICRA and one lake manager.",
+   "ro": "LakeWatch pe Sentinel-2 pentru cele șase lacuri ProCleanLakes: valori de referință, dosare de caz, risc pe zone și unde să se preleveze. Construit împreună cu ICRA și un manager de lac.",
+   "el": "Το LakeWatch στο Sentinel-2 για τις έξι λίμνες του ProCleanLakes: τιμές αναφοράς, φάκελοι περιπτώσεων, κίνδυνος ανά ζώνη και πού να γίνει δειγματοληψία. Μαζί με το ICRA και έναν διαχειριστή λίμνης.",
+   "hr": "LakeWatch na Sentinel-2 za šest jezera ProCleanLakes: referentne vrijednosti, spisi slučajeva, rizik po zonama i gdje uzorkovati. Izrađeno zajedno s ICRA-om i jednim upraviteljem jezera.",
+   "no": "LakeWatch på Sentinel-2 for de seks ProCleanLakes-innsjøene: referanseverdier, saksmapper, risiko per sone og hvor det skal tas prøver. Laget sammen med ICRA og én innsjøforvalter.",
+   "cs": "LakeWatch na Sentinel-2 pro šest jezer ProCleanLakes: výchozí hodnoty, spisy případů, riziko po zónách a kde odebírat vzorky. Vytvořeno spolu s ICRA a jedním správcem jezera."
+  },
+  "rm_p2_t": {
+   "en": "Phase 2 · months 6–18 · pilot on Lake Brateș",
+   "ro": "Etapa 2 · lunile 6–18 · pilot pe Lacul Brateș",
+   "el": "Φάση 2 · μήνες 6–18 · πιλοτικό στη λίμνη Brateș",
+   "hr": "Faza 2 · mjeseci 6–18 · pilot na jezeru Brateș",
+   "no": "Fase 2 · måned 6–18 · pilot på Brateș-sjøen",
+   "cs": "Fáze 2 · měsíce 6–18 · pilot na jezeře Brateș"
+  },
+  "rm_p2_d": {
+   "en": "Two or three PelaNode nodes moored on Brateș. Each node check confirms or rejects a satellite flag; the first recalibration for this lake; results checked against field samples.",
+   "ro": "Două sau trei noduri PelaNode ancorate pe Brateș. Fiecare verificare a nodului confirmă sau respinge un semnal din satelit; prima recalibrare pentru acest lac; rezultatele sunt verificate cu probe din teren.",
+   "el": "Δύο ή τρεις κόμβοι PelaNode αγκυροβολημένοι στη Brateș. Κάθε έλεγχος κόμβου επιβεβαιώνει ή απορρίπτει μια ένδειξη του δορυφόρου· η πρώτη αναβαθμονόμηση για τη λίμνη· τα αποτελέσματα ελέγχονται με δείγματα πεδίου.",
+   "hr": "Dva ili tri čvora PelaNode usidrena na Bratešu. Svaka provjera čvora potvrđuje ili odbacuje satelitski signal; prvo umjeravanje za ovo jezero; rezultati se provjeravaju terenskim uzorcima.",
+   "no": "To eller tre PelaNode-noder fortøyd på Brateș. Hver nodesjekk bekrefter eller avviser et satellittvarsel; første rekalibrering for innsjøen; resultatene kontrolleres mot feltprøver.",
+   "cs": "Dva nebo tři uzly PelaNode ukotvené na Brateși. Každá kontrola uzlu potvrdí nebo vyvrátí signál ze satelitu; první kalibrace pro toto jezero; výsledky se ověří terénními vzorky."
+  },
+  "rm_p3_t": {
+   "en": "Phase 3 · year 2 and after · six lakes and more",
+   "ro": "Etapa 3 · din anul 2 · șase lacuri și mai departe",
+   "el": "Φάση 3 · από το 2ο έτος · έξι λίμνες και πέρα",
+   "hr": "Faza 3 · od 2. godine · šest jezera i dalje",
+   "no": "Fase 3 · år 2 og videre · seks innsjøer og flere",
+   "cs": "Fáze 3 · od 2. roku · šest jezer a dál"
+  },
+  "rm_p3_d": {
+   "en": "Nodes on all six lakes; what one lake teaches is shared, so a new lake gets useful alerts from day one; then other European lakes, as a monitoring service.",
+   "ro": "Noduri pe toate cele șase lacuri; ce învață un lac se împarte cu celelalte, deci un lac nou primește alerte utile din prima zi; apoi alte lacuri europene, ca serviciu de monitorizare.",
+   "el": "Κόμβοι και στις έξι λίμνες· ό,τι μαθαίνει μια λίμνη μοιράζεται, ώστε μια νέα λίμνη να έχει χρήσιμες ειδοποιήσεις από την πρώτη μέρα· έπειτα άλλες ευρωπαϊκές λίμνες, ως υπηρεσία παρακολούθησης.",
+   "hr": "Čvorovi na svih šest jezera; što nauči jedno jezero dijeli se s drugima, pa novo jezero dobiva korisna upozorenja od prvog dana; zatim druga europska jezera, kao usluga praćenja.",
+   "no": "Noder på alle seks innsjøene; det én innsjø lærer, deles, så en ny innsjø får nyttige varsler fra første dag; deretter andre europeiske innsjøer, som en overvåkingstjeneste.",
+   "cs": "Uzly na všech šesti jezerech; co se naučí jedno jezero, sdílí se, takže nové jezero dostane užitečná upozornění od prvního dne; pak další evropská jezera jako služba sledování."
+  },
+  "rm_timeline": {
+   "en": "Timeline",
+   "ro": "Cronologie",
+   "el": "Χρονοδιάγραμμα",
+   "hr": "Vremenski slijed",
+   "no": "Tidslinje",
+   "cs": "Časová osa"
+  },
+  "rm_t1": {
+   "en": "Hackathon demo: this app, with a year of real Sentinel-2 data and simulated buoys.",
+   "ro": "Demonstrația de la hackathon: această aplicație, cu un an de date Sentinel-2 reale și geamanduri simulate.",
+   "el": "Επίδειξη στο hackathon: αυτή η εφαρμογή, με έναν χρόνο πραγματικών δεδομένων Sentinel-2 και προσομοιωμένες σημαδούρες.",
+   "hr": "Prikaz na hackathonu: ova aplikacija, s godinom stvarnih podataka Sentinel-2 i simuliranim plutačama.",
+   "no": "Hackathon-demo: denne appen, med et år ekte Sentinel-2-data og simulerte bøyer.",
+   "cs": "Ukázka na hackathonu: tato aplikace s rokem skutečných dat Sentinel-2 a simulovanými bójemi."
+  },
+  "rm_t2": {
+   "en": "V1 “Scout” node: first field tests (float, two cameras, GNSS, 4G).",
+   "ro": "Nodul V1 „Scout”: primele teste în teren (flotor, două camere, GNSS, 4G).",
+   "el": "Κόμβος V1 «Scout»: πρώτες δοκιμές πεδίου (πλωτήρας, δύο κάμερες, GNSS, 4G).",
+   "hr": "Čvor V1 „Scout”: prva terenska ispitivanja (plovak, dvije kamere, GNSS, 4G).",
+   "no": "V1 «Scout»-node: første felttester (flottør, to kameraer, GNSS, 4G).",
+   "cs": "Uzel V1 „Scout”: první terénní testy (plovák, dvě kamery, GNSS, 4G)."
+  },
+  "rm_t3": {
+   "en": "The pipeline moves to Google Cloud and runs every night for the six lakes.",
+   "ro": "Procesarea se mută pe Google Cloud și rulează în fiecare noapte pentru cele șase lacuri.",
+   "el": "Η επεξεργασία μεταφέρεται στο Google Cloud και τρέχει κάθε νύχτα για τις έξι λίμνες.",
+   "hr": "Obrada prelazi na Google Cloud i radi svake noći za šest jezera.",
+   "no": "Prosesseringen flyttes til Google Cloud og kjører hver natt for de seks innsjøene.",
+   "cs": "Zpracování se přesune na Google Cloud a běží každou noc pro šest jezer."
+  },
+  "rm_t4": {
+   "en": "V2 “Survey” node, pilot grade: two or three nodes on Lake Brateș.",
+   "ro": "Nodul V2 „Survey”, de nivel pilot: două sau trei noduri pe Lacul Brateș.",
+   "el": "Κόμβος V2 «Survey», πιλοτικού επιπέδου: δύο ή τρεις κόμβοι στη λίμνη Brateș.",
+   "hr": "Čvor V2 „Survey”, pilotske razine: dva ili tri čvora na jezeru Brateș.",
+   "no": "V2 «Survey»-node på pilotnivå: to eller tre noder på Brateș-sjøen.",
+   "cs": "Uzel V2 „Survey” pilotní úrovně: dva nebo tři uzly na jezeře Brateș."
+  },
+  "rm_t5": {
+   "en": "V3 “Fleet”: several nodes per lake and an open API.",
+   "ro": "V3 „Fleet”: mai multe noduri pe lac și o interfață API deschisă.",
+   "el": "V3 «Fleet»: αρκετοί κόμβοι ανά λίμνη και ανοιχτό API.",
+   "hr": "V3 „Fleet”: više čvorova po jezeru i otvoreni API.",
+   "no": "V3 «Fleet»: flere noder per innsjø og et åpent API.",
+   "cs": "V3 „Fleet”: více uzlů na jezero a otevřené API."
+  },
+  "rm_when_2026-12": {
+   "en": "Dec 2026",
+   "ro": "dec 2026",
+   "el": "Δεκ 2026",
+   "hr": "pro 2026.",
+   "no": "des 2026",
+   "cs": "pro 2026"
+  },
+  "rm_when_2027-Q1": {
+   "en": "Q1 2027",
+   "ro": "T1 2027",
+   "el": "Α΄ τρίμ. 2027",
+   "hr": "1. tr. 2027.",
+   "no": "1. kv. 2027",
+   "cs": "1. čtvrtletí 2027"
+  },
+  "rm_when_2027-mid": {
+   "en": "Mid 2027",
+   "ro": "mijlocul lui 2027",
+   "el": "Μέσα 2027",
+   "hr": "sredina 2027.",
+   "no": "Midten av 2027",
+   "cs": "Polovina 2027"
+  },
+  "rm_when_2028": {
+   "en": "2028",
+   "ro": "2028",
+   "el": "2028",
+   "hr": "2028.",
+   "no": "2028",
+   "cs": "2028"
+  },
+  "rm_cloud": {
+   "en": "From GitHub Pages to Google Cloud",
+   "ro": "De la GitHub Pages la Google Cloud",
+   "el": "Από το GitHub Pages στο Google Cloud",
+   "hr": "S GitHub Pagesa na Google Cloud",
+   "no": "Fra GitHub Pages til Google Cloud",
+   "cs": "Z GitHub Pages na Google Cloud"
+  },
+  "rm_cloud_now": {
+   "en": "Today: a static site on GitHub Pages, {pages} a month; the satellite images are free.",
+   "ro": "Azi: un site static pe GitHub Pages, {pages} pe lună; imaginile din satelit sunt gratuite.",
+   "el": "Σήμερα: στατικός ιστότοπος στο GitHub Pages, {pages} τον μήνα· οι δορυφορικές εικόνες είναι δωρεάν.",
+   "hr": "Danas: statična stranica na GitHub Pagesu, {pages} mjesečno; satelitske snimke su besplatne.",
+   "no": "I dag: et statisk nettsted på GitHub Pages, {pages} i måneden; satellittbildene er gratis.",
+   "cs": "Dnes: statický web na GitHub Pages, {pages} měsíčně; satelitní snímky jsou zdarma."
+  },
+  "rm_cloud_next": {
+   "en": "Next: a PostgreSQL database on Cloud SQL, and the nightly pipeline and alerts on Cloud Run (free tier): about {month} a month, {year} a year for all lakes together.",
+   "ro": "Apoi: o bază de date PostgreSQL pe Cloud SQL, iar procesarea de noapte și alertele pe Cloud Run (nivel gratuit): circa {month} pe lună, {year} pe an pentru toate lacurile împreună.",
+   "el": "Έπειτα: βάση PostgreSQL στο Cloud SQL και η νυχτερινή επεξεργασία με τις ειδοποιήσεις στο Cloud Run (δωρεάν βαθμίδα): περίπου {month} τον μήνα, {year} τον χρόνο για όλες τις λίμνες μαζί.",
+   "hr": "Zatim: baza PostgreSQL na Cloud SQL-u, a noćna obrada i upozorenja na Cloud Runu (besplatna razina): oko {month} mjesečno, {year} godišnje za sva jezera zajedno.",
+   "no": "Deretter: en PostgreSQL-database på Cloud SQL, og nattlig prosessering og varsler på Cloud Run (gratisnivå): rundt {month} i måneden, {year} i året for alle innsjøene til sammen.",
+   "cs": "Pak: databáze PostgreSQL na Cloud SQL a noční zpracování s upozorněními na Cloud Run (bezplatná úroveň): asi {month} měsíčně, {year} ročně za všechna jezera dohromady."
+  },
+  "rm_cloud_why": {
+   "en": "Why: the database keeps every reading and every case, alerts go out without a laptop, and researchers get an API.",
+   "ro": "De ce: baza de date păstrează fiecare citire și fiecare caz, alertele pleacă fără un laptop pornit, iar cercetătorii primesc un API.",
+   "el": "Γιατί: η βάση κρατά κάθε μέτρηση και κάθε περίπτωση, οι ειδοποιήσεις φεύγουν χωρίς φορητό υπολογιστή και οι ερευνητές αποκτούν API.",
+   "hr": "Zašto: baza čuva svako očitanje i svaki slučaj, upozorenja odlaze bez prijenosnog računala, a istraživači dobivaju API.",
+   "no": "Hvorfor: databasen tar vare på hver måling og hver sak, varsler går ut uten en bærbar PC, og forskere får et API.",
+   "cs": "Proč: databáze uchová každé měření i případ, upozornění odcházejí bez notebooku a výzkumníci dostanou API."
+  },
+  "rm_money": {
+   "en": "What the pilot costs",
+   "ro": "Cât costă pilotul",
+   "el": "Πόσο κοστίζει το πιλοτικό",
+   "hr": "Koliko stoji pilot",
+   "no": "Hva piloten koster",
+   "cs": "Kolik stojí pilot"
+  },
+  "rm_m1": {
+   "en": "Lake Brateș with 3 buoys, first year: {first} ({hw} for the hardware, bought once, plus {run} to run it).",
+   "ro": "Lacul Brateș cu 3 geamanduri, primul an: {first} ({hw} echipamentul, cumpărat o singură dată, plus {run} pentru funcționare).",
+   "el": "Λίμνη Brateș με 3 σημαδούρες, πρώτο έτος: {first} ({hw} ο εξοπλισμός, μία φορά, συν {run} για τη λειτουργία).",
+   "hr": "Jezero Brateș s 3 plutače, prva godina: {first} ({hw} za opremu, kupljenu jednom, plus {run} za rad).",
+   "no": "Brateș-sjøen med 3 bøyer, første år: {first} ({hw} for utstyret, kjøpt én gang, pluss {run} for drift).",
+   "cs": "Jezero Brateș se 3 bójemi, první rok: {first} ({hw} za vybavení, koupené jednou, plus {run} na provoz)."
+  },
+  "rm_m2": {
+   "en": "Six lakes by satellite only: {six} a year in total, {per} per lake.",
+   "ro": "Șase lacuri doar cu satelit: {six} pe an în total, {per} pe lac.",
+   "el": "Έξι λίμνες μόνο με δορυφόρο: {six} τον χρόνο συνολικά, {per} ανά λίμνη.",
+   "hr": "Šest jezera samo sa satelitom: {six} godišnje ukupno, {per} po jezeru.",
+   "no": "Seks innsjøer kun med satellitt: {six} i året totalt, {per} per innsjø.",
+   "cs": "Šest jezer jen se satelitem: {six} ročně celkem, {per} na jezero."
+  },
+  "rm_m3": {
+   "en": "The buoy prices are our assumptions until PelaNode's real prices are in; every price is on the cost page with its source.",
+   "ro": "Prețurile geamandurilor sunt presupunerile noastre până intră prețurile reale PelaNode; fiecare preț e în pagina de costuri, cu sursa lui.",
+   "el": "Οι τιμές των σημαδούρων είναι υποθέσεις μας μέχρι να μπουν οι πραγματικές τιμές της PelaNode· κάθε τιμή είναι στη σελίδα κόστους με την πηγή της.",
+   "hr": "Cijene plutača su naše pretpostavke dok ne stignu stvarne cijene PelaNodea; svaka cijena je na stranici troškova s izvorom.",
+   "no": "Bøyeprisene er våre antakelser til PelaNodes ekte priser er på plass; hver pris står på kostnadssiden med kilde.",
+   "cs": "Ceny bójí jsou naše předpoklady, dokud nebudou skutečné ceny PelaNode; každá cena je na stránce nákladů se zdrojem."
+  },
+  "rm_partners": {
+   "en": "Partners we want (targets, not yet confirmed)",
+   "ro": "Partenerii pe care îi vrem (ținte, încă neconfirmați)",
+   "el": "Εταίροι που θέλουμε (στόχοι, όχι ακόμη επιβεβαιωμένοι)",
+   "hr": "Partneri koje želimo (ciljevi, još nepotvrđeni)",
+   "no": "Partnere vi ønsker (mål, ikke bekreftet ennå)",
+   "cs": "Partneři, které chceme (cíle, zatím nepotvrzené)"
+  },
+  "rm_pa1": {
+   "en": "Apele Române, ABA Prut-Bârlad and its Galați office: the water authority for the area, first user of the case files and alerts.",
+   "ro": "Apele Române, ABA Prut-Bârlad și SGA Galați: autoritatea apelor din zonă, primul utilizator al dosarelor de caz și al alertelor.",
+   "el": "Apele Române, ABA Prut-Bârlad και το γραφείο του Galați: η αρχή υδάτων της περιοχής, πρώτος χρήστης των φακέλων και των ειδοποιήσεων.",
+   "hr": "Apele Române, ABA Prut-Bârlad i ured u Galațiju: vodna uprava za to područje, prvi korisnik spisa i upozorenja.",
+   "no": "Apele Române, ABA Prut-Bârlad og kontoret i Galați: vannmyndigheten i området, første bruker av saksmappene og varslene.",
+   "cs": "Apele Române, ABA Prut-Bârlad a pobočka Galați: vodní úřad pro oblast, první uživatel spisů a upozornění."
+  },
+  "rm_pa2": {
+   "en": "ICRA (Catalan Institute for Water Research), ProCleanLakes partner: micropollutant analyses where LakeWatch says to sample.",
+   "ro": "ICRA (Institutul Catalan de Cercetare a Apei), partener ProCleanLakes: analize de micropoluanți acolo unde LakeWatch recomandă prelevarea.",
+   "el": "ICRA (Καταλανικό Ινστιτούτο Έρευνας Υδάτων), εταίρος του ProCleanLakes: αναλύσεις μικρορύπων όπου το LakeWatch προτείνει δειγματοληψία.",
+   "hr": "ICRA (Katalonski institut za istraživanje voda), partner ProCleanLakesa: analize mikroonečišćivača gdje LakeWatch preporuči uzorkovanje.",
+   "no": "ICRA (Det katalanske instituttet for vannforskning), ProCleanLakes-partner: analyser av mikroforurensninger der LakeWatch sier at det skal tas prøver.",
+   "cs": "ICRA (Katalánský institut pro výzkum vody), partner ProCleanLakes: rozbory mikropolutantů tam, kde LakeWatch doporučí odběr."
+  },
+  "rm_pa3": {
+   "en": "ProCleanLakes WP1 field teams: samples on the lakes to check the satellite and the nodes.",
+   "ro": "Echipele de teren ProCleanLakes WP1: probe pe lacuri pentru verificarea satelitului și a nodurilor.",
+   "el": "Ομάδες πεδίου ProCleanLakes WP1: δείγματα στις λίμνες για έλεγχο του δορυφόρου και των κόμβων.",
+   "hr": "Terenski timovi ProCleanLakes WP1: uzorci na jezerima za provjeru satelita i čvorova.",
+   "no": "ProCleanLakes WP1-feltlag: prøver på innsjøene for å sjekke satellitten og nodene.",
+   "cs": "Terénní týmy ProCleanLakes WP1: vzorky na jezerech k ověření satelitu a uzlů."
+  },
+  "rm_pa4": {
+   "en": "Galați City Hall: information for residents and the public view of the lake.",
+   "ro": "Primăria Galați: informarea locuitorilor și vederea publică a lacului.",
+   "el": "Δήμος Galați: ενημέρωση των κατοίκων και η δημόσια προβολή της λίμνης.",
+   "hr": "Gradska vijećnica Galați: informiranje stanovnika i javni prikaz jezera.",
+   "no": "Galați kommune: informasjon til innbyggerne og den offentlige visningen av innsjøen.",
+   "cs": "Radnice Galați: informace pro obyvatele a veřejné zobrazení jezera."
+  },
+  "rm_pa5": {
+   "en": "A university laboratory in Galați, for example at the “Dunărea de Jos” University: lab analyses and student projects.",
+   "ro": "Un laborator universitar din Galați, de exemplu la Universitatea „Dunărea de Jos”: analize de laborator și proiecte ale studenților.",
+   "el": "Ένα πανεπιστημιακό εργαστήριο στο Galați, για παράδειγμα στο Πανεπιστήμιο «Dunărea de Jos»: εργαστηριακές αναλύσεις και φοιτητικά έργα.",
+   "hr": "Sveučilišni laboratorij u Galațiju, na primjer na Sveučilištu „Dunărea de Jos”: laboratorijske analize i studentski projekti.",
+   "no": "Et universitetslaboratorium i Galați, for eksempel ved «Dunărea de Jos»-universitetet: laboratorieanalyser og studentprosjekter.",
+   "cs": "Univerzitní laboratoř v Galați, například na Univerzitě „Dunărea de Jos”: laboratorní rozbory a studentské projekty."
+  },
+  "rm_pa6": {
+   "en": "The Galați Environmental Protection Agency: environmental reporting.",
+   "ro": "Agenția pentru Protecția Mediului Galați: raportarea de mediu.",
+   "el": "Υπηρεσία Προστασίας Περιβάλλοντος Galați: περιβαλλοντική αναφορά.",
+   "hr": "Agencija za zaštitu okoliša Galați: izvješćivanje o okolišu.",
+   "no": "Miljøvernbyrået i Galați: miljørapportering.",
+   "cs": "Agentura pro ochranu životního prostředí Galați: environmentální výkaznictví."
+  },
+  "rm_funding": {
+   "en": "Where the money could come from (to check)",
+   "ro": "De unde ar putea veni banii (de verificat)",
+   "el": "Από πού θα μπορούσαν να έρθουν τα χρήματα (προς έλεγχο)",
+   "hr": "Odakle bi mogao doći novac (za provjeru)",
+   "no": "Hvor pengene kan komme fra (må sjekkes)",
+   "cs": "Odkud by mohly přijít peníze (k ověření)"
+  },
+  "rm_f1": {
+   "en": "Horizon Europe, Mission “Restore our Ocean and Waters”, 2027 calls, for example community-driven business models for coastal and fresh waters.",
+   "ro": "Horizon Europe, Misiunea „Restore our Ocean and Waters”, apelurile din 2027, de exemplu modele de afaceri conduse de comunități pentru ape costiere și dulci.",
+   "el": "Horizon Europe, Αποστολή «Restore our Ocean and Waters», προσκλήσεις 2027, για παράδειγμα επιχειρηματικά μοντέλα με επίκεντρο τις κοινότητες για παράκτια και γλυκά νερά.",
+   "hr": "Horizon Europe, Misija „Restore our Ocean and Waters”, pozivi 2027., na primjer poslovni modeli koje vode zajednice za obalne i slatke vode.",
+   "no": "Horizon Europe, Mission «Restore our Ocean and Waters», utlysninger i 2027, for eksempel samfunnsdrevne forretningsmodeller for kyst- og ferskvann.",
+   "cs": "Horizon Europe, mise „Restore our Ocean and Waters”, výzvy 2027, například komunitní obchodní modely pro pobřežní a sladké vody."
+  },
+  "rm_f2": {
+   "en": "The LIFE programme (environment), yearly calls run by CINEA.",
+   "ro": "Programul LIFE (mediu), apeluri anuale gestionate de CINEA.",
+   "el": "Το πρόγραμμα LIFE (περιβάλλον), ετήσιες προσκλήσεις από τον CINEA.",
+   "hr": "Program LIFE (okoliš), godišnji pozivi koje vodi CINEA.",
+   "no": "LIFE-programmet (miljø), årlige utlysninger fra CINEA.",
+   "cs": "Program LIFE (životní prostředí), každoroční výzvy agentury CINEA."
+  },
+  "rm_f3": {
+   "en": "Programul Dezvoltare Durabilă 2021–2027, for water and environment projects in Romania.",
+   "ro": "Programul Dezvoltare Durabilă 2021–2027, pentru proiecte de apă și mediu în România.",
+   "el": "Programul Dezvoltare Durabilă 2021–2027, για έργα νερού και περιβάλλοντος στη Ρουμανία.",
+   "hr": "Programul Dezvoltare Durabilă 2021.–2027., za projekte voda i okoliša u Rumunjskoj.",
+   "no": "Programul Dezvoltare Durabilă 2021–2027, for vann- og miljøprosjekter i Romania.",
+   "cs": "Programul Dezvoltare Durabilă 2021–2027 pro vodní a environmentální projekty v Rumunsku."
+  },
+  "rm_f4": {
+   "en": "Municipal pilots and innovation procurement, then a subscription per lake or per node.",
+   "ro": "Piloți municipali și achiziții de inovare, apoi un abonament pe lac sau pe nod.",
+   "el": "Δημοτικά πιλοτικά και προμήθειες καινοτομίας, έπειτα συνδρομή ανά λίμνη ή ανά κόμβο.",
+   "hr": "Gradski piloti i nabava inovacija, zatim pretplata po jezeru ili po čvoru.",
+   "no": "Kommunale piloter og innovative anskaffelser, deretter abonnement per innsjø eller per node.",
+   "cs": "Městské piloty a zadávání inovací, pak předplatné na jezero nebo na uzel."
+  },
+  "rm_note": {
+   "en": "Nothing on this page is a signed agreement. Dates are targets.",
+   "ro": "Nimic de pe această pagină nu este un acord semnat. Datele sunt ținte.",
+   "el": "Τίποτα σε αυτή τη σελίδα δεν είναι υπογεγραμμένη συμφωνία. Οι ημερομηνίες είναι στόχοι.",
+   "hr": "Ništa na ovoj stranici nije potpisani sporazum. Datumi su ciljevi.",
+   "no": "Ingenting på denne siden er en signert avtale. Datoene er mål.",
+   "cs": "Nic na této stránce není podepsaná dohoda. Data jsou cíle."
+  },
+  "rm_source": {
+   "en": "Source",
+   "ro": "Sursă",
+   "el": "Πηγή",
+   "hr": "Izvor",
+   "no": "Kilde",
+   "cs": "Zdroj"
+  },
+  "rm_sources": {
+   "en": "Sources",
+   "ro": "Surse",
+   "el": "Πηγές",
+   "hr": "Izvori",
+   "no": "Kilder",
+   "cs": "Zdroje"
+  },
+  "rm_target": {
+   "en": "target",
+   "ro": "țintă",
+   "el": "στόχος",
+   "hr": "cilj",
+   "no": "mål",
+   "cs": "cíl"
+  },
+  "rm_link": {
+   "en": "The road after the hackathon",
+   "ro": "Drumul după hackathon",
+   "el": "Ο δρόμος μετά το hackathon",
+   "hr": "Put nakon hackathona",
+   "no": "Veien videre",
+   "cs": "Cesta po hackathonu"
+  },
+  "rm_src_annex": {
+   "en": "our technical annex, section 2",
+   "ro": "anexa noastră tehnică, secțiunea 2",
+   "el": "το τεχνικό μας παράρτημα, ενότητα 2",
+   "hr": "naš tehnički prilog, odjeljak 2",
+   "no": "vårt tekniske vedlegg, del 2",
+   "cs": "naše technická příloha, oddíl 2"
+  },
+  "rm_src_concept": {
+   "en": "our product and venture concept",
+   "ro": "conceptul nostru de produs și afacere",
+   "el": "η ιδέα προϊόντος και επιχείρησης",
+   "hr": "naš koncept proizvoda i poslovanja",
+   "no": "vårt produkt- og forretningskonsept",
+   "cs": "náš koncept produktu a podnikání"
+  },
+  "wf_title": {
+   "en": "LakeWatch and the Water Framework Directive",
+   "ro": "LakeWatch și Directiva Cadru Apă",
+   "el": "Το LakeWatch και η Οδηγία-Πλαίσιο για τα Νερά",
+   "hr": "LakeWatch i Okvirna direktiva o vodama",
+   "no": "LakeWatch og vanndirektivet",
+   "cs": "LakeWatch a rámcová směrnice o vodě"
+  },
+  "wf_eye": {
+   "en": "DIRECTIVE 2000/60/EC",
+   "ro": "DIRECTIVA 2000/60/CE",
+   "el": "ΟΔΗΓΙΑ 2000/60/ΕΚ",
+   "hr": "DIREKTIVA 2000/60/EZ",
+   "no": "DIREKTIV 2000/60/EF",
+   "cs": "SMĚRNICE 2000/60/ES"
+  },
+  "wf_lead": {
+   "en": "Romania classifies the ecological status of its lakes under the Water Framework Directive and reports it to the EU in the river basin management plans. LakeWatch does not replace that monitoring: it watches between the official samples and says where and when to take the next one.",
+   "ro": "România clasifică starea ecologică a lacurilor după Directiva Cadru Apă și o raportează la UE prin planurile de management ale bazinelor hidrografice. LakeWatch nu înlocuiește această monitorizare: urmărește lacul între probele oficiale și spune unde și când să fie luată următoarea.",
+   "el": "Η Ρουμανία ταξινομεί την οικολογική κατάσταση των λιμνών της βάσει της Οδηγίας-Πλαισίου για τα Νερά και την αναφέρει στην ΕΕ μέσω των σχεδίων διαχείρισης λεκανών απορροής. Το LakeWatch δεν αντικαθιστά αυτή την παρακολούθηση: παρακολουθεί ανάμεσα στα επίσημα δείγματα και λέει πού και πότε να ληφθεί το επόμενο.",
+   "hr": "Rumunjska klasificira ekološko stanje svojih jezera prema Okvirnoj direktivi o vodama i izvješćuje EU kroz planove upravljanja vodnim područjima. LakeWatch ne zamjenjuje to praćenje: prati jezero između službenih uzoraka i kaže gdje i kada uzeti sljedeći.",
+   "no": "Romania klassifiserer den økologiske tilstanden i innsjøene etter vanndirektivet og rapporterer den til EU i forvaltningsplanene for vannregionene. LakeWatch erstatter ikke denne overvåkingen: den følger med mellom de offisielle prøvene og sier hvor og når neste prøve bør tas.",
+   "cs": "Rumunsko klasifikuje ekologický stav svých jezer podle rámcové směrnice o vodě a hlásí jej EU v plánech povodí. LakeWatch toto sledování nenahrazuje: hlídá jezero mezi úředními odběry a říká, kde a kdy odebrat další vzorek."
+  },
+  "wf_c_el": {
+   "en": "Quality element (Annex V)",
+   "ro": "Element de calitate (Anexa V)",
+   "el": "Στοιχείο ποιότητας (Παράρτημα V)",
+   "hr": "Element kakvoće (Prilog V.)",
+   "no": "Kvalitetselement (vedlegg V)",
+   "cs": "Prvek kvality (příloha V)"
+  },
+  "wf_c_ro": {
+   "en": "In Romania's classification",
+   "ro": "În clasificarea din România",
+   "el": "Στην ταξινόμηση της Ρουμανίας",
+   "hr": "U rumunjskoj klasifikaciji",
+   "no": "I Romanias klassifisering",
+   "cs": "V rumunské klasifikaci"
+  },
+  "wf_c_lw": {
+   "en": "What LakeWatch gives",
+   "ro": "Ce oferă LakeWatch",
+   "el": "Τι δίνει το LakeWatch",
+   "hr": "Što daje LakeWatch",
+   "no": "Hva LakeWatch gir",
+   "cs": "Co dává LakeWatch"
+  },
+  "wf_c_fit": {
+   "en": "Fit",
+   "ro": "Potrivire",
+   "el": "Αντιστοίχιση",
+   "hr": "Podudarnost",
+   "no": "Samsvar",
+   "cs": "Shoda"
+  },
+  "wf_fit_supports": {
+   "en": "supports",
+   "ro": "susține",
+   "el": "υποστηρίζει",
+   "hr": "podupire",
+   "no": "støtter",
+   "cs": "podporuje"
+  },
+  "wf_fit_partly": {
+   "en": "partly",
+   "ro": "parțial",
+   "el": "εν μέρει",
+   "hr": "djelomično",
+   "no": "delvis",
+   "cs": "částečně"
+  },
+  "wf_fit_lab": {
+   "en": "through the lab",
+   "ro": "prin laborator",
+   "el": "μέσω εργαστηρίου",
+   "hr": "preko laboratorija",
+   "no": "via laboratoriet",
+   "cs": "přes laboratoř"
+  },
+  "wf_fit_no": {
+   "en": "not covered",
+   "ro": "nu acoperă",
+   "el": "δεν καλύπτεται",
+   "hr": "nije pokriveno",
+   "no": "ikke dekket",
+   "cs": "nepokryto"
+  },
+  "wf_phyto_el": {
+   "en": "Phytoplankton: composition, abundance and biomass",
+   "ro": "Fitoplancton: compoziție, abundență și biomasă",
+   "el": "Φυτοπλαγκτόν: σύνθεση, αφθονία και βιομάζα",
+   "hr": "Fitoplankton: sastav, brojnost i biomasa",
+   "no": "Planteplankton: sammensetning, mengde og biomasse",
+   "cs": "Fytoplankton: složení, početnost a biomasa"
+  },
+  "wf_phyto_ro": {
+   "en": "Yes: a phytoplankton index (HLPI for natural lakes), with boundaries from Decision (EU) 2018/229",
+   "ro": "Da: un indice de fitoplancton (HLPI pentru lacuri naturale), cu limite din Decizia (UE) 2018/229",
+   "el": "Ναι: δείκτης φυτοπλαγκτού (HLPI για φυσικές λίμνες), με όρια από την Απόφαση (ΕΕ) 2018/229",
+   "hr": "Da: indeks fitoplanktona (HLPI za prirodna jezera), s granicama iz Odluke (EU) 2018/229",
+   "no": "Ja: en planteplanktonindeks (HLPI for naturlige innsjøer), med grenser fra beslutning (EU) 2018/229",
+   "cs": "Ano: index fytoplanktonu (HLPI pro přirozená jezera) s hranicemi z rozhodnutí (EU) 2018/229"
+  },
+  "wf_phyto_lw": {
+   "en": "Chlorophyll-a from Sentinel-2 at every clear pass ({passes} at Brateș in a year): a measure of biomass, not of which species",
+   "ro": "Clorofilă-a din Sentinel-2 la fiecare trecere fără nori ({passes} la Brateș într-un an): o măsură a biomasei, nu a speciilor",
+   "el": "Χλωροφύλλη-α από το Sentinel-2 σε κάθε καθαρή διέλευση ({passes} στη Brateș σε ένα χρόνο): μέτρο της βιομάζας, όχι των ειδών",
+   "hr": "Klorofil-a sa Sentinel-2 pri svakom vedrom preletu ({passes} na Bratešu u godini): mjera biomase, a ne vrsta",
+   "no": "Klorofyll-a fra Sentinel-2 ved hver skyfrie passering ({passes} på Brateș på et år): et mål på biomasse, ikke på arter",
+   "cs": "Chlorofyl-a ze Sentinel-2 při každém bezoblačném přeletu ({passes} na Brateși za rok): míra biomasy, ne druhů"
+  },
+  "wf_transp_el": {
+   "en": "Transparency",
+   "ro": "Transparență",
+   "el": "Διαφάνεια",
+   "hr": "Prozirnost",
+   "no": "Siktdyp",
+   "cs": "Průhlednost"
+  },
+  "wf_transp_ro": {
+   "en": "Listed in the Directive; not among the class boundaries in the national method",
+   "ro": "Prevăzută în directivă; nu se află printre limitele de clasă din metoda națională",
+   "el": "Περιλαμβάνεται στην Οδηγία· όχι στα όρια κλάσεων της εθνικής μεθόδου",
+   "hr": "Navedena u Direktivi; nije među granicama razreda u nacionalnoj metodi",
+   "no": "Står i direktivet; ikke blant klassegrensene i den nasjonale metoden",
+   "cs": "Uvedena ve směrnici; není mezi hranicemi tříd v národní metodě"
+  },
+  "wf_transp_lw": {
+   "en": "Turbidity every 15 minutes on the buoys (simulated in this demo)",
+   "ro": "Turbiditate la 15 minute pe geamanduri (simulată în această demonstrație)",
+   "el": "Θολότητα κάθε 15 λεπτά στις σημαδούρες (προσομοίωση στην επίδειξη)",
+   "hr": "Mutnoća svakih 15 minuta na plutačama (simulirano u ovom prikazu)",
+   "no": "Turbiditet hvert 15. minutt på bøyene (simulert i denne demoen)",
+   "cs": "Zákal každých 15 minut na bójích (v ukázce simulovaný)"
+  },
+  "wf_thermal_el": {
+   "en": "Thermal conditions",
+   "ro": "Condiții termice",
+   "el": "Θερμικές συνθήκες",
+   "hr": "Toplinski uvjeti",
+   "no": "Temperaturforhold",
+   "cs": "Teplotní poměry"
+  },
+  "wf_thermal_ro": {
+   "en": "Listed in the Directive; not among the class boundaries in the national method",
+   "ro": "Prevăzute în directivă; nu se află printre limitele de clasă din metoda națională",
+   "el": "Περιλαμβάνονται στην Οδηγία· όχι στα όρια κλάσεων της εθνικής μεθόδου",
+   "hr": "Navedeni u Direktivi; nisu među granicama razreda u nacionalnoj metodi",
+   "no": "Står i direktivet; ikke blant klassegrensene i den nasjonale metoden",
+   "cs": "Uvedeny ve směrnici; nejsou mezi hranicemi tříd v národní metodě"
+  },
+  "wf_thermal_lw": {
+   "en": "Water temperature every 15 minutes on the buoys (simulated); air temperature in the bloom-risk rule",
+   "ro": "Temperatura apei la 15 minute pe geamanduri (simulată); temperatura aerului în regula riscului de înflorire",
+   "el": "Θερμοκρασία νερού κάθε 15 λεπτά στις σημαδούρες (προσομοίωση)· θερμοκρασία αέρα στον κανόνα κινδύνου άνθισης",
+   "hr": "Temperatura vode svakih 15 minuta na plutačama (simulirano); temperatura zraka u pravilu rizika cvjetanja",
+   "no": "Vanntemperatur hvert 15. minutt på bøyene (simulert); lufttemperatur i regelen for oppblomstringsrisiko",
+   "cs": "Teplota vody každých 15 minut na bójích (simulovaná); teplota vzduchu v pravidle rizika květu"
+  },
+  "wf_oxygen_el": {
+   "en": "Oxygenation",
+   "ro": "Regimul de oxigen",
+   "el": "Οξυγόνωση",
+   "hr": "Kisikov režim",
+   "no": "Oksygenforhold",
+   "cs": "Kyslíkové poměry"
+  },
+  "wf_oxygen_ro": {
+   "en": "Yes: dissolved oxygen, BOD5, COD-Cr",
+   "ro": "Da: oxigen dizolvat, CBO5, CCO-Cr",
+   "el": "Ναι: διαλυμένο οξυγόνο, BOD5, COD-Cr",
+   "hr": "Da: otopljeni kisik, BPK5, KPK-Cr",
+   "no": "Ja: oppløst oksygen, BOF5, KOF-Cr",
+   "cs": "Ano: rozpuštěný kyslík, BSK5, CHSK-Cr"
+  },
+  "wf_oxygen_lw": {
+   "en": "Dissolved oxygen every 15 minutes, including the night-time minimum (simulated buoys)",
+   "ro": "Oxigen dizolvat la 15 minute, inclusiv minimul de noapte (geamanduri simulate)",
+   "el": "Διαλυμένο οξυγόνο κάθε 15 λεπτά, μαζί με το νυχτερινό ελάχιστο (προσομοιωμένες σημαδούρες)",
+   "hr": "Otopljeni kisik svakih 15 minuta, uključujući noćni minimum (simulirane plutače)",
+   "no": "Oppløst oksygen hvert 15. minutt, også nattminimumet (simulerte bøyer)",
+   "cs": "Rozpuštěný kyslík každých 15 minut včetně nočního minima (simulované bóje)"
+  },
+  "wf_nutrients_el": {
+   "en": "Nutrients (nitrogen, phosphorus)",
+   "ro": "Nutrienți (azot, fosfor)",
+   "el": "Θρεπτικά (άζωτο, φώσφορος)",
+   "hr": "Hranjive tvari (dušik, fosfor)",
+   "no": "Næringsstoffer (nitrogen, fosfor)",
+   "cs": "Živiny (dusík, fosfor)"
+  },
+  "wf_nutrients_ro": {
+   "en": "Yes: total N, nitrate, nitrite, ammonium, total P, orthophosphate",
+   "ro": "Da: N total, nitrați, nitriți, amoniu, P total, ortofosfați",
+   "el": "Ναι: ολικό N, νιτρικά, νιτρώδη, αμμώνιο, ολικός P, ορθοφωσφορικά",
+   "hr": "Da: ukupni N, nitrati, nitriti, amonij, ukupni P, ortofosfati",
+   "no": "Ja: total-N, nitrat, nitritt, ammonium, total-P, ortofosfat",
+   "cs": "Ano: celkový N, dusičnany, dusitany, amonné ionty, celkový P, orthofosforečnany"
+  },
+  "wf_nutrients_lw": {
+   "en": "Not from space: the lab, when a case asks for a sample (total phosphorus in the case track)",
+   "ro": "Nu din spațiu: laboratorul, când un caz cere o probă (fosforul total în traseul cazului)",
+   "el": "Όχι από το διάστημα: το εργαστήριο, όταν μια περίπτωση ζητά δείγμα (ολικός φώσφορος στη διαδρομή της περίπτωσης)",
+   "hr": "Ne iz svemira: laboratorij, kad slučaj zatraži uzorak (ukupni fosfor u tijeku slučaja)",
+   "no": "Ikke fra verdensrommet: laboratoriet, når en sak ber om prøve (totalfosfor i saksforløpet)",
+   "cs": "Ne z vesmíru: laboratoř, když případ vyžádá vzorek (celkový fosfor v průběhu případu)"
+  },
+  "wf_pollutants_el": {
+   "en": "Specific pollutants and priority substances",
+   "ro": "Poluanți specifici și substanțe prioritare",
+   "el": "Ειδικοί ρύποι και ουσίες προτεραιότητας",
+   "hr": "Specifične onečišćujuće tvari i prioritetne tvari",
+   "no": "Særlige forurensende stoffer og prioriterte stoffer",
+   "cs": "Specifické znečišťující a prioritní látky"
+  },
+  "wf_pollutants_ro": {
+   "en": "Yes, with chemical status",
+   "ro": "Da, împreună cu starea chimică",
+   "el": "Ναι, μαζί με τη χημική κατάσταση",
+   "hr": "Da, uz kemijsko stanje",
+   "no": "Ja, sammen med kjemisk tilstand",
+   "cs": "Ano, spolu s chemickým stavem"
+  },
+  "wf_pollutants_lw": {
+   "en": "Not measured; LakeWatch says where to sample, and the lab (for example ICRA) measures",
+   "ro": "Nu se măsoară; LakeWatch spune unde să se preleveze, iar laboratorul (de exemplu ICRA) măsoară",
+   "el": "Δεν μετρώνται· το LakeWatch λέει πού να γίνει δειγματοληψία και το εργαστήριο (π.χ. ICRA) μετρά",
+   "hr": "Ne mjeri se; LakeWatch kaže gdje uzorkovati, a laboratorij (npr. ICRA) mjeri",
+   "no": "Måles ikke; LakeWatch sier hvor prøven skal tas, og laboratoriet (for eksempel ICRA) måler",
+   "cs": "Neměří se; LakeWatch řekne, kde odebrat, a měří laboratoř (například ICRA)"
+  },
+  "wf_hydro_el": {
+   "en": "Hydromorphology: water level, shore, residence time",
+   "ro": "Hidromorfologie: nivelul apei, malul, timpul de retenție",
+   "el": "Υδρομορφολογία: στάθμη, όχθη, χρόνος παραμονής",
+   "hr": "Hidromorfologija: razina vode, obala, vrijeme zadržavanja",
+   "no": "Hydromorfologi: vannstand, bredd, oppholdstid",
+   "cs": "Hydromorfologie: hladina, břeh, doba zdržení"
+  },
+  "wf_hydro_ro": {
+   "en": "Yes, as supporting elements",
+   "ro": "Da, ca elemente suport",
+   "el": "Ναι, ως υποστηρικτικά στοιχεία",
+   "hr": "Da, kao prateći elementi",
+   "no": "Ja, som støtteelementer",
+   "cs": "Ano, jako podpůrné prvky"
+  },
+  "wf_hydro_lw": {
+   "en": "Not yet; the satellite's open-water mask could later show a shrinking lake",
+   "ro": "Încă nu; masca de apă liberă din satelit ar putea arăta ulterior un lac care se micșorează",
+   "el": "Όχι ακόμη· η μάσκα ανοιχτού νερού του δορυφόρου θα μπορούσε αργότερα να δείξει μια λίμνη που συρρικνώνεται",
+   "hr": "Još ne; satelitska maska otvorene vode mogla bi kasnije pokazati jezero koje se smanjuje",
+   "no": "Ikke ennå; satellittens maske for åpent vann kan senere vise en innsjø som krymper",
+   "cs": "Zatím ne; maska volné vody ze satelitu by později mohla ukázat zmenšující se jezero"
+  },
+  "wf_freq_t": {
+   "en": "How often",
+   "ro": "Cât de des",
+   "el": "Πόσο συχνά",
+   "hr": "Koliko često",
+   "no": "Hvor ofte",
+   "cs": "Jak často"
+  },
+  "wf_freq": {
+   "en": "The Directive's minimum for surveillance monitoring of lakes: phytoplankton every {phyto} months, physico-chemical elements every {phys} months. LakeWatch at Brateș: {passes} clear satellite passes in a year, and buoy readings every 15 minutes.",
+   "ro": "Minimul din directivă pentru monitorizarea de supraveghere a lacurilor: fitoplancton la {phyto} luni, elemente fizico-chimice la {phys} luni. LakeWatch la Brateș: {passes} treceri fără nori într-un an și citiri ale geamandurilor la 15 minute.",
+   "el": "Το ελάχιστο της Οδηγίας για την εποπτική παρακολούθηση λιμνών: φυτοπλαγκτόν κάθε {phyto} μήνες, φυσικοχημικά στοιχεία κάθε {phys} μήνες. Το LakeWatch στη Brateș: {passes} καθαρές διελεύσεις σε έναν χρόνο και μετρήσεις σημαδούρων κάθε 15 λεπτά.",
+   "hr": "Minimum Direktive za nadzorno praćenje jezera: fitoplankton svakih {phyto} mjeseci, fizikalno-kemijski elementi svaka {phys} mjeseca. LakeWatch na Bratešu: {passes} vedrih preleta u godini i očitanja plutača svakih 15 minuta.",
+   "no": "Direktivets minimum for basisovervåking av innsjøer: planteplankton hver {phyto}. måned, fysisk-kjemiske elementer hver {phys}. måned. LakeWatch på Brateș: {passes} skyfrie satellittpasseringer på et år og bøyemålinger hvert 15. minutt.",
+   "cs": "Minimum směrnice pro situační monitoring jezer: fytoplankton každých {phyto} měsíců, fyzikálně-chemické prvky každé {phys} měsíce. LakeWatch na Brateși: {passes} bezoblačných přeletů za rok a měření bójí každých 15 minut."
+  },
+  "wf_bath_t": {
+   "en": "Bathing water and cyanobacteria",
+   "ro": "Ape de îmbăiere și cianobacterii",
+   "el": "Νερά κολύμβησης και κυανοβακτήρια",
+   "hr": "Vode za kupanje i cijanobakterije",
+   "no": "Badevann og cyanobakterier",
+   "cs": "Vody ke koupání a sinice"
+  },
+  "wf_bath": {
+   "en": "Under the Bathing Water Directive (2006/7/EC, Article 8), where a bathing water's profile shows a risk of cyanobacteria, the authority must monitor it and inform the public. LakeWatch's public view and alerts can support that; which lakes are designated bathing waters is the authority's decision.",
+   "ro": "După Directiva privind apele de îmbăiere (2006/7/CE, articolul 8), acolo unde profilul unei ape de îmbăiere arată un risc de cianobacterii, autoritatea trebuie să o monitorizeze și să informeze publicul. Vederea publică și alertele LakeWatch pot sprijini acest lucru; ce lacuri sunt ape de îmbăiere desemnate decide autoritatea.",
+   "el": "Σύμφωνα με την Οδηγία για τα νερά κολύμβησης (2006/7/ΕΚ, άρθρο 8), όπου το προφίλ ενός νερού κολύμβησης δείχνει κίνδυνο κυανοβακτηρίων, η αρχή πρέπει να το παρακολουθεί και να ενημερώνει το κοινό. Η δημόσια προβολή και οι ειδοποιήσεις του LakeWatch μπορούν να το υποστηρίξουν· ποιες λίμνες είναι ορισμένα νερά κολύμβησης αποφασίζει η αρχή.",
+   "hr": "Prema Direktivi o vodama za kupanje (2006/7/EZ, članak 8.), ako profil vode za kupanje pokazuje rizik od cijanobakterija, nadležno tijelo mora je pratiti i obavijestiti javnost. Javni prikaz i upozorenja LakeWatcha mogu to podržati; koja su jezera određene vode za kupanje, odlučuje nadležno tijelo.",
+   "no": "Etter badevannsdirektivet (2006/7/EF, artikkel 8) må myndigheten overvåke og informere publikum der badevannsprofilen viser risiko for cyanobakterier. LakeWatchs offentlige visning og varsler kan støtte dette; hvilke innsjøer som er utpekte badeplasser, bestemmer myndigheten.",
+   "cs": "Podle směrnice o vodách ke koupání (2006/7/ES, článek 8) musí úřad tam, kde profil vody ke koupání ukazuje riziko sinic, vodu sledovat a informovat veřejnost. Veřejné zobrazení a upozornění LakeWatch to mohou podpořit; které vody jsou určené ke koupání, rozhoduje úřad."
+  },
+  "wf_report_t": {
+   "en": "Into the official data",
+   "ro": "În datele oficiale",
+   "el": "Στα επίσημα δεδομένα",
+   "hr": "U službene podatke",
+   "no": "Inn i de offisielle dataene",
+   "cs": "Do úředních dat"
+  },
+  "wf_report": {
+   "en": "LakeWatch's open exports (zone status by day, cases, lab results, as CSV and GeoJSON) can go into the water authority's own monitoring database. The official classification stays with accredited laboratories.",
+   "ro": "Exporturile deschise LakeWatch (starea zilnică a zonelor, cazuri, rezultate de laborator, în CSV și GeoJSON) pot intra în baza de date de monitorizare a autorității apelor. Clasificarea oficială rămâne la laboratoarele acreditate.",
+   "el": "Οι ανοιχτές εξαγωγές του LakeWatch (ημερήσια κατάσταση ζωνών, περιπτώσεις, αποτελέσματα εργαστηρίου, σε CSV και GeoJSON) μπορούν να μπουν στη βάση παρακολούθησης της αρχής υδάτων. Η επίσημη ταξινόμηση μένει στα διαπιστευμένα εργαστήρια.",
+   "hr": "Otvoreni izvozi LakeWatcha (dnevno stanje zona, slučajevi, laboratorijski nalazi, u CSV-u i GeoJSON-u) mogu ući u bazu praćenja vodne uprave. Službena klasifikacija ostaje akreditiranim laboratorijima.",
+   "no": "LakeWatchs åpne eksporter (daglig sonestatus, saker, laboratoriesvar, som CSV og GeoJSON) kan gå inn i vannmyndighetens egen overvåkingsdatabase. Den offisielle klassifiseringen blir hos akkrediterte laboratorier.",
+   "cs": "Otevřené exporty LakeWatch (denní stav zón, případy, laboratorní výsledky v CSV a GeoJSON) mohou jít do monitorovací databáze vodního úřadu. Úřední klasifikace zůstává akreditovaným laboratořím."
+  },
+  "wf_link": {
+   "en": "LakeWatch and the Water Framework Directive",
+   "ro": "LakeWatch și Directiva Cadru Apă",
+   "el": "LakeWatch και Οδηγία-Πλαίσιο για τα Νερά",
+   "hr": "LakeWatch i Okvirna direktiva o vodama",
+   "no": "LakeWatch og vanndirektivet",
+   "cs": "LakeWatch a rámcová směrnice o vodě"
   },
   "chl_detail": {
    "en": "Chlorophyll-a {v} µg/L (usual {u})",

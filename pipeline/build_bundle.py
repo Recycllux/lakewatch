@@ -29,7 +29,7 @@ from lakewatch_data.dashboard_text import MONTH, POINT_NAMES, Texts  # noqa: E40
 from lakewatch_data.geo import point_in_ring  # noqa: E402
 from lakewatch_data.messages import LANGS, ZONE_NAMES  # noqa: E402
 from lakewatch_data.ui_text import UI, ui_texts  # noqa: E402
-from lakewatch_data import bloom_risk, costs, map_layers  # noqa: E402
+from lakewatch_data import bloom_risk, costs, map_layers, roadmap  # noqa: E402
 from lakewatch_data.tables import DATA, ROOT, read_rows  # noqa: E402
 
 OUT = DATA / "bundle.js"
@@ -401,7 +401,8 @@ def build() -> dict:
         "lakes": _other_lakes(t, tx, get_bl, as_of),
         "forecast": _forecast(t, lake_zones, as_of, case),
         "impact": (impact := _impact(t, as_of)),
-        "costs": _costs(impact),
+        "costs": (cst := _costs(impact)),
+        "roadmap": roadmap.bundle({p["id"]: p["value"] for p in cst["prices"]}),
         "map_layers": _map_layers(t, lake_zones),
         "timeline": _timeline(t, lake_zones, get_bl, day),
         "reviews": [r for r in t["review"] if r["case_id"] == cid],

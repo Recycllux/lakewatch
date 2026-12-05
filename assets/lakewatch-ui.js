@@ -843,7 +843,10 @@
     al.style.alignSelf = "flex-start"; al.style.textDecoration = "none";
     const ca = el("a", "lw-go", T("co_link") + " →"); ca.href = "cost.html";
     ca.style.alignSelf = "flex-start"; ca.style.textDecoration = "none";
-    qL.append(nl, al, ca);
+    const rm = el("a", "lw-go", T("rm_link") + " →"); rm.href = "roadmap.html";
+    const wf = el("a", "lw-go", T("wf_link") + " →"); wf.href = "wfd.html";
+    [rm, wf].forEach(x => { x.style.alignSelf = "flex-start"; x.style.textDecoration = "none"; });
+    qL.append(nl, al, ca, rm, wf);
 
     // daily zone status explorer
     qR.append(el("div", "lw-h2", T("res_explore")));

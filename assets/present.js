@@ -67,7 +67,7 @@
       const a = window.LakeWatchAsk.answer(qq, lang, D);
       return { eye: t("pr_11_eye"), h: `“${qq.replace(/[?;]$/, "")}?”`.replace("??", "?"), quote: (a.paras || []).slice(0, 2).join(" "), sub: t("pr_11_sub"), show: "index.html" };
     },
-    () => ({ eye: t("pr_12_eye"), h: t("pr_12_h"), sub: t("pr_12_sub") }),
+    () => ({ eye: t("pr_12_eye"), h: t("pr_12_h"), sub: t("pr_12_sub"), show: `roadmap.html?lang=${lang}`, showKey: "rm_link" }),
   ];
 
   let i = Math.max(0, Math.min(SLIDES.length - 1, (parseInt(q.get("s"), 10) || 1) - 1));
@@ -103,7 +103,7 @@
     }
     if (S.sub) parts.push(el("div", "sub", S.sub));
     if (S.sim) parts.push(el("span", "sim", t("pr_sim").toLocaleUpperCase(LOC[lang])));
-    if (S.show) { const a = el("a", "show", t("pr_show") + " →"); a.href = S.show; a.target = "_blank"; a.rel = "noopener"; parts.push(a); }
+    if (S.show) { const a = el("a", "show", t(S.showKey || "pr_show") + " →"); a.href = S.show; a.target = "_blank"; a.rel = "noopener"; parts.push(a); }
     slideEl.replaceChildren(...parts);
     slideEl.dataset.slide = String(i + 1);
     // footer
