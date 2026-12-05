@@ -8,3 +8,4 @@ Thumbs.db
 
 # organiser files we may not publish
 data/private/
+build/

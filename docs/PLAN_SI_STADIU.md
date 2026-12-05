@@ -58,15 +58,15 @@ Legendă: ✅ gata (pe `main`) · ⏳ în așteptare (depinde de altcineva) · �
 | 23 | Insigna „DATE SIMULATE” pe fiecare ecran | ✅ | PR 6 |
 | 23b | Al doilea lac (Zaghen) și pagina „Ce îi trebuie unui lac nou” | ✅ | PR 9 |
 
-### F. Livrare ⬜
+### F. Livrare ✅ (fără copierea pe laptop)
 | # | Pas | Stadiu |
 |---|---|---|
-| 24 | Scriptul demo A-17, sub 3 minute (acum include și prognoza, impactul, costurile, „adaugă un lac”) | ⬜ |
-| 25 | Testele finale, cap-coadă, inclusiv offline | ⬜ |
-| 26 | Publicarea pe GitHub Pages ✅ + copia offline pe laptopul de demo ⬜ | parțial |
-| 27 | Video de rezervă de 3 minute | ⬜ |
-| 28 | Ghidul de pornire pentru echipă | ⬜ |
-| 28b | Slide-uri: echipă, impact, costuri, parteneri, finanțare | ⬜ |
+| 24 | Scriptul demo A-17, 2:40 (prognoza, ciclul cazului, public, impact, costuri, „adaugă un lac”, „întreabă lacul”): `docs/DEMO_SCRIPT.md` | ✅ |
+| 25 | Testele finale cap-coadă, fără internet: 12 pagini × 6 limbi × file:// și http://, plus povestea A-17 (`pipeline/tests/e2e_offline.js`) | ✅ |
+| 26 | Publicarea pe GitHub Pages ✅ + pachetul offline (zip, `pipeline/make_offline_package.py`) ✅; copierea pe laptopul de demo ⬜ (Alin) | parțial |
+| 27 | Video de rezervă, 2:37, EN și RO, înregistrat offline (`pipeline/record_demo.js`) | ✅ |
+| 28 | Ghidul de pornire pentru echipă: `docs/GHID_PORNIRE.md` | ✅ |
+| 28b | Slide-uri (10, EN): echipă, problemă, impact, costuri, scalare, drum, parteneri și finanțare (ținte), real vs simulat | ✅ |
 
 ### G. După hackathon ⬜
 | # | Pas | Stadiu |
