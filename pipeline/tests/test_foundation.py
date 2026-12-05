@@ -60,15 +60,16 @@ def test_geometry_buoy_and_sample_data_are_reproducible():
 
 
 def test_a17_case_has_evidence_from_two_sources():
-    case = read_rows("case")[0]
-    assert case["id"] == "A-17" and case["level"] == "red"
+    case = next(c for c in read_rows("case") if c["id"] == "A-17")
+    assert case["level"] == "red"
     ev = [e for e in read_rows("case_evidence") if e["case_id"] == "A-17"]
     assert len({e["ref_table"] for e in ev}) >= 2
 
 
 def test_everything_generated_is_marked_simulated():
-    for name in ("node", "node_reading", "node_event", "case", "lab_result", "alert"):
+    for name in ("node", "node_reading", "node_event", "lab_result", "alert"):
         assert all(r["simulated"] for r in read_rows(name)), name
+    assert next(c for c in read_rows("case") if c["id"] == "A-17")["simulated"]
     for r in read_rows("observation"):
         if r["source"] in ("sentinel2", "noaa_ghcn", "open_meteo"):
             assert r["simulated"] is False, r["id"]

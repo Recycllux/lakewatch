@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://recycllux.github.io/lakewatch/data/schema/sampling_priority.schema.json",
+  "title": "sampling_priority",
+  "description": "Ranked sampling points for a case, with reasons (plan step 14).",
+  "type": "object",
+  "required": [
+    "table",
+    "rows"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "table": {
+      "const": "sampling_priority"
+    },
+    "meta": {
+      "type": "object"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "case_id",
+          "sampling_point_id",
+          "rank",
+          "score",
+          "reasons",
+          "i18n"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Primary key."
+          },
+          "case_id": {
+            "type": "string",
+            "description": "Case."
+          },
+          "sampling_point_id": {
+            "type": "string",
+            "description": "Sampling point."
+          },
+          "rank": {
+            "type": "integer",
+            "description": "1 = sample here first."
+          },
+          "score": {
+            "type": "number",
+            "description": "Priority score between 0 and 1."
+          },
+          "reasons": {
+            "description": "Reason codes with values, for example [{code: near_inflow}]."
+          },
+          "i18n": {
+            "description": "Reasons as text in each interface language."
+          }
+        }
+      }
+    }
+  }
+}

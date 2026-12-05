@@ -1,6 +1,6 @@
 {
   "$schema": "../schema/review.schema.json",
   "table": "review",
-  "meta": {"generated_by": "pipeline/make_sample_data.py", "note": "Placeholder rows; the case engine (plan step 12) will compute these."},
+  "meta": {"generated_by": "pipeline/make_sample_data.py", "note": "Simulated sample rows."},
   "rows": []
 }

@@ -7,6 +7,7 @@ export const TABLES = [
   ["observation", true], ["node_reading", false], ["node_event", false],
   ["case", false], ["case_evidence", false], ["review", false],
   ["lab_result", false], ["alert", false],
+  ["baseline", false], ["zone_status", false], ["sampling_priority", false], ["kpi", false],
 ];
 
 const DATA_URL = new URL("../../data/tables/", import.meta.url);

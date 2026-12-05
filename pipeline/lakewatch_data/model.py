@@ -151,6 +151,7 @@ TABLES: tuple[Table, ...] = (
         C("title", "text", "text NOT NULL", "Short headline."),
         C("recommended_action", "text", "text", "The next step, in plain words.", nullable=True),
         C("model_output", "json", "jsonb", "What the scoring produced, kept unchanged after review.", nullable=True),
+        C("i18n", "json", "jsonb", "Title and recommended action in each interface language: {lang: {title, action}}.", nullable=True),
         C("closed_at", "timestamp", "timestamptz", "When the case was closed.", nullable=True),
         SIMULATED,
     )),
@@ -197,4 +198,55 @@ TABLES: tuple[Table, ...] = (
     )),
 )
 
+ANALYSIS_TABLES: tuple[Table, ...] = (
+    Table("baseline", "Normal level of a parameter for a zone and time of year (plan step 10).", (
+        ID,
+        C("lake_id", "text", "text NOT NULL", "Lake.", references="lake.id"),
+        C("zone_id", "text", "text", "Zone; null for a lake-wide baseline.", nullable=True, references="zone.id"),
+        C("source", "text", "text NOT NULL", "Data the baseline is computed from.", enum=SOURCES),
+        C("parameter", "text", "text NOT NULL", "Parameter code."),
+        C("unit", "text", "text NOT NULL", "Unit."),
+        C("month", "int", "smallint", "Calendar month the baseline is centred on; null for a season.", nullable=True),
+        C("time_window", "text", "text NOT NULL", "Which observations went in, for example +-45 days around mid-month."),
+        C("median", "float", "double precision NOT NULL", "Median."),
+        C("mad", "float", "double precision NOT NULL", "Median absolute deviation."),
+        C("p10", "float", "double precision", "10th percentile.", nullable=True),
+        C("p90", "float", "double precision", "90th percentile.", nullable=True),
+        C("n", "int", "integer NOT NULL", "Number of observations."),
+    )),
+
+    Table("zone_status", "Daily status colour of each zone, for the map and its time slider (plan step 11).", (
+        ID,
+        C("zone_id", "text", "text NOT NULL", "Zone.", references="zone.id"),
+        C("day", "date", "date NOT NULL", "Day (UTC)."),
+        C("level", "text", "text NOT NULL", "Status; unknown when no clear satellite pass in the last 5 days and no buoy.", enum=LEVELS + ("unknown",)),
+        C("score", "float", "double precision", "Combined anomaly score.", nullable=True),
+        C("satellite_score", "float", "double precision", "Robust z-score of satellite chlorophyll against the baseline.", nullable=True),
+        C("buoy_score", "float", "double precision", "Robust z-score from the buoy (chlorophyll up or oxygen down).", nullable=True),
+        C("satellite_day", "date", "date", "Day of the satellite pass the score uses.", nullable=True),
+        C("case_id", "text", "text", "Case open in this zone that day.", nullable=True, references="case.id"),
+    )),
+
+    Table("sampling_priority", "Ranked sampling points for a case, with reasons (plan step 14).", (
+        ID,
+        C("case_id", "text", "text NOT NULL", "Case.", references="case.id"),
+        C("sampling_point_id", "text", "text NOT NULL", "Sampling point.", references="sampling_point.id"),
+        C("rank", "int", "smallint NOT NULL", "1 = sample here first."),
+        C("score", "float", "double precision NOT NULL", "Priority score between 0 and 1."),
+        C("reasons", "json", "jsonb NOT NULL", "Reason codes with values, for example [{code: near_inflow}]."),
+        C("i18n", "json", "jsonb", "Reasons as text in each interface language.", nullable=True),
+    )),
+
+    Table("kpi", "Headline numbers for the dashboard and the pitch (plan steps 15 and 15b).", (
+        ID,
+        C("value", "float", "double precision NOT NULL", "The number."),
+        C("value_before", "float", "double precision", "Comparison value (before, or the conventional approach).", nullable=True),
+        C("unit", "text", "text NOT NULL", "Unit."),
+        C("simulated", "bool", "boolean NOT NULL", "True when the number depends on simulated data."),
+        C("method", "text", "text NOT NULL", "How the number is computed, in one or two sentences."),
+        C("i18n", "json", "jsonb", "Label in each interface language.", nullable=True),
+    )),
+)
+
+TABLES = TABLES + ANALYSIS_TABLES
 TABLE_BY_NAME = {t.name: t for t in TABLES}

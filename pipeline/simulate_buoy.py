@@ -10,8 +10,9 @@ simulator makes buoy PN-02, moored in Z1, see the same bloom from the evening
 of 20 Aug: water warming, chlorophyll rising, oxygen swinging high by day and
 low at dawn, pH up, then surface scum on the camera. PN-01 and PN-03 stay normal.
 
-Water temperature follows the real daily air temperature from the weather rows
-when they exist. The run is deterministic (fixed random seed).
+Water temperature follows the real daily air temperature from the weather rows,
+and the buoy chlorophyll follows the real Sentinel-2 values of its zone through a
+fixed sensor bias (see SENSOR_GAIN). The run is deterministic (fixed random seed).
 
 Run:  python pipeline/simulate_buoy.py   (after ingest_weather.py)
 """
@@ -38,12 +39,19 @@ SCENARIO = {
 }
 STEP = timedelta(minutes=15)
 
-# Normal conditions per buoy: turbidity (NTU), chlorophyll (ug/L), conductivity (uS/cm)
+# Normal conditions per buoy: turbidity (NTU), chlorophyll (ug/L), conductivity (uS/cm).
+# Conductivity and pH follow the organisers' published Brateș data (about 1,500 uS/cm,
+# summer pH 8.3-9.4); see docs/analysis/baseline-check.md.
 NODES = {
-    "PN-01": {"turbidity": 12.0, "chl": 18.0, "cond": 575.0},  # south-west shore, run-off
-    "PN-02": {"turbidity": 10.0, "chl": 16.0, "cond": 560.0},  # north-east bay
-    "PN-03": {"turbidity": 9.0, "chl": 15.0, "cond": 555.0},   # centre
+    "PN-01": {"turbidity": 12.0, "chl": 18.0, "cond": 1520.0},  # south-west shore, run-off
+    "PN-02": {"turbidity": 10.0, "chl": 16.0, "cond": 1480.0},  # north-east bay
+    "PN-03": {"turbidity": 9.0, "chl": 15.0, "cond": 1470.0},   # centre
 }
+PH_BASE = 8.7
+# The buoy fluorometer reads lower than the uncalibrated satellite estimate:
+# buoy = SENSOR_GAIN * satellite + SENSOR_OFFSET. This is the bias that the
+# "buoy teaches the satellite" calibration (analyse.py, step 15) learns back.
+SENSOR_GAIN, SENSOR_OFFSET = 0.65, 1.0
 BLOOM = {"chl": 32.0, "turbidity": 9.0, "temp": 1.2, "do_mean": -1.3, "do_swing": 2.2, "ph": 0.5, "ph_swing": 0.25}
 
 
@@ -101,11 +109,54 @@ def water_temps(start: datetime, days: int, air: dict[str, float]) -> dict[str, 
     return out
 
 
+def satellite_chl() -> dict[str, list[tuple[datetime, float]]]:
+    """Clear Sentinel-2 chlorophyll estimates per zone, sorted by time."""
+    try:
+        obs = read_rows("observation")
+    except FileNotFoundError:
+        return {}
+    out: dict[str, list[tuple[datetime, float]]] = {}
+    for r in obs:
+        if r["source"] == "sentinel2" and r["parameter"] == "chl_a" and r["quality"] == "ok":
+            t = datetime.fromisoformat(r["observed_at"].replace("Z", "+00:00"))
+            out.setdefault(r["zone_id"], []).append((t, r["value"]))
+    for v in out.values():
+        v.sort()
+    return out
+
+
+def interpolate(series: list[tuple[datetime, float]], t: datetime, default: float, ramp_hours: float = 24) -> float:
+    """Hold the last satellite value, then ramp to the next one over the last ramp_hours before that pass."""
+    if not series:
+        return default
+    before = [p for p in series if p[0] <= t]
+    after = [p for p in series if p[0] > t]
+    if not before:
+        return after[0][1]
+    if not after:
+        return before[-1][1]
+    (t0, v0), (t1, v1) = before[-1], after[0]
+    ramp_start = max(t0, t1 - timedelta(hours=ramp_hours))
+    if t <= ramp_start:
+        return v0
+    return v0 + (v1 - v0) * (t - ramp_start) / (t1 - ramp_start)
+
+
 def readings(rng: random.Random, air: dict[str, float]) -> list[dict]:
     start, days = SCENARIO["start"], SCENARIO["days"]
     wt = water_temps(start, days, air)
+    sat_chl = satellite_chl()
+    node_zone = {n["id"]: n["zone_id"] for n in read_rows("node")}
+    window = (start - timedelta(days=20), start + timedelta(days=days + 10))
     rows = []
     for node, base in NODES.items():
+        series = [p for p in sat_chl.get(node_zone[node], []) if window[0] <= p[0] <= window[1]]
+        if node == SCENARIO["node"]:
+            # normal days follow the satellite before the bloom; the bloom itself is scripted
+            peak_sat = max((v for t, v in series if t >= SCENARIO["onset"]), default=None)
+            series = [p for p in series if p[0] < SCENARIO["onset"]]
+        # a buoy measures one spot, the satellite a zone median: about 6 % day-to-day mismatch
+        patch = {d: 1 + rng.gauss(0, 0.06) for d in range(days)}
         for i in range(days * 96):
             t = start + STEP * i
             h = t.hour + t.minute / 60
@@ -114,8 +165,10 @@ def readings(rng: random.Random, air: dict[str, float]) -> list[dict]:
             temp = wt[t.strftime("%Y-%m-%d")] + 0.6 * sun + BLOOM["temp"] * k
             sat = do_saturation(temp)
             do = 0.95 * sat + BLOOM["do_mean"] * k + (0.7 + BLOOM["do_swing"] * k) * sun
-            ph = 8.35 + BLOOM["ph"] * k + (0.12 + BLOOM["ph_swing"] * k) * sun
-            chl = base["chl"] + BLOOM["chl"] * k
+            ph = PH_BASE + BLOOM["ph"] * k + (0.12 + BLOOM["ph_swing"] * k) * sun
+            normal_chl = SENSOR_GAIN * interpolate(series, t, base["chl"] / SENSOR_GAIN) + SENSOR_OFFSET
+            bloom_chl = SENSOR_GAIN * peak_sat + SENSOR_OFFSET if node == SCENARIO["node"] and peak_sat else normal_chl + BLOOM["chl"]
+            chl = (normal_chl + (bloom_chl - normal_chl) * k) * patch[i // 96]
             turb = base["turbidity"] + BLOOM["turbidity"] * k
             rows.append({
                 "id": f"{node}-{stamp(t)}",
@@ -123,9 +176,9 @@ def readings(rng: random.Random, air: dict[str, float]) -> list[dict]:
                 "water_temp_c": round(temp + rng.gauss(0, 0.05), 2),
                 "dissolved_oxygen_mg_l": round(max(0.5, do + rng.gauss(0, 0.08)), 2),
                 "ph": round(ph + rng.gauss(0, 0.02), 2),
-                "conductivity_us_cm": round(base["cond"] + rng.gauss(0, 3)),
+                "conductivity_us_cm": round(base["cond"] + rng.gauss(0, 8)),
                 "turbidity_ntu": round(max(0.0, turb * rng.uniform(0.92, 1.08)), 1),
-                "chlorophyll_ug_l": round(max(0.0, chl * rng.uniform(0.9, 1.1)), 1),
+                "chlorophyll_ug_l": round(max(0.0, chl * rng.uniform(0.96, 1.04)), 1),
                 "simulated": True,
             })
     return rows

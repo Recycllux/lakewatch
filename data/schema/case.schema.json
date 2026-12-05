@@ -35,6 +35,7 @@
           "title",
           "recommended_action",
           "model_output",
+          "i18n",
           "closed_at",
           "simulated"
         ],
@@ -92,6 +93,9 @@
           },
           "model_output": {
             "description": "What the scoring produced, kept unchanged after review."
+          },
+          "i18n": {
+            "description": "Title and recommended action in each interface language: {lang: {title, action}}."
           },
           "closed_at": {
             "type": [

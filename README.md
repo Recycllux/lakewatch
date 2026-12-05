@@ -73,12 +73,14 @@ pipeline/               Python scripts that produce data/tables/
   import_organiser.py   organiser CSV files + mapping (example in pipeline/examples/)
   check_copernicus_lwq.py  is Brateș in the Copernicus lake product?
   simulate_buoy.py      buoys PN-01..03 with the A-17 bloom
-  make_sample_data.py   placeholder case A-17 (replaced by the case engine, step 12)
+  make_sample_data.py   one simulated lab result, empty review table
+  analyse.py            baselines, daily zone status, cases, next steps, sampling order, KPIs
   validate_data.py      schema, foreign key and geometry checks
   build_all.py          runs all of the above in order
   serve.py              local web server for the app
   tests/
 docs/
+  analysis/README.md    analysis results: KPIs, cases, baseline check (generated)
   data-model.md         every table and column
   sql/schema.sql        PostgreSQL + PostGIS draft for after the hackathon
 ```
@@ -95,6 +97,15 @@ Each file in `data/tables/` is one table with the same columns the PostgreSQL ta
 To change a column, edit `pipeline/lakewatch_data/model.py` and run `python pipeline/build_all.py`; the tests fail if the generated files are stale.
 
 The organisers' Excel file is kept in `data/private/`, which git ignores: it contains unpublished, confidential monitoring data, and everything in `data/tables/` is public on GitHub Pages.
+
+## Analysis
+
+`pipeline/analyse.py` turns the data into what the dashboard shows. Results are in [docs/analysis/README.md](docs/analysis/README.md).
+
+- **Baseline**: for each zone and time of year, the median and spread of clear Sentinel-2 passes within ±45 days.
+- **Score**: a robust z-score of the satellite against that baseline, and of each buoy against its own first 3 days. Green is under 2, yellow is 2 to 3.5, red is over 3.5 or satellite and buoy both over 2.
+- **Cases** open on their own, with evidence from the same zone within ±48 h. Each case gets a next step and a ranked list S1 to S3 in 6 languages, plus a simulated SMS and e-mail when it is red.
+- **KPIs**: the satellite error before and after learning from the buoy, the days gained compared with monthly sampling, the episodes found, and targeted against routine samples.
 
 ## Geometry of Lake Brateș
 

@@ -13,6 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import analyse  # noqa: E402
 import build_geometry  # noqa: E402
 import build_schemas  # noqa: E402
 import import_organiser  # noqa: E402
@@ -35,6 +36,7 @@ STEPS = [
     (import_pcl_database, [str(PCL_XLSX)]),
     (simulate_buoy, []),
     (make_sample_data, []),
+    (analyse, []),
 ]
 
 if __name__ == "__main__":

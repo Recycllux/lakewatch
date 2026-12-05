@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://recycllux.github.io/lakewatch/data/schema/baseline.schema.json",
+  "title": "baseline",
+  "description": "Normal level of a parameter for a zone and time of year (plan step 10).",
+  "type": "object",
+  "required": [
+    "table",
+    "rows"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "table": {
+      "const": "baseline"
+    },
+    "meta": {
+      "type": "object"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "lake_id",
+          "zone_id",
+          "source",
+          "parameter",
+          "unit",
+          "month",
+          "time_window",
+          "median",
+          "mad",
+          "p10",
+          "p90",
+          "n"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Primary key."
+          },
+          "lake_id": {
+            "type": "string",
+            "description": "Lake."
+          },
+          "zone_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Zone; null for a lake-wide baseline."
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "sentinel2",
+              "copernicus_lwq",
+              "organiser",
+              "open_meteo",
+              "noaa_ghcn",
+              "buoy",
+              "lab"
+            ],
+            "description": "Data the baseline is computed from."
+          },
+          "parameter": {
+            "type": "string",
+            "description": "Parameter code."
+          },
+          "unit": {
+            "type": "string",
+            "description": "Unit."
+          },
+          "month": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Calendar month the baseline is centred on; null for a season."
+          },
+          "time_window": {
+            "type": "string",
+            "description": "Which observations went in, for example +-45 days around mid-month."
+          },
+          "median": {
+            "type": "number",
+            "description": "Median."
+          },
+          "mad": {
+            "type": "number",
+            "description": "Median absolute deviation."
+          },
+          "p10": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "10th percentile."
+          },
+          "p90": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "90th percentile."
+          },
+          "n": {
+            "type": "integer",
+            "description": "Number of observations."
+          }
+        }
+      }
+    }
+  }
+}

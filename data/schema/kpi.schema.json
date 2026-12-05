@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://recycllux.github.io/lakewatch/data/schema/kpi.schema.json",
+  "title": "kpi",
+  "description": "Headline numbers for the dashboard and the pitch (plan steps 15 and 15b).",
+  "type": "object",
+  "required": [
+    "table",
+    "rows"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "table": {
+      "const": "kpi"
+    },
+    "meta": {
+      "type": "object"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "value",
+          "value_before",
+          "unit",
+          "simulated",
+          "method",
+          "i18n"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Primary key."
+          },
+          "value": {
+            "type": "number",
+            "description": "The number."
+          },
+          "value_before": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Comparison value (before, or the conventional approach)."
+          },
+          "unit": {
+            "type": "string",
+            "description": "Unit."
+          },
+          "simulated": {
+            "type": "boolean",
+            "description": "True when the number depends on simulated data."
+          },
+          "method": {
+            "type": "string",
+            "description": "How the number is computed, in one or two sentences."
+          },
+          "i18n": {
+            "description": "Label in each interface language."
+          }
+        }
+      }
+    }
+  }
+}
