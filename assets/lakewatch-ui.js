@@ -601,6 +601,8 @@
     .lw-filt{display:flex;flex-wrap:wrap;align-items:end;gap:10px}
     .lw-filt label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:#94a3b8;font-weight:600}
     .lw-filt label.cb{flex-direction:row;align-items:center;gap:6px;font-size:14px;color:#cbd5e1}
+    .lw-filt .lw-in{height:44px;box-sizing:border-box}
+    .lw-filt label.cb{min-height:44px}
     .lw-tbl{flex:1;min-height:160px;overflow:auto;border-radius:10px;border:1px solid rgba(255,255,255,.10)}
     .lw-tbl table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
     .lw-tbl th{position:sticky;top:0;background:#172030;color:#94a3b8;text-align:left;font-weight:600;padding:6px 10px}
@@ -651,77 +653,130 @@
     const fmtLocal = iso => dateTimeOf(new Date(iso));
     const textOf = obj => { register(LANGS.map(l => obj[l])); return obj.en; };
 
-    // ----- 19: public view -----
+    // ----- 19: public view (follows the lake picked at the top) -----
     const pub = el("section", "lw-view"); pub.id = "lw-public";
     const pL = card(), pR = card();
     pub.append(pL, pR);
-    const anyBad = /[ry]/.test(lvNow);
-    pL.append(el("div", "lw-eye", T("pub_eyebrow")), el("h2", "lw-h1", T("pub_title")));
-    const st = el("div", "lw-status " + (anyBad ? "y" : "g"));
-    const stTxt = el("div");
-    stTxt.append(el("div", "big", T(anyBad ? "pub_status_amber" : "pub_status_green")),
-                 el("div", "lw-note", T("pub_updated", { date: asOfLocal() })));
-    st.append(icon(anyBad ? "⚠️" : "✅", 32), stTxt);
-    st.firstChild.style.color = anyBad ? "#fbbf24" : "#34d399";
-    pL.append(st);
-
-    // the lake drawn from the zone outlines
-    let zMap = null;
-    const shapes = (D.lake && D.lake.zoneShapes) || [];
-    if (shapes.length === ZCODES.length) {
-      const pts = shapes.flatMap(z => z.latlngs);
-      const lat0 = pts.reduce((a, p) => a + p[0], 0) / pts.length;
+    const LAKE_KEYS = { "Brateș": "brates", "Zaghen": "zaghen", "Trichonis": "trichonis", "Langvatnet": "langvatnet", "Vrana": "vrana", "Medard": "medard" };
+    const KEY_OF = Object.fromEntries(Object.entries(LAKE_KEYS).map(([k, v]) => [v, k]));
+    const curKey = () => (typeof currentLakeKey !== "undefined" && LAKE_KEYS[currentLakeKey]) ? currentLakeKey : "Brateș";
+    const perL = f => Object.fromEntries(LANGS.map(l => [l, f(l)]));
+    const LVC = { red: "r", amber: "y", yellow: "y", green: "g" };
+    const PZ = { "East shelf": "pz_east_shelf", "Central basin": "pz_central_basin", "Main basin": "pz_main_basin",
+                 "West bank": "pz_west_bank", "East basin": "pz_east_basin" };
+    const namePer = en => {
+      if (PZ[en] && U[PZ[en]]) return U[PZ[en]];
+      const row = (D.i18n || []).find(r => r[0] === en);
+      return row ? perL(l => row[LANGS.indexOf(l)] || en) : perL(() => en);
+    };
+    const cleanName = t => t.replace(/^[^A-Za-z]+/, "").split(" · ")[0].trim();
+    // what the public view needs for one lake: zone codes, today's level and name per zone, and a shape to draw
+    const lakeInfo = key => {
+      const zg = D.lakes && D.lakes.zaghen;
+      if (key === "Zaghen" && zg && zg.timeline && zg.map) {
+        const t = zg.timeline;
+        return { key, id: "zaghen", codes: zg.zone_codes, levels: [...t.levels[t.start_index]],
+                 names: zg.map.zones.map(z => namePer(cleanName(z.text))), shapes: zg.map.zoneShapes || [] };
+      }
+      const LD = typeof LAKES_DATA !== "undefined" ? LAKES_DATA[key] : null;
+      if (key !== "Brateș" && LD && LD.zones) {
+        const zs = LD.zones, pl = LD.plumes || [];
+        return { key, id: LAKE_KEYS[key], codes: zs.map((_, i) => "Z" + (i + 1)), levels: zs.map(z => LVC[z.level] || "u"),
+                 names: zs.map(z => namePer(cleanName(z.text))), shapes: [],
+                 circles: zs.map((z, i) => ({ c: z.coords, r: pl.length === zs.length ? pl[i].radius : 500 })) };
+      }
+      return { key: "Brateș", id: "brates", codes: ZCODES, levels: [...lvNow], names: ZCODES.map(c => U["zone_" + c]),
+               shapes: (D.lake && D.lake.zoneShapes) || [] };
+    };
+    const NS = "http://www.w3.org/2000/svg";
+    const drawLake = info => {
+      const useShapes = info.shapes.length === info.codes.length;
+      if (!useShapes && !info.circles) return null;
+      // equirectangular: x = lon * cos(lat), y = -lat, so a degree is about the same distance both ways
+      const all = useShapes ? info.shapes.flatMap(z => z.latlngs) : info.circles.map(c => c.c);
+      const lat0 = all.reduce((a, p) => a + p[0], 0) / all.length;
       const kx = Math.cos(lat0 * Math.PI / 180);
-      const xs = pts.map(p => p[1] * kx), ys = pts.map(p => -p[0]);
+      const rad = useShapes ? [] : info.circles.map(c => c.r / 111320);
+      const xs = [], ys = [];
+      if (useShapes) all.forEach(p => { xs.push(p[1] * kx); ys.push(-p[0]); });
+      else info.circles.forEach((c, i) => { xs.push(c.c[1] * kx - rad[i], c.c[1] * kx + rad[i]); ys.push(-c.c[0] - rad[i], -c.c[0] + rad[i]); });
       const x0 = Math.min(...xs), y0 = Math.min(...ys);
-      const sc = 600 / (Math.max(...xs) - x0);
-      const H = Math.round((Math.max(...ys) - y0) * sc);
-      const P = ([la, ln]) => `${((ln * kx - x0) * sc + 10).toFixed(1)},${((-la - y0) * sc + 10).toFixed(1)}`;
-      const NS = "http://www.w3.org/2000/svg";
+      const span = Math.max(Math.max(...xs) - x0, Math.max(...ys) - y0);
+      const sc = 600 / span;
+      const Wd = Math.round((Math.max(...xs) - x0) * sc), H = Math.round((Math.max(...ys) - y0) * sc);
+      const X = ln => (ln * kx - x0) * sc + 20, Y = la => (-la - y0) * sc + 20;
       const svg = document.createElementNS(NS, "svg");
-      svg.setAttribute("viewBox", `0 0 620 ${H + 20}`);
+      svg.setAttribute("viewBox", `0 0 ${Wd + 40} ${H + 40}`);
       svg.setAttribute("class", "lw-svgmap");
       svg.setAttribute("role", "img");
       svg.setAttribute("aria-label", T("pub_map"));
-      shapes.forEach((z, k) => {
-        const poly = document.createElementNS(NS, "polygon");
-        poly.setAttribute("points", z.latlngs.map(P).join(" "));
-        poly.setAttribute("fill", FILL[lvNow[k]]); poly.setAttribute("fill-opacity", ".8");
-        poly.setAttribute("stroke", "#0b111b"); poly.setAttribute("stroke-width", "4");
-        svg.append(poly);
-      });
-      // label at the middle of each zone outline, so it never sits on the edge
-      shapes.forEach((z, k) => {
-        const xy = z.latlngs.map(p => P(p).split(",").map(Number));
-        const x = (Math.min(...xy.map(q => q[0])) + Math.max(...xy.map(q => q[0]))) / 2;
-        const y = (Math.min(...xy.map(q => q[1])) + Math.max(...xy.map(q => q[1]))) / 2 + 15;
+      const label = (x, y, k) => {
         const t = document.createElementNS(NS, "text");
-        t.setAttribute("x", x); t.setAttribute("y", y); t.setAttribute("text-anchor", "middle");
-        t.textContent = ZCODES[k];
+        t.setAttribute("x", x.toFixed(1)); t.setAttribute("y", (y + 15).toFixed(1)); t.setAttribute("text-anchor", "middle");
+        t.textContent = info.codes[k];
         svg.append(t);
-      });
-      zMap = svg;
-    }
+      };
+      const paint = (node, k) => {
+        node.setAttribute("fill", FILL[info.levels[k]]); node.setAttribute("fill-opacity", ".8");
+        node.setAttribute("stroke", "#0b111b"); node.setAttribute("stroke-width", "4");
+        svg.append(node);
+      };
+      if (useShapes) {
+        info.shapes.forEach((z, k) => {
+          const poly = document.createElementNS(NS, "polygon");
+          poly.setAttribute("points", z.latlngs.map(([la, ln]) => `${X(ln).toFixed(1)},${Y(la).toFixed(1)}`).join(" "));
+          paint(poly, k);
+        });
+        // the label in the middle of each zone, so it never sits on the edge
+        info.shapes.forEach((z, k) => {
+          const px = z.latlngs.map(p => X(p[1])), py = z.latlngs.map(p => Y(p[0]));
+          label((Math.min(...px) + Math.max(...px)) / 2, (Math.min(...py) + Math.max(...py)) / 2, k);
+        });
+      } else {
+        info.circles.forEach((c, k) => {
+          const ci = document.createElementNS(NS, "circle");
+          ci.setAttribute("cx", X(c.c[1]).toFixed(1)); ci.setAttribute("cy", Y(c.c[0]).toFixed(1)); ci.setAttribute("r", (rad[k] * sc).toFixed(1));
+          paint(ci, k);
+        });
+        info.circles.forEach((c, k) => label(X(c.c[1]), Y(c.c[0]), k));
+      }
+      return svg;
+    };
     const swatch = lv => { const i = el("i"); i.style.background = FILL[lv]; i.setAttribute("aria-hidden", "true"); return i; };
-    const zl = el("div", "lw-zl");
-    ZCODES.forEach((c, k) => {
-      const lv = lvNow[k];
-      const b = el("b", "lw-" + lv, T(PUB[lv]));
-      zl.append(swatch(lv), el("span", "", `${c} · ${T("zone_" + c)}`), b);
-    });
-    const zKey = el("div", "lw-key");
-    ["r", "y", "g"].forEach(lv => { const s = el("span"); s.append(swatch(lv), el("span", "", T(PUB[lv]))); zKey.append(s); });
-    const zWrap = el("div", "lw-zwrap");
-    zWrap.append(el("div", "lw-h2", T("pub_map")), el("p", "lw-p", T("pub_map_cap")), zKey);
-    const zGrid = el("div", "lw-zgrid");
-    if (zMap) zGrid.append(zMap);
-    zGrid.append(zl);
-    zWrap.append(zGrid);
-    pL.append(zWrap);
-    pL.append(el("div", "lw-h2", T("pub_advice")));
-    const adv = el("ul", "lw-adv");
-    (anyBad ? ["adv_1", "adv_2", "adv_3"] : ["adv_ok"]).forEach(k => adv.append(el("li", "", T(k))));
-    pL.append(adv);
+    let pubInfo = lakeInfo(curKey());
+    const renderPublic = () => {
+      const info = pubInfo;
+      pL.replaceChildren();
+      const hasRed = info.levels.includes("r"), anyBad = /[ry]/.test(info.levels.join(""));
+      pL.append(el("div", "lw-eye", T("pub_eyebrow", { lake: info.key.toUpperCase() })), el("h2", "lw-h1", T("pub_title")));
+      const st = el("div", "lw-status " + (anyBad ? "y" : "g"));
+      const stTxt = el("div");
+      stTxt.append(el("div", "big", T(anyBad ? "pub_status_amber" : "pub_status_green")),
+                   el("div", "lw-note", T("pub_updated", { date: asOfLocal() })));
+      st.append(icon(anyBad ? "⚠️" : "✅", 32), stTxt);
+      st.firstChild.style.color = anyBad ? "#fbbf24" : "#34d399";
+      pL.append(st);
+      const zl = el("div", "lw-zl");
+      info.codes.forEach((c, k) => {
+        const lv = info.levels[k];
+        zl.append(swatch(lv), el("span", "", textOf(perL(l => `${c} · ${info.names[k][l]}`))), el("b", "lw-" + lv, T(PUB[lv])));
+      });
+      const zKey = el("div", "lw-key");
+      ["r", "y", "g"].forEach(lv => { const s = el("span"); s.append(swatch(lv), el("span", "", T(PUB[lv]))); zKey.append(s); });
+      const zWrap = el("div", "lw-zwrap");
+      zWrap.append(el("div", "lw-h2", T("pub_map")), el("p", "lw-p", T("pub_map_cap")), zKey);
+      const zGrid = el("div", "lw-zgrid");
+      const zMap = drawLake(info);
+      if (zMap) zGrid.append(zMap);
+      zGrid.append(zl);
+      zWrap.append(zGrid);
+      pL.append(zWrap);
+      pL.append(el("div", "lw-h2", T("pub_advice")));
+      const adv = el("ul", "lw-adv");
+      (hasRed ? ["adv_1", "adv_2", "adv_3"] : anyBad ? ["adv_2", "adv_3"] : ["adv_ok"]).forEach(k => adv.append(el("li", "", T(k))));
+      pL.append(adv);
+    };
+    renderPublic();
 
     // ----- 19b: subscribe -----
     const subBox = el("div", "lw-box");
@@ -735,13 +790,25 @@
     const sMsg = el("div", "lw-msg");
     const sList = el("ul", "lw-list");
     subBox.append(sRow, sMsg, sList, el("div", "lw-note", T("demo_note")));
-    const whereText = code => code ? `${code} · ${T("zone_" + code)}` : T("whole_lake");
-    const wherePer = code => code ? Object.fromEntries(LANGS.map(l => [l, `${code} · ${U["zone_" + code][l]}`])) : per("whole_lake");
+    // "Brateș · Z1 · North-east bay" or "Zaghen · Whole lake": saved rows keep their own lake
+    const wherePer = (lakeId, code) => {
+      const info = lakeInfo(KEY_OF[lakeId || "brates"] || "Brateș"), k = code ? info.codes.indexOf(code) : -1;
+      return perL(l => `${info.key} · ` + (k < 0 ? U.whole_lake[l] : `${code} · ${info.names[k][l]}`));
+    };
+    const whereText = (lakeId, code) => textOf(wherePer(lakeId, code));
+    // the zone pickers list the zones of the lake that is picked at the top
+    const fillZones = s => {
+      const keep = s.value;
+      s.replaceChildren(Object.assign(el("option", "", T("whole_lake")), { value: "" }));
+      pubInfo.codes.forEach((c, k) => s.append(Object.assign(el("option", "", textOf(perL(l => `${c} · ${pubInfo.names[k][l]}`))), { value: c })));
+      s.value = pubInfo.codes.includes(keep) ? keep : "";
+    };
+    const zoneOf = code => code ? `${pubInfo.id}-${code.toLowerCase()}` : null;
     const renderSubs = () => {
       sList.replaceChildren();
       store.get(SUBS).forEach(r => {
         const li = el("li");
-        li.append(el("span", "grow", T("sub_done", { contact: r.contact, where: wherePer(codeOf(r.zone_id)) })));
+        li.append(el("span", "grow", T("sub_done", { contact: r.contact, where: wherePer(r.lake_id, codeOf(r.zone_id)) })));
         const rm = el("button", "lw-undo", T("remove")); rm.type = "button";
         rm.addEventListener("click", () => { store.set(SUBS, store.get(SUBS).filter(x => x.id !== r.id)); renderSubs(); });
         li.append(rm); sList.append(li);
@@ -753,7 +820,7 @@
       const isPhone = /^\+?[\d\s().-]{7,20}$/.test(v) && v.replace(/\D/g, "").length >= 7;
       if (!isMail && !isPhone) { sMsg.className = "lw-msg bad"; sMsg.textContent = T("sub_bad"); return; }
       const now = new Date();
-      store.set(SUBS, store.get(SUBS).concat([{ id: `sub-${now.getTime()}`, lake_id: LAKE_ID, zone_id: zoneId(where.value),
+      store.set(SUBS, store.get(SUBS).concat([{ id: `sub-${now.getTime()}`, lake_id: pubInfo.id, zone_id: zoneOf(where.value),
         channel: isMail ? "email" : "sms", contact: v, created_at: now.toISOString().slice(0, 19) + "Z" }]));
       contact.value = ""; sMsg.textContent = ""; renderSubs();
     });
@@ -812,10 +879,11 @@
         const li = el("li");
         if (r.photo) { const t = el("img", "lw-thumb"); t.src = r.photo; t.alt = ""; li.append(t); }
         const txt = el("span", "grow");
-        txt.append(el("b", "", T(kindKey[r.kind])), el("span", "", " · "), el("span", "", whereText(codeOf(r.zone_id))),
+        txt.append(el("b", "", T(kindKey[r.kind])), el("span", "", " · "), el("span", "", whereText(r.lake_id, codeOf(r.zone_id))),
                    el("span", "", " · "), el("span", "", textOf(fmtLocal(r.reported_at))));
         if (r.comment) { const c = el("div", "lw-note", r.comment); c.setAttribute("translate", "no"); txt.append(c); }
-        const chk = satCheck(codeOf(r.zone_id), r.kind, r.reported_at);
+        // the satellite check only runs where there is a daily satellite series per zone (Brateș)
+        const chk = r.lake_id && r.lake_id !== "brates" ? { result: "no_image" } : satCheck(codeOf(r.zone_id), r.kind, r.reported_at);
         txt.append(el("div", "lw-note lw-chk " + chk.result, satCheckText(chk)));
         const rm = el("button", "lw-undo", T("remove")); rm.type = "button";
         rm.addEventListener("click", () => { store.set(REPS, store.get(REPS).filter(x => x.id !== r.id)); renderReps(); });
@@ -825,7 +893,7 @@
     rBtn.addEventListener("click", () => {
       if (!kind) { rMsg.className = "lw-msg bad"; rMsg.textContent = T("rep_pick"); return; }
       const now = new Date();
-      const row = { id: `rep-${now.getTime()}`, lake_id: LAKE_ID, zone_id: zoneId(rWhere.value),
+      const row = { id: `rep-${now.getTime()}`, lake_id: pubInfo.id, zone_id: zoneOf(rWhere.value),
         reported_at: now.toISOString().slice(0, 19) + "Z", kind, comment: comment.value.trim() || null, photo };
       let ok = store.set(REPS, store.get(REPS).concat([row]));
       if (!ok && photo) ok = store.set(REPS, store.get(REPS).concat([Object.assign(row, { photo: null })]));
@@ -836,6 +904,13 @@
     });
     renderReps();
     pR.append(subBox, rBox);
+    fillZones(where); fillZones(rWhere);
+    const followLake = () => {
+      if (pubInfo.key === curKey()) return;
+      pubInfo = lakeInfo(curKey());
+      renderPublic(); fillZones(where); fillZones(rWhere);
+    };
+    document.querySelectorAll(".lake-pill").forEach(p => p.addEventListener("click", () => setTimeout(followLake, 0)));
 
     // ----- 20: researcher view -----
     const res = el("section", "lw-view"); res.id = "lw-research";
@@ -877,7 +952,8 @@
     qL.append(nl, al, ca, rm, wf, au);
 
     // daily zone status explorer
-    qR.append(el("div", "lw-h2", T("res_explore")));
+    // this table is the Brateș daily series, so its title names the lake
+    qR.append(el("div", "lw-h2", textOf(Object.fromEntries(LANGS.map(l => [l, `${U.res_explore[l]} · Brateș`])))));
     const days = TLv.days;
     const from = el("input", "lw-in"), to = el("input", "lw-in");
     [from, to].forEach(i => { i.type = "date"; i.min = days[0]; i.max = days[days.length - 1]; });

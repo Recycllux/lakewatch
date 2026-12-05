@@ -17181,12 +17181,12 @@ window.LAKEWATCH_DATA = {
    "cs": "Veřejnost"
   },
   "pub_eyebrow": {
-   "en": "FOR CITIZENS · LAKE BRATEȘ",
-   "ro": "PENTRU CETĂȚENI · LACUL BRATEȘ",
-   "el": "ΓΙΑ ΤΟΥΣ ΠΟΛΙΤΕΣ · ΛΙΜΝΗ BRATEȘ",
-   "hr": "ZA GRAĐANE · JEZERO BRATEȘ",
-   "no": "FOR INNBYGGERE · BRATEȘ-SJØEN",
-   "cs": "PRO OBČANY · JEZERO BRATEȘ"
+   "en": "FOR CITIZENS · LAKE {lake}",
+   "ro": "PENTRU CETĂȚENI · LACUL {lake}",
+   "el": "ΓΙΑ ΤΟΥΣ ΠΟΛΙΤΕΣ · ΛΙΜΝΗ {lake}",
+   "hr": "ZA GRAĐANE · JEZERO {lake}",
+   "no": "FOR INNBYGGERE · INNSJØEN {lake}",
+   "cs": "PRO OBČANY · JEZERO {lake}"
   },
   "pub_title": {
    "en": "Is the lake safe today?",
@@ -17301,12 +17301,52 @@ window.LAKEWATCH_DATA = {
    "cs": "Zóny dnes"
   },
   "pub_map_cap": {
-   "en": "The lake split into five zones, coloured by today's safety status. The list shows each zone by name.",
-   "ro": "Lacul împărțit în cinci zone, colorate după starea de siguranță de azi. Lista arată fiecare zonă după nume.",
-   "el": "Η λίμνη χωρισμένη σε πέντε ζώνες, χρωματισμένες με τη σημερινή κατάσταση ασφάλειας. Η λίστα δείχνει κάθε ζώνη με το όνομά της.",
-   "hr": "Jezero podijeljeno u pet zona, obojenih prema današnjem stanju sigurnosti. Popis prikazuje svaku zonu po imenu.",
-   "no": "Innsjøen delt i fem soner, farget etter dagens sikkerhetsstatus. Listen viser hver sone med navn.",
-   "cs": "Jezero rozdělené do pěti zón, obarvených podle dnešního stavu bezpečnosti. Seznam uvádí každou zónu jménem."
+   "en": "The lake's monitored zones, coloured by today's safety status. The list shows each zone by name.",
+   "ro": "Zonele monitorizate ale lacului, colorate după starea de siguranță de azi. Lista arată fiecare zonă după nume.",
+   "el": "Οι ζώνες παρακολούθησης της λίμνης, χρωματισμένες με τη σημερινή κατάσταση ασφάλειας. Η λίστα δείχνει κάθε ζώνη με το όνομά της.",
+   "hr": "Praćene zone jezera, obojene prema današnjem stanju sigurnosti. Popis prikazuje svaku zonu po imenu.",
+   "no": "Innsjøens overvåkede soner, farget etter dagens sikkerhetsstatus. Listen viser hver sone med navn.",
+   "cs": "Sledované zóny jezera, obarvené podle dnešního stavu bezpečnosti. Seznam uvádí každou zónu jménem."
+  },
+  "pz_east_shelf": {
+   "en": "East shelf",
+   "ro": "Platforma de est",
+   "el": "Ανατολική ρηχή ζώνη",
+   "hr": "Istočni plićak",
+   "no": "Østre grunnområde",
+   "cs": "Východní mělčina"
+  },
+  "pz_central_basin": {
+   "en": "Central basin",
+   "ro": "Bazinul central",
+   "el": "Κεντρική λεκάνη",
+   "hr": "Središnji bazen",
+   "no": "Sentralbassenget",
+   "cs": "Centrální pánev"
+  },
+  "pz_main_basin": {
+   "en": "Main basin",
+   "ro": "Bazinul principal",
+   "el": "Κύρια λεκάνη",
+   "hr": "Glavni bazen",
+   "no": "Hovedbassenget",
+   "cs": "Hlavní pánev"
+  },
+  "pz_west_bank": {
+   "en": "West bank",
+   "ro": "Malul de vest",
+   "el": "Δυτική όχθη",
+   "hr": "Zapadna obala",
+   "no": "Vestbredden",
+   "cs": "Západní břeh"
+  },
+  "pz_east_basin": {
+   "en": "East basin",
+   "ro": "Bazinul de est",
+   "el": "Ανατολική λεκάνη",
+   "hr": "Istočni bazen",
+   "no": "Østbassenget",
+   "cs": "Východní pánev"
   },
   "sub_title": {
    "en": "Get an alert",
