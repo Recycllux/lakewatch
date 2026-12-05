@@ -1129,6 +1129,38 @@ svg.leaflet-image-layer.leaflet-interactive path {
     footer > * { white-space: normal !important; }
   }
 
+  /* Tablets and 1280-1440 laptops: all four tab labels stay readable instead of hiding behind a scroll */
+  @media (max-width: 1439px) and (min-width: 640px) {
+    [role="tablist"][aria-label="Dashboard views"] { flex: 1 1 auto; min-width: 0; overflow: visible; }
+    [role="tablist"][aria-label="Dashboard views"] .nav-tab { flex: 1 1 0; min-width: 0; padding: 6px 10px; line-height: 1.2; }
+    [role="tablist"][aria-label="Dashboard views"] .nav-tab span:not(.tab-num) { white-space: normal; text-align: left; }
+  }
+  @media (max-width: 1023px) and (min-width: 640px) {
+    .viewport-shell > div:nth-child(2) { flex-wrap: wrap; }
+    [role="tablist"][aria-label="Dashboard views"] { flex-basis: 100%; }
+    #roleChips { display: flex !important; }
+  }
+  /* Phones (checked at 360-414 px in all six languages): nothing may run off the right edge */
+  @media (max-width: 1023px) {
+    #tab-alert ol { grid-auto-rows: auto; }
+    #tab-alert ol > li { min-height: 0; }
+  }
+  @media (max-width: 639px) {
+    header > div:last-child { flex-wrap: wrap; min-width: 0; max-width: 100%; }
+    #mockBadge { white-space: normal; max-width: 100%; min-width: 0; }
+    [role="tablist"][aria-label="Dashboard views"] { display: grid; grid-template-columns: 1fr 1fr; width: 100%; overflow: visible; }
+    [role="tablist"][aria-label="Dashboard views"] .nav-tab { min-width: 0; justify-content: flex-start; }
+    [role="tablist"][aria-label="Dashboard views"] .nav-tab span { white-space: normal; text-align: left; }
+    footer > * { flex-shrink: 1 !important; min-width: 0; overflow: visible; flex-wrap: wrap; }
+    footer a, footer button, footer span { white-space: normal !important; }
+    footer .lw-imp { display: inline; max-width: 100%; overflow: visible; text-align: left; line-height: 1.6; }
+    footer .lw-imp > * { display: inline; }
+    [data-lw="tabCase"] { white-space: nowrap; }
+    #tab-alert [data-lw="caseAction"] { font-size: 1.3rem; }
+    #tab-alert [data-lw="caseAction"] { overflow-wrap: anywhere; }
+    .tab-panel h1, .tab-panel h2, .tab-panel h3, .tab-panel li, .tab-panel p { overflow-wrap: anywhere; }
+  }
+
   /* Respect reduced-motion everywhere (tabs, pulses, tooltips, hovers, map flights) */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }

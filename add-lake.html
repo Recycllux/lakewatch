@@ -53,6 +53,9 @@
   .chart { width: 100%; height: auto; background: #0a101b; border: 1px solid rgba(255,255,255,.08); border-radius: 12px; }
   .cmd { display: inline-block; background: #172030; padding: 6px 10px; border-radius: 8px; font-size: 14px; align-self: flex-start; }
   .leaflet-container { font: inherit; }
+  /* long words must break instead of widening the page on phones */
+  h1, h2, h3, p, td, th, li { overflow-wrap: break-word; hyphens: auto; }
+  @media (max-width: 600px) { h1 { font-size: 26px; } }
 </style>
 </head>
 <body>

@@ -33,6 +33,9 @@
   .cta a.y { background: #facc15; color: #0b111b; }
   .cta a.d { border: 1px solid rgba(255,255,255,.2); color: #e2e8f0; }
   code { background: #172030; padding: 1px 6px; border-radius: 6px; font-size: 14px; }
+  /* long words must break instead of widening the page on phones */
+  h1, h2, h3, p, td, th, li { overflow-wrap: break-word; hyphens: auto; }
+  @media (max-width: 600px) { h1 { font-size: 26px; } }
 </style>
 </head>
 <body>
