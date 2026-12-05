@@ -2502,6 +2502,48 @@ svg.leaflet-image-layer.leaflet-interactive path {
     else leafletMap.fitBounds(b, opts);
   }
 
+  function drawSatLayer(data) {
+    overlayGroups["layer-sat"].clearLayers();
+    data.plumes.forEach(p => {
+      L.circle(p.coords, {
+        radius: p.radius,
+        color: p.color,
+        weight: 1,
+        opacity: 0.45,
+        fillColor: p.color,
+        fillOpacity: p.fillOpacity
+      })
+        .bindPopup(`<div class="font-bold text-white mb-0.5">Sentinel-2 Spectral Zone</div><div class="text-slate-300">${p.label}</div>`)
+        .addTo(overlayGroups["layer-sat"]);
+    });
+
+    (data.zoneShapes || []).forEach((z, i) => {
+      const lbl = data.zones[i];
+      const poly = L.polygon(z.latlngs, {
+        color: z.stroke, weight: 2, opacity: 0.9, fillColor: z.fill, fillOpacity: z.fillOpacity
+      }).addTo(overlayGroups["layer-sat"]);
+      if (lbl) poly.bindPopup(`<div class="font-bold text-white mb-0.5">${lbl.text}</div><div class="text-slate-300">${lbl.detail}</div>`);
+    });
+
+    data.zones.forEach(z => {
+      const styles = {
+        red: "background:#4c0519;border:1.5px solid #f43f5e;color:#fda4af;",
+        amber: "background:#451a03;border:1.5px solid #f59e0b;color:#fcd34d;",
+        green: "background:#064e3b;border:1.5px solid #10b981;color:#6ee7b7;",
+        unknown: "background:#1e293b;border:1.5px solid #64748b;color:#cbd5e1;"
+      };
+      const icon = L.divIcon({
+        className: "",
+        iconSize: [0, 0],
+        html: `<div style="${styles[z.level]} padding:5px 12px; border-radius:9px; font-size:15px; font-weight:700; white-space:nowrap; width:max-content; transform:translate(-50%,-50%); box-shadow:0 6px 18px rgba(0,0,0,0.65);">${z.text}</div>`
+      });
+      L.marker(z.coords, { icon, zIndexOffset: -1000 })
+        .bindPopup(`<div class="font-bold text-white mb-0.5">${z.text}</div><div class="text-slate-300">${z.detail}</div>`)
+        .addTo(overlayGroups["layer-sat"]);
+    });
+
+  }
+
   function renderLakeOnMap(lakeKey, animateFly = true) {
     currentLakeKey = lakeKey;
     const data = LAKES_DATA[lakeKey] || LAKES_DATA["Brateș"];
@@ -2534,43 +2576,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
     // Clear existing layers
     Object.values(overlayGroups).forEach(group => group && group.clearLayers());
 
-    // 1. Satellite Chlorophyll-a Plumes + Zone Status Pills
-    data.plumes.forEach(p => {
-      L.circle(p.coords, {
-        radius: p.radius,
-        color: p.color,
-        weight: 1,
-        opacity: 0.45,
-        fillColor: p.color,
-        fillOpacity: p.fillOpacity
-      })
-        .bindPopup(`<div class="font-bold text-white mb-0.5">Sentinel-2 Spectral Zone</div><div class="text-slate-300">${p.label}</div>`)
-        .addTo(overlayGroups["layer-sat"]);
-    });
-
-    (data.zoneShapes || []).forEach((z, i) => {
-      const lbl = data.zones[i];
-      const poly = L.polygon(z.latlngs, {
-        color: z.stroke, weight: 2, opacity: 0.9, fillColor: z.fill, fillOpacity: z.fillOpacity
-      }).addTo(overlayGroups["layer-sat"]);
-      if (lbl) poly.bindPopup(`<div class="font-bold text-white mb-0.5">${lbl.text}</div><div class="text-slate-300">${lbl.detail}</div>`);
-    });
-
-    data.zones.forEach(z => {
-      const styles = {
-        red: "background:#4c0519;border:1.5px solid #f43f5e;color:#fda4af;",
-        amber: "background:#451a03;border:1.5px solid #f59e0b;color:#fcd34d;",
-        green: "background:#064e3b;border:1.5px solid #10b981;color:#6ee7b7;"
-      };
-      const icon = L.divIcon({
-        className: "",
-        iconSize: [0, 0],
-        html: `<div style="${styles[z.level]} padding:5px 12px; border-radius:9px; font-size:15px; font-weight:700; white-space:nowrap; width:max-content; transform:translate(-50%,-50%); box-shadow:0 6px 18px rgba(0,0,0,0.65);">${z.text}</div>`
-      });
-      L.marker(z.coords, { icon, zIndexOffset: -1000 })
-        .bindPopup(`<div class="font-bold text-white mb-0.5">${z.text}</div><div class="text-slate-300">${z.detail}</div>`)
-        .addTo(overlayGroups["layer-sat"]);
-    });
+    // 1. Satellite chlorophyll-a: plumes, zone polygons, zone status pills
+    drawSatLayer(data);
 
     // 2. PelaNode Buoys
     data.buoys.forEach(b => {
@@ -3120,7 +3127,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
     const CODES = ["RO", "EL", "HR", "NO", "CS"];
     const HTML_LANG = { EN: "en", RO: "ro", EL: "el", HR: "hr", NO: "nb", CS: "cs" };
-    const DICT = new Map(ROWS.concat((window.LAKEWATCH_DATA && window.LAKEWATCH_DATA.i18n) || []).map(r => [r[0], r.slice(1)]));
+    const DICT = new Map(ROWS.concat((window.LAKEWATCH_DATA && window.LAKEWATCH_DATA.i18n) || [], window.LW_PENDING_ROWS || []).map(r => [r[0], r.slice(1)]));
+    // strings built later in the browser register their translations here: [EN, RO, EL, HR, NO, CS]
+    window.LakeWatchAddRows = rows => rows.forEach(r => DICT.set(r[0], r.slice(1)));
+    window.LakeWatchLang = () => (li < 0 ? "EN" : CODES[li]);
     let li = -1; // -1 = English (source)
 
     const seg = x => {
@@ -3181,6 +3191,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       document.documentElement.lang = HTML_LANG[code] || "en";
       translateTree(document.body);
       try { localStorage.setItem("lakewatch-lang", code); } catch (e) {}
+      document.dispatchEvent(new CustomEvent("lakewatch:lang", { detail: code }));
     };
 
     document.querySelectorAll(".lang-option").forEach(opt => opt.addEventListener("click", () => setLang(opt.dataset.lang)));
@@ -3196,5 +3207,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   })();
 
 </script>
+<!-- Interface screens (time slider, case review, badges): works offline, opened from disk too -->
+<script src="assets/lakewatch-ui.js"></script>
 </body>
 </html>

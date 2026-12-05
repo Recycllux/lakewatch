@@ -59,3 +59,33 @@ def test_bundle_is_plain_javascript_assignment():
     text = build_bundle.OUT.read_text(encoding="utf-8")
     body = text[text.index("window.LAKEWATCH_DATA = ") + len("window.LAKEWATCH_DATA = "):].rstrip().rstrip(";")
     assert json.loads(body)["case"]["id"] == "A-17"
+
+
+def test_ui_texts_have_six_languages_and_same_placeholders():
+    from lakewatch_data.messages import LANGS
+    ui = bundle()["ui"]
+    for key, by_lang in ui.items():
+        if key == "months":
+            assert all(len(by_lang[lang]) == 12 for lang in LANGS)
+            continue
+        assert set(by_lang) == set(LANGS), key
+        holes = {lang: sorted(re.findall(r"\{(\w+)\}", by_lang[lang])) for lang in LANGS}
+        assert len({tuple(h) for h in holes.values()}) == 1, (key, holes)
+
+
+def test_timeline_is_consistent():
+    tl = bundle()["timeline"]
+    n = len(tl["days"])
+    assert n > 300
+    for k in ("levels", "scores", "chl", "pass", "case"):
+        assert len(tl[k]) == n, k
+    assert all(len(lv) == len(tl["zones"]) and set(lv) <= set("rygu") for lv in tl["levels"])
+    i = tl["start_index"]
+    assert tl["days"][i] == "2026-08-22" and tl["case"][i] == "A-17"
+
+
+def test_interface_script_is_loaded():
+    html = INDEX.read_text(encoding="utf-8")
+    assert '<script src="assets/lakewatch-ui.js"></script>' in html
+    assert html.index('src="data/bundle.js"') < html.index('src="assets/lakewatch-ui.js"')
+    assert "window.LakeWatchAddRows" in html

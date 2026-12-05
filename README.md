@@ -138,3 +138,11 @@ The JSON tables load one-to-one into PostgreSQL + PostGIS (`docs/sql/schema.sql`
 - Tab 4: the chart shows real Sentinel-2 passes for the North-east bay, the monthly normal range (p10 to p90 from `baseline`) and a simple trend forecast (the buoy's 48 h trend, fading over 3 days; not a trained model). The calibration card is `kpi-calibration`. The other five lakes are still example values.
 - Confidence = mean of satellite score / 3.5 and buoy score / 3.5 (each capped at 1), the camera's label confidence, and the lab (1 confirms, 0 contradicts, 0.5 while no result has arrived).
 - Every string the bundle adds carries its five translations (`pipeline/lakewatch_data/dashboard_text.py`); times are local time in Galați.
+
+### Interface screens (section E)
+
+`assets/lakewatch-ui.js` adds the working screens on top of the dashboard. Its texts are in `pipeline/lakewatch_data/ui_text.py`, in all six languages.
+
+- **Time slider** (tab 2): every day from Dec 2025 to Dec 2026, with the zone levels, scores and chlorophyll from `zone_status` and the Sentinel-2 passes. *Play* jumps from pass to pass; *Go to A-17* returns to the case. The strip under the slider shows the worst zone of each day.
+- **Case review** (tab 1): *Confirm*, *Dismiss* or *Send team*. The decision is kept in this browser (`localStorage`, key `lakewatch-reviews`) in the format of the `review` table, with the active role (Manager, Researcher, Public) as reviewer; *Undo* removes it.
+- **SIMULATED DATA badges** on every tab, with a tooltip that says what is simulated (buoys, camera, alerts, lab) and what is real (satellite, weather).
