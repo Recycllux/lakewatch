@@ -557,6 +557,24 @@
     @media (max-width:1023px){html.lw-v-public [role=tablist],html.lw-v-research [role=tablist]{display:none!important}}@media (min-width:1024px){html.lw-v-public [role=tablist],html.lw-v-research [role=tablist]{visibility:hidden!important}}
     @media (max-width:767px){#roleChips{display:flex!important}}
     @media (max-width:1023px){.lw-view{height:auto}}
+    .lw-zhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+    /* Public view on a laptop or projector: no scroll box inside the cards. The cards are compact, and if a short
+       screen still needs more room the whole page grows and scrolls instead */
+    @media (min-width:1024px){
+      html.lw-v-public,html.lw-v-public body{width:100%;height:auto;min-height:100vh;overflow-x:hidden;overflow-y:auto}
+      html.lw-v-public .viewport-shell{width:100%;height:auto;min-height:100vh;overflow:visible}
+      html.lw-v-public main{overflow:visible!important;display:flex;flex-direction:column}
+      html.lw-v-public #lw-public{height:auto;flex:1 0 auto}
+      #lw-public>.dark-card{overflow:visible;gap:12px;padding:18px 22px}
+      #lw-public .lw-h1{font-size:25px}
+      #lw-public .lw-status{padding:10px 14px}
+      #lw-public .lw-status .big{font-size:21px}
+      #lw-public .lw-zcap{font-size:14px}
+      #lw-public .lw-zl{gap:6px 10px}
+      #lw-public .lw-zside{gap:10px}
+      #lw-public .lw-box{gap:8px;padding:12px 16px}
+      #lw-public textarea.lw-in{min-height:0;height:60px}
+    }
     .lw-view>.dark-card{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
     .lw-eye{font-size:13px;font-weight:700;letter-spacing:.08em;color:#94a3b8}
     .lw-h1{font-size:28px;font-weight:800;color:#fff;line-height:1.15;margin:2px 0 0}
@@ -570,7 +588,8 @@
     .lw-zwrap{flex-shrink:0;container-type:inline-size;display:flex;flex-direction:column;gap:10px}
     .lw-zgrid{display:grid;grid-template-columns:1fr;gap:14px;align-items:center}
     @container (min-width:520px){.lw-zgrid{grid-template-columns:minmax(220px,42%) 1fr}}
-    .lw-svgmap{display:block;width:100%;height:clamp(240px,34vh,340px);background:#0d1520;border-radius:14px;border:1px solid rgba(255,255,255,.08)}
+    .lw-zside{display:flex;flex-direction:column;gap:12px;min-width:0}
+    .lw-svgmap{display:block;width:100%;height:clamp(200px,calc(100vh - 560px),460px);background:#0d1520;border-radius:14px;border:1px solid rgba(255,255,255,.08)}
     .lw-svgmap text{font:800 44px Inter Variable,Inter,sans-serif;fill:#fff;paint-order:stroke;stroke:#0b111b;stroke-width:9px}
     .lw-key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:#cbd5e1}
     .lw-key span{display:inline-flex;align-items:center;gap:6px}
@@ -764,17 +783,20 @@
       const zKey = el("div", "lw-key");
       ["r", "y", "g"].forEach(lv => { const s = el("span"); s.append(swatch(lv), el("span", "", T(PUB[lv]))); zKey.append(s); });
       const zWrap = el("div", "lw-zwrap");
-      zWrap.append(el("div", "lw-h2", T("pub_map")), el("p", "lw-p", T("pub_map_cap")), zKey);
+      const zHead = el("div", "lw-zhead");
+      zHead.append(el("div", "lw-h2", T("pub_map")), zKey);
+      zWrap.append(zHead, el("p", "lw-p lw-zcap", T("pub_map_cap")));
       const zGrid = el("div", "lw-zgrid");
       const zMap = drawLake(info);
       if (zMap) zGrid.append(zMap);
-      zGrid.append(zl);
-      zWrap.append(zGrid);
-      pL.append(zWrap);
-      pL.append(el("div", "lw-h2", T("pub_advice")));
+      // the zone list and the advice share the column beside the map, so the card fits without scrolling
+      const side = el("div", "lw-zside");
       const adv = el("ul", "lw-adv");
       (hasRed ? ["adv_1", "adv_2", "adv_3"] : anyBad ? ["adv_2", "adv_3"] : ["adv_ok"]).forEach(k => adv.append(el("li", "", T(k))));
-      pL.append(adv);
+      side.append(zl, el("div", "lw-h2", T("pub_advice")), adv);
+      zGrid.append(side);
+      zWrap.append(zGrid);
+      pL.append(zWrap);
     };
     renderPublic();
 
