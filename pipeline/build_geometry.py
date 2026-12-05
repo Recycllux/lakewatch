@@ -16,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from lakewatch_data import geo  # noqa: E402
-from lakewatch_data.tables import RAW_DIR, write_rows  # noqa: E402
+from lakewatch_data.tables import RAW_DIR, replace_rows, write_rows  # noqa: E402
 
 LAKE_ID = "brates"
 OSM_FILE = RAW_DIR / "osm_lacul_brates.geojson"
@@ -128,7 +128,8 @@ def build() -> dict[str, list[dict]]:
 def main() -> None:
     tables = build()
     for name, rows in tables.items():
-        path = write_rows(name, rows)
+        # lake and zone also hold other lakes (pipeline/onboard_zaghen.py): replace only Brateș rows
+        path = replace_rows(name, rows, LAKE_ID) if name in ("lake", "zone") else write_rows(name, rows)
         print(f"{path.relative_to(path.parents[2])}: {len(rows)} rows")
     lake = tables["lake"][0]
     total = sum(z["area_km2"] for z in tables["zone"])

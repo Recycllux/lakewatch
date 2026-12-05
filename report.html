@@ -69,13 +69,20 @@
   const D = window.LAKEWATCH_DATA;
   const page = document.getElementById("page"), bar = document.getElementById("bar");
   if (!D || !D.timeline) { page.textContent = "data/bundle.js is missing: run python pipeline/build_bundle.py"; return; }
-  const U = D.ui, TL = D.timeline, LANGS = ["en", "ro", "el", "hr", "no", "cs"];
+  const U = D.ui, LANGS = ["en", "ro", "el", "hr", "no", "cs"];
+  // the six lakes of the dashboard; only Brateș and Zaghen have real data
+  const LAKES = [["brates", "Brateș"], ["zaghen", "Zaghen"], ["trichonis", "Trichonis"], ["langvatnet", "Langvatnet"],
+                 ["vrana", "Vrana"], ["medard", "Medard"]];
+  const timelineOf = id => id === "brates" ? D.timeline : (D.lakes && D.lakes[id] && D.lakes[id].timeline) || null;
+  let TL;
   const q = new URLSearchParams(location.search);
   let saved = null;
   try { saved = (localStorage.getItem("lakewatch-lang") || "").toLowerCase(); } catch (e) {}
   let lang = (q.get("lang") || saved || "en").toLowerCase();
   if (!LANGS.includes(lang)) lang = "en";
-  const months = [...new Set(TL.days.map(d => d.slice(0, 7)))];
+  let lake = q.get("lake") || "brates";
+  if (!LAKES.some(([id]) => id === lake)) lake = "brates";
+  let months = [...new Set(D.timeline.days.map(d => d.slice(0, 7)))];
   let month = q.get("month");
   if (!months.includes(month)) month = D.as_of.slice(0, 7);
 
@@ -98,7 +105,7 @@
   const COLOR = { r: "#e11d48", y: "#f59e0b", g: "#10b981", u: "#e2e8f0" };
   const ZCOL = ["#2563eb", "#db2777", "#059669", "#d97706", "#7c3aed"];
   const codeOf = id => id ? id.split("-").pop().toUpperCase() : "";
-  const zoneName = code => `${code} · ${(U["zone_" + code] || {})[lang] || code}`;
+  const zoneName = code => `${code} · ${(U[(lake === "brates" ? "zone_" : "zg_zone_") + code] || {})[lang] || code}`;
   const worst = lv => lv.includes("r") ? "r" : lv.includes("y") ? "y" : lv.includes("g") ? "g" : "u";
 
   // ---- toolbar (not printed) ----
@@ -109,41 +116,65 @@
     months.forEach(m => { const o = el("option", "", monthName(m)); o.value = m; o.selected = m === month; mSel.append(o); });
     const lSel = el("select");
     LANGS.forEach(l => { const o = el("option", "", l.toUpperCase()); o.value = l; o.selected = l === lang; lSel.append(o); });
+    const kSel = el("select");
+    LAKES.forEach(([id, name]) => { const o = el("option", "", name + (timelineOf(id) ? "" : ` (${t("rep_example").toLowerCase()})`)); o.value = id; o.selected = id === lake; kSel.append(o); });
+    const kl = el("label"); kl.append(t("rep_lake_label"), kSel);
     const ml = el("label"); ml.append(t("rep_month_label"), mSel);
     const ll = el("label"); ll.append(t("rep_lang_label"), lSel);
     const pr = el("button", "", t("rep_print")); pr.type = "button"; pr.addEventListener("click", () => window.print());
-    bar.append(back, el("span", "sp"), ml, ll);
-    const ready = `data/reports/lakewatch-brates-${month}-${lang}.pdf`;
+    bar.append(back, el("span", "sp"), kl, ml, ll);
+    const ready = `data/reports/lakewatch-${lake}-${month}-${lang}.pdf`;
     if ((D.reports || []).includes(ready)) { const a = el("a", "ready", "⬇ " + t("rep_ready")); a.href = ready; a.setAttribute("download", ""); bar.append(a); }
     bar.append(pr);
     const go = () => {
-      month = mSel.value; lang = lSel.value;
-      history.replaceState(null, "", `?month=${month}&lang=${lang}`);
+      month = mSel.value; lang = lSel.value; lake = kSel.value;
+      history.replaceState(null, "", `?lake=${lake}&month=${month}&lang=${lang}`);
       render();
     };
-    mSel.addEventListener("change", go); lSel.addEventListener("change", go);
+    mSel.addEventListener("change", go); lSel.addEventListener("change", go); kSel.addEventListener("change", go);
   };
 
   const render = () => {
     document.documentElement.lang = lang;
     document.title = `LakeWatch · ${t("rep_doc")} · ${monthName(month)}`;
+    TL = timelineOf(lake);
+    if (TL) {
+      months = [...new Set(TL.days.map(d => d.slice(0, 7)))];
+      if (!months.includes(month)) month = months.includes(D.as_of.slice(0, 7)) ? D.as_of.slice(0, 7) : months[months.length - 1];
+    }
     renderBar();
     page.replaceChildren();
+    const lakeName = LAKES.find(([id]) => id === lake)[1];
+    if (!TL) {
+      // no data: say so, do not invent a report
+      const hd = el("header");
+      const l = el("div");
+      l.append(el("div", "brand", "PELANODE LAKEWATCH"), el("h1", "", `${t("rep_doc")} · ${lakeName}`));
+      const r = el("div"); r.append(el("span", "tag", t("rep_example")));
+      hd.append(l, r); page.append(hd);
+      page.append(el("p", "", t("rep_no_data")));
+      const a = el("a", "", "→ " + t("rep_new_lake")); a.href = `new-lake.html?lang=${lang}`;
+      page.append(a);
+      return;
+    }
+    const isB = lake === "brates";
     const idx = TL.days.map((d, i) => [d, i]).filter(([d]) => d.startsWith(month)).map(([, i]) => i);
     const passes = idx.filter(i => TL.pass[i] === TL.days[i] && TL.chl[i].some(v => v != null));
     const inMonth = iso => iso && iso.slice(0, 7) === month;
     const mStart = month + "-01", mEnd = TL.days[idx[idx.length - 1]];
-    const cases = D.cases.filter(c => c.opened_at.slice(0, 10) <= mEnd && (!c.closed_at || c.closed_at.slice(0, 10) >= mStart));
-    const opened = D.cases.filter(c => inMonth(c.opened_at));
-    const alerts = D.alerts.filter(a => inMonth(a.sent_at));
+    const lakeCases = D.cases.filter(c => c.zone_id.startsWith(lake + "-"));
+    const caseIds = new Set(lakeCases.map(c => c.id));
+    const cases = lakeCases.filter(c => c.opened_at.slice(0, 10) <= mEnd && (!c.closed_at || c.closed_at.slice(0, 10) >= mStart));
+    const opened = lakeCases.filter(c => inMonth(c.opened_at));
+    const alerts = D.alerts.filter(a => caseIds.has(a.case_id) && inMonth(a.sent_at));
 
     // header
     const hd = el("header");
     const l = el("div");
     l.append(el("div", "brand", "PELANODE LAKEWATCH"), el("h1", "", `${t("rep_doc")} · ${monthName(month)}`),
-             el("div", "sub", `${t("rep_lake")} · ${t("rep_upto", { date: day(mEnd) })}`));
+             el("div", "sub", `${t(isB ? "rep_lake" : "rep_lake_" + lake)} · ${t("rep_upto", { date: day(mEnd) })}`));
     const r = el("div"); r.style.textAlign = "right";
-    r.append(el("span", "tag", `${t("real_satellite")} · ${t("simulated_buoys")}`));
+    r.append(el("span", "tag", isB ? `${t("real_satellite")} · ${t("simulated_buoys")}` : t("real_satellite")));
     hd.append(l, r);
     page.append(hd);
 
@@ -164,6 +195,7 @@
     tile(t("rep_cases"), String(opened.length), opened.length ? "r" : "");
     tile(t("rep_alerts"), String(alerts.length));
     page.append(tiles);
+    if (!isB) { const n = el("p", "sub", t("rep_sat_only_note")); n.style.marginTop = "8px"; page.append(n); }
 
     // heatmap: zones x days
     page.append(el("h2", "", t("rep_heat")));
@@ -258,6 +290,7 @@
 
     // results over the year
     const kb = el("div", "avoid");
+    if (!isB) kb.style.display = "none"; // the 12-month results are Brateș's
     kb.append(el("h2", "", t("rep_kpi")));
     const kp = el("div", "kpis");
     const num = v => (Math.round(v * 10) / 10).toLocaleString(lang === "en" ? "en-GB" : lang === "no" ? "nb-NO" : lang);

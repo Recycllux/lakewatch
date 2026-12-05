@@ -4,6 +4,7 @@ Run:  python pipeline/build_all.py
 
 To fetch new data first (needs internet):
     python pipeline/ingest_sentinel2.py     new Sentinel-2 scenes (needs requirements-ingest.txt)
+    python pipeline/onboard_zaghen.py       Lake Zaghen from Sentinel-2 (same requirements)
     python pipeline/ingest_weather.py       new weather days
 
 The last step writes data/bundle.js, the data the dashboard (index.html) shows.
@@ -21,6 +22,7 @@ import build_exports  # noqa: E402
 import build_geometry  # noqa: E402
 import build_schemas  # noqa: E402
 import import_organiser  # noqa: E402
+import onboard_zaghen  # noqa: E402
 import import_pcl_database  # noqa: E402
 import ingest_sentinel2  # noqa: E402
 import ingest_weather  # noqa: E402
@@ -41,6 +43,7 @@ STEPS = [
     (simulate_buoy, []),
     (make_sample_data, []),
     (analyse, []),
+    (onboard_zaghen, ["--offline"]),
     (build_exports, []),
     (build_bundle, []),
 ]

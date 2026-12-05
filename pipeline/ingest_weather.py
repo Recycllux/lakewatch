@@ -122,7 +122,7 @@ def main() -> None:
     ap.add_argument("--from-file", type=Path, help="use a saved download instead of the internet")
     args = ap.parse_args()
     start, end = date.fromisoformat(args.start), date.fromisoformat(args.end)
-    lake_id = read_rows("lake")[0]["id"]
+    lake_id = "brates"
 
     if args.source == "ghcn":
         if args.from_file:

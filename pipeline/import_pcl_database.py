@@ -195,7 +195,7 @@ def main() -> None:
     ap.add_argument("--include-confidential", action="store_true",
                     help="also import 'Confidential data - unpublished' rows (they become public on GitHub Pages)")
     args = ap.parse_args()
-    rows, stats = load(args.xlsx, args.include_confidential, read_rows("lake")[0]["id"])
+    rows, stats = load(args.xlsx, args.include_confidential, "brates")
     years = sorted({r["observed_at"][:4] for r in rows})
     replace_rows("observation", rows, ID_PREFIX, meta_key="pcl_database", sort_key="observed_at", meta_value={
         "script": "pipeline/import_pcl_database.py", "file": args.xlsx.name, "sheet": SHEET,

@@ -28,7 +28,7 @@ import build_exports  # noqa: E402
 from lakewatch_data.dashboard_text import MONTH, POINT_NAMES, Texts  # noqa: E402
 from lakewatch_data.geo import point_in_ring  # noqa: E402
 from lakewatch_data.messages import LANGS, ZONE_NAMES  # noqa: E402
-from lakewatch_data.ui_text import ui_texts  # noqa: E402
+from lakewatch_data.ui_text import UI, ui_texts  # noqa: E402
 from lakewatch_data.tables import DATA, ROOT, read_rows  # noqa: E402
 
 OUT = DATA / "bundle.js"
@@ -387,6 +387,7 @@ def build() -> dict:
         "calibration": calibration,
         "chart": chart,
         "lake": lake,
+        "lakes": _other_lakes(t, tx, get_bl, as_of),
         "timeline": _timeline(t, lake_zones, get_bl, day),
         "reviews": [r for r in t["review"] if r["case_id"] == cid],
         "exports": build_exports.manifest(build_exports.build()),
@@ -402,6 +403,70 @@ def build() -> dict:
         "ui": ui_texts(),
         "i18n": tx.i18n(),
     }
+
+
+def _other_lakes(t, tx, get_bl, as_of: datetime) -> dict:
+    """Lakes watched by satellite only (step 23b): map at the dashboard's moment, timeline, outline."""
+    out = {}
+    for lake in t["lake"]:
+        if lake["id"] == LAKE_ID:
+            continue
+        zs = sorted((z for z in t["zone"] if z["lake_id"] == lake["id"]), key=lambda z: z["code"])
+        if not zs:
+            continue
+        ids = {z["id"] for z in zs}
+        day = as_of.strftime("%Y-%m-%d")
+        sat = [o for o in t["observation"] if o["zone_id"] in ids and o["source"] == "sentinel2"
+               and o["quality"] == "ok" and ts(o["observed_at"]) <= as_of]
+        last_pass = max((ts(o["observed_at"]) for o in sat if o["parameter"] == "chl_a"), default=None)
+        # no buoys: show the last clear pass, with the level the analysis gave that day
+        pass_day = last_pass.strftime("%Y-%m-%d") if last_pass else day
+        status = {s["zone_id"]: s for s in t["zone_status"] if s["zone_id"] in ids and s["day"] == pass_day}
+        legend, shapes, labels = [], [], []
+        for z in zs:
+            st = status.get(z["id"]) or {}
+            lvl = st.get("level") if st.get("level") in LEVEL_UI else "green"
+            sday = st.get("satellite_day")
+            val = {o["parameter"]: o["value"] for o in sat if o["zone_id"] == z["id"] and sday and o["observed_at"][:10] == sday}
+            name = tx.add(UI["zg_zone_" + z["code"]])
+            word = tx.add({"en": LEVEL_UI[lvl], **_upper_level(lvl)})
+            legend.append({"level": word, "symbol": LEVEL_SYMBOL[lvl], "color": LEVEL_TEXT_CLASS[lvl], "zone": name})
+            bl = get_bl(z["id"], as_of.month)
+            if "chl_a" in val and bl:
+                detail = tx.t("chl_detail", v=f"{val['chl_a']:.1f}", u=f"{bl['median']:.1f}")
+                if st.get("score") is not None:
+                    detail += " · " + tx.t("score", s=f"{st['score']:.1f}")
+                detail += " · " + tx.add({lang: fill_lang(UI["zg_water_note"][lang], w=f"{val.get('open_water', 0):.0f}")
+                                          for lang in LANGS})
+            else:
+                detail = tx.word("no clear view")
+            ring = z["geometry"]["coordinates"][0]
+            cx, cy = label_point(ring, [])
+            shapes.append({"latlngs": [[round(y, 5), round(x, 5)] for x, y in ring],
+                           "fill": chl_color(val["chl_a"]) if "chl_a" in val else "#334155",
+                           "stroke": LEVEL_STROKE[lvl], "fillOpacity": 0.42 if "chl_a" in val else 0.15})
+            labels.append({"coords": [round(cy, 5), round(cx, 5)], "level": "amber" if lvl == "yellow" else lvl,
+                           "text": f"{LEVEL_SYMBOL[lvl]} {name}", "detail": detail})
+        pass_meta = "Sentinel-2 chlorophyll-a · 20 m pixels · " + (
+            tx.add({lang: f"{_pass_word(lang)} {s}" for lang, s in tx.date(local(last_pass)).items()}) if last_pass else "")
+        ring = lake["geometry"]["coordinates"][0]
+        cx, cy = ring_centroid(ring)
+        out[lake["id"]] = {
+            "name": lake["name"], "area_km2": lake["area_km2"], "geometry_source": lake["geometry_source"],
+            "clear_days": len({o["observed_at"][:10] for o in t["observation"] if o["zone_id"] in ids
+                               and o["source"] == "sentinel2" and o["quality"] == "ok" and o["parameter"] == "chl_a"}),
+            "center_lonlat": [round(cx, 4), round(cy, 4)],
+            "zone_codes": [z["code"] for z in zs],
+            "map": {"eyebrow": tx.add(UI["zg_eyebrow"]), "passMeta": pass_meta, "center": [round(cy, 5), round(cx, 5)],
+                    "zoom": 15, "legend": legend, "zoneShapes": shapes, "zones": labels, "plumes": [], "buoys": [],
+                    "wp1": [], "icra": [], "samples": [], "pressures": []},
+            "timeline": _timeline(t, zs, get_bl, pass_day),
+        }
+    return out
+
+
+def fill_lang(tpl: str, **vals) -> str:
+    return re.sub(r"\{(\w+)\}", lambda m: str(vals.get(m.group(1), "")), tpl)
 
 
 def _w(key: str, lang: str) -> str:
@@ -431,7 +496,8 @@ def _timeline(t, lake_zones, get_bl, day: str) -> dict:
            if o["source"] == "sentinel2" and o["parameter"] == "chl_a" and o["quality"] == "ok"}
     by_day: dict[str, dict] = {}
     for st in t["zone_status"]:
-        by_day.setdefault(st["day"], {})[st["zone_id"]] = st
+        if st["zone_id"] in ids:
+            by_day.setdefault(st["day"], {})[st["zone_id"]] = st
     days = sorted(by_day)
     letter = {"red": "r", "yellow": "y", "green": "g"}
     out = {"zones": codes, "days": days, "levels": [], "scores": [], "chl": [], "pass": [], "case": []}

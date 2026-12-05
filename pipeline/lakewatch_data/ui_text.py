@@ -330,6 +330,50 @@ UI_ALERTS = {
 UI.update(UI_ALERTS)
 
 
+# Lake Zaghen (step 23b): its own zone names, so they never clash with Brateș Z1..Z5
+ZG_ZONE_NAMES = {
+    "Z1": {"en": "West basin", "ro": "Bazinul de vest", "el": "Δυτική λεκάνη", "hr": "Zapadni bazen", "no": "Vestbassenget", "cs": "Západní pánev"},
+    "Z2": {"en": "East basin", "ro": "Bazinul de est", "el": "Ανατολική λεκάνη", "hr": "Istočni bazen", "no": "Østbassenget", "cs": "Východní pánev"},
+}
+UI_ZAGHEN = {
+    "rep_lake_zaghen": {"en": "Lake Zaghen, Tulcea, Romania", "ro": "Lacul Zaghen, Tulcea, România", "el": "Λίμνη Zaghen, Τούλτσα, Ρουμανία",
+                        "hr": "Jezero Zaghen, Tulcea, Rumunjska", "no": "Zaghen-sjøen, Tulcea, Romania", "cs": "Jezero Zaghen, Tulcea, Rumunsko"},
+    "rep_lake_label": {"en": "Lake", "ro": "Lacul", "el": "Λίμνη", "hr": "Jezero", "no": "Innsjø", "cs": "Jezero"},
+    "rep_no_data": {"en": "LakeWatch has no data for this lake yet. The dashboard shows it with example values only.",
+                    "ro": "LakeWatch nu are încă date pentru acest lac. Panoul îl arată doar cu valori de exemplu.",
+                    "el": "Το LakeWatch δεν έχει ακόμη δεδομένα για αυτή τη λίμνη. Ο πίνακας τη δείχνει μόνο με τιμές παραδείγματος.",
+                    "hr": "LakeWatch još nema podataka za ovo jezero. Nadzorna ploča ga prikazuje samo s primjerima vrijednosti.",
+                    "no": "LakeWatch har ennå ingen data for denne innsjøen. Oversikten viser den bare med eksempelverdier.",
+                    "cs": "LakeWatch zatím pro toto jezero nemá data. Přehled ho ukazuje jen s ukázkovými hodnotami."},
+    "rep_new_lake": {"en": "What a new lake needs", "ro": "Ce îi trebuie unui lac nou", "el": "Τι χρειάζεται μια νέα λίμνη",
+                     "hr": "Što treba novom jezeru", "no": "Hva en ny innsjø trenger", "cs": "Co potřebuje nové jezero"},
+    "rep_example": {"en": "EXAMPLE", "ro": "EXEMPLU", "el": "ΠΑΡΑΔΕΙΓΜΑ", "hr": "PRIMJER", "no": "EKSEMPEL", "cs": "UKÁZKA"},
+    "rep_sat_only_note": {"en": "Satellite only: no buoys, so no cases or alerts are opened for this lake yet. Chlorophyll is measured on open-water pixels only.",
+                          "ro": "Doar satelit: fără geamanduri, deci pentru acest lac nu se deschid încă cazuri sau alerte. Clorofila se măsoară doar pe pixelii cu apă liberă.",
+                          "el": "Μόνο δορυφόρος: χωρίς σημαδούρες δεν ανοίγουν ακόμη περιπτώσεις ή ειδοποιήσεις για αυτή τη λίμνη. Η χλωροφύλλη μετριέται μόνο σε εικονοστοιχεία ανοιχτού νερού.",
+                          "hr": "Samo satelit: bez plutača se za ovo jezero još ne otvaraju slučajevi ni upozorenja. Klorofil se mjeri samo na pikselima otvorene vode.",
+                          "no": "Bare satellitt: uten bøyer åpnes det ennå ingen saker eller varsler for denne innsjøen. Klorofyll måles bare på piksler med åpent vann.",
+                          "cs": "Pouze satelit: bez bójí se pro toto jezero zatím neotevírají případy ani upozornění. Chlorofyl se měří jen na pixelech volné vody."},
+    "jump_now": {"en": "Back to {date}", "ro": "Înapoi la {date}", "el": "Πίσω στις {date}", "hr": "Natrag na {date}",
+                 "no": "Tilbake til {date}", "cs": "Zpět na {date}"},
+    "zg_eyebrow": {"en": "LAKE ZAGHEN, TULCEA · RESTORED WETLAND, ROMANIA", "ro": "LACUL ZAGHEN, TULCEA · ZONĂ UMEDĂ RESTAURATĂ, ROMÂNIA",
+                   "el": "ΛΙΜΝΗ ZAGHEN, ΤΟΥΛΤΣΑ · ΑΠΟΚΑΤΕΣΤΗΜΕΝΟΣ ΥΓΡΟΤΟΠΟΣ, ΡΟΥΜΑΝΙΑ", "hr": "JEZERO ZAGHEN, TULCEA · OBNOVLJENO MOČVARNO PODRUČJE, RUMUNJSKA",
+                   "no": "ZAGHEN-SJØEN, TULCEA · RESTAURERT VÅTMARK, ROMANIA", "cs": "JEZERO ZAGHEN, TULCEA · OBNOVENÝ MOKŘAD, RUMUNSKO"},
+    "zg_satellite_only": {"en": "Satellite only: no buoys, no field data yet", "ro": "Doar satelit: încă fără geamanduri și fără date de teren",
+                          "el": "Μόνο δορυφόρος: ακόμη χωρίς σημαδούρες και δεδομένα πεδίου", "hr": "Samo satelit: još bez plutača i terenskih podataka",
+                          "no": "Bare satellitt: ingen bøyer og ingen feltdata ennå", "cs": "Pouze satelit: zatím bez bójí a terénních dat"},
+    "zg_water_note": {"en": "Chlorophyll from open-water pixels only ({w}% of the zone); reeds and floating plants are left out.",
+                      "ro": "Clorofila doar din pixelii cu apă liberă ({w}% din zonă); stuful și plantele plutitoare sunt excluse.",
+                      "el": "Χλωροφύλλη μόνο από εικονοστοιχεία ανοιχτού νερού ({w}% της ζώνης)· καλάμια και επιπλέοντα φυτά εξαιρούνται.",
+                      "hr": "Klorofil samo iz piksela otvorene vode ({w} % zone); trska i plutajuće biljke su izostavljene.",
+                      "no": "Klorofyll bare fra piksler med åpent vann ({w} % av sonen); siv og flytende planter er utelatt.",
+                      "cs": "Chlorofyl jen z pixelů volné vody ({w} % zóny); rákos a plovoucí rostliny jsou vynechány."},
+}
+for _code, _names in ZG_ZONE_NAMES.items():
+    UI_ZAGHEN["zg_zone_" + _code] = _names
+UI.update(UI_ZAGHEN)
+
+
 def ui_texts() -> dict:
     out = dict(UI)
     for key in ("chl_detail", "score"):

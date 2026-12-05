@@ -112,7 +112,15 @@
   if (passPill) {
     const wrap = el("div", "lw-row");
     passPill.before(wrap);
-    wrap.append(badge("real_satellite", "real"), badge("simulated_buoys", "sim"), passPill);
+    const simB = badge("simulated_buoys", "sim"), satOnly = badge("zg_satellite_only", "real");
+    satOnly.style.display = "none";
+    wrap.append(badge("real_satellite", "real"), simB, satOnly, passPill);
+    // Zaghen has no buoys (simulated or not): say so instead
+    const sync = () => {
+      const zg = typeof currentLakeKey !== "undefined" && currentLakeKey === "Zaghen";
+      simB.style.display = zg ? "none" : ""; satOnly.style.display = zg ? "" : "none";
+    };
+    document.querySelectorAll(".lake-pill").forEach(p => p.addEventListener("click", () => setTimeout(sync, 0)));
   }
   // tab 3: buoy header
   const camTime = document.querySelector('[data-lw="camTime"]')?.parentElement;
@@ -182,10 +190,12 @@
   }
 
   // ---------- 17: map time slider ----------
-  const TL = D.timeline;
-  const brates = typeof LAKES_DATA !== "undefined" && LAKES_DATA["Brateș"];
+  // one slider per lake with a history: Brateș (satellite + buoys) and Zaghen (satellite only)
   const mapBox = document.getElementById("realLakeMap")?.parentElement;
-  if (TL && brates && brates.zoneShapes && mapBox) {
+  const sliders = {};
+  const makeSlider = (lakeKey, TL, withCase, zoneKey) => {
+    const brates = typeof LAKES_DATA !== "undefined" && LAKES_DATA[lakeKey];
+    if (!TL || !brates || !brates.zoneShapes || !mapBox) return;
     const base = {
       shapes: brates.zoneShapes.map(z => Object.assign({}, z)),
       zones: brates.zones.map(z => Object.assign({}, z)),
@@ -234,7 +244,7 @@
     range.setAttribute("aria-label", T("time_title"));
     track.append(range, bar);
     const caseEl = el("span", "lw-case");
-    const jump = el("button", "lw-jump", T("jump_case", { id: caseId }));
+    const jump = el("button", "lw-jump", withCase ? T("jump_case", { id: caseId }) : T("jump_now", { date: dateOf(TL.days[TL.start_index], false) }));
     jump.type = "button";
     box.append(play, label, track, caseEl, jump);
     mapBox.before(box);
@@ -259,17 +269,17 @@
           let detail = v == null ? T("no clear view")
             : T("chl_detail", { v: v.toFixed(1), u: (TL.usual[code][month - 1] || 0).toFixed(1) });
           if (s != null) detail += " · " + T("score", { s: s.toFixed(1) });
-          return Object.assign({}, z, { level: LEVEL[lv[k]], text: `${SYM[lv[k]]} ${T("zone_" + code)}`, detail });
+          return Object.assign({}, z, { level: LEVEL[lv[k]], text: `${SYM[lv[k]]} ${T(zoneKey + code)}`, detail });
         });
         brates.legend = TL.zones.map((code, k) => ({
-          level: T(WORD[lv[k]]), symbol: SYM[lv[k]], color: TEXT[lv[k]], zone: T("zone_" + code)
+          level: T(WORD[lv[k]]), symbol: SYM[lv[k]], color: TEXT[lv[k]], zone: T(zoneKey + code)
         }));
         brates.passMeta = "Sentinel-2 chlorophyll-a · 20 m pixels · " +
           (TL.pass[i] ? T("pass_on", { date: dateOf(TL.pass[i]) }) : T("no_pass"));
       }
       dayEl.textContent = (() => { const d = dateOf(TL.days[i]); register(LANGS.map(l => d[l])); return d.en; })();
       caseEl.textContent = TL.case[i] ? T("case_on_day", { id: TL.case[i] }) : "";
-      if (typeof currentLakeKey !== "undefined" && currentLakeKey === "Brateș") {
+      if (typeof currentLakeKey !== "undefined" && currentLakeKey === lakeKey) {
         const pm = document.getElementById("mapPassMeta");
         if (pm) pm.textContent = brates.passMeta;
         const lg = document.getElementById("mapZoneLegend");
@@ -299,17 +309,19 @@
     range.addEventListener("input", () => { stop(); apply(Number(range.value)); });
     jump.addEventListener("click", () => { stop(); range.value = TL.start_index; apply(TL.start_index); });
 
-    // only Lake Brateș has a history; hide the slider for the other lakes
-    document.querySelectorAll(".lake-pill").forEach(p => p.addEventListener("click", () => {
-      setTimeout(() => {
-        const isB = currentLakeKey === "Brateș";
-        box.style.display = isB ? "" : "none";
-        if (isB && Number(range.value) !== TL.start_index) apply(Number(range.value));
-        else if (!isB) stop();
-      }, 0);
-    }));
+    sliders[lakeKey] = { box, stop, refresh: () => { if (Number(range.value) !== TL.start_index) apply(Number(range.value)); } };
     apply(TL.start_index);
-  }
+  };
+  makeSlider("Brateș", D.timeline, true, "zone_");
+  if (D.lakes && D.lakes.zaghen) makeSlider("Zaghen", D.lakes.zaghen.timeline, false, "zg_zone_");
+  // show the slider of the lake on the map; lakes without a history have none
+  const showSlider = () => Object.entries(sliders).forEach(([k, sl]) => {
+    const on = typeof currentLakeKey !== "undefined" && currentLakeKey === k;
+    sl.box.style.display = on ? "" : "none";
+    if (on) sl.refresh(); else sl.stop();
+  });
+  document.querySelectorAll(".lake-pill").forEach(p => p.addEventListener("click", () => setTimeout(showSlider, 0)));
+  showSlider();
 
   // ---------- 19 / 19b / 20: Public and Researcher views (the role chips switch views) ----------
   const lang = () => (window.LakeWatchLang ? window.LakeWatchLang() : "EN").toLowerCase();
@@ -631,6 +643,9 @@
     const meth = el("ul", "lw-adv");
     ["m_sat", "m_score", "m_sim", "m_docs"].forEach(k => meth.append(el("li", "", T(k))));
     qL.append(meth);
+    const nl = el("a", "lw-go", T("rep_new_lake") + " →"); nl.href = "new-lake.html";
+    nl.style.alignSelf = "flex-start"; nl.style.textDecoration = "none";
+    qL.append(nl);
 
     // daily zone status explorer
     qR.append(el("div", "lw-h2", T("res_explore")));
@@ -734,7 +749,13 @@
     const [first, second] = ((D.text && D.text.footerAlert) || footer.textContent).split(" · ");
     const openBtn = el("button", "lw-flink", first); openBtn.type = "button";
     const repLink = el("a", "lw-flink", second || T("rep_open"));
-    repLink.href = "report.html?month=" + D.as_of.slice(0, 7);
+    const LAKE_IDS = { "Brateș": "brates", "Zaghen": "zaghen", "Trichonis": "trichonis", "Langvatnet": "langvatnet", "Vrana": "vrana", "Medard": "medard" };
+    const setRep = () => {
+      const k = typeof currentLakeKey !== "undefined" ? currentLakeKey : "Brateș";
+      repLink.href = `report.html?lake=${LAKE_IDS[k] || "brates"}&month=${D.as_of.slice(0, 7)}`;
+    };
+    setRep();
+    document.querySelectorAll(".lake-pill").forEach(p => p.addEventListener("click", () => setTimeout(setRep, 0)));
     footer.replaceChildren(openBtn, el("span", "", " · "), repLink);
 
     const caseOf = Object.fromEntries(D.cases.map(c => [c.id, c]));
@@ -804,5 +825,13 @@
     U.alert_msg_now = msgOf(caseOf[caseId]);
     openBtn.addEventListener("click", () => { build(); dlg.showModal(); });
     dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  }
+
+  // index.html?lake=Zaghen: open that lake on the map (links from the report and the new-lake page)
+  const want = new URLSearchParams(location.search).get("lake");
+  const pill = want && [...document.querySelectorAll(".lake-pill")].find(p => p.dataset.lake === want);
+  if (pill) {
+    document.querySelector('[data-tab="tab-map"]')?.click();
+    setTimeout(() => pill.click(), 60);
   }
 })();

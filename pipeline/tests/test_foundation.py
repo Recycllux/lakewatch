@@ -39,9 +39,9 @@ def test_lake_area_matches_known_size():
 
 
 def test_five_zones_cover_the_lake():
-    zones = read_rows("zone")
+    zones = [z for z in read_rows("zone") if z["lake_id"] == "brates"]
     assert [z["code"] for z in zones] == ["Z1", "Z2", "Z3", "Z4", "Z5"]
-    lake = read_rows("lake")[0]
+    lake = next(r for r in read_rows("lake") if r["id"] == "brates")
     total = sum(geo.polygon_area_km2(z["geometry"]["coordinates"]) for z in zones)
     assert abs(total - lake["area_km2"]) / lake["area_km2"] < 0.01
 
@@ -55,7 +55,9 @@ def test_three_sampling_points_inside_their_zone():
 def test_geometry_buoy_and_sample_data_are_reproducible():
     built = {**build_geometry.build(), **simulate_buoy.build(), **make_sample_data.build()}
     for name, rows in built.items():
-        on_disk = json.loads(json.dumps(read_rows(name)))
+        # lake and zone also hold Lake Zaghen (pipeline/onboard_zaghen.py)
+        on_disk = json.loads(json.dumps([r for r in read_rows(name) if name not in ("lake", "zone")
+                                         or r["id"].startswith("brates")]))
         assert json.loads(json.dumps(rows)) == on_disk, f"{name} differs: run python pipeline/build_all.py"
 
 
@@ -73,3 +75,24 @@ def test_everything_generated_is_marked_simulated():
     for r in read_rows("observation"):
         if r["source"] in ("sentinel2", "noaa_ghcn", "open_meteo"):
             assert r["simulated"] is False, r["id"]
+
+
+def test_zaghen_is_a_satellite_only_lake():
+    lake = next(r for r in read_rows("lake") if r["id"] == "zaghen")
+    assert "Sentinel-2" in lake["geometry_source"] and 0.5 < lake["area_km2"] < 5
+    zones = [z for z in read_rows("zone") if z["lake_id"] == "zaghen"]
+    assert [z["code"] for z in zones] == ["Z1", "Z2"]
+    total = sum(geo.polygon_area_km2(z["geometry"]["coordinates"]) for z in zones)
+    assert abs(total - lake["area_km2"]) / lake["area_km2"] < 0.02
+    obs = [o for o in read_rows("observation") if o["lake_id"] == "zaghen"]
+    assert obs and all(o["source"] == "sentinel2" and not o["simulated"] for o in obs)
+    assert not [n for n in read_rows("node") if n["lake_id"] == "zaghen"]  # no buoys, real or simulated
+    assert not [c for c in read_rows("case") if c["lake_id"] == "zaghen"]
+
+
+def test_zaghen_rows_are_reproducible_from_the_cache():
+    import onboard_zaghen
+    outline = json.loads(onboard_zaghen.OUTLINE.read_text(encoding="utf-8"))["geometry"]
+    zones = onboard_zaghen.zones_from(outline)
+    disk = [z for z in read_rows("zone") if z["lake_id"] == "zaghen"]
+    assert json.loads(json.dumps(zones)) == json.loads(json.dumps(disk)), "run python pipeline/onboard_zaghen.py --offline"
