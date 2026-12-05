@@ -200,3 +200,17 @@ Two more layers on the map of Lake Brateș (tab 2), each with its own switch. Bo
   - Only one tile is read, so a lake on the edge of a tile may be cut.
   - The browser refuses outlines over 60 km²; use the pipeline for those.
   - Adding the lake to the dashboard, with zones, daily levels and a report, still follows the Zaghen steps.
+
+### What a lake costs per year (section F, part 4)
+
+`cost.html` (linked from the *With and without LakeWatch* dialog, the Researcher view, *What a new lake needs* and *Add a lake*). It compares three ways of watching a lake, per lake per year, and shows how the total grows with the number of lakes.
+
+- **The three ways:**
+  - Classic: a routine boat visit every month, with lab samples at 3 points (as in the impact counter).
+  - LakeWatch, satellite only: one targeted visit with one sample per episode found, the cloud, and staff time.
+  - LakeWatch with buoys: the same, plus buoys, probes and cameras spread over their life, upkeep, mobile data and boat trips to service them.
+- **Default result for one lake:** classic €6,240, satellite only €3,364, with 3 buoys €9,059. With 10 lakes the shared costs are split, so satellite only drops to €2,738 per lake. Buoys cost more than classic for one lake; what they buy is time (a reading every 15 minutes, at night and under clouds). The page says so.
+- **One file for the prices:** `pipeline/lakewatch_data/costs.py`. Each price has a public source (GitHub Pages limits, ESA on free Sentinel data, Cloud SQL and Cloud Run pricing, the INS average wage) or is marked as our assumption. The buoy prices are assumptions to replace with PelaNode's real ones. The impact counter takes its two prices from the same file, and the episodes a year come from the impact counter, so the pages agree.
+- **Editable in the page:** every value can be changed; the change stays only in that browser (`localStorage`). The number of lakes and the Google Cloud switch go into the URL (`cost.html?lakes=10&cloud=0`).
+- **Same sum twice:** `costs.per_lake_year()` in Python and `perLakeYear()` in `assets/cost.js`; a test checks the Python totals and the browser was checked against them.
+- **Offline:** prices and sums are in `data/bundle.js`; only the source links need a connection. Six languages (`co_*` strings in `ui_text.py`).

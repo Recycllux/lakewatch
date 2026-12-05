@@ -107,6 +107,7 @@
     how: ["How it runs: {cmd}, then {cmd2}.", "Cum rulează: {cmd}, apoi {cmd2}.", "Πώς εκτελείται: {cmd}, μετά {cmd2}.", "Kako se pokreće: {cmd}, zatim {cmd2}.", "Slik kjøres det: {cmd}, deretter {cmd2}.", "Jak se spouští: {cmd}, potom {cmd2}."],
     seeMap: ["See Zaghen on the map", "Vezi Zaghen pe hartă", "Δείτε τη Zaghen στον χάρτη", "Pogledajte Zaghen na karti", "Se Zaghen på kartet", "Zobrazit Zaghen na mapě"],
     tryIt: ["Add a lake in 5 minutes: draw it, read its year from the satellite", "Adaugă un lac în 5 minute: îl desenezi, îi citești anul din satelit", "Προσθέστε μια λίμνη σε 5 λεπτά: σχεδιάστε την, διαβάστε τη χρονιά της από τον δορυφόρο", "Dodajte jezero za 5 minuta: nacrtajte ga, učitajte njegovu godinu sa satelita", "Legg til en innsjø på 5 minutter: tegn den, les året fra satellitten", "Přidejte jezero za 5 minut: nakreslete ho, načtěte jeho rok ze satelitu"],
+    seeCost: ["What it costs per year", "Cât costă pe an", "Πόσο κοστίζει ετησίως", "Koliko stoji godišnje", "Hva det koster per år", "Kolik to stojí ročně"],
     seeRep: ["Zaghen monthly report", "Raportul lunar Zaghen", "Μηνιαία αναφορά Zaghen", "Mjesečno izvješće Zaghen", "Månedsrapport Zaghen", "Měsíční zpráva Zaghen"],
   };
   const q = new URLSearchParams(location.search);
@@ -167,7 +168,8 @@
     const a0 = el("a", "y", t("tryIt") + " →"); a0.href = `add-lake.html?lang=${lang}`;
     const a1 = el("a", "d", t("seeMap")); a1.href = "index.html?lake=Zaghen";
     const a2 = el("a", "d", t("seeRep")); a2.href = `report.html?lake=zaghen&lang=${lang}`;
-    cta.append(a0, a1, a2);
+    const a3 = el("a", "d", t("seeCost")); a3.href = `cost.html?lang=${lang}`;
+    cta.append(a0, a1, a2, a3);
     m.append(cta);
   };
   render();

@@ -682,7 +682,9 @@
     nl.style.alignSelf = "flex-start"; nl.style.textDecoration = "none";
     const al = el("a", "lw-go", T("al_title") + " →"); al.href = "add-lake.html";
     al.style.alignSelf = "flex-start"; al.style.textDecoration = "none";
-    qL.append(nl, al);
+    const ca = el("a", "lw-go", T("co_link") + " →"); ca.href = "cost.html";
+    ca.style.alignSelf = "flex-start"; ca.style.textDecoration = "none";
+    qL.append(nl, al, ca);
 
     // daily zone status explorer
     qR.append(el("div", "lw-h2", T("res_explore")));
@@ -1204,6 +1206,10 @@
       inner.append(el("div", "lw-note", T("im_cost_note", { visit: fmt(IM.costs.field_visit), sample: fmt(IM.costs.lab_sample) })));
       const sim = IM.episodes.find(e => e.simulated);
       if (sim) inner.append(el("div", "lw-note", T("cmp_count_note", { id: sim.id })));
+      const co = el("a", "lw-go lw-cost"); co.href = "cost.html?lang=" + lang();
+      co.style.alignSelf = "flex-start"; co.style.textDecoration = "none";
+      co.append(el("span", "", T("co_link")), el("span", "", " →"));
+      inner.append(co);
       dlg.replaceChildren(inner);
     };
     btn.addEventListener("click", () => { build(); dlg.showModal(); });

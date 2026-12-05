@@ -7783,6 +7783,254 @@ window.LAKEWATCH_DATA = {
    "saved": 3860
   }
  },
+ "costs": {
+  "prices": [
+   {
+    "id": "field_visit",
+    "group": "classic",
+    "value": 250,
+    "unit": "eur_visit",
+    "source": null,
+    "note": "One boat trip with two people, half a day, transport. Also used for LakeWatch's targeted visits."
+   },
+   {
+    "id": "lab_sample",
+    "group": "classic",
+    "value": 90,
+    "unit": "eur_sample",
+    "source": null,
+    "note": "Lab analysis of one water sample: chlorophyll-a and nutrients (N, P)."
+   },
+   {
+    "id": "routine_visits",
+    "group": "classic",
+    "value": 12,
+    "unit": "per_year",
+    "source": "model",
+    "note": "One routine visit a month, as in the impact counter (pipeline/analyse.py, ROUTINE_DAY)."
+   },
+   {
+    "id": "routine_points",
+    "group": "classic",
+    "value": 3,
+    "unit": "samples_visit",
+    "source": "model",
+    "note": "Sampling points per routine visit at Lake Brateș (pipeline/analyse.py, ROUTINE_POINTS)."
+   },
+   {
+    "id": "pages",
+    "group": "shared",
+    "value": 0,
+    "unit": "eur_month",
+    "source": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+    "note": "Today: the site is static, on GitHub Pages, free for a public repository (1 GB site, 100 GB a month)."
+   },
+   {
+    "id": "sentinel",
+    "group": "shared",
+    "value": 0,
+    "unit": "eur_month",
+    "source": "https://www.esa.int/Applications/Observing_the_Earth/Copernicus/Free_access_to_Copernicus_Sentinel_satellite_data",
+    "note": "Sentinel-2 images are free and open; we read them from the AWS open-data copy, also free."
+   },
+   {
+    "id": "cloud_db",
+    "group": "shared",
+    "value": 8,
+    "unit": "eur_month",
+    "source": "https://www.bytebase.com/dbcost/cloudsql/instance/db-f1-micro/",
+    "cloud": true,
+    "note": "Later on Google Cloud: Cloud SQL PostgreSQL db-f1-micro in Frankfurt, about USD 9 a month (≈ EUR 8)."
+   },
+   {
+    "id": "cloud_disk",
+    "group": "shared",
+    "value": 2,
+    "unit": "eur_month",
+    "source": null,
+    "cloud": true,
+    "note": "10 GB of database disk and backups; Google bills storage separately (see Cloud SQL pricing)."
+   },
+   {
+    "id": "cloud_run",
+    "group": "shared",
+    "value": 0,
+    "unit": "eur_month",
+    "source": "https://cloud.google.com/run/pricing",
+    "cloud": true,
+    "note": "Cloud Run for the nightly pipeline and alerts: within the free tier (2 million requests a month)."
+   },
+   {
+    "id": "staff_rate",
+    "group": "shared",
+    "value": 12,
+    "unit": "eur_hour",
+    "source": "https://www.bursa.ro/ins-castigul-salarial-mediu-brut-in-luna-mai-a-atins-9483-lei-24585956",
+    "note": "Average gross wage in Romania, May 2026 (INS): 9,483 lei a month ≈ 56 lei an hour, plus 2.25% employer tax, at about 5.1 lei per euro."
+   },
+   {
+    "id": "platform_hours",
+    "group": "shared",
+    "value": 4,
+    "unit": "hours_month",
+    "source": null,
+    "note": "Keeping the platform running: updates, checking that the satellite passes arrived."
+   },
+   {
+    "id": "episodes",
+    "group": "lake",
+    "value": 7,
+    "unit": "per_year",
+    "source": "model",
+    "note": "Episodes a year that need a targeted visit and one lab sample: Lake Brateș, 2026, from the impact counter."
+   },
+   {
+    "id": "review_hours",
+    "group": "lake",
+    "value": 2,
+    "unit": "hours_month",
+    "source": null,
+    "note": "Reading alerts and the monthly report for one lake."
+   },
+   {
+    "id": "lw_routine_visits",
+    "group": "lake",
+    "value": 0,
+    "unit": "per_year",
+    "source": null,
+    "note": "Routine visits you still keep with LakeWatch, for example the legally required ones. 0, as in the impact counter."
+   },
+   {
+    "id": "buoys",
+    "group": "buoy",
+    "value": 3,
+    "unit": "per_lake",
+    "source": "model",
+    "note": "Buoys per lake: Lake Brateș has three (PN-01..03, simulated in this demo)."
+   },
+   {
+    "id": "buoy_hull",
+    "group": "buoy",
+    "value": 1500,
+    "unit": "eur_buoy",
+    "source": null,
+    "note": "Hull, mooring, solar panel, battery, logger and modem."
+   },
+   {
+    "id": "probe",
+    "group": "buoy",
+    "value": 2500,
+    "unit": "eur_buoy",
+    "source": null,
+    "note": "Chlorophyll-a fluorescence, dissolved oxygen and temperature probes."
+   },
+   {
+    "id": "camera",
+    "group": "buoy",
+    "value": 300,
+    "unit": "eur_buoy",
+    "source": null,
+    "note": "Camera that photographs the water surface."
+   },
+   {
+    "id": "life_years",
+    "group": "buoy",
+    "value": 5,
+    "unit": "years",
+    "source": null,
+    "note": "Years the hardware lasts; its price is spread over them."
+   },
+   {
+    "id": "upkeep_pct",
+    "group": "buoy",
+    "value": 15,
+    "unit": "pct_year",
+    "source": null,
+    "note": "Spare parts, cleaning and probe calibration each year, as a share of the hardware price."
+   },
+   {
+    "id": "sim_data",
+    "group": "buoy",
+    "value": 5,
+    "unit": "eur_month",
+    "source": null,
+    "note": "Mobile data for one buoy (a reading every 15 minutes and a few photos)."
+   },
+   {
+    "id": "service_visits",
+    "group": "buoy",
+    "value": 4,
+    "unit": "per_year",
+    "source": null,
+    "note": "Boat trips a year to clean and check a lake's buoys, at the field-visit price."
+   }
+  ],
+  "one": {
+   "lines": {
+    "classic": {
+     "routine_visits": 3000,
+     "routine_samples": 3240
+    },
+    "satellite": {
+     "routine_visits": 0,
+     "targeted": 2380,
+     "cloud": 120.0,
+     "staff": 864.0
+    },
+    "buoys": {
+     "routine_visits": 0,
+     "targeted": 2380,
+     "cloud": 120.0,
+     "staff": 864.0,
+     "hardware": 2580.0,
+     "upkeep": 1935.0,
+     "sim": 180,
+     "service": 1000
+    }
+   },
+   "total": {
+    "classic": 6240,
+    "satellite": 3364.0,
+    "buoys": 9059.0
+   }
+  },
+  "ten": {
+   "lines": {
+    "classic": {
+     "routine_visits": 3000,
+     "routine_samples": 3240
+    },
+    "satellite": {
+     "routine_visits": 0,
+     "targeted": 2380,
+     "cloud": 12.0,
+     "staff": 345.59999999999997
+    },
+    "buoys": {
+     "routine_visits": 0,
+     "targeted": 2380,
+     "cloud": 12.0,
+     "staff": 345.59999999999997,
+     "hardware": 2580.0,
+     "upkeep": 1935.0,
+     "sim": 180,
+     "service": 1000
+    }
+   },
+   "total": {
+    "classic": 6240,
+    "satellite": 2737.6,
+    "buoys": 8432.6
+   }
+  },
+  "impact_year": {
+   "episodes": 7,
+   "caught_by_routine": 2,
+   "days_earlier": 113
+  },
+  "first_day": "2025-12-05",
+  "last_day": "2026-12-06"
+ },
  "map_layers": {
   "sources": [
    {
@@ -18793,6 +19041,878 @@ window.LAKEWATCH_DATA = {
    "hr": "Isprobajte",
    "no": "Prøv det",
    "cs": "Vyzkoušejte"
+  },
+  "co_title": {
+   "en": "What watching a lake costs per year",
+   "ro": "Cât costă pe an monitorizarea unui lac",
+   "el": "Πόσο κοστίζει ετησίως η παρακολούθηση μιας λίμνης",
+   "hr": "Koliko godišnje stoji praćenje jezera",
+   "no": "Hva det koster å overvåke en innsjø per år",
+   "cs": "Kolik ročně stojí sledování jezera"
+  },
+  "co_eye": {
+   "en": "COST PER LAKE · PER YEAR",
+   "ro": "COST PE LAC · PE AN",
+   "el": "ΚΟΣΤΟΣ ΑΝΑ ΛΙΜΝΗ · ΑΝΑ ΕΤΟΣ",
+   "hr": "TROŠAK PO JEZERU · GODIŠNJE",
+   "no": "KOSTNAD PER INNSJØ · PER ÅR",
+   "cs": "NÁKLADY NA JEZERO · ROČNĚ"
+  },
+  "co_lead": {
+   "en": "Classic monitoring against LakeWatch, for one lake and for many. Every price shows its source or is marked as our assumption. Change any value below and the page recomputes; nothing is sent anywhere.",
+   "ro": "Monitorizarea clasică față de LakeWatch, pentru un lac și pentru mai multe. Fiecare preț își arată sursa sau e marcat ca presupunerea noastră. Schimbați orice valoare de mai jos și pagina recalculează; nu se trimite nimic nicăieri.",
+   "el": "Κλασική παρακολούθηση έναντι LakeWatch, για μία λίμνη και για πολλές. Κάθε τιμή δείχνει την πηγή της ή σημειώνεται ως δική μας υπόθεση. Αλλάξτε οποιαδήποτε τιμή παρακάτω και η σελίδα ξαναϋπολογίζει· τίποτα δεν αποστέλλεται.",
+   "hr": "Klasično praćenje naspram LakeWatcha, za jedno jezero i za više njih. Svaka cijena pokazuje izvor ili je označena kao naša pretpostavka. Promijenite bilo koju vrijednost ispod i stranica ponovno računa; ništa se nikamo ne šalje.",
+   "no": "Klassisk overvåking mot LakeWatch, for én innsjø og for mange. Hver pris viser kilden sin eller er merket som vår antakelse. Endre en verdi nedenfor, så regner siden på nytt; ingenting sendes noe sted.",
+   "cs": "Klasické sledování proti LakeWatch, pro jedno jezero i pro mnoho. Každá cena uvádí zdroj, nebo je označena jako náš předpoklad. Změňte kteroukoli hodnotu níže a stránka přepočítá; nic se nikam neodesílá."
+  },
+  "co_link": {
+   "en": "What it costs per year",
+   "ro": "Cât costă pe an",
+   "el": "Πόσο κοστίζει ετησίως",
+   "hr": "Koliko stoji godišnje",
+   "no": "Hva det koster per år",
+   "cs": "Kolik to stojí ročně"
+  },
+  "co_col_classic": {
+   "en": "Classic monitoring",
+   "ro": "Monitorizare clasică",
+   "el": "Κλασική παρακολούθηση",
+   "hr": "Klasično praćenje",
+   "no": "Klassisk overvåking",
+   "cs": "Klasické sledování"
+  },
+  "co_col_sat": {
+   "en": "LakeWatch, satellite only",
+   "ro": "LakeWatch, doar satelit",
+   "el": "LakeWatch, μόνο δορυφόρος",
+   "hr": "LakeWatch, samo satelit",
+   "no": "LakeWatch, kun satellitt",
+   "cs": "LakeWatch, jen satelit"
+  },
+  "co_col_buoys": {
+   "en": "LakeWatch with buoys",
+   "ro": "LakeWatch cu geamanduri",
+   "el": "LakeWatch με σημαδούρες",
+   "hr": "LakeWatch s plutačama",
+   "no": "LakeWatch med bøyer",
+   "cs": "LakeWatch s bójemi"
+  },
+  "co_sub_classic": {
+   "en": "A boat visit every month, lab samples at fixed points",
+   "ro": "O vizită cu barca în fiecare lună, probe de laborator în puncte fixe",
+   "el": "Μία επίσκεψη με βάρκα κάθε μήνα, δείγματα εργαστηρίου σε σταθερά σημεία",
+   "hr": "Posjet brodom svaki mjesec, laboratorijski uzorci na stalnim točkama",
+   "no": "Et båtbesøk hver måned, laboratorieprøver på faste punkter",
+   "cs": "Návštěva lodí každý měsíc, laboratorní vzorky na pevných místech"
+  },
+  "co_sub_sat": {
+   "en": "Sentinel-2 every few days, a visit only when it finds an episode",
+   "ro": "Sentinel-2 la câteva zile, o vizită doar când găsește un episod",
+   "el": "Sentinel-2 κάθε λίγες μέρες, επίσκεψη μόνο όταν βρίσκει επεισόδιο",
+   "hr": "Sentinel-2 svakih nekoliko dana, posjet samo kad pronađe epizodu",
+   "no": "Sentinel-2 med noen dagers mellomrom, besøk bare når den finner en episode",
+   "cs": "Sentinel-2 každých pár dní, návštěva jen když najde epizodu"
+  },
+  "co_sub_buoys": {
+   "en": "Plus PelaNode buoys: a reading every 15 minutes, at night and under clouds",
+   "ro": "Plus geamanduri PelaNode: o citire la 15 minute, noaptea și sub nori",
+   "el": "Και σημαδούρες PelaNode: μέτρηση κάθε 15 λεπτά, τη νύχτα και κάτω από σύννεφα",
+   "hr": "Uz plutače PelaNode: očitanje svakih 15 minuta, noću i ispod oblaka",
+   "no": "Pluss PelaNode-bøyer: en måling hvert 15. minutt, om natten og under skyer",
+   "cs": "Navíc bóje PelaNode: měření každých 15 minut, v noci i pod mraky"
+  },
+  "co_per_lake_year": {
+   "en": "per lake per year",
+   "ro": "pe lac pe an",
+   "el": "ανά λίμνη ανά έτος",
+   "hr": "po jezeru godišnje",
+   "no": "per innsjø per år",
+   "cs": "na jezero ročně"
+  },
+  "co_less": {
+   "en": "{eur} less than classic",
+   "ro": "cu {eur} mai puțin decât clasic",
+   "el": "{eur} λιγότερα από την κλασική",
+   "hr": "{eur} manje od klasičnog",
+   "no": "{eur} mindre enn klassisk",
+   "cs": "o {eur} méně než klasicky"
+  },
+  "co_more": {
+   "en": "{eur} more than classic",
+   "ro": "cu {eur} mai mult decât clasic",
+   "el": "{eur} περισσότερα από την κλασική",
+   "hr": "{eur} više od klasičnog",
+   "no": "{eur} mer enn klassisk",
+   "cs": "o {eur} více než klasicky"
+  },
+  "co_lakes": {
+   "en": "Number of lakes",
+   "ro": "Numărul de lacuri",
+   "el": "Αριθμός λιμνών",
+   "hr": "Broj jezera",
+   "no": "Antall innsjøer",
+   "cs": "Počet jezer"
+  },
+  "co_cloud": {
+   "en": "Include the later move to Google Cloud",
+   "ro": "Include mutarea ulterioară pe Google Cloud",
+   "el": "Συμπερίληψη της μελλοντικής μετάβασης στο Google Cloud",
+   "hr": "Uključi kasniji prelazak na Google Cloud",
+   "no": "Ta med den senere flyttingen til Google Cloud",
+   "cs": "Zahrnout pozdější přechod na Google Cloud"
+  },
+  "co_shared_note": {
+   "en": "Costs shared by all lakes (cloud, keeping the platform running) are split over the number of lakes, so each extra lake costs less.",
+   "ro": "Costurile comune tuturor lacurilor (cloud, întreținerea platformei) se împart la numărul de lacuri, deci fiecare lac în plus costă mai puțin.",
+   "el": "Τα κοινά κόστη όλων των λιμνών (cloud, λειτουργία της πλατφόρμας) μοιράζονται στον αριθμό των λιμνών, άρα κάθε επιπλέον λίμνη κοστίζει λιγότερο.",
+   "hr": "Zajednički troškovi svih jezera (oblak, održavanje platforme) dijele se na broj jezera, pa svako dodatno jezero stoji manje.",
+   "no": "Kostnader som deles av alle innsjøene (sky, drift av plattformen) fordeles på antall innsjøer, så hver ekstra innsjø koster mindre.",
+   "cs": "Náklady společné všem jezerům (cloud, provoz platformy) se dělí počtem jezer, takže každé další jezero stojí méně."
+  },
+  "co_break": {
+   "en": "Breakdown per lake per year (lakes: {n})",
+   "ro": "Defalcare pe lac pe an (lacuri: {n})",
+   "el": "Ανάλυση ανά λίμνη ανά έτος (λίμνες: {n})",
+   "hr": "Raščlamba po jezeru godišnje (jezera: {n})",
+   "no": "Fordeling per innsjø per år (innsjøer: {n})",
+   "cs": "Rozpis na jezero ročně (jezer: {n})"
+  },
+  "co_l_routine_visits": {
+   "en": "Routine boat visits",
+   "ro": "Vizite de rutină cu barca",
+   "el": "Τακτικές επισκέψεις με βάρκα",
+   "hr": "Redoviti posjeti brodom",
+   "no": "Rutinemessige båtbesøk",
+   "cs": "Pravidelné návštěvy lodí"
+  },
+  "co_l_routine_samples": {
+   "en": "Lab samples on routine visits",
+   "ro": "Probe de laborator la vizitele de rutină",
+   "el": "Δείγματα εργαστηρίου στις τακτικές επισκέψεις",
+   "hr": "Laboratorijski uzorci pri redovitim posjetima",
+   "no": "Laboratorieprøver ved rutinebesøk",
+   "cs": "Laboratorní vzorky při pravidelných návštěvách"
+  },
+  "co_l_targeted": {
+   "en": "Targeted visits, one sample each",
+   "ro": "Vizite țintite, câte o probă",
+   "el": "Στοχευμένες επισκέψεις, ένα δείγμα η καθεμία",
+   "hr": "Ciljani posjeti, po jedan uzorak",
+   "no": "Målrettede besøk, én prøve hver",
+   "cs": "Cílené návštěvy, po jednom vzorku"
+  },
+  "co_l_cloud": {
+   "en": "Cloud and hosting (share)",
+   "ro": "Cloud și găzduire (cota)",
+   "el": "Cloud και φιλοξενία (μερίδιο)",
+   "hr": "Oblak i hosting (udio)",
+   "no": "Sky og drift av nettsted (andel)",
+   "cs": "Cloud a hosting (podíl)"
+  },
+  "co_l_staff": {
+   "en": "Staff time",
+   "ro": "Timp de lucru al personalului",
+   "el": "Χρόνος προσωπικού",
+   "hr": "Radno vrijeme osoblja",
+   "no": "Arbeidstid",
+   "cs": "Čas pracovníků"
+  },
+  "co_l_hardware": {
+   "en": "Buoys, probes, cameras (over their life)",
+   "ro": "Geamanduri, sonde, camere (pe durata de viață)",
+   "el": "Σημαδούρες, αισθητήρες, κάμερες (στη διάρκεια ζωής τους)",
+   "hr": "Plutače, sonde, kamere (kroz vijek trajanja)",
+   "no": "Bøyer, sonder, kameraer (over levetiden)",
+   "cs": "Bóje, sondy, kamery (za dobu životnosti)"
+  },
+  "co_l_upkeep": {
+   "en": "Buoy upkeep and calibration",
+   "ro": "Întreținerea și calibrarea geamandurilor",
+   "el": "Συντήρηση και βαθμονόμηση σημαδούρων",
+   "hr": "Održavanje i umjeravanje plutača",
+   "no": "Vedlikehold og kalibrering av bøyer",
+   "cs": "Údržba a kalibrace bójí"
+  },
+  "co_l_sim": {
+   "en": "Buoy mobile data",
+   "ro": "Date mobile pentru geamanduri",
+   "el": "Δεδομένα κινητής για τις σημαδούρες",
+   "hr": "Mobilni podaci plutača",
+   "no": "Mobildata for bøyene",
+   "cs": "Mobilní data bójí"
+  },
+  "co_l_service": {
+   "en": "Boat trips to service the buoys",
+   "ro": "Ieșiri cu barca pentru geamanduri",
+   "el": "Διαδρομές με βάρκα για συντήρηση σημαδούρων",
+   "hr": "Izlasci brodom radi servisa plutača",
+   "no": "Båtturer for å etterse bøyene",
+   "cs": "Výjezdy lodí k servisu bójí"
+  },
+  "co_total": {
+   "en": "Total per lake per year",
+   "ro": "Total pe lac pe an",
+   "el": "Σύνολο ανά λίμνη ανά έτος",
+   "hr": "Ukupno po jezeru godišnje",
+   "no": "Totalt per innsjø per år",
+   "cs": "Celkem na jezero ročně"
+  },
+  "co_total_n": {
+   "en": "Total per year, all lakes ({n})",
+   "ro": "Total pe an, toate lacurile ({n})",
+   "el": "Σύνολο ανά έτος, όλες οι λίμνες ({n})",
+   "hr": "Ukupno godišnje, sva jezera ({n})",
+   "no": "Totalt per år, alle innsjøer ({n})",
+   "cs": "Celkem ročně, všechna jezera ({n})"
+  },
+  "co_get": {
+   "en": "What you get (Lake Brateș, {from} – {to})",
+   "ro": "Ce obțineți (Lacul Brateș, {from} – {to})",
+   "el": "Τι κερδίζετε (Λίμνη Brateș, {from} – {to})",
+   "hr": "Što dobivate (jezero Brateș, {from} – {to})",
+   "no": "Hva du får (Brateș-sjøen, {from} – {to})",
+   "cs": "Co získáte (jezero Brateș, {from} – {to})"
+  },
+  "co_g_found": {
+   "en": "Episodes found",
+   "ro": "Episoade găsite",
+   "el": "Επεισόδια που βρέθηκαν",
+   "hr": "Pronađene epizode",
+   "no": "Episoder funnet",
+   "cs": "Nalezené epizody"
+  },
+  "co_g_days": {
+   "en": "Days earlier than the next routine visit, summed",
+   "ro": "Zile mai devreme decât următoarea vizită de rutină, însumate",
+   "el": "Ημέρες νωρίτερα από την επόμενη τακτική επίσκεψη, αθροιστικά",
+   "hr": "Dana ranije od sljedećeg redovitog posjeta, zbrojeno",
+   "no": "Dager tidligere enn neste rutinebesøk, summert",
+   "cs": "Dní dříve než příští pravidelná návštěva, součet"
+  },
+  "co_g_per": {
+   "en": "Cost per episode found",
+   "ro": "Cost pe episod găsit",
+   "el": "Κόστος ανά επεισόδιο που βρέθηκε",
+   "hr": "Trošak po pronađenoj epizodi",
+   "no": "Kostnad per episode funnet",
+   "cs": "Náklady na nalezenou epizodu"
+  },
+  "co_g_seen": {
+   "en": "How often the lake is seen",
+   "ro": "Cât de des e văzut lacul",
+   "el": "Πόσο συχνά βλέπουμε τη λίμνη",
+   "hr": "Koliko se često jezero vidi",
+   "no": "Hvor ofte innsjøen blir sett",
+   "cs": "Jak často je jezero vidět"
+  },
+  "co_v_month": {
+   "en": "once a month",
+   "ro": "o dată pe lună",
+   "el": "μία φορά τον μήνα",
+   "hr": "jednom mjesečno",
+   "no": "én gang i måneden",
+   "cs": "jednou za měsíc"
+  },
+  "co_v_pass": {
+   "en": "each clear satellite pass",
+   "ro": "la fiecare trecere fără nori",
+   "el": "σε κάθε καθαρή διέλευση δορυφόρου",
+   "hr": "pri svakom vedrom preletu",
+   "no": "ved hver skyfrie passering",
+   "cs": "při každém bezoblačném přeletu"
+  },
+  "co_v_15": {
+   "en": "every 15 minutes, and each pass",
+   "ro": "la 15 minute și la fiecare trecere",
+   "el": "κάθε 15 λεπτά και σε κάθε διέλευση",
+   "hr": "svakih 15 minuta i pri svakom preletu",
+   "no": "hvert 15. minutt og ved hver passering",
+   "cs": "každých 15 minut a při každém přeletu"
+  },
+  "co_honest": {
+   "en": "For one lake, buoys cost more than classic monitoring. What they buy is time: a reading every 15 minutes, at night and under clouds, so an episode is seen hours after it starts instead of days. With many lakes, put buoys only where the stakes are highest.",
+   "ro": "Pentru un singur lac, geamandurile costă mai mult decât monitorizarea clasică. Ce cumpărați cu ele e timp: o citire la 15 minute, noaptea și sub nori, deci un episod e văzut la câteva ore după ce începe, nu după zile. Când aveți multe lacuri, puneți geamanduri doar unde miza e cea mai mare.",
+   "el": "Για μία λίμνη, οι σημαδούρες κοστίζουν περισσότερο από την κλασική παρακολούθηση. Αυτό που αγοράζουν είναι χρόνος: μέτρηση κάθε 15 λεπτά, τη νύχτα και κάτω από σύννεφα, ώστε ένα επεισόδιο να φαίνεται ώρες και όχι μέρες μετά την έναρξή του. Με πολλές λίμνες, βάλτε σημαδούρες μόνο εκεί όπου διακυβεύονται τα περισσότερα.",
+   "hr": "Za jedno jezero plutače stoje više od klasičnog praćenja. Ono što kupujete jest vrijeme: očitanje svakih 15 minuta, noću i ispod oblaka, pa se epizoda vidi nekoliko sati nakon početka, a ne nakon nekoliko dana. Kad imate mnogo jezera, postavite plutače samo ondje gdje je najviše u igri.",
+   "no": "For én innsjø koster bøyer mer enn klassisk overvåking. Det de kjøper, er tid: en måling hvert 15. minutt, om natten og under skyer, så en episode sees timer etter at den starter i stedet for dager. Med mange innsjøer, sett bøyer bare der mest står på spill.",
+   "cs": "U jednoho jezera stojí bóje víc než klasické sledování. Kupujete jimi čas: měření každých 15 minut, v noci i pod mraky, takže epizodu uvidíte hodiny po jejím začátku, ne dny. Při mnoha jezerech dejte bóje jen tam, kde je nejvíc v sázce."
+  },
+  "co_chart": {
+   "en": "Total cost per year by number of lakes",
+   "ro": "Costul total pe an după numărul de lacuri",
+   "el": "Συνολικό ετήσιο κόστος ανά αριθμό λιμνών",
+   "hr": "Ukupni godišnji trošak prema broju jezera",
+   "no": "Total kostnad per år etter antall innsjøer",
+   "cs": "Celkové roční náklady podle počtu jezer"
+  },
+  "co_chart_y": {
+   "en": "euro per year",
+   "ro": "euro pe an",
+   "el": "ευρώ ανά έτος",
+   "hr": "eura godišnje",
+   "no": "euro per år",
+   "cs": "eur ročně"
+  },
+  "co_chart_x": {
+   "en": "number of lakes",
+   "ro": "numărul de lacuri",
+   "el": "αριθμός λιμνών",
+   "hr": "broj jezera",
+   "no": "antall innsjøer",
+   "cs": "počet jezer"
+  },
+  "co_n_lakes": {
+   "en": "Lakes: {n}",
+   "ro": "Lacuri: {n}",
+   "el": "Λίμνες: {n}",
+   "hr": "Jezera: {n}",
+   "no": "Innsjøer: {n}",
+   "cs": "Jezer: {n}"
+  },
+  "co_prices": {
+   "en": "Prices and assumptions",
+   "ro": "Prețuri și presupuneri",
+   "el": "Τιμές και υποθέσεις",
+   "hr": "Cijene i pretpostavke",
+   "no": "Priser og antakelser",
+   "cs": "Ceny a předpoklady"
+  },
+  "co_prices_help": {
+   "en": "Change a value to see the result. Your changes stay in this browser only. The defaults are in {file}.",
+   "ro": "Schimbați o valoare ca să vedeți rezultatul. Modificările rămân doar în acest browser. Valorile implicite sunt în {file}.",
+   "el": "Αλλάξτε μια τιμή για να δείτε το αποτέλεσμα. Οι αλλαγές σας μένουν μόνο σε αυτόν τον περιηγητή. Οι προεπιλογές βρίσκονται στο {file}.",
+   "hr": "Promijenite vrijednost da vidite rezultat. Promjene ostaju samo u ovom pregledniku. Zadane vrijednosti su u {file}.",
+   "no": "Endre en verdi for å se resultatet. Endringene blir bare i denne nettleseren. Standardverdiene ligger i {file}.",
+   "cs": "Změňte hodnotu a uvidíte výsledek. Změny zůstanou jen v tomto prohlížeči. Výchozí hodnoty jsou v {file}."
+  },
+  "co_reset": {
+   "en": "Back to the defaults",
+   "ro": "Înapoi la valorile implicite",
+   "el": "Επαναφορά προεπιλογών",
+   "hr": "Vrati zadane vrijednosti",
+   "no": "Tilbake til standard",
+   "cs": "Zpět na výchozí"
+  },
+  "co_changed": {
+   "en": "{n} values changed",
+   "ro": "{n} valori schimbate",
+   "el": "{n} τιμές άλλαξαν",
+   "hr": "{n} vrijednosti promijenjeno",
+   "no": "{n} verdier endret",
+   "cs": "{n} hodnot změněno"
+  },
+  "co_grp_classic": {
+   "en": "Classic monitoring",
+   "ro": "Monitorizare clasică",
+   "el": "Κλασική παρακολούθηση",
+   "hr": "Klasično praćenje",
+   "no": "Klassisk overvåking",
+   "cs": "Klasické sledování"
+  },
+  "co_grp_shared": {
+   "en": "Shared by all lakes",
+   "ro": "Comune tuturor lacurilor",
+   "el": "Κοινά για όλες τις λίμνες",
+   "hr": "Zajedničko svim jezerima",
+   "no": "Delt av alle innsjøene",
+   "cs": "Společné všem jezerům"
+  },
+  "co_grp_lake": {
+   "en": "Each lake with LakeWatch",
+   "ro": "Fiecare lac cu LakeWatch",
+   "el": "Κάθε λίμνη με LakeWatch",
+   "hr": "Svako jezero s LakeWatchom",
+   "no": "Hver innsjø med LakeWatch",
+   "cs": "Každé jezero s LakeWatch"
+  },
+  "co_grp_buoy": {
+   "en": "Buoys",
+   "ro": "Geamanduri",
+   "el": "Σημαδούρες",
+   "hr": "Plutače",
+   "no": "Bøyer",
+   "cs": "Bóje"
+  },
+  "co_src": {
+   "en": "source",
+   "ro": "sursă",
+   "el": "πηγή",
+   "hr": "izvor",
+   "no": "kilde",
+   "cs": "zdroj"
+  },
+  "co_assumed": {
+   "en": "assumption",
+   "ro": "presupunere",
+   "el": "υπόθεση",
+   "hr": "pretpostavka",
+   "no": "antakelse",
+   "cs": "předpoklad"
+  },
+  "co_model": {
+   "en": "from this dashboard",
+   "ro": "din acest panou",
+   "el": "από αυτόν τον πίνακα",
+   "hr": "s ove nadzorne ploče",
+   "no": "fra denne oversikten",
+   "cs": "z tohoto přehledu"
+  },
+  "co_cloud_tag": {
+   "en": "Google Cloud, later",
+   "ro": "Google Cloud, ulterior",
+   "el": "Google Cloud, αργότερα",
+   "hr": "Google Cloud, kasnije",
+   "no": "Google Cloud, senere",
+   "cs": "Google Cloud, později"
+  },
+  "co_offline_note": {
+   "en": "Works offline: the prices and the sums are in the page; the source links need a connection.",
+   "ro": "Funcționează offline: prețurile și calculele sunt în pagină; linkurile către surse au nevoie de conexiune.",
+   "el": "Λειτουργεί εκτός σύνδεσης: οι τιμές και οι υπολογισμοί είναι στη σελίδα· οι σύνδεσμοι πηγών χρειάζονται σύνδεση.",
+   "hr": "Radi bez veze: cijene i izračuni su na stranici; poveznice na izvore trebaju vezu.",
+   "no": "Virker uten nett: prisene og summene ligger i siden; kildelenkene trenger nett.",
+   "cs": "Funguje offline: ceny i výpočty jsou ve stránce; odkazy na zdroje potřebují připojení."
+  },
+  "co_u_eur_visit": {
+   "en": "€ / visit",
+   "ro": "€ / vizită",
+   "el": "€ / επίσκεψη",
+   "hr": "€ / posjet",
+   "no": "€ / besøk",
+   "cs": "€ / návštěva"
+  },
+  "co_u_eur_sample": {
+   "en": "€ / sample",
+   "ro": "€ / probă",
+   "el": "€ / δείγμα",
+   "hr": "€ / uzorak",
+   "no": "€ / prøve",
+   "cs": "€ / vzorek"
+  },
+  "co_u_per_year": {
+   "en": "per year",
+   "ro": "pe an",
+   "el": "ανά έτος",
+   "hr": "godišnje",
+   "no": "per år",
+   "cs": "ročně"
+  },
+  "co_u_samples_visit": {
+   "en": "samples / visit",
+   "ro": "probe / vizită",
+   "el": "δείγματα / επίσκεψη",
+   "hr": "uzoraka / posjet",
+   "no": "prøver / besøk",
+   "cs": "vzorků / návštěva"
+  },
+  "co_u_eur_month": {
+   "en": "€ / month",
+   "ro": "€ / lună",
+   "el": "€ / μήνα",
+   "hr": "€ / mjesec",
+   "no": "€ / måned",
+   "cs": "€ / měsíc"
+  },
+  "co_u_eur_hour": {
+   "en": "€ / hour",
+   "ro": "€ / oră",
+   "el": "€ / ώρα",
+   "hr": "€ / sat",
+   "no": "€ / time",
+   "cs": "€ / hodina"
+  },
+  "co_u_hours_month": {
+   "en": "hours / month",
+   "ro": "ore / lună",
+   "el": "ώρες / μήνα",
+   "hr": "sati / mjesec",
+   "no": "timer / måned",
+   "cs": "hodin / měsíc"
+  },
+  "co_u_per_lake": {
+   "en": "per lake",
+   "ro": "pe lac",
+   "el": "ανά λίμνη",
+   "hr": "po jezeru",
+   "no": "per innsjø",
+   "cs": "na jezero"
+  },
+  "co_u_eur_buoy": {
+   "en": "€ / buoy",
+   "ro": "€ / geamandură",
+   "el": "€ / σημαδούρα",
+   "hr": "€ / plutača",
+   "no": "€ / bøye",
+   "cs": "€ / bóje"
+  },
+  "co_u_years": {
+   "en": "years",
+   "ro": "ani",
+   "el": "έτη",
+   "hr": "godina",
+   "no": "år",
+   "cs": "let"
+  },
+  "co_u_pct_year": {
+   "en": "% / year",
+   "ro": "% / an",
+   "el": "% / έτος",
+   "hr": "% / godišnje",
+   "no": "% / år",
+   "cs": "% / rok"
+  },
+  "co_p_field_visit": {
+   "en": "Field visit by boat",
+   "ro": "Vizită pe teren cu barca",
+   "el": "Επίσκεψη πεδίου με βάρκα",
+   "hr": "Terenski posjet brodom",
+   "no": "Feltbesøk med båt",
+   "cs": "Terénní návštěva lodí"
+  },
+  "co_p_lab_sample": {
+   "en": "Lab analysis, one sample",
+   "ro": "Analiză de laborator, o probă",
+   "el": "Εργαστηριακή ανάλυση, ένα δείγμα",
+   "hr": "Laboratorijska analiza, jedan uzorak",
+   "no": "Laboratorieanalyse, én prøve",
+   "cs": "Laboratorní rozbor, jeden vzorek"
+  },
+  "co_p_routine_visits": {
+   "en": "Routine visits",
+   "ro": "Vizite de rutină",
+   "el": "Τακτικές επισκέψεις",
+   "hr": "Redoviti posjeti",
+   "no": "Rutinebesøk",
+   "cs": "Pravidelné návštěvy"
+  },
+  "co_p_routine_points": {
+   "en": "Sampling points",
+   "ro": "Puncte de prelevare",
+   "el": "Σημεία δειγματοληψίας",
+   "hr": "Točke uzorkovanja",
+   "no": "Prøvepunkter",
+   "cs": "Odběrná místa"
+  },
+  "co_p_pages": {
+   "en": "Website hosting (GitHub Pages)",
+   "ro": "Găzduirea site-ului (GitHub Pages)",
+   "el": "Φιλοξενία ιστότοπου (GitHub Pages)",
+   "hr": "Hosting stranice (GitHub Pages)",
+   "no": "Nettstedsdrift (GitHub Pages)",
+   "cs": "Hosting webu (GitHub Pages)"
+  },
+  "co_p_sentinel": {
+   "en": "Sentinel-2 images",
+   "ro": "Imagini Sentinel-2",
+   "el": "Εικόνες Sentinel-2",
+   "hr": "Snimke Sentinel-2",
+   "no": "Sentinel-2-bilder",
+   "cs": "Snímky Sentinel-2"
+  },
+  "co_p_cloud_db": {
+   "en": "Database (Cloud SQL)",
+   "ro": "Bază de date (Cloud SQL)",
+   "el": "Βάση δεδομένων (Cloud SQL)",
+   "hr": "Baza podataka (Cloud SQL)",
+   "no": "Database (Cloud SQL)",
+   "cs": "Databáze (Cloud SQL)"
+  },
+  "co_p_cloud_disk": {
+   "en": "Database disk and backups",
+   "ro": "Disc și copii de rezervă",
+   "el": "Δίσκος βάσης και αντίγραφα ασφαλείας",
+   "hr": "Disk baze i sigurnosne kopije",
+   "no": "Databasedisk og sikkerhetskopier",
+   "cs": "Disk databáze a zálohy"
+  },
+  "co_p_cloud_run": {
+   "en": "Pipeline and alerts (Cloud Run)",
+   "ro": "Procesare și alerte (Cloud Run)",
+   "el": "Επεξεργασία και ειδοποιήσεις (Cloud Run)",
+   "hr": "Obrada i upozorenja (Cloud Run)",
+   "no": "Prosessering og varsler (Cloud Run)",
+   "cs": "Zpracování a upozornění (Cloud Run)"
+  },
+  "co_p_staff_rate": {
+   "en": "Staff cost per hour",
+   "ro": "Costul unei ore de muncă",
+   "el": "Κόστος προσωπικού ανά ώρα",
+   "hr": "Trošak rada po satu",
+   "no": "Lønnskostnad per time",
+   "cs": "Náklady práce za hodinu"
+  },
+  "co_p_platform_hours": {
+   "en": "Running the platform",
+   "ro": "Întreținerea platformei",
+   "el": "Λειτουργία της πλατφόρμας",
+   "hr": "Održavanje platforme",
+   "no": "Drift av plattformen",
+   "cs": "Provoz platformy"
+  },
+  "co_p_episodes": {
+   "en": "Episodes needing a visit",
+   "ro": "Episoade care cer o vizită",
+   "el": "Επεισόδια που χρειάζονται επίσκεψη",
+   "hr": "Epizode koje traže posjet",
+   "no": "Episoder som trenger besøk",
+   "cs": "Epizody vyžadující návštěvu"
+  },
+  "co_p_review_hours": {
+   "en": "Reading alerts and reports",
+   "ro": "Citirea alertelor și rapoartelor",
+   "el": "Ανάγνωση ειδοποιήσεων και αναφορών",
+   "hr": "Čitanje upozorenja i izvješća",
+   "no": "Lese varsler og rapporter",
+   "cs": "Čtení upozornění a zpráv"
+  },
+  "co_p_lw_routine_visits": {
+   "en": "Routine visits kept",
+   "ro": "Vizite de rutină păstrate",
+   "el": "Τακτικές επισκέψεις που διατηρούνται",
+   "hr": "Zadržani redoviti posjeti",
+   "no": "Rutinebesøk som beholdes",
+   "cs": "Ponechané pravidelné návštěvy"
+  },
+  "co_p_buoys": {
+   "en": "Buoys per lake",
+   "ro": "Geamanduri pe lac",
+   "el": "Σημαδούρες ανά λίμνη",
+   "hr": "Plutača po jezeru",
+   "no": "Bøyer per innsjø",
+   "cs": "Bójí na jezero"
+  },
+  "co_p_buoy_hull": {
+   "en": "Buoy body and power",
+   "ro": "Corpul geamandurii și alimentarea",
+   "el": "Σώμα σημαδούρας και τροφοδοσία",
+   "hr": "Tijelo plutače i napajanje",
+   "no": "Bøyekropp og strøm",
+   "cs": "Tělo bóje a napájení"
+  },
+  "co_p_probe": {
+   "en": "Water probes",
+   "ro": "Sonde pentru apă",
+   "el": "Αισθητήρες νερού",
+   "hr": "Sonde za vodu",
+   "no": "Vannsonder",
+   "cs": "Vodní sondy"
+  },
+  "co_p_camera": {
+   "en": "Camera",
+   "ro": "Cameră",
+   "el": "Κάμερα",
+   "hr": "Kamera",
+   "no": "Kamera",
+   "cs": "Kamera"
+  },
+  "co_p_life_years": {
+   "en": "Hardware life",
+   "ro": "Durata de viață a echipamentului",
+   "el": "Διάρκεια ζωής εξοπλισμού",
+   "hr": "Vijek opreme",
+   "no": "Levetid for utstyret",
+   "cs": "Životnost vybavení"
+  },
+  "co_p_upkeep_pct": {
+   "en": "Upkeep and calibration",
+   "ro": "Întreținere și calibrare",
+   "el": "Συντήρηση και βαθμονόμηση",
+   "hr": "Održavanje i umjeravanje",
+   "no": "Vedlikehold og kalibrering",
+   "cs": "Údržba a kalibrace"
+  },
+  "co_p_sim_data": {
+   "en": "Mobile data per buoy",
+   "ro": "Date mobile pe geamandură",
+   "el": "Δεδομένα κινητής ανά σημαδούρα",
+   "hr": "Mobilni podaci po plutači",
+   "no": "Mobildata per bøye",
+   "cs": "Mobilní data na bóji"
+  },
+  "co_p_service_visits": {
+   "en": "Buoy service trips",
+   "ro": "Ieșiri de service la geamanduri",
+   "el": "Διαδρομές συντήρησης σημαδούρων",
+   "hr": "Servisni izlasci do plutača",
+   "no": "Serviceturer til bøyene",
+   "cs": "Servisní výjezdy k bójím"
+  },
+  "co_n_field_visit": {
+   "en": "One boat trip with two people, half a day, transport. Also used for LakeWatch's targeted visits.",
+   "ro": "O ieșire cu barca, două persoane, o jumătate de zi, transport. Folosit și pentru vizitele țintite LakeWatch.",
+   "el": "Μία διαδρομή με βάρκα, δύο άτομα, μισή μέρα, μεταφορά. Χρησιμοποιείται και για τις στοχευμένες επισκέψεις του LakeWatch.",
+   "hr": "Jedan izlazak brodom, dvije osobe, pola dana, prijevoz. Koristi se i za ciljane posjete LakeWatcha.",
+   "no": "Én båttur med to personer, en halv dag, transport. Brukes også for LakeWatchs målrettede besøk.",
+   "cs": "Jeden výjezd lodí, dva lidé, půl dne, doprava. Platí i pro cílené návštěvy LakeWatch."
+  },
+  "co_n_lab_sample": {
+   "en": "Lab analysis of one water sample: chlorophyll-a and nutrients (N, P).",
+   "ro": "Analiza de laborator a unei probe de apă: clorofilă-a și nutrienți (N, P).",
+   "el": "Εργαστηριακή ανάλυση ενός δείγματος νερού: χλωροφύλλη-α και θρεπτικά (N, P).",
+   "hr": "Laboratorijska analiza jednog uzorka vode: klorofil-a i hranjive tvari (N, P).",
+   "no": "Laboratorieanalyse av én vannprøve: klorofyll-a og næringsstoffer (N, P).",
+   "cs": "Laboratorní rozbor jednoho vzorku vody: chlorofyl-a a živiny (N, P)."
+  },
+  "co_n_routine_visits": {
+   "en": "One routine visit a month, as in the impact counter (pipeline/analyse.py, ROUTINE_DAY).",
+   "ro": "O vizită de rutină pe lună, ca în contorul de impact (pipeline/analyse.py, ROUTINE_DAY).",
+   "el": "Μία τακτική επίσκεψη τον μήνα, όπως στον μετρητή επίδρασης (pipeline/analyse.py, ROUTINE_DAY).",
+   "hr": "Jedan redoviti posjet mjesečno, kao u brojaču učinka (pipeline/analyse.py, ROUTINE_DAY).",
+   "no": "Ett rutinebesøk i måneden, som i effektmåleren (pipeline/analyse.py, ROUTINE_DAY).",
+   "cs": "Jedna pravidelná návštěva měsíčně, jako v počítadle dopadu (pipeline/analyse.py, ROUTINE_DAY)."
+  },
+  "co_n_routine_points": {
+   "en": "Sampling points per routine visit at Lake Brateș (pipeline/analyse.py, ROUTINE_POINTS).",
+   "ro": "Puncte de prelevare la fiecare vizită de rutină pe Lacul Brateș (pipeline/analyse.py, ROUTINE_POINTS).",
+   "el": "Σημεία δειγματοληψίας ανά τακτική επίσκεψη στη λίμνη Brateș (pipeline/analyse.py, ROUTINE_POINTS).",
+   "hr": "Točke uzorkovanja po redovitom posjetu na jezeru Brateș (pipeline/analyse.py, ROUTINE_POINTS).",
+   "no": "Prøvepunkter per rutinebesøk på Brateș-sjøen (pipeline/analyse.py, ROUTINE_POINTS).",
+   "cs": "Odběrná místa při každé pravidelné návštěvě jezera Brateș (pipeline/analyse.py, ROUTINE_POINTS)."
+  },
+  "co_n_pages": {
+   "en": "Today: the site is static, on GitHub Pages, free for a public repository (1 GB site, 100 GB a month).",
+   "ro": "Acum: site-ul e static, pe GitHub Pages, gratuit pentru un depozit public (site de 1 GB, 100 GB pe lună).",
+   "el": "Σήμερα: ο ιστότοπος είναι στατικός, στο GitHub Pages, δωρεάν για δημόσιο αποθετήριο (1 GB ιστότοπος, 100 GB τον μήνα).",
+   "hr": "Danas: stranica je statična, na GitHub Pagesu, besplatno za javni repozitorij (stranica do 1 GB, 100 GB mjesečno).",
+   "no": "I dag: nettstedet er statisk, på GitHub Pages, gratis for et offentlig repository (1 GB nettsted, 100 GB i måneden).",
+   "cs": "Dnes: web je statický, na GitHub Pages, zdarma pro veřejný repozitář (web do 1 GB, 100 GB měsíčně)."
+  },
+  "co_n_sentinel": {
+   "en": "Sentinel-2 images are free and open; we read them from the AWS open-data copy, also free.",
+   "ro": "Imaginile Sentinel-2 sunt gratuite și deschise; le citim din copia de date deschise de pe AWS, tot gratuită.",
+   "el": "Οι εικόνες Sentinel-2 είναι δωρεάν και ανοιχτές· τις διαβάζουμε από το ανοιχτό αντίγραφο στο AWS, επίσης δωρεάν.",
+   "hr": "Snimke Sentinel-2 su besplatne i otvorene; čitamo ih iz otvorene kopije na AWS-u, također besplatne.",
+   "no": "Sentinel-2-bilder er gratis og åpne; vi leser dem fra den åpne kopien på AWS, også gratis.",
+   "cs": "Snímky Sentinel-2 jsou zdarma a otevřené; čteme je z otevřené kopie na AWS, také zdarma."
+  },
+  "co_n_cloud_db": {
+   "en": "Later on Google Cloud: Cloud SQL PostgreSQL db-f1-micro in Frankfurt, about USD 9 a month (≈ EUR 8).",
+   "ro": "Ulterior pe Google Cloud: Cloud SQL PostgreSQL db-f1-micro în Frankfurt, circa 9 USD pe lună (≈ 8 EUR).",
+   "el": "Αργότερα στο Google Cloud: Cloud SQL PostgreSQL db-f1-micro στη Φρανκφούρτη, περίπου 9 USD τον μήνα (≈ 8 EUR).",
+   "hr": "Kasnije na Google Cloudu: Cloud SQL PostgreSQL db-f1-micro u Frankfurtu, oko 9 USD mjesečno (≈ 8 EUR).",
+   "no": "Senere på Google Cloud: Cloud SQL PostgreSQL db-f1-micro i Frankfurt, rundt 9 USD i måneden (≈ 8 EUR).",
+   "cs": "Později na Google Cloud: Cloud SQL PostgreSQL db-f1-micro ve Frankfurtu, asi 9 USD měsíčně (≈ 8 EUR)."
+  },
+  "co_n_cloud_disk": {
+   "en": "10 GB of database disk and backups; Google bills storage separately (see Cloud SQL pricing).",
+   "ro": "10 GB de disc și copii de rezervă; Google facturează stocarea separat (vezi prețurile Cloud SQL).",
+   "el": "10 GB δίσκου και αντιγράφων ασφαλείας· η Google χρεώνει την αποθήκευση χωριστά (βλ. τιμές Cloud SQL).",
+   "hr": "10 GB diska i sigurnosnih kopija; Google naplaćuje pohranu zasebno (vidi cijene Cloud SQL-a).",
+   "no": "10 GB databasedisk og sikkerhetskopier; Google fakturerer lagring separat (se Cloud SQL-priser).",
+   "cs": "10 GB disku a záloh; Google účtuje úložiště zvlášť (viz ceník Cloud SQL)."
+  },
+  "co_n_cloud_run": {
+   "en": "Cloud Run for the nightly pipeline and alerts: within the free tier (2 million requests a month).",
+   "ro": "Cloud Run pentru procesarea de noapte și alerte: în limita gratuită (2 milioane de cereri pe lună).",
+   "el": "Cloud Run για τη νυχτερινή επεξεργασία και τις ειδοποιήσεις: εντός της δωρεάν βαθμίδας (2 εκατομμύρια αιτήματα τον μήνα).",
+   "hr": "Cloud Run za noćnu obradu i upozorenja: unutar besplatne razine (2 milijuna zahtjeva mjesečno).",
+   "no": "Cloud Run for nattlig prosessering og varsler: innenfor gratisnivået (2 millioner forespørsler i måneden).",
+   "cs": "Cloud Run pro noční zpracování a upozornění: v rámci bezplatné úrovně (2 miliony požadavků měsíčně)."
+  },
+  "co_n_staff_rate": {
+   "en": "Average gross wage in Romania, May 2026 (INS): 9,483 lei a month ≈ 56 lei an hour, plus 2.25% employer tax, at about 5.1 lei per euro.",
+   "ro": "Câștigul salarial mediu brut în România, mai 2026 (INS): 9.483 lei pe lună ≈ 56 lei pe oră, plus 2,25% contribuția angajatorului, la circa 5,1 lei pentru un euro.",
+   "el": "Μέσος ακαθάριστος μισθός στη Ρουμανία, Μάιος 2026 (INS): 9.483 lei τον μήνα ≈ 56 lei την ώρα, συν 2,25% εισφορά εργοδότη, με περίπου 5,1 lei ανά ευρώ.",
+   "hr": "Prosječna bruto plaća u Rumunjskoj, svibanj 2026. (INS): 9.483 leja mjesečno ≈ 56 leja na sat, plus 2,25 % doprinosa poslodavca, uz oko 5,1 lej za euro.",
+   "no": "Gjennomsnittlig bruttolønn i Romania, mai 2026 (INS): 9 483 lei i måneden ≈ 56 lei i timen, pluss 2,25 % arbeidsgiveravgift, med omtrent 5,1 lei per euro.",
+   "cs": "Průměrná hrubá mzda v Rumunsku, květen 2026 (INS): 9 483 lei měsíčně ≈ 56 lei za hodinu, plus 2,25 % odvod zaměstnavatele, při kurzu asi 5,1 lei za euro."
+  },
+  "co_n_platform_hours": {
+   "en": "Keeping the platform running: updates, checking that the satellite passes arrived.",
+   "ro": "Întreținerea platformei: actualizări, verificarea că au sosit trecerile satelitului.",
+   "el": "Λειτουργία της πλατφόρμας: ενημερώσεις, έλεγχος ότι έφτασαν οι διελεύσεις του δορυφόρου.",
+   "hr": "Održavanje platforme: ažuriranja, provjera jesu li stigli preleti satelita.",
+   "no": "Drift av plattformen: oppdateringer, sjekke at satellittpasseringene kom.",
+   "cs": "Provoz platformy: aktualizace, kontrola, že dorazily přelety satelitu."
+  },
+  "co_n_episodes": {
+   "en": "Episodes a year that need a targeted visit and one lab sample: Lake Brateș, 2026, from the impact counter.",
+   "ro": "Episoade pe an care cer o vizită țintită și o probă de laborator: Lacul Brateș, 2026, din contorul de impact.",
+   "el": "Επεισόδια ανά έτος που χρειάζονται στοχευμένη επίσκεψη και ένα δείγμα: λίμνη Brateș, 2026, από τον μετρητή επίδρασης.",
+   "hr": "Epizode godišnje koje traže ciljani posjet i jedan uzorak: jezero Brateș, 2026., iz brojača učinka.",
+   "no": "Episoder i året som trenger et målrettet besøk og én prøve: Brateș-sjøen, 2026, fra effektmåleren.",
+   "cs": "Epizody za rok, které vyžadují cílenou návštěvu a jeden vzorek: jezero Brateș, 2026, z počítadla dopadu."
+  },
+  "co_n_review_hours": {
+   "en": "Reading alerts and the monthly report for one lake.",
+   "ro": "Citirea alertelor și a raportului lunar pentru un lac.",
+   "el": "Ανάγνωση ειδοποιήσεων και της μηνιαίας αναφοράς για μία λίμνη.",
+   "hr": "Čitanje upozorenja i mjesečnog izvješća za jedno jezero.",
+   "no": "Lese varsler og månedsrapporten for én innsjø.",
+   "cs": "Čtení upozornění a měsíční zprávy pro jedno jezero."
+  },
+  "co_n_lw_routine_visits": {
+   "en": "Routine visits you still keep with LakeWatch, for example the legally required ones. 0, as in the impact counter.",
+   "ro": "Vizitele de rutină pe care le păstrați cu LakeWatch, de exemplu cele cerute de lege. 0, ca în contorul de impact.",
+   "el": "Τακτικές επισκέψεις που διατηρείτε με το LakeWatch, για παράδειγμα όσες απαιτεί ο νόμος. 0, όπως στον μετρητή επίδρασης.",
+   "hr": "Redoviti posjeti koje zadržavate uz LakeWatch, na primjer oni propisani zakonom. 0, kao u brojaču učinka.",
+   "no": "Rutinebesøk du fortsatt beholder med LakeWatch, for eksempel de lovpålagte. 0, som i effektmåleren.",
+   "cs": "Pravidelné návštěvy, které si s LakeWatch ponecháte, například ty zákonem povinné. 0, jako v počítadle dopadu."
+  },
+  "co_n_buoys": {
+   "en": "Buoys per lake: Lake Brateș has three (PN-01..03, simulated in this demo).",
+   "ro": "Geamanduri pe lac: Lacul Brateș are trei (PN-01..03, simulate în această demonstrație).",
+   "el": "Σημαδούρες ανά λίμνη: η λίμνη Brateș έχει τρεις (PN-01..03, προσομοιωμένες σε αυτή την επίδειξη).",
+   "hr": "Plutače po jezeru: jezero Brateș ima tri (PN-01..03, simulirane u ovom prikazu).",
+   "no": "Bøyer per innsjø: Brateș-sjøen har tre (PN-01..03, simulert i denne demoen).",
+   "cs": "Bóje na jezero: jezero Brateș má tři (PN-01..03, v této ukázce simulované)."
+  },
+  "co_n_buoy_hull": {
+   "en": "Hull, mooring, solar panel, battery, logger and modem.",
+   "ro": "Corp, ancorare, panou solar, baterie, logger și modem.",
+   "el": "Σκάφος, αγκυροβόληση, ηλιακό πάνελ, μπαταρία, καταγραφικό και μόντεμ.",
+   "hr": "Trup, sidrenje, solarni panel, baterija, zapisivač i modem.",
+   "no": "Skrog, fortøyning, solcellepanel, batteri, logger og modem.",
+   "cs": "Trup, kotvení, solární panel, baterie, záznamník a modem."
+  },
+  "co_n_probe": {
+   "en": "Chlorophyll-a fluorescence, dissolved oxygen and temperature probes.",
+   "ro": "Sonde pentru fluorescența clorofilei-a, oxigen dizolvat și temperatură.",
+   "el": "Αισθητήρες φθορισμού χλωροφύλλης-α, διαλυμένου οξυγόνου και θερμοκρασίας.",
+   "hr": "Sonde za fluorescenciju klorofila-a, otopljeni kisik i temperaturu.",
+   "no": "Sonder for klorofyll-a-fluorescens, oppløst oksygen og temperatur.",
+   "cs": "Sondy pro fluorescenci chlorofylu-a, rozpuštěný kyslík a teplotu."
+  },
+  "co_n_camera": {
+   "en": "Camera that photographs the water surface.",
+   "ro": "Cameră care fotografiază suprafața apei.",
+   "el": "Κάμερα που φωτογραφίζει την επιφάνεια του νερού.",
+   "hr": "Kamera koja snima površinu vode.",
+   "no": "Kamera som fotograferer vannflaten.",
+   "cs": "Kamera, která fotografuje hladinu."
+  },
+  "co_n_life_years": {
+   "en": "Years the hardware lasts; its price is spread over them.",
+   "ro": "Anii cât ține echipamentul; prețul lui se împarte pe acești ani.",
+   "el": "Τα χρόνια που αντέχει ο εξοπλισμός· η τιμή του κατανέμεται σε αυτά.",
+   "hr": "Godine koliko oprema traje; njezina se cijena raspoređuje na njih.",
+   "no": "Årene utstyret varer; prisen fordeles over dem.",
+   "cs": "Roky, které vybavení vydrží; jeho cena se na ně rozpočítá."
+  },
+  "co_n_upkeep_pct": {
+   "en": "Spare parts, cleaning and probe calibration each year, as a share of the hardware price.",
+   "ro": "Piese de schimb, curățare și calibrarea sondelor în fiecare an, ca procent din prețul echipamentului.",
+   "el": "Ανταλλακτικά, καθαρισμός και βαθμονόμηση αισθητήρων κάθε χρόνο, ως ποσοστό της τιμής του εξοπλισμού.",
+   "hr": "Rezervni dijelovi, čišćenje i umjeravanje sondi svake godine, kao udio cijene opreme.",
+   "no": "Reservedeler, rengjøring og kalibrering av sonder hvert år, som andel av utstyrsprisen.",
+   "cs": "Náhradní díly, čištění a kalibrace sond každý rok jako podíl z ceny vybavení."
+  },
+  "co_n_sim_data": {
+   "en": "Mobile data for one buoy (a reading every 15 minutes and a few photos).",
+   "ro": "Date mobile pentru o geamandură (o citire la 15 minute și câteva fotografii).",
+   "el": "Δεδομένα κινητής για μία σημαδούρα (μέτρηση κάθε 15 λεπτά και λίγες φωτογραφίες).",
+   "hr": "Mobilni podaci za jednu plutaču (očitanje svakih 15 minuta i nekoliko fotografija).",
+   "no": "Mobildata for én bøye (en måling hvert 15. minutt og noen bilder).",
+   "cs": "Mobilní data pro jednu bóji (měření každých 15 minut a pár fotek)."
+  },
+  "co_n_service_visits": {
+   "en": "Boat trips a year to clean and check a lake's buoys, at the field-visit price.",
+   "ro": "Ieșiri cu barca pe an pentru curățarea și verificarea geamandurilor unui lac, la prețul unei vizite pe teren.",
+   "el": "Διαδρομές με βάρκα ανά έτος για καθαρισμό και έλεγχο των σημαδούρων μιας λίμνης, στην τιμή της επίσκεψης πεδίου.",
+   "hr": "Izlasci brodom godišnje radi čišćenja i provjere plutača jednog jezera, po cijeni terenskog posjeta.",
+   "no": "Båtturer i året for å rengjøre og sjekke en innsjøs bøyer, til prisen for et feltbesøk.",
+   "cs": "Výjezdy lodí za rok k vyčištění a kontrole bójí jednoho jezera, za cenu terénní návštěvy."
   },
   "chl_detail": {
    "en": "Chlorophyll-a {v} µg/L (usual {u})",

@@ -283,3 +283,53 @@ def test_add_lake_page_and_recorded_run():
     assert "add-lake.html" in (ROOT / "assets" / "lakewatch-ui.js").read_text(encoding="utf-8")
     eng = (ROOT / "assets" / "add-lake.js").read_text(encoding="utf-8")
     assert "sentinel-cogs.s3.us-west-2.amazonaws.com" in eng and "MIN_WATER_PIXELS = 15" in eng
+
+
+def test_cost_page_prices_have_a_source_or_are_assumptions():
+    from lakewatch_data import costs
+    from lakewatch_data.ui_text import UI
+    ids = [p["id"] for p in costs.PRICES]
+    assert len(ids) == len(set(ids))
+    for p in costs.PRICES:
+        assert p["group"] in ("classic", "shared", "lake", "buoy")
+        assert p["source"] is None or p["source"] == "model" or p["source"].startswith("https://"), p["id"]
+        assert isinstance(p["value"], (int, float)) and p["value"] >= 0
+        # label, unit and note in all six languages; the English note is the one in costs.py
+        for key in ("co_p_" + p["id"], "co_u_" + p["unit"], "co_n_" + p["id"]):
+            assert set(UI[key]) == {"en", "ro", "el", "hr", "no", "cs"} and all(UI[key].values()), key
+        assert UI["co_n_" + p["id"]]["en"] == p["note"]
+    # the impact counter keeps using the same two prices
+    assert costs.COSTS_EUR == {"field_visit": costs.P["field_visit"], "lab_sample": costs.P["lab_sample"]}
+
+
+def test_cost_per_lake_year_adds_up_and_agrees_with_the_impact_counter():
+    from lakewatch_data import costs
+    b = bundle()
+    C, IM = b["costs"], b["impact"]
+    vals = {p["id"]: p["value"] for p in C["prices"]}
+    assert vals["episodes"] == IM["year"]["episodes"]
+    one = C["one"]
+    # classic per lake per year = the impact counter's routine year when it spans twelve visits
+    assert one["total"]["classic"] == vals["routine_visits"] * (vals["field_visit"] + vals["routine_points"] * vals["lab_sample"])
+    assert len(IM["visits"]) == 12 and one["total"]["classic"] == IM["year"]["cost_routine"]
+    assert one["lines"]["satellite"]["targeted"] == IM["year"]["cost_targeted"]
+    # shared costs shrink per lake as lakes are added; per-lake costs don't
+    ten = C["ten"]
+    assert ten["total"]["classic"] == one["total"]["classic"]
+    assert ten["total"]["satellite"] < one["total"]["satellite"] and ten["total"]["buoys"] < one["total"]["buoys"]
+    assert ten["lines"]["buoys"]["hardware"] == one["lines"]["buoys"]["hardware"]
+    assert costs.per_lake_year(vals, 1, cloud=False)["lines"]["satellite"]["cloud"] == 12 * (vals["pages"] + vals["sentinel"])
+    for k in ("classic", "satellite", "buoys"):
+        assert abs(sum(one["lines"][k].values()) - one["total"][k]) < 1e-9
+
+
+def test_cost_page_exists_offline_and_is_linked():
+    page = (ROOT / "cost.html").read_text(encoding="utf-8")
+    assert 'src="data/bundle.js"' in page and 'src="assets/cost.js"' in page
+    assert "http" not in re.sub(r"<!--.*?-->", "", page, flags=re.S).replace("http://www.w3.org", "")
+    js = (ROOT / "assets" / "cost.js").read_text(encoding="utf-8")
+    for line in ("routine_visits", "routine_samples", "targeted", "cloud", "staff", "hardware", "upkeep", "sim", "service"):
+        assert f"{line}:" in js
+    assert "cost.html" in (ROOT / "new-lake.html").read_text(encoding="utf-8")
+    assert "cost.html" in (ROOT / "assets" / "add-lake.js").read_text(encoding="utf-8")
+    assert js.count("co_") > 20 and "cost.html" in (ROOT / "assets" / "lakewatch-ui.js").read_text(encoding="utf-8")
