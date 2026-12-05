@@ -281,3 +281,17 @@ It also explains how LakeWatch relates to:
 - the authority's own monitoring database.
 
 The page states plainly that LakeWatch does not replace the official classification by accredited labs.
+
+### Basin authority view (section G, part 5)
+
+`authority.html` shows LakeWatch as a water authority (Apele Române) would see it. A filter picks one basin authority or all of them. The page shows:
+- four headline numbers: lakes watched, open cases, closed cases and median days to close;
+- every lake with its basin authority, how it is watched, its usable satellite days, its last clear pass and its cases;
+- every case with who opened it (LakeWatch, by satellite or by the simulated buoys), its owner, when it closed and how many days it stayed open;
+- a table per institution: LakeWatch's automatic alerts, the water management office and the lake manager.
+
+Brateș's basin (ABA Prut-Bârlad, SGA Galați) comes from an Apele Române document. Zaghen (ABA Dobrogea-Litoral) and Snagov (ABA Buzău-Ialomița) are our reading of the basin documents and are marked *to confirm*.
+
+No institution has used LakeWatch yet, so case owners follow an example rule: red cases go to the water office for a sample, amber ones to the lake manager. The page says this. The cases, dates and levels are the real ones. A-17 follows the dashboard's case lifecycle: close it there and it shows as closed here.
+
+The structure is `AUTHORITY_*` in `pipeline/lakewatch_data/roadmap.py`; the texts are `au_*` in `ui_text.py`.

@@ -47,3 +47,17 @@ td.fit { white-space: nowrap; }
 .fit .no { background: #172030; color: #94a3b8; }
 ol.src { font-size: 14px; color: #94a3b8; padding-left: 20px; }
 ol.src li { margin-bottom: 4px; }
+/* authority.html */
+.filt { display: inline-flex; gap: 8px; align-items: center; margin: 14px 0 12px; color: #cbd5e1; font-weight: 600; }
+.kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (min-width: 900px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
+.kpis .box { gap: 2px; }
+.kpis b.n { font-size: 30px; color: #fff; font-variant-numeric: tabular-nums; }
+.kpis span { color: #94a3b8; font-size: 14px; }
+td .sub { color: #94a3b8; font-size: 13px; font-weight: 400; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lv { display: inline-block; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 1px 8px; vertical-align: 1px; }
+.lv.green { background: rgba(16,185,129,.15); color: #6ee7b7; }
+.lv.amber { background: rgba(250,204,21,.14); color: #fde68a; }
+.lv.red { background: rgba(239,68,68,.16); color: #fca5a5; }
+.note.ex { border-left: 3px solid #facc15; padding-left: 10px; }

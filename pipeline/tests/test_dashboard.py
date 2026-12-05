@@ -445,3 +445,24 @@ def test_roadmap_and_wfd_pages_cite_sources_and_mark_targets():
         assert "http" not in re.sub(r"<!--.*?-->", "", html, flags=re.S)
     ui = (ROOT / "assets" / "lakewatch-ui.js").read_text(encoding="utf-8")
     assert "roadmap.html" in ui and "wfd.html" in ui
+
+
+def test_authority_view_marks_unconfirmed_basins_and_example_owners():
+    from lakewatch_data import roadmap
+    from lakewatch_data.ui_text import UI
+    A = bundle()["roadmap"]["authority"]
+    ids = [L["id"] for L in A["lakes"]]
+    assert ids == ["brates", "zaghen", "snagov"]
+    for L in A["lakes"]:
+        assert L["source"] in roadmap.SOURCES and roadmap.SOURCES[L["source"]]["url"].startswith("https://")
+    # only Brateș is confirmed by a source naming the lake
+    assert [L["id"] for L in A["lakes"] if L["confirmed"]] == ["brates"]
+    assert set(A["owner"]) == {"red", "yellow"}
+    for k in [k for k in UI if k.startswith("au_")]:
+        assert all(UI[k].values()), k
+    assert "example" in UI["au_ex_note"]["en"].lower() and "not a real record" in UI["au_ex_note"]["en"]
+    assert "to confirm" == UI["au_confirm"]["en"]
+    html = (ROOT / "authority.html").read_text(encoding="utf-8")
+    assert 'src="data/bundle.js"' in html and 'src="data/onboarded/snagov.js"' in html and 'src="assets/info-pages.js"' in html
+    assert "http" not in re.sub(r"<!--.*?-->", "", html, flags=re.S)
+    assert "authority.html" in (ROOT / "assets" / "lakewatch-ui.js").read_text(encoding="utf-8")

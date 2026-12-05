@@ -8100,6 +8100,14 @@ window.LAKEWATCH_DATA = {
    "bathing": {
     "label": "Bathing Water Directive 2006/7/EC (Article 8: cyanobacteria)",
     "url": "https://eur-lex.europa.eu/eli/dir/2006/7"
+   },
+   "aba_bi": {
+    "label": "Apele Române, ABA Buzău-Ialomița, updated river basin management plan (Snagov is in the Ialomița basin)",
+    "url": "https://buzau-ialomita.rowater.ro/wp-content/uploads/2023/03/PMBH_Actualizat_Text_ABABI.pdf"
+   },
+   "aba_dl": {
+    "label": "Apele Române, ABA Dobrogea-Litoral, Tulcea water management system (document LI-522)",
+    "url": "https://rowater.ro/wp-content/uploads/2023/10/LI-522-A2-ABA-DOBROGEA-LITORAL-Tulcea-2023.05.19.pdf"
    }
   },
   "phases": [
@@ -8255,6 +8263,44 @@ window.LAKEWATCH_DATA = {
    "pages_month": 0,
    "cloud_month": 10,
    "cloud_year": 120
+  },
+  "authority": {
+   "lakes": [
+    {
+     "id": "brates",
+     "name": "Lacul Brateș",
+     "county": "Galați",
+     "aba": "ABA Prut-Bârlad",
+     "office": "SGA Galați",
+     "source": "aba",
+     "confirmed": true,
+     "setup": "buoys"
+    },
+    {
+     "id": "zaghen",
+     "name": "Lacul Zaghen",
+     "county": "Tulcea",
+     "aba": "ABA Dobrogea-Litoral",
+     "office": "SGA Tulcea",
+     "source": "aba_dl",
+     "confirmed": false,
+     "setup": "satellite"
+    },
+    {
+     "id": "snagov",
+     "name": "Lacul Snagov",
+     "county": "Ilfov",
+     "aba": "ABA Buzău-Ialomița",
+     "office": null,
+     "source": "aba_bi",
+     "confirmed": false,
+     "setup": "satellite"
+    }
+   ],
+   "owner": {
+    "red": "office",
+    "yellow": "manager"
+   }
   }
  },
  "map_layers": {
@@ -21939,6 +21985,406 @@ window.LAKEWATCH_DATA = {
    "hr": "LakeWatch i Okvirna direktiva o vodama",
    "no": "LakeWatch og vanndirektivet",
    "cs": "LakeWatch a rámcová směrnice o vodě"
+  },
+  "au_link": {
+   "en": "Basin authority view",
+   "ro": "Vedere autoritate de bazin",
+   "el": "Προβολή αρχής λεκάνης",
+   "hr": "Pogled uprave sliva",
+   "no": "Visning for vassdragsmyndighet",
+   "cs": "Pohled správy povodí"
+  },
+  "au_title": {
+   "en": "Basin authority view",
+   "ro": "Vedere pentru autoritatea de bazin",
+   "el": "Προβολή για την αρχή λεκάνης απορροής",
+   "hr": "Pogled za upravu sliva",
+   "no": "Visning for vassdragsmyndigheten",
+   "cs": "Pohled pro správu povodí"
+  },
+  "au_eye": {
+   "en": "APELE ROMÂNE ROLE · EXAMPLE",
+   "ro": "ROL APELE ROMÂNE · EXEMPLU",
+   "el": "ΡΟΛΟΣ APELE ROMÂNE · ΠΑΡΑΔΕΙΓΜΑ",
+   "hr": "ULOGA APELE ROMÂNE · PRIMJER",
+   "no": "ROLLE: APELE ROMÂNE · EKSEMPEL",
+   "cs": "ROLE APELE ROMÂNE · PŘÍKLAD"
+  },
+  "au_lead": {
+   "en": "What a water authority would see: every lake LakeWatch watches, grouped by basin authority, and the cases each institution opened and closed. Where there are no real records yet, the page says it is an example.",
+   "ro": "Ce ar vedea o autoritate a apelor: toate lacurile urmărite de LakeWatch, grupate pe administrația bazinală, și cazurile deschise și închise de fiecare instituție. Unde nu există încă date reale, pagina spune că e un exemplu.",
+   "el": "Τι θα έβλεπε μια αρχή υδάτων: κάθε λίμνη που παρακολουθεί το LakeWatch, ανά αρχή λεκάνης απορροής, και τις περιπτώσεις που άνοιξε και έκλεισε κάθε φορέας. Όπου δεν υπάρχουν ακόμη πραγματικά στοιχεία, η σελίδα λέει ότι είναι παράδειγμα.",
+   "hr": "Što bi vidjela vodna uprava: svako jezero koje LakeWatch prati, po upravi sliva, i slučajeve koje je svaka institucija otvorila i zatvorila. Gdje još nema stvarnih zapisa, stranica kaže da je riječ o primjeru.",
+   "no": "Hva en vannmyndighet ville se: alle innsjøer LakeWatch følger, gruppert etter vassdragsmyndighet, og sakene hver institusjon åpnet og lukket. Der det ennå ikke finnes ekte data, sier siden at det er et eksempel.",
+   "cs": "Co by viděl vodní úřad: každé jezero, které LakeWatch sleduje, podle správy povodí, a případy, které každá instituce otevřela a uzavřela. Kde zatím nejsou skutečné záznamy, stránka uvádí, že jde o příklad."
+  },
+  "au_basin": {
+   "en": "Basin",
+   "ro": "Bazin",
+   "el": "Λεκάνη",
+   "hr": "Sliv",
+   "no": "Nedbørfelt",
+   "cs": "Povodí"
+  },
+  "au_all": {
+   "en": "All basins",
+   "ro": "Toate bazinele",
+   "el": "Όλες οι λεκάνες",
+   "hr": "Svi slivovi",
+   "no": "Alle nedbørfelt",
+   "cs": "Všechna povodí"
+  },
+  "au_k_lakes": {
+   "en": "Lakes watched",
+   "ro": "Lacuri urmărite",
+   "el": "Λίμνες υπό παρακολούθηση",
+   "hr": "Praćena jezera",
+   "no": "Innsjøer som følges",
+   "cs": "Sledovaná jezera"
+  },
+  "au_k_open": {
+   "en": "Open cases",
+   "ro": "Cazuri deschise",
+   "el": "Ανοιχτές περιπτώσεις",
+   "hr": "Otvoreni slučajevi",
+   "no": "Åpne saker",
+   "cs": "Otevřené případy"
+  },
+  "au_k_closed": {
+   "en": "Cases closed",
+   "ro": "Cazuri închise",
+   "el": "Κλειστές περιπτώσεις",
+   "hr": "Zatvoreni slučajevi",
+   "no": "Lukkede saker",
+   "cs": "Uzavřené případy"
+  },
+  "au_k_median": {
+   "en": "Median days to close",
+   "ro": "Zile până la închidere (mediana)",
+   "el": "Διάμεσες ημέρες έως το κλείσιμο",
+   "hr": "Medijan dana do zatvaranja",
+   "no": "Median dager til lukking",
+   "cs": "Medián dní do uzavření"
+  },
+  "au_lakes": {
+   "en": "Lakes",
+   "ro": "Lacuri",
+   "el": "Λίμνες",
+   "hr": "Jezera",
+   "no": "Innsjøer",
+   "cs": "Jezera"
+  },
+  "au_c_lake": {
+   "en": "Lake",
+   "ro": "Lac",
+   "el": "Λίμνη",
+   "hr": "Jezero",
+   "no": "Innsjø",
+   "cs": "Jezero"
+  },
+  "au_c_aba": {
+   "en": "Basin authority",
+   "ro": "Administrația bazinală",
+   "el": "Αρχή λεκάνης",
+   "hr": "Uprava sliva",
+   "no": "Vassdragsmyndighet",
+   "cs": "Správa povodí"
+  },
+  "au_c_setup": {
+   "en": "Watched by",
+   "ro": "Urmărit prin",
+   "el": "Παρακολούθηση με",
+   "hr": "Praćenje",
+   "no": "Følges med",
+   "cs": "Sledováno"
+  },
+  "au_c_passes": {
+   "en": "Usable satellite days (12 months)",
+   "ro": "Zile satelitare utilizabile (12 luni)",
+   "el": "Αξιοποιήσιμες δορυφορικές ημέρες (12 μήνες)",
+   "hr": "Upotrebljivi satelitski dani (12 mjeseci)",
+   "no": "Brukbare satellittdager (12 måneder)",
+   "cs": "Použitelné satelitní dny (12 měsíců)"
+  },
+  "au_c_last": {
+   "en": "Last clear pass",
+   "ro": "Ultima trecere senină",
+   "el": "Τελευταία καθαρή διέλευση",
+   "hr": "Posljednji vedri prelet",
+   "no": "Siste klare passering",
+   "cs": "Poslední jasný přelet"
+  },
+  "au_c_cases": {
+   "en": "Cases open / closed",
+   "ro": "Cazuri deschise / închise",
+   "el": "Περιπτώσεις ανοιχτές / κλειστές",
+   "hr": "Slučajevi otvoreni / zatvoreni",
+   "no": "Saker åpne / lukket",
+   "cs": "Případy otevřené / uzavřené"
+  },
+  "au_setup_buoys": {
+   "en": "Satellite + buoys (simulated)",
+   "ro": "Satelit + geamanduri (simulate)",
+   "el": "Δορυφόρος + σημαδούρες (προσομοίωση)",
+   "hr": "Satelit + plutače (simulirano)",
+   "no": "Satellitt + bøyer (simulert)",
+   "cs": "Satelit + bóje (simulace)"
+  },
+  "au_setup_satellite": {
+   "en": "Satellite only",
+   "ro": "Doar satelit",
+   "el": "Μόνο δορυφόρος",
+   "hr": "Samo satelit",
+   "no": "Kun satellitt",
+   "cs": "Jen satelit"
+  },
+  "au_confirm": {
+   "en": "to confirm",
+   "ro": "de confirmat",
+   "el": "προς επιβεβαίωση",
+   "hr": "za potvrdu",
+   "no": "må bekreftes",
+   "cs": "k potvrzení"
+  },
+  "au_cases": {
+   "en": "Cases",
+   "ro": "Cazuri",
+   "el": "Περιπτώσεις",
+   "hr": "Slučajevi",
+   "no": "Saker",
+   "cs": "Případy"
+  },
+  "au_c_id": {
+   "en": "Case",
+   "ro": "Caz",
+   "el": "Περίπτωση",
+   "hr": "Slučaj",
+   "no": "Sak",
+   "cs": "Případ"
+  },
+  "au_c_zone": {
+   "en": "Zone",
+   "ro": "Zonă",
+   "el": "Ζώνη",
+   "hr": "Zona",
+   "no": "Sone",
+   "cs": "Zóna"
+  },
+  "au_c_opened": {
+   "en": "Opened",
+   "ro": "Deschis",
+   "el": "Άνοιξε",
+   "hr": "Otvoren",
+   "no": "Åpnet",
+   "cs": "Otevřen"
+  },
+  "au_c_by": {
+   "en": "Opened by",
+   "ro": "Deschis de",
+   "el": "Άνοιξε από",
+   "hr": "Otvorio",
+   "no": "Åpnet av",
+   "cs": "Otevřel"
+  },
+  "au_c_owner": {
+   "en": "Owner (example)",
+   "ro": "Responsabil (exemplu)",
+   "el": "Υπεύθυνος (παράδειγμα)",
+   "hr": "Nositelj (primjer)",
+   "no": "Ansvarlig (eksempel)",
+   "cs": "Odpovídá (příklad)"
+  },
+  "au_c_closed": {
+   "en": "Closed",
+   "ro": "Închis",
+   "el": "Έκλεισε",
+   "hr": "Zatvoren",
+   "no": "Lukket",
+   "cs": "Uzavřen"
+  },
+  "au_c_days": {
+   "en": "Days open",
+   "ro": "Zile deschis",
+   "el": "Ημέρες ανοιχτή",
+   "hr": "Dana otvoren",
+   "no": "Dager åpen",
+   "cs": "Dní otevřen"
+  },
+  "au_by_sat": {
+   "en": "LakeWatch · satellite",
+   "ro": "LakeWatch · satelit",
+   "el": "LakeWatch · δορυφόρος",
+   "hr": "LakeWatch · satelit",
+   "no": "LakeWatch · satellitt",
+   "cs": "LakeWatch · satelit"
+  },
+  "au_by_buoy": {
+   "en": "LakeWatch · buoys (simulated)",
+   "ro": "LakeWatch · geamanduri (simulate)",
+   "el": "LakeWatch · σημαδούρες (προσομοίωση)",
+   "hr": "LakeWatch · plutače (simulirano)",
+   "no": "LakeWatch · bøyer (simulert)",
+   "cs": "LakeWatch · bóje (simulace)"
+  },
+  "au_still_open": {
+   "en": "open",
+   "ro": "deschis",
+   "el": "ανοιχτή",
+   "hr": "otvoren",
+   "no": "åpen",
+   "cs": "otevřen"
+  },
+  "au_bloom": {
+   "en": "bloom confirmed",
+   "ro": "înflorire confirmată",
+   "el": "επιβεβαιωμένη άνθιση",
+   "hr": "cvjetanje potvrđeno",
+   "no": "oppblomstring bekreftet",
+   "cs": "květ potvrzen"
+  },
+  "au_false": {
+   "en": "false alarm",
+   "ro": "alarmă falsă",
+   "el": "ψευδής συναγερμός",
+   "hr": "lažna uzbuna",
+   "no": "falsk alarm",
+   "cs": "planý poplach"
+  },
+  "au_inst": {
+   "en": "Per institution",
+   "ro": "Pe instituții",
+   "el": "Ανά φορέα",
+   "hr": "Po instituciji",
+   "no": "Per institusjon",
+   "cs": "Podle instituce"
+  },
+  "au_c_inst": {
+   "en": "Institution",
+   "ro": "Instituția",
+   "el": "Φορέας",
+   "hr": "Institucija",
+   "no": "Institusjon",
+   "cs": "Instituce"
+  },
+  "au_c_iopened": {
+   "en": "Cases opened",
+   "ro": "Cazuri create",
+   "el": "Περιπτώσεις που άνοιξε",
+   "hr": "Otvoreni slučajevi",
+   "no": "Saker åpnet",
+   "cs": "Otevřené případy"
+  },
+  "au_c_iowned": {
+   "en": "Cases owned",
+   "ro": "Cazuri în răspundere",
+   "el": "Περιπτώσεις ευθύνης",
+   "hr": "Slučajevi u nadležnosti",
+   "no": "Saker ansvarlig for",
+   "cs": "Případy v odpovědnosti"
+  },
+  "au_c_iclosed": {
+   "en": "Closed",
+   "ro": "Închise",
+   "el": "Κλειστές",
+   "hr": "Zatvoreni",
+   "no": "Lukket",
+   "cs": "Uzavřené"
+  },
+  "au_c_iopen": {
+   "en": "Still open",
+   "ro": "Încă deschise",
+   "el": "Ακόμη ανοιχτές",
+   "hr": "Još otvoreni",
+   "no": "Fortsatt åpne",
+   "cs": "Stále otevřené"
+  },
+  "au_c_imed": {
+   "en": "Median days to close",
+   "ro": "Mediana zilelor până la închidere",
+   "el": "Διάμεσες ημέρες έως το κλείσιμο",
+   "hr": "Medijan dana do zatvaranja",
+   "no": "Median dager til lukking",
+   "cs": "Medián dní do uzavření"
+  },
+  "au_c_iinf": {
+   "en": "Informed of red cases",
+   "ro": "Informată la cazurile roșii",
+   "el": "Ενημερώνεται για κόκκινες περιπτώσεις",
+   "hr": "Obaviještena o crvenim slučajevima",
+   "no": "Varslet om røde saker",
+   "cs": "Informována o červených případech"
+  },
+  "au_i_lw": {
+   "en": "LakeWatch (automatic alerts)",
+   "ro": "LakeWatch (alerte automate)",
+   "el": "LakeWatch (αυτόματες ειδοποιήσεις)",
+   "hr": "LakeWatch (automatska upozorenja)",
+   "no": "LakeWatch (automatiske varsler)",
+   "cs": "LakeWatch (automatická upozornění)"
+  },
+  "au_i_office": {
+   "en": "Water management office {office} (samples)",
+   "ro": "Sistemul de gospodărire a apelor {office} (probe)",
+   "el": "Υπηρεσία διαχείρισης υδάτων {office} (δείγματα)",
+   "hr": "Ured za upravljanje vodama {office} (uzorci)",
+   "no": "Vannforvaltningskontor {office} (prøver)",
+   "cs": "Vodohospodářský útvar {office} (vzorky)"
+  },
+  "au_i_manager": {
+   "en": "Lake manager (watch, signs, closing)",
+   "ro": "Administratorul lacului (supraveghere, panouri, închidere)",
+   "el": "Διαχειριστής λίμνης (επιτήρηση, πινακίδες, κλείσιμο)",
+   "hr": "Upravitelj jezera (nadzor, znakovi, zatvaranje)",
+   "no": "Innsjøforvalter (tilsyn, skilt, lukking)",
+   "cs": "Správce jezera (dohled, cedule, uzavření)"
+  },
+  "au_i_dsp": {
+   "en": "Public health directorate (DSP), bathing zones",
+   "ro": "Direcția de Sănătate Publică (DSP), zone de îmbăiere",
+   "el": "Διεύθυνση δημόσιας υγείας (DSP), ζώνες κολύμβησης",
+   "hr": "Zavod za javno zdravstvo (DSP), zone kupanja",
+   "no": "Folkehelsemyndighet (DSP), badesoner",
+   "cs": "Krajská hygienická stanice (DSP), místa ke koupání"
+  },
+  "au_ex_note": {
+   "en": "Example: no institution has used LakeWatch yet, so the owner of each case is set by a rule (red: the water office takes a sample; amber: the lake manager watches). Cases, dates and levels are the real LakeWatch cases on Brateș; who owns and closes them is not a real record.",
+   "ro": "Exemplu: nicio instituție nu a folosit încă LakeWatch, așa că responsabilul fiecărui caz e stabilit printr-o regulă (roșu: oficiul de gospodărire a apelor ia o probă; portocaliu: administratorul lacului supraveghează). Cazurile, datele și nivelurile sunt cazurile reale LakeWatch de pe Brateș; cine răspunde de ele și cine le închide nu e o înregistrare reală.",
+   "el": "Παράδειγμα: κανένας φορέας δεν έχει χρησιμοποιήσει ακόμη το LakeWatch, οπότε ο υπεύθυνος κάθε περίπτωσης ορίζεται με κανόνα (κόκκινο: η υπηρεσία υδάτων παίρνει δείγμα· πορτοκαλί: ο διαχειριστής της λίμνης επιτηρεί). Οι περιπτώσεις, οι ημερομηνίες και τα επίπεδα είναι οι πραγματικές περιπτώσεις του LakeWatch στη Brateș· ποιος είναι υπεύθυνος και ποιος τις κλείνει δεν είναι πραγματικό αρχείο.",
+   "hr": "Primjer: nijedna institucija još nije koristila LakeWatch, pa je nositelj svakog slučaja određen pravilom (crveno: vodni ured uzima uzorak; narančasto: upravitelj jezera nadzire). Slučajevi, datumi i razine stvarni su slučajevi LakeWatcha na Brateșu; tko ih nosi i zatvara nije stvarni zapis.",
+   "no": "Eksempel: ingen institusjon har brukt LakeWatch ennå, så den ansvarlige for hver sak settes etter en regel (rød: vannkontoret tar prøve; oransje: innsjøforvalteren holder tilsyn). Sakene, datoene og nivåene er de ekte LakeWatch-sakene på Brateș; hvem som eier og lukker dem er ikke en ekte registrering.",
+   "cs": "Příklad: žádná instituce zatím LakeWatch nepoužila, takže kdo za případ odpovídá, určuje pravidlo (červená: vodohospodářský útvar odebere vzorek; oranžová: správce jezera dohlíží). Případy, data a úrovně jsou skutečné případy LakeWatch na Brateși; kdo za ně odpovídá a kdo je uzavírá, není skutečný záznam."
+  },
+  "au_a17": {
+   "en": "A-17 follows the demo on the dashboard: close it there and it shows as closed here.",
+   "ro": "A-17 urmează demonstrația din tablou: închideți-l acolo și apare închis aici.",
+   "el": "Η A-17 ακολουθεί την επίδειξη στον πίνακα: κλείστε την εκεί και εμφανίζεται κλειστή εδώ.",
+   "hr": "A-17 prati demonstraciju na nadzornoj ploči: zatvorite ga tamo i ovdje će biti prikazan kao zatvoren.",
+   "no": "A-17 følger demoen på dashbordet: lukk den der, så vises den som lukket her.",
+   "cs": "A-17 sleduje ukázku na přehledu: uzavřete ho tam a zde se zobrazí jako uzavřený."
+  },
+  "au_basins_note": {
+   "en": "Basins: Brateș is named in an Apele Române document. Zaghen and Snagov are our reading of the basin documents and need confirming with Apele Române, as does the local office for Snagov.",
+   "ro": "Bazine: Brateș e numit într-un document Apele Române. Zaghen și Snagov sunt interpretarea noastră a documentelor de bazin și trebuie confirmate cu Apele Române, la fel ca oficiul local pentru Snagov.",
+   "el": "Λεκάνες: η Brateș αναφέρεται σε έγγραφο της Apele Române. Η Zaghen και η Snagov είναι δική μας ανάγνωση των εγγράφων λεκάνης και πρέπει να επιβεβαιωθούν με την Apele Române, όπως και η τοπική υπηρεσία για τη Snagov.",
+   "hr": "Slivovi: Brateș je naveden u dokumentu Apele Române. Zaghen i Snagov naše su tumačenje dokumenata sliva i treba ih potvrditi s Apele Române, kao i lokalni ured za Snagov.",
+   "no": "Nedbørfelt: Brateș er nevnt i et dokument fra Apele Române. Zaghen og Snagov er vår lesning av dokumentene og må bekreftes med Apele Române, i likhet med det lokale kontoret for Snagov.",
+   "cs": "Povodí: Brateș je uveden v dokumentu Apele Române. Zaghen a Snagov jsou naším čtením dokumentů povodí a je třeba je potvrdit s Apele Române, stejně jako místní útvar pro Snagov."
+  },
+  "au_none": {
+   "en": "No cases yet",
+   "ro": "Niciun caz încă",
+   "el": "Καμία περίπτωση ακόμη",
+   "hr": "Još nema slučajeva",
+   "no": "Ingen saker ennå",
+   "cs": "Zatím žádné případy"
+  },
+  "au_no_rows": {
+   "en": "No cases in this basin yet: satellite watch only.",
+   "ro": "Niciun caz în acest bazin încă: doar urmărire prin satelit.",
+   "el": "Καμία περίπτωση σε αυτή τη λεκάνη ακόμη: μόνο δορυφορική παρακολούθηση.",
+   "hr": "Još nema slučajeva u ovom slivu: samo satelitsko praćenje.",
+   "no": "Ingen saker i dette nedbørfeltet ennå: kun satellittovervåking.",
+   "cs": "V tomto povodí zatím žádné případy: jen satelitní sledování."
   },
   "chl_detail": {
    "en": "Chlorophyll-a {v} µg/L (usual {u})",
