@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://recycllux.github.io/lakewatch/data/schema/observation.schema.json",
+  "title": "observation",
+  "description": "One value of one parameter from any outside source (satellite, organisers, weather, lab).",
+  "type": "object",
+  "required": [
+    "type",
+    "table",
+    "features"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "FeatureCollection"
+    },
+    "$schema": {
+      "type": "string"
+    },
+    "table": {
+      "const": "observation"
+    },
+    "meta": {
+      "type": "object"
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "id",
+          "properties",
+          "geometry"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "const": "Feature"
+          },
+          "id": {
+            "type": "string",
+            "description": "Primary key."
+          },
+          "properties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "lake_id",
+              "zone_id",
+              "source",
+              "source_ref",
+              "parameter",
+              "value",
+              "unit",
+              "observed_at",
+              "quality",
+              "cloud_pct",
+              "license",
+              "simulated"
+            ],
+            "properties": {
+              "lake_id": {
+                "type": "string",
+                "description": "Lake."
+              },
+              "zone_id": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Zone the value is aggregated over; null for lake-wide values such as weather."
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "sentinel2",
+                  "copernicus_lwq",
+                  "organiser",
+                  "open_meteo",
+                  "buoy",
+                  "lab"
+                ],
+                "description": "Data source."
+              },
+              "source_ref": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Identifier at the source, for example the Sentinel-2 product name."
+              },
+              "parameter": {
+                "type": "string",
+                "description": "Parameter code, for example ndci, chl_a, turbidity, air_temp, precipitation, wind_speed."
+              },
+              "value": {
+                "type": "number",
+                "description": "Value in the unit below."
+              },
+              "unit": {
+                "type": "string",
+                "description": "Unit, for example ug/L, NTU, degC, mm, m/s, or 1 for an index."
+              },
+              "observed_at": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?Z$",
+                "description": "Time of measurement or satellite pass."
+              },
+              "quality": {
+                "type": "string",
+                "enum": [
+                  "ok",
+                  "cloudy",
+                  "suspect",
+                  "rejected"
+                ],
+                "description": "Quality flag."
+              },
+              "cloud_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Cloud cover over the zone, satellite rows only."
+              },
+              "license": {
+                "type": "string",
+                "description": "Licence of the source data, shown in the CSV export."
+              },
+              "simulated": {
+                "type": "boolean",
+                "description": "True when the row was generated for the demo, not measured."
+              }
+            }
+          },
+          "geometry": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "type",
+                  "coordinates"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "Point"
+                  },
+                  "coordinates": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    },
+                    "minItems": 2,
+                    "maxItems": 3
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

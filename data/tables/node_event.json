@@ -1,0 +1,10 @@
+{
+  "$schema": "../schema/node_event.schema.json",
+  "table": "node_event",
+  "meta": {"generated_by": "pipeline/make_sample_data.py", "note": "Simulated sample rows for the foundation; replaced by plan steps 5-15."},
+  "rows": [
+    {"id":"ev-PN-02-20260817T0800","node_id":"PN-02","observed_at":"2026-08-17T08:00:00Z","kind":"camera","label":"clear_water","confidence":0.91,"image_url":null,"simulated":true},
+    {"id":"ev-PN-02-20260818T0815","node_id":"PN-02","observed_at":"2026-08-18T08:15:00Z","kind":"camera","label":"surface_scum","confidence":0.87,"image_url":null,"simulated":true},
+    {"id":"ev-PN-03-20260818T0815","node_id":"PN-03","observed_at":"2026-08-18T08:15:00Z","kind":"camera","label":"clear_water","confidence":0.93,"image_url":null,"simulated":true}
+  ]
+}

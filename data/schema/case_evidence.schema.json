@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://recycllux.github.io/lakewatch/data/schema/case_evidence.schema.json",
+  "title": "case_evidence",
+  "description": "A piece of data attached to a case.",
+  "type": "object",
+  "required": [
+    "table",
+    "rows"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "table": {
+      "const": "case_evidence"
+    },
+    "meta": {
+      "type": "object"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "case_id",
+          "ref_table",
+          "ref_id",
+          "note"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Primary key."
+          },
+          "case_id": {
+            "type": "string",
+            "description": "Case."
+          },
+          "ref_table": {
+            "type": "string",
+            "enum": [
+              "observation",
+              "node_reading",
+              "node_event",
+              "lab_result"
+            ],
+            "description": "Table the evidence row lives in."
+          },
+          "ref_id": {
+            "type": "string",
+            "description": "Primary key of that row."
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why this row matters for the case."
+          }
+        }
+      }
+    }
+  }
+}

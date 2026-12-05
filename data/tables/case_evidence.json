@@ -1,0 +1,10 @@
+{
+  "$schema": "../schema/case_evidence.schema.json",
+  "table": "case_evidence",
+  "meta": {"generated_by": "pipeline/make_sample_data.py", "note": "Simulated sample rows for the foundation; replaced by plan steps 5-15."},
+  "rows": [
+    {"id":"A-17-e1","case_id":"A-17","ref_table":"observation","ref_id":"obs-s2-20260818T0902-z1-chl_a","note":"Chlorophyll-a 58 ug/L, 3.6x the zone baseline."},
+    {"id":"A-17-e2","case_id":"A-17","ref_table":"node_reading","ref_id":"PN-02-20260818T0900","note":"Dissolved oxygen down from 7.6 to about 5 mg/L since 17 Aug."},
+    {"id":"A-17-e3","case_id":"A-17","ref_table":"node_event","ref_id":"ev-PN-02-20260818T0815","note":"Camera sees surface scum (confidence 0.87)."}
+  ]
+}
