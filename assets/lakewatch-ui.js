@@ -11,6 +11,8 @@
 //   24  bloom risk for the next 5 days per zone (tab 4, experimental; live with Open-Meteo)
 //   25  impact counter in the footer: episodes, days earlier, samples and money saved
 //   26  "with and without LakeWatch": the same year, routine monthly visits against our alerts
+//   27  map layer: pollution sources around Lake Brateș (approximate places) and the zone each affects
+//   28  map layer: citizen reports, each checked against the nearest clear Sentinel-2 pass of its zone
 // Every string built here is registered with the page's translator in all six languages.
 (() => {
   "use strict";
@@ -326,6 +328,34 @@
   document.querySelectorAll(".lake-pill").forEach(p => p.addEventListener("click", () => setTimeout(showSlider, 0)));
   showSlider();
 
+  // the satellite check of a citizen report (same rule as pipeline/lakewatch_data/map_layers.py check())
+  function satCheck(code, kind, reportedAt) {
+    const M = D.map_layers;
+    const none = r => ({ result: r, pass_day: null, score: null, level: null });
+    if (!M || !M.passes[code]) return none("no_image");
+    const day = new Date(reportedAt).toLocaleDateString("sv-SE", { timeZone: "Europe/Bucharest" });
+    const t0 = Date.parse(day);
+    let best = null;
+    M.passes[code].forEach(([d, s]) => {
+      const gap = Math.round(Math.abs(Date.parse(d) - t0) / 864e5);
+      if (gap > M.check_days) return;
+      const key = [gap, d > day ? 1 : 0, d];
+      if (!best || key[0] < best.key[0] || (key[0] === best.key[0] && key[1] < best.key[1])) best = { key, d, s };
+    });
+    if (!best) return none((Date.parse(M.last_day) - t0) / 864e5 < M.check_days ? "pending" : "no_image");
+    const level = best.s >= M.red ? "red" : best.s >= M.amber ? "yellow" : "green";
+    const result = !M.visible.includes(kind) ? "cannot_see" : level === "green" ? "not_seen" : "confirmed";
+    return { result, pass_day: best.d, score: Math.round(best.s * 100) / 100, level };
+  }
+  function satCheckText(c) {
+    const LV = { red: "RED", yellow: "AMBER", green: "GREEN" };
+    const date = c.pass_day ? dateOf(c.pass_day) : null, level = c.level ? U[LV[c.level]] : null;
+    if (c.result === "confirmed") return T("ml_res_confirmed", { level, date });
+    if (c.result === "not_seen") return T("ml_res_not_seen", { date });
+    if (c.result === "cannot_see") return c.pass_day ? T("ml_res_cannot_see", { level, date }) : T("ml_res_cannot_see_none");
+    return T(c.result === "pending" ? "ml_res_pending" : "ml_res_no_image");
+  }
+
   // ---------- 19 / 19b / 20: Public and Researcher views (the role chips switch views) ----------
   const lang = () => (window.LakeWatchLang ? window.LakeWatchLang() : "EN").toLowerCase();
   const tr = (key, vals = {}) => fill(U[key][lang()] || U[key].en, vals, lang());
@@ -600,6 +630,8 @@
         txt.append(el("b", "", T(kindKey[r.kind])), el("span", "", " · "), el("span", "", whereText(codeOf(r.zone_id))),
                    el("span", "", " · "), el("span", "", textOf(fmtLocal(r.reported_at))));
         if (r.comment) { const c = el("div", "lw-note", r.comment); c.setAttribute("translate", "no"); txt.append(c); }
+        const chk = satCheck(codeOf(r.zone_id), r.kind, r.reported_at);
+        txt.append(el("div", "lw-note lw-chk " + chk.result, satCheckText(chk)));
         const rm = el("button", "lw-undo", T("remove")); rm.type = "button";
         rm.addEventListener("click", () => { store.set(REPS, store.get(REPS).filter(x => x.id !== r.id)); renderReps(); });
         li.append(txt, rm); rList.append(li);
@@ -1175,6 +1207,121 @@
     btn.addEventListener("click", () => { build(); dlg.showModal(); });
     dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
     document.addEventListener("lakewatch:lang", () => { if (dlg.open) build(); });
+  }
+
+  // ---------- 27 / 28: pollution sources and citizen reports on the map (tab 2) ----------
+  const ML = D.map_layers;
+  const mapEl = document.getElementById("realLakeMap");
+  const pressRow = document.querySelector('[data-layer="layer-pressures"]')?.closest("label");
+  if (ML && mapEl && pressRow && typeof L !== "undefined") {
+    const mcss = document.createElement("style");
+    mcss.textContent = `
+      .lw-src{display:inline-flex;align-items:center;gap:6px;transform:translate(-11px,-11px);white-space:nowrap;width:max-content}
+      .lw-src i{width:22px;height:22px;border-radius:50%;background:#fb923c;color:#1c1003;font-style:normal;font-size:14px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(251,146,60,.6);border:2px solid #fff}
+      .lw-src span{background:rgba(11,17,27,.9);border:1px solid rgba(251,146,60,.5);color:#fed7aa;font-size:13px;font-weight:700;padding:1px 7px;border-radius:6px}
+      .lw-rep{width:24px;height:24px;border-radius:50%;transform:translate(-12px,-12px);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+      .lw-rep.ex{border-style:dashed}
+      .lw-pop{display:flex;flex-direction:column;gap:5px;min-width:230px;max-width:290px;font-size:13px;line-height:1.4;color:#cbd5e1}
+      .lw-pop b{color:#fff;font-size:14px}
+      .lw-pop a{color:#93c5fd;text-decoration:underline}
+      .lw-pop img{max-width:100%;border-radius:8px}
+      .lw-chk{font-weight:700}
+      .lw-chk.confirmed{color:#fda4af}.lw-chk.not_seen{color:#6ee7b7}.lw-chk.no_image,.lw-chk.pending{color:#94a3b8}.lw-chk.cannot_see{color:#7dd3fc}
+    `;
+    document.head.appendChild(mcss);
+    const RES_COL = { confirmed: "#f43f5e", not_seen: "#10b981", no_image: "#475569", pending: "#475569", cannot_see: "#0284c7" };
+    const RES_SYM = { confirmed: "✓", not_seen: "–", no_image: "?", pending: "…", cannot_see: "·" };
+    const SRC_SYM = { inflow: "≈", agriculture: "▤", fishery: "◆", urban: "▦" };
+    const KIND_KEY = { green_water: "rep_green", scum: "rep_scum", dead_fish: "rep_fish", smell: "rep_smell", other: "rep_other" };
+    const LVL = { red: "RED", yellow: "AMBER", green: "GREEN" };
+    const zoneName = code => U["zone_" + code] ? per("zone_" + code) : Object.fromEntries(LANGS.map(l => [l, code]));
+    const joinPer = objs => Object.fromEntries(LANGS.map(l => [l, objs.map(o => o[l]).join(", ")]));
+
+    // layer switches, next to the page's own
+    const row = (labelKey, swatch) => {
+      const lab = el("label", "flex items-start gap-2.5 cursor-pointer group");
+      const cb = el("input", "yellow-check mt-0.5"); cb.type = "checkbox"; cb.checked = true;
+      const sw = el("span", "mt-1 shrink-0"); sw.style.cssText = swatch;
+      lab.append(cb, sw, el("span", "text-sm sm:text-[15px] text-slate-300 group-hover:text-white leading-snug", T(labelKey)));
+      return [lab, cb];
+    };
+    const [rowS, cbS] = row("ml_layer_sources", "width:13px;height:13px;border-radius:50%;background:#fb923c;border:2px solid #fff");
+    const [rowR, cbR] = row("ml_layer_reports", "width:13px;height:13px;border-radius:50%;background:#f43f5e;border:2px dashed #fff");
+    pressRow.after(rowS, rowR);
+
+    const TLm = D.timeline, siM = TLm ? TLm.start_index : 0;
+    const levelNow = code => {
+      const k = TLm ? TLm.zones.indexOf(code) : -1;
+      return k < 0 ? null : ({ r: "red", y: "yellow", g: "green" })[TLm.levels[siM][k]] || null;
+    };
+    const groups = { src: L.layerGroup(), rep: L.layerGroup() };
+    const sourcePopup = s => {
+      const box = el("div", "lw-pop");
+      box.append(el("b", "", T(`ml_src_${s.kind}_t`)), el("div", "", T(`ml_src_${s.kind}_d`)),
+        el("div", "", T("ml_affects", { zones: joinPer(s.affects.map(c => zoneName(c))) })));
+      if (s.affects.length === 1) {
+        const lv = levelNow(s.affects[0]);
+        if (lv) box.append(el("div", "lw-chk " + (lv === "green" ? "not_seen" : "confirmed"),
+          T("ml_zone_now", { zone: s.affects[0], date: dateOf(D.as_of_local.slice(0, 10)), level: per(LVL[lv]) })));
+      }
+      const act = el("div"); act.append(el("span", "", "→ "), el("span", "", T(`ml_act_${s.kind}`)));
+      box.append(act, el("div", "lw-note", T("ml_approx")));
+      const src = el("div", "lw-note");
+      const a = el("a", "", s.ref_title); a.href = s.ref; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("translate", "no");
+      src.append(el("span", "", T("ml_source")), document.createTextNode(": "), a);
+      box.append(src);
+      return box;
+    };
+    const reportPopup = (r, c) => {
+      const box = el("div", "lw-pop");
+      const h = el("div", "lw-row");
+      h.append(el("b", "", T(KIND_KEY[r.kind] || "rep_other")));
+      h.append(r.example ? badge("rep_example", "sim") : el("span", "lw-note", T("ml_mine")));
+      box.append(h, el("div", "", `${codeOf(r.zone_id)} · `), el("div", "lw-note", T("ml_rep_when", { date: dateTimeOf(new Date(r.reported_at)) })));
+      box.children[1].append(el("span", "", T("zone_" + codeOf(r.zone_id))));
+      if (r.comment) { const cm = el("div", "", r.comment); cm.setAttribute("translate", "no"); box.append(cm); }
+      if (r.photo) { const im = el("img"); im.src = r.photo; im.alt = ""; box.append(im); }
+      box.append(el("div", "lw-chk " + c.result, satCheckText(c)), el("div", "lw-note", T("ml_check_note")));
+      return box;
+    };
+    const draw = () => {
+      if (typeof leafletMap === "undefined" || !leafletMap) return false;
+      const on = typeof currentLakeKey === "undefined" || currentLakeKey === "Brateș";
+      rowS.style.display = rowR.style.display = on ? "" : "none";
+      [["src", cbS], ["rep", cbR]].forEach(([k, cb]) => {
+        const want = on && cb.checked, has = leafletMap.hasLayer(groups[k]);
+        if (want && !has) groups[k].addTo(leafletMap); else if (!want && has) leafletMap.removeLayer(groups[k]);
+      });
+      groups.src.clearLayers(); groups.rep.clearLayers();
+      ML.sources.forEach(s => {
+        const ll = [s.lonlat[1], s.lonlat[0]];
+        if (s.affects.length === 1) {
+          L.polyline([ll, ML.centroids[s.affects[0]]], { color: "#fb923c", weight: 2.5, dashArray: "5 6", opacity: .85 }).addTo(groups.src);
+        }
+        const icon = L.divIcon({ className: "", iconSize: [0, 0],
+          html: `<div class="lw-src"><i translate="no">${SRC_SYM[s.kind] || "!"}</i></div>` });
+        L.marker(ll, { icon }).bindPopup(() => sourcePopup(s), { maxWidth: 320 })
+          .bindTooltip(T(`ml_src_${s.kind}_t`), { direction: "top", offset: [0, -14] }).addTo(groups.src);
+      });
+      const mine = store.get(REPS).filter(r => r.lake_id === "brates" || !r.lake_id);
+      ML.samples.concat(mine).forEach((r, i) => {
+        const code = codeOf(r.zone_id), c0 = ML.centroids[code];
+        if (!c0) return;
+        const ang = i * 2.4, rad = 0.0018 * (1 + (i % 3) * 0.45);
+        const ll = [c0[0] + rad * Math.sin(ang), c0[1] + rad * Math.cos(ang) / Math.cos(c0[0] * Math.PI / 180)];
+        const c = r.example ? r.check : satCheck(code, r.kind, r.reported_at);
+        const icon = L.divIcon({ className: "", iconSize: [0, 0],
+          html: `<div class="lw-rep${r.example ? " ex" : ""}" style="background:${RES_COL[c.result]}" translate="no">${RES_SYM[c.result]}</div>` });
+        L.marker(ll, { icon }).bindPopup(() => reportPopup(r, c), { maxWidth: 320 }).addTo(groups.rep);
+      });
+      return true;
+    };
+    [cbS, cbR].forEach(cb => cb.addEventListener("change", draw));
+    const later = () => setTimeout(draw, 80);
+    document.querySelectorAll(".lake-pill, .role-chip, [data-tab='tab-map']").forEach(b => b.addEventListener("click", later));
+    window.addEventListener("storage", later);
+    const start = () => { if (!draw()) setTimeout(start, 300); };
+    if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", () => setTimeout(start, 0)); else start();
   }
 
   // index.html?lake=Zaghen: open that lake on the map (links from the report and the new-lake page)

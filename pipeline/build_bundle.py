@@ -29,7 +29,7 @@ from lakewatch_data.dashboard_text import MONTH, POINT_NAMES, Texts  # noqa: E40
 from lakewatch_data.geo import point_in_ring  # noqa: E402
 from lakewatch_data.messages import LANGS, ZONE_NAMES  # noqa: E402
 from lakewatch_data.ui_text import UI, ui_texts  # noqa: E402
-from lakewatch_data import bloom_risk, costs  # noqa: E402
+from lakewatch_data import bloom_risk, costs, map_layers  # noqa: E402
 from lakewatch_data.tables import DATA, ROOT, read_rows  # noqa: E402
 
 OUT = DATA / "bundle.js"
@@ -391,6 +391,7 @@ def build() -> dict:
         "lakes": _other_lakes(t, tx, get_bl, as_of),
         "forecast": _forecast(t, lake_zones, as_of, case),
         "impact": _impact(t, as_of),
+        "map_layers": _map_layers(t, lake_zones),
         "timeline": _timeline(t, lake_zones, get_bl, day),
         "reviews": [r for r in t["review"] if r["case_id"] == cid],
         "exports": build_exports.manifest(build_exports.build()),
@@ -429,6 +430,28 @@ def _forecast(t, lake_zones, as_of: datetime, case: dict) -> dict:
         "backtest": bloom_risk.backtest(status, weather, ids),
         "live": {"lat": 45.48, "lon": 28.06, "from_day": last_day,
                  "inputs": {z: bloom_risk.inputs(passes.get(z, {}), last) for z in ids}},
+    }
+
+
+def _map_layers(t, lake_zones) -> dict:
+    """Pollution sources and citizen reports checked against Sentinel-2 (map, tab 2)."""
+    ids = [z["id"] for z in lake_zones]
+    status = [r for r in t["zone_status"] if r["zone_id"] in ids]
+    passes = map_layers.sat_passes(status, ids)
+    last_day = max(r["day"] for r in status)
+    code_of = {z["id"]: z["code"] for z in lake_zones}
+    samples = []
+    for r in map_layers.SAMPLE_REPORTS:
+        zid = next(z for z, c in code_of.items() if c == r["zone"])
+        day = local(ts(r["reported_at"])).date().isoformat()
+        samples.append(dict(r, zone_id=zid, example=True, check=map_layers.check(passes[zid], r["kind"], day, last_day)))
+    return {
+        "sources": map_layers.sources([{"code": z["code"], "geometry": z["geometry"]} for z in lake_zones]),
+        "centroids": {z["code"]: map_layers.centroid(z["geometry"]) for z in lake_zones},
+        "passes": {code_of[z]: v for z, v in passes.items()},
+        "last_day": last_day, "check_days": map_layers.CHECK_DAYS, "amber": map_layers.AMBER, "red": map_layers.RED,
+        "visible": list(map_layers.VISIBLE),
+        "samples": samples,
     }
 
 

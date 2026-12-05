@@ -165,3 +165,16 @@ The JSON tables load one-to-one into PostgreSQL + PostGIS (`docs/sql/schema.sql`
   - Backtest on every green zone-day of the year: 48 of 140 high-risk warnings were followed by amber or red within 5 days (about 1 in 3, against 1 in 11 by chance), and 33% of the changes to amber or red were warned.
 - **Impact counter** (footer, Manager view): episodes found, days earlier, lab samples saved and money saved since Dec 2025, against a routine field visit on the 15th of each month with 3 sampling points. Only real Sentinel-2 episodes are counted (A-17 is simulated). Prices are assumptions in `pipeline/lakewatch_data/costs.py` (field visit €250, lab sample €90), to be replaced with the lake manager's; LakeWatch's own cost is not subtracted.
 - **With and without LakeWatch** (click the counter): the same 12 months on one timeline. Episodes, the routine visits (which find an episode only if it is still going on that day) and LakeWatch (from the day it is found), with the days gained, then the visits, samples and cost of each, to the dashboard date and for the whole year.
+
+### Pollution sources and citizen reports on the map (section F, part 2)
+
+Two more layers on the map of Lake Brateș (tab 2), each with its own switch. Both come from `pipeline/lakewatch_data/map_layers.py`.
+
+- **Pollution sources (approximate)**: what brings nutrients or dirt into the lake, from published descriptions. Click a source to see what it brings, the zone it affects and that zone's level on the dashboard date, what the manager can do, and the reference.
+  - The Ghimia brook, which connects the lake with the Prut (limnology.ro, 2012).
+  - Farmland on the part of the lake that was drained in 1947 to 1949.
+  - Fish farming across the whole lake, which is leased and restocked (financiarul.ro).
+  - The edge of Galați, whose sewage stations only separate solids (PMC3415155).
+  
+  The places are drawn on the shore the source describes, not at surveyed outlets, and every popup says so. The zone a source affects is the zone nearest to it, computed from the zone polygons; the fishery affects every zone.
+- **Citizen reports, checked by satellite**: the reports from the Public view, plus six marked examples, placed near the centre of their zone. Each report is checked against the clear Sentinel-2 pass of its zone nearest in time, at most 5 days before or after. A score of 2 or more is *the satellite agrees*; lower is *not seen*. Dead fish, smell and other things a satellite cannot see get *cannot see*, still with the zone's level. The other answers are *no clear image* (clouds) and *waiting for the next pass*. The Public view shows the same check under each report sent from that computer. The examples live only in the bundle; the `citizen_report` table stays empty.
