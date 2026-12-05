@@ -141,6 +141,7 @@ An anomaly the system opened for a person to check.
 | `title` | text |  | Short headline. |
 | `recommended_action` | text | yes | The next step, in plain words. |
 | `model_output` | json | yes | What the scoring produced, kept unchanged after review. |
+| `i18n` | json | yes | Title and recommended action in each interface language: {lang: {title, action}}. |
 | `closed_at` | timestamp | yes | When the case was closed. |
 | `simulated` | bool |  | True when the row was generated for the demo, not measured. |
 
@@ -200,3 +201,67 @@ A message sent to a person about a case. Always simulated in the demo.
 | `message` | text |  | Message text. |
 | `status` | text |  | Delivery state. One of: `simulated`, `sent`, `failed`. |
 | `simulated` | bool |  | True when the row was generated for the demo, not measured. |
+
+## `baseline`  (baseline.json)
+
+Normal level of a parameter for a zone and time of year (plan step 10).
+
+| Column | Type | Null | Description |
+|---|---|---|---|
+| `id` | text |  | Primary key. |
+| `lake_id` | text |  | Lake. → `lake.id` |
+| `zone_id` | text | yes | Zone; null for a lake-wide baseline. → `zone.id` |
+| `source` | text |  | Data the baseline is computed from. One of: `sentinel2`, `copernicus_lwq`, `organiser`, `open_meteo`, `noaa_ghcn`, `buoy`, `lab`. |
+| `parameter` | text |  | Parameter code. |
+| `unit` | text |  | Unit. |
+| `month` | int | yes | Calendar month the baseline is centred on; null for a season. |
+| `time_window` | text |  | Which observations went in, for example +-45 days around mid-month. |
+| `median` | float |  | Median. |
+| `mad` | float |  | Median absolute deviation. |
+| `p10` | float | yes | 10th percentile. |
+| `p90` | float | yes | 90th percentile. |
+| `n` | int |  | Number of observations. |
+
+## `zone_status`  (zone_status.json)
+
+Daily status colour of each zone, for the map and its time slider (plan step 11).
+
+| Column | Type | Null | Description |
+|---|---|---|---|
+| `id` | text |  | Primary key. |
+| `zone_id` | text |  | Zone. → `zone.id` |
+| `day` | date |  | Day (UTC). |
+| `level` | text |  | Status; unknown when no clear satellite pass in the last 5 days and no buoy. One of: `green`, `yellow`, `red`, `unknown`. |
+| `score` | float | yes | Combined anomaly score. |
+| `satellite_score` | float | yes | Robust z-score of satellite chlorophyll against the baseline. |
+| `buoy_score` | float | yes | Robust z-score from the buoy (chlorophyll up or oxygen down). |
+| `satellite_day` | date | yes | Day of the satellite pass the score uses. |
+| `case_id` | text | yes | Case open in this zone that day. → `case.id` |
+
+## `sampling_priority`  (sampling_priority.json)
+
+Ranked sampling points for a case, with reasons (plan step 14).
+
+| Column | Type | Null | Description |
+|---|---|---|---|
+| `id` | text |  | Primary key. |
+| `case_id` | text |  | Case. → `case.id` |
+| `sampling_point_id` | text |  | Sampling point. → `sampling_point.id` |
+| `rank` | int |  | 1 = sample here first. |
+| `score` | float |  | Priority score between 0 and 1. |
+| `reasons` | json |  | Reason codes with values, for example [{code: near_inflow}]. |
+| `i18n` | json | yes | Reasons as text in each interface language. |
+
+## `kpi`  (kpi.json)
+
+Headline numbers for the dashboard and the pitch (plan steps 15 and 15b).
+
+| Column | Type | Null | Description |
+|---|---|---|---|
+| `id` | text |  | Primary key. |
+| `value` | float |  | The number. |
+| `value_before` | float | yes | Comparison value (before, or the conventional approach). |
+| `unit` | text |  | Unit. |
+| `simulated` | bool |  | True when the number depends on simulated data. |
+| `method` | text |  | How the number is computed, in one or two sentences. |
+| `i18n` | json | yes | Label in each interface language. |

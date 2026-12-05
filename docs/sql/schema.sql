@@ -129,6 +129,7 @@ CREATE TABLE "case" (
   title text NOT NULL,
   recommended_action text,
   model_output jsonb,
+  i18n jsonb,
   closed_at timestamptz,
   simulated boolean NOT NULL DEFAULT false,
   FOREIGN KEY (lake_id) REFERENCES lake (id),
@@ -189,4 +190,64 @@ CREATE TABLE alert (
   FOREIGN KEY (case_id) REFERENCES "case" (id),
   CHECK (channel IN ('sms', 'email')),
   CHECK (status IN ('simulated', 'sent', 'failed'))
+);
+
+-- Normal level of a parameter for a zone and time of year (plan step 10).
+CREATE TABLE baseline (
+  id text PRIMARY KEY,
+  lake_id text NOT NULL,
+  zone_id text,
+  source text NOT NULL,
+  parameter text NOT NULL,
+  unit text NOT NULL,
+  month smallint,
+  time_window text NOT NULL,
+  median double precision NOT NULL,
+  mad double precision NOT NULL,
+  p10 double precision,
+  p90 double precision,
+  n integer NOT NULL,
+  FOREIGN KEY (lake_id) REFERENCES lake (id),
+  FOREIGN KEY (zone_id) REFERENCES zone (id),
+  CHECK (source IN ('sentinel2', 'copernicus_lwq', 'organiser', 'open_meteo', 'noaa_ghcn', 'buoy', 'lab'))
+);
+
+-- Daily status colour of each zone, for the map and its time slider (plan step 11).
+CREATE TABLE zone_status (
+  id text PRIMARY KEY,
+  zone_id text NOT NULL,
+  day date NOT NULL,
+  level text NOT NULL,
+  score double precision,
+  satellite_score double precision,
+  buoy_score double precision,
+  satellite_day date,
+  case_id text,
+  FOREIGN KEY (zone_id) REFERENCES zone (id),
+  CHECK (level IN ('green', 'yellow', 'red', 'unknown')),
+  FOREIGN KEY (case_id) REFERENCES "case" (id)
+);
+
+-- Ranked sampling points for a case, with reasons (plan step 14).
+CREATE TABLE sampling_priority (
+  id text PRIMARY KEY,
+  case_id text NOT NULL,
+  sampling_point_id text NOT NULL,
+  rank smallint NOT NULL,
+  score double precision NOT NULL,
+  reasons jsonb NOT NULL,
+  i18n jsonb,
+  FOREIGN KEY (case_id) REFERENCES "case" (id),
+  FOREIGN KEY (sampling_point_id) REFERENCES sampling_point (id)
+);
+
+-- Headline numbers for the dashboard and the pitch (plan steps 15 and 15b).
+CREATE TABLE kpi (
+  id text PRIMARY KEY,
+  value double precision NOT NULL,
+  value_before double precision,
+  unit text NOT NULL,
+  simulated boolean NOT NULL,
+  method text NOT NULL,
+  i18n jsonb
 );
