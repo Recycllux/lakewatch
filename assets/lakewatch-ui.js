@@ -78,7 +78,7 @@
     .lw-btn.dismiss:hover{background:#1e293b}
     .lw-btn.send_team,.lw-chip.send_team{background:rgba(245,158,11,.15);color:#fde68a;border-color:rgba(245,158,11,.42)}
     .lw-btn.send_team:hover{background:rgba(245,158,11,.28)}
-    .lw-note{font-size:14px;color:#64748b}
+    .lw-note{font-size:14px;color:#94a3b8}
     .lw-undo{font-size:14px;font-weight:600;color:#cbd5e1;text-decoration:underline;text-underline-offset:2px;background:none;border:0;cursor:pointer}
     .lw-undo:hover{color:#fff}
     .lw-time{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:12px;background:#172030;border:1px solid rgba(255,255,255,.10);flex-shrink:0}
@@ -109,7 +109,7 @@
   const caseFile = document.querySelector('[data-lw="caseFile"]');
   if (caseFile) {
     const b = badge("simulated", "sim");
-    b.style.marginLeft = "10px"; b.style.fontSize = "11px"; b.style.padding = "1px 8px";
+    b.style.marginLeft = "10px"; b.style.fontSize = "12px"; b.style.padding = "1px 8px";
     caseFile.append(b);
   }
   // tab 2: next to the satellite pass, which is real; the buoys are not
@@ -616,9 +616,20 @@
     const LVEN = { r: "red", y: "amber", g: "green", u: "unknown" };
     const card = () => el("div", "dark-card");
     // an icon and a translated label as separate nodes, so the label is matched exactly
-    const iconText = (tag, cls, icon, key) => {
+    const SVG = {
+      "🔔": '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+      "📷": '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+      "⚠️": '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+      "✅": '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>'
+    };
+    const icon = (k, size) => {
+      const s = el("span"); s.setAttribute("aria-hidden", "true"); s.style.display = "inline-flex";
+      s.innerHTML = `<svg width="${size || 20}" height="${size || 20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${SVG[k]}</svg>`;
+      return s;
+    };
+    const iconText = (tag, cls, ic, key) => {
       const e = el(tag, cls);
-      e.append(el("span", "", icon), el("span", "", T(key)));
+      e.append(SVG[ic] ? icon(ic) : el("span", "", ic), el("span", "", T(key)));
       e.style.display = e.style.display || "inline-flex"; e.style.gap = "8px"; e.style.alignItems = "center";
       return e;
     };
@@ -646,8 +657,8 @@
     const stTxt = el("div");
     stTxt.append(el("div", "big", T(anyBad ? "pub_status_amber" : "pub_status_green")),
                  el("div", "lw-note", T("pub_updated", { date: asOfLocal() })));
-    st.append(el("span", "", anyBad ? "⚠️" : "✅"), stTxt);
-    st.firstChild.style.fontSize = "30px";
+    st.append(icon(anyBad ? "⚠️" : "✅", 32), stTxt);
+    st.firstChild.style.color = anyBad ? "#fbbf24" : "#34d399";
     pL.append(st);
 
     // the lake drawn from the zone outlines
@@ -770,7 +781,7 @@
     });
     const pRow = el("div", "lw-filt");
     pRow.append(field("sub_where", rWhere), fileLbl, thumb);
-    const comment = el("textarea", "lw-in"); setPh(comment, "rep_comment");
+    const comment = el("textarea", "lw-in"); setPh(comment, "rep_comment"); comment.setAttribute("aria-label", comment.placeholder);
     const rBtn = el("button", "lw-go", T("rep_send")); rBtn.type = "button"; rBtn.style.alignSelf = "flex-start";
     const rMsg = el("div", "lw-msg");
     const mineTitle = el("div", "lw-eye", T("rep_mine"));

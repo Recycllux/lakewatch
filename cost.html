@@ -22,10 +22,11 @@
   .lead { font-size: 17px; color: #cbd5e1; max-width: 900px; margin: 0 0 18px; }
   .ctl { display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: center; background: #111824; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; }
   .ctl label { display: flex; align-items: center; gap: 10px; font-weight: 600; }
-  .ctl input[type=range] { width: min(220px, 36vw); padding: 0; accent-color: #facc15; }
+  .ctl input[type=range] { width: min(220px, 36vw); height: 24px; padding: 0; accent-color: #facc15; }
   .ctl label { flex-wrap: wrap; min-width: 0; }
   .ctl input[type=number] { width: 80px; }
-  .ctl input[type=checkbox] { width: 18px; height: 18px; accent-color: #facc15; }
+  .ctl input[type=checkbox] { width: 24px; height: 24px; flex: none; accent-color: #facc15; }
+  .ctl label:has(> input[type=checkbox]) { flex-wrap: nowrap; }
   .note { color: #94a3b8; font-size: 14px; }
   .cards { display: grid; grid-template-columns: 1fr; gap: 12px; }
   @media (min-width: 860px) { .cards { grid-template-columns: repeat(3, 1fr); } }
@@ -46,7 +47,7 @@
   th { color: #94a3b8; font-weight: 600; vertical-align: bottom; white-space: normal; }
   th i { display: inline-block; vertical-align: 0; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
   td:first-child, th:first-child { text-align: left; color: #cbd5e1; white-space: normal; }
-  td.z { color: #475569; }
+  td.z { color: #94a3b8; }
   .bd td:first-child { min-width: 190px; }
   .bd th { min-width: 96px; }
   tr.tot td { color: #fff; font-weight: 800; border-top: 2px solid rgba(255,255,255,.25); }
@@ -77,6 +78,18 @@
   /* long words must break instead of widening the page on phones */
   h1, h2, h3, p, td, th, li { overflow-wrap: break-word; hyphens: auto; }
   @media (max-width: 600px) { h1 { font-size: 26px; } }
+  /* ui-ux-pro-max web-target-size: at least 24 px for pointer targets */
+  .bar a, #bar a, a.tag, #bar button, #bar select { min-height: 24px; }
+  .bar a, #bar a, a.tag { display: inline-flex; align-items: center; }
+  /* ui-ux-pro-max touch-target-size: 44 px targets on touch screens */
+  @media (pointer: coarse) {
+    .bar a, #bar a, .bar select, button, select, input:not([type=checkbox]):not([type=radio]):not([type=range]), a.tag { min-height: 44px; }
+    .bar a, #bar a, a.tag { display: inline-flex; align-items: center; }
+    input[type=checkbox], #cloud { width: 24px; height: 24px; }
+    input[type=range], .ctl input[type=range] { height: 44px; }
+    a.d, .cta a { min-height: 44px; }
+    .leaflet-touch .leaflet-control-zoom a { width: 44px !important; height: 44px !important; line-height: 44px !important; }
+  }
 </style>
 </head>
 <body>

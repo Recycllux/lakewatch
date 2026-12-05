@@ -112,7 +112,7 @@
     const next = el("button", "nav next", t("pr_next") + " →"); next.type = "button"; next.disabled = i === all.length - 1; next.addEventListener("click", () => go(1));
     const dots = el("div", "dots");
     all.forEach((_, k) => { const b = el("button", k === i ? "on" : ""); b.type = "button"; b.setAttribute("aria-label", String(k + 1)); b.addEventListener("click", () => { i = k; render(); }); dots.append(b); });
-    const full = el("button", "nav back", "⛶ " + t("pr_full")); full.type = "button"; full.addEventListener("click", toggleFull);
+    const full = el("button", "nav back"); full.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>'; full.append(t("pr_full")); full.type = "button"; full.addEventListener("click", toggleFull);
     foot.replaceChildren(back, full, dots, el("span", "count", `${i + 1} / ${all.length}`), next);
     const url = new URLSearchParams({ lang, s: String(i + 1) });
     history.replaceState(null, "", "?" + url);
