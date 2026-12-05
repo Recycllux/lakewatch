@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_geometry  # noqa: E402
 import build_schemas  # noqa: E402
 import import_organiser  # noqa: E402
+import import_pcl_database  # noqa: E402
 import ingest_sentinel2  # noqa: E402
 import ingest_weather  # noqa: E402
 import make_sample_data  # noqa: E402
@@ -23,18 +24,24 @@ import simulate_buoy  # noqa: E402
 import validate_data  # noqa: E402
 from lakewatch_data.tables import RAW_DIR  # noqa: E402
 
+PCL_XLSX = RAW_DIR.parent / "private" / "Database_PCL_HackatonVersion.xlsx"
+
 STEPS = [
     (build_schemas, []),
     (build_geometry, []),
     (ingest_sentinel2, ["--offline"]),
     (ingest_weather, ["--from-file", str(RAW_DIR / "noaa_ghcn" / "ROE00108895.csv")]),
     (import_organiser, []),
+    (import_pcl_database, [str(PCL_XLSX)]),
     (simulate_buoy, []),
     (make_sample_data, []),
 ]
 
 if __name__ == "__main__":
     for module, argv in STEPS:
+        if module is import_pcl_database and not PCL_XLSX.exists():
+            print(f"== {module.__name__}: {PCL_XLSX.name} not in data/private/, keeping the rows already in the table")
+            continue
         print(f"== {module.__name__} {' '.join(argv)}")
         sys.argv = [module.__file__, *argv]
         module.main()
