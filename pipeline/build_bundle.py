@@ -27,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lakewatch_data.dashboard_text import MONTH, POINT_NAMES, Texts  # noqa: E402
 from lakewatch_data.geo import point_in_ring  # noqa: E402
 from lakewatch_data.messages import LANGS, ZONE_NAMES  # noqa: E402
+from lakewatch_data.ui_text import ui_texts  # noqa: E402
 from lakewatch_data.tables import DATA, read_rows  # noqa: E402
 
 OUT = DATA / "bundle.js"
@@ -105,7 +106,7 @@ def trend(now: float, before: float | None, tol: float = 0.03) -> str:
 
 def load() -> dict:
     names = ["lake", "zone", "sampling_point", "node", "observation", "node_reading", "node_event", "case",
-             "case_evidence", "alert", "lab_result", "baseline", "zone_status", "sampling_priority", "kpi"]
+             "case_evidence", "alert", "lab_result", "review", "baseline", "zone_status", "sampling_priority", "kpi"]
     return {n: read_rows(n) for n in names}
 
 
@@ -385,6 +386,9 @@ def build() -> dict:
         "calibration": calibration,
         "chart": chart,
         "lake": lake,
+        "timeline": _timeline(t, lake_zones, get_bl, day),
+        "reviews": [r for r in t["review"] if r["case_id"] == cid],
+        "ui": ui_texts(),
         "i18n": tx.i18n(),
     }
 
@@ -405,6 +409,34 @@ def readings_by_node(t: dict, as_of: datetime) -> dict:
     for r in sorted(t["node_reading"], key=lambda r: r["observed_at"]):
         if ts(r["observed_at"]) <= as_of:
             out[r["node_id"]] = r
+    return out
+
+
+def _timeline(t, lake_zones, get_bl, day: str) -> dict:
+    """One entry per day for the map's time slider: level, score and chlorophyll per zone."""
+    codes = [z["code"] for z in lake_zones]
+    ids = [z["id"] for z in lake_zones]
+    chl = {(o["zone_id"], o["observed_at"][:10]): o["value"] for o in t["observation"]
+           if o["source"] == "sentinel2" and o["parameter"] == "chl_a" and o["quality"] == "ok"}
+    by_day: dict[str, dict] = {}
+    for st in t["zone_status"]:
+        by_day.setdefault(st["day"], {})[st["zone_id"]] = st
+    days = sorted(by_day)
+    letter = {"red": "r", "yellow": "y", "green": "g"}
+    out = {"zones": codes, "days": days, "levels": [], "scores": [], "chl": [], "pass": [], "case": []}
+    for d in days:
+        rows = by_day[d]
+        out["levels"].append("".join(letter.get((rows.get(z) or {}).get("level"), "u") for z in ids))
+        out["scores"].append([(rows.get(z) or {}).get("score") for z in ids])
+        sat_days = {(rows.get(z) or {}).get("satellite_day") for z in ids} - {None}
+        sat_day = max(sat_days) if sat_days else None
+        out["pass"].append(sat_day)
+        out["chl"].append([chl.get((z, (rows.get(z) or {}).get("satellite_day"))) for z in ids])
+        cases = sorted({(rows.get(z) or {}).get("case_id") for z in ids} - {None})
+        out["case"].append(cases[0] if cases else None)
+    out["usual"] = {code: [round((get_bl(zid, m) or {}).get("median") or 0, 1) for m in range(1, 13)]
+                    for code, zid in zip(codes, ids)}
+    out["start_index"] = days.index(day) if day in days else len(days) - 1
     return out
 
 
