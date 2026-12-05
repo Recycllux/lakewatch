@@ -83,6 +83,7 @@ pipeline/               Python scripts that produce data/tables/
 docs/
   analysis/README.md    analysis results: KPIs, cases, baseline check (generated)
   data-model.md         every table and column
+  FUNCTIONALITATI.md    every feature, functional and technical (Romanian)
   sql/schema.sql        PostgreSQL + PostGIS draft for after the hackathon
 ```
 
