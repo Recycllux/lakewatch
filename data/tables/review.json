@@ -1,0 +1,6 @@
+{
+  "$schema": "../schema/review.schema.json",
+  "table": "review",
+  "meta": {"generated_by": "pipeline/make_sample_data.py", "note": "Simulated sample rows for the foundation; replaced by plan steps 5-15."},
+  "rows": []
+}

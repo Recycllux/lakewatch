@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://recycllux.github.io/lakewatch/data/schema/node_reading.schema.json",
+  "title": "node_reading",
+  "description": "Sensor readings from a buoy, one row per 15-minute interval.",
+  "type": "object",
+  "required": [
+    "table",
+    "rows"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "table": {
+      "const": "node_reading"
+    },
+    "meta": {
+      "type": "object"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "node_id",
+          "observed_at",
+          "water_temp_c",
+          "dissolved_oxygen_mg_l",
+          "ph",
+          "conductivity_us_cm",
+          "turbidity_ntu",
+          "simulated"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Primary key."
+          },
+          "node_id": {
+            "type": "string",
+            "description": "Buoy."
+          },
+          "observed_at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?Z$",
+            "description": "Time of the reading."
+          },
+          "water_temp_c": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Water temperature, degC."
+          },
+          "dissolved_oxygen_mg_l": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Dissolved oxygen, mg/L."
+          },
+          "ph": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "pH."
+          },
+          "conductivity_us_cm": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Conductivity, uS/cm."
+          },
+          "turbidity_ntu": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Turbidity, NTU."
+          },
+          "simulated": {
+            "type": "boolean",
+            "description": "True when the row was generated for the demo, not measured."
+          }
+        }
+      }
+    }
+  }
+}

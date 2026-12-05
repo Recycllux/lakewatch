@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://recycllux.github.io/lakewatch/data/schema/node.schema.json",
+  "title": "node",
+  "description": "A PelaNode buoy.",
+  "type": "object",
+  "required": [
+    "type",
+    "table",
+    "features"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "FeatureCollection"
+    },
+    "$schema": {
+      "type": "string"
+    },
+    "table": {
+      "const": "node"
+    },
+    "meta": {
+      "type": "object"
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "id",
+          "properties",
+          "geometry"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "const": "Feature"
+          },
+          "id": {
+            "type": "string",
+            "description": "Primary key."
+          },
+          "properties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "lake_id",
+              "zone_id",
+              "kind",
+              "status",
+              "installed_at",
+              "simulated"
+            ],
+            "properties": {
+              "lake_id": {
+                "type": "string",
+                "description": "Lake."
+              },
+              "zone_id": {
+                "type": "string",
+                "description": "Zone where the buoy is moored."
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "buoy"
+                ],
+                "description": "Device type."
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "moored",
+                  "verifying",
+                  "offline",
+                  "maintenance"
+                ],
+                "description": "Operating state."
+              },
+              "installed_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?Z$",
+                "description": "When the buoy was deployed."
+              },
+              "simulated": {
+                "type": "boolean",
+                "description": "True when the row was generated for the demo, not measured."
+              }
+            }
+          },
+          "geometry": {
+            "type": "object",
+            "required": [
+              "type",
+              "coordinates"
+            ],
+            "properties": {
+              "type": {
+                "const": "Point"
+              },
+              "coordinates": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 3
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

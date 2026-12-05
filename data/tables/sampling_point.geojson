@@ -1,0 +1,10 @@
+{
+  "type": "FeatureCollection",
+  "$schema": "../schema/sampling_point.schema.json",
+  "table": "sampling_point",
+  "features": [
+    {"type":"Feature","id":"brates-s1","properties":{"lake_id":"brates","zone_id":"brates-z1","code":"S1","name_en":"North-east bay","name_ro":"Golful de nord-est","note":"Closest to the drainage canal inflow; first to sample when Z1 turns red."},"geometry":{"type":"Point","coordinates":[28.0805,45.4965]}},
+    {"type":"Feature","id":"brates-s2","properties":{"lake_id":"brates","zone_id":"brates-z3","code":"S2","name_en":"West littoral","name_ro":"Litoralul vestic","note":"West shore control point for micropollutants."},"geometry":{"type":"Point","coordinates":[28.051,45.482]}},
+    {"type":"Feature","id":"brates-s3","properties":{"lake_id":"brates","zone_id":"brates-z4","code":"S3","name_en":"South","name_ro":"Sud","note":"Southern baseline sample."},"geometry":{"type":"Point","coordinates":[28.0635,45.4705]}}
+  ]
+}
