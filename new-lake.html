@@ -3,7 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LakeWatch · What a new lake needs</title>
+<title>LakeWatch · What a new lake needs to be watched</title>
+<!-- seo:start -->
+<meta name="description" content="LakeWatch can watch a lake from the satellite alone from the first day. Buoys, samples and contacts make it better, but they can come later. Lake Zaghen was added this way.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b111b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="alternate" hreflang="en" href="https://recycllux.github.io/lakewatch/new-lake.html">
+<link rel="alternate" hreflang="ro" href="https://recycllux.github.io/lakewatch/new-lake.html?lang=ro">
+<link rel="alternate" hreflang="el" href="https://recycllux.github.io/lakewatch/new-lake.html?lang=el">
+<link rel="alternate" hreflang="hr" href="https://recycllux.github.io/lakewatch/new-lake.html?lang=hr">
+<link rel="alternate" hreflang="nb" href="https://recycllux.github.io/lakewatch/new-lake.html?lang=no">
+<link rel="alternate" hreflang="cs" href="https://recycllux.github.io/lakewatch/new-lake.html?lang=cs">
+<link rel="alternate" hreflang="x-default" href="https://recycllux.github.io/lakewatch/new-lake.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PelaNode LakeWatch">
+<meta property="og:title" content="LakeWatch · What a new lake needs to be watched">
+<meta property="og:description" content="LakeWatch can watch a lake from the satellite alone from the first day. Buoys, samples and contacts make it better, but they can come later. Lake Zaghen was added this way.">
+<meta property="og:url" content="https://recycllux.github.io/lakewatch/new-lake.html">
+<meta property="og:image" content="https://recycllux.github.io/lakewatch/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The LakeWatch dashboard: case A-17, a possible algae bloom in the north-east bay of Lake Brateș, and where to sample first">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="el_GR">
+<meta property="og:locale:alternate" content="hr_HR">
+<meta property="og:locale:alternate" content="nb_NO">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LakeWatch · What a new lake needs to be watched">
+<meta name="twitter:description" content="LakeWatch can watch a lake from the satellite alone from the first day. Buoys, samples and contacts make it better, but they can come later. Lake Zaghen was added this way.">
+<meta name="twitter:image" content="https://recycllux.github.io/lakewatch/assets/og-image.jpg">
+<script>/* each language URL is its own canonical; see pipeline/seo.py */(function(){var l=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();if(['ro','el','hr','no','cs'].indexOf(l)<0)l='';var u="https://recycllux.github.io/lakewatch/new-lake.html"+(l?'?lang='+l:'');var c=document.createElement('link');c.rel='canonical';c.href=u;document.head.appendChild(c);var o=document.querySelector('meta[property="og:url"]');if(o)o.content=u;})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://recycllux.github.io/lakewatch/#website","name":"PelaNode LakeWatch","url":"https://recycllux.github.io/lakewatch/","inLanguage":["en","ro","el","hr","no","cs"],"publisher":{"@id":"https://recycllux.github.io/lakewatch/#pelanode"}},{"@type":"Organization","@id":"https://recycllux.github.io/lakewatch/#pelanode","name":"PelaNode","url":"https://recycllux.github.io/lakewatch/","logo":"https://recycllux.github.io/lakewatch/assets/icon-512.png"},{"@type":"WebPage","@id":"https://recycllux.github.io/lakewatch/new-lake.html#page","url":"https://recycllux.github.io/lakewatch/new-lake.html","name":"LakeWatch · What a new lake needs to be watched","description":"LakeWatch can watch a lake from the satellite alone from the first day. Buoys, samples and contacts make it better, but they can come later. Lake Zaghen was added this way.","inLanguage":"en","isPartOf":{"@id":"https://recycllux.github.io/lakewatch/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://recycllux.github.io/lakewatch/assets/og-image.jpg","width":1200,"height":630},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PelaNode LakeWatch","item":"https://recycllux.github.io/lakewatch/"},{"@type":"ListItem","position":2,"name":"What a new lake needs to be watched","item":"https://recycllux.github.io/lakewatch/new-lake.html"}]}}]}</script>
+<!-- seo:end -->
 <!-- Step 23b: what it takes to add a lake to LakeWatch, with Lake Zaghen as the worked example.
      The Zaghen numbers come from data/bundle.js (pipeline/onboard_zaghen.py). -->
 <style>
@@ -51,8 +86,8 @@
 </style>
 </head>
 <body>
-<div class="bar" id="bar"></div>
-<main id="main"></main>
+<div class="bar" id="bar"><!--pre--><a href="index.html">← Back to the dashboard</a><span class="sp"></span><label>Language </label><!--/pre--></div>
+<main id="main"><!--pre--><div class="eye">ADDING A LAKE</div><h1>What a new lake needs</h1><p class="lead">LakeWatch can watch a lake from the satellite alone from the first day. Buoys, samples and contacts make it better, but they can come later. Lake Zaghen was added this way, with no data from anyone.</p><h2>Needed (free, about an hour)</h2><div class="steps"><div class="step"><div class="num">1</div><div><h3>A name and one point in the water</h3><p>That is enough to find the Sentinel-2 tile and the window to read.</p><div class="zg"><b>Zaghen: </b>Tulcea, 45.174 N 28.832 E, tile 35TPL.</div></div></div><div class="step"><div class="num">2</div><div><h3>The outline of the lake</h3><p>From OpenStreetMap when it is there (as for Brateș), or from the satellite: the area that is open water in enough clear images of the year.</p><div class="zg"><b>Zaghen: </b>from 115 Sentinel-2 images, 1.65 km² of open-water basin.</div></div></div><div class="step"><div class="num">3</div><div><h3>Zones</h3><p>Two to five parts that the lake manager knows: bays, inflows, beaches. Each zone gets its own normal range and colour.</p><div class="zg"><b>Zaghen: </b>west basin and east basin.</div></div></div><div class="step"><div class="num">4</div><div><h3>One year of Sentinel-2</h3><p>Free from the AWS open archive, a pass every 2 to 5 days. Clouds take some away. The year gives each zone its normal level for every month.</p><div class="zg"><b>Zaghen: </b>47 clear days in 12 months; chlorophyll only from open-water pixels, because reeds and floating plants would look like algae.</div></div></div><div class="step"><div class="num">5</div><div><h3>Map, time slider and monthly report</h3><p>These come by themselves from the steps above.</p><div class="zg"><b>Zaghen: </b>on the map (tab 2) and in the monthly report.</div></div></div></div><h2>Makes it better (later)</h2><div class="steps"><div class="step opt"><div class="num">6</div><div><h3>Water samples from a lab</h3><p>A few chlorophyll-a results turn the satellite estimate into a calibrated value for this lake.</p></div></div><div class="step opt"><div class="num">7</div><div><h3>PelaNode buoys</h3><p>Every 15 minutes, at night and under clouds. They open cases before the satellite sees them (A-17 on Brateș: 29 hours earlier, simulated).</p></div></div><div class="step opt"><div class="num">8</div><div><h3>Who gets the alerts</h3><p>The lake manager on duty, and the people who subscribe in the public view.</p></div></div></div><h2>Limits</h2><ul class="lim"><li>Very small lakes (under about 0.1 km²) have too few 20 m pixels.</li><li>Lakes covered by plants show only their open water: at Zaghen about a third of the basin in summer.</li><li>Clouds and ice leave gaps of days or weeks; only buoys fill them.</li><li>The chlorophyll formula is not calibrated for a new lake: read it as change against the lake's own normal, not as a lab value.</li></ul><p style="color: rgb(148, 163, 184); margin-top: 18px;">How it runs: <code>python pipeline/onboard_zaghen.py</code>, then <code>python pipeline/build_bundle.py</code>.</p><div class="cta"><a class="y" href="add-lake.html">Add a lake in 5 minutes: draw it, read its year from the satellite →</a><a class="d" href="index.html?lake=Zaghen">See Zaghen on the map</a><a class="d" href="report.html?lake=zaghen&amp;lang=en">Zaghen monthly report</a><a class="d" href="cost.html">What it costs per year</a></div><!--/pre--></main>
 <script src="data/bundle.js"></script>
 <script>
 (() => {

@@ -9,6 +9,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build_bundle  # noqa: E402
 from lakewatch_data.tables import ROOT  # noqa: E402
 
+
+def _loaded(html):
+    """What a page loads: drops comments, the SEO metadata block (URLs that are never fetched) and the
+    pre-rendered English copy for crawlers (its source links are only followed when clicked)."""
+    html = re.sub(r"<!-- seo:start -->.*?<!-- seo:end -->", "", html, flags=re.S)
+    html = re.sub(r"<!--pre-->.*?<!--/pre-->", "", html, flags=re.S)
+    return re.sub(r"<!--.*?-->", "", html, flags=re.S)
+
 INDEX = ROOT / "index.html"
 
 
@@ -326,7 +334,7 @@ def test_cost_per_lake_year_adds_up_and_agrees_with_the_impact_counter():
 def test_cost_page_exists_offline_and_is_linked():
     page = (ROOT / "cost.html").read_text(encoding="utf-8")
     assert 'src="data/bundle.js"' in page and 'src="assets/cost.js"' in page
-    assert "http" not in re.sub(r"<!--.*?-->", "", page, flags=re.S).replace("http://www.w3.org", "")
+    assert "http" not in _loaded(page).replace("http://www.w3.org", "")
     js = (ROOT / "assets" / "cost.js").read_text(encoding="utf-8")
     for line in ("routine_visits", "routine_samples", "targeted", "cloud", "staff", "hardware", "upkeep", "sim", "service"):
         assert f"{line}:" in js
@@ -409,7 +417,7 @@ def test_presentation_mode_is_offline_and_linked():
     page = (ROOT / "present.html").read_text(encoding="utf-8")
     for src in ("data/bundle.js", "data/onboarded/snagov.js", "assets/ask.js", "assets/present.js"):
         assert f'src="{src}"' in page and (ROOT / src).exists()
-    assert "http" not in re.sub(r"<!--.*?-->", "", page, flags=re.S)
+    assert "http" not in _loaded(page)
     js = (ROOT / "assets" / "present.js").read_text(encoding="utf-8")
     keys = set(re.findall(r'"(pr_\d+_[a-z]+)"', js))
     from lakewatch_data.ui_text import UI
@@ -442,7 +450,7 @@ def test_roadmap_and_wfd_pages_cite_sources_and_mark_targets():
     for page in ("roadmap.html", "wfd.html"):
         html = (ROOT / page).read_text(encoding="utf-8")
         assert 'src="data/bundle.js"' in html and 'src="assets/info-pages.js"' in html
-        assert "http" not in re.sub(r"<!--.*?-->", "", html, flags=re.S)
+        assert "http" not in _loaded(html)
     ui = (ROOT / "assets" / "lakewatch-ui.js").read_text(encoding="utf-8")
     assert "roadmap.html" in ui and "wfd.html" in ui
 
@@ -464,5 +472,5 @@ def test_authority_view_marks_unconfirmed_basins_and_example_owners():
     assert "to confirm" == UI["au_confirm"]["en"]
     html = (ROOT / "authority.html").read_text(encoding="utf-8")
     assert 'src="data/bundle.js"' in html and 'src="data/onboarded/snagov.js"' in html and 'src="assets/info-pages.js"' in html
-    assert "http" not in re.sub(r"<!--.*?-->", "", html, flags=re.S)
+    assert "http" not in _loaded(html)
     assert "authority.html" in (ROOT / "assets" / "lakewatch-ui.js").read_text(encoding="utf-8")

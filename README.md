@@ -126,6 +126,15 @@ The organisers' Excel file is kept in `data/private/`, which git ignores: it con
 - **Zones Z1 to Z5**: demo boundaries we drew by cutting the outline along straight lines (north-east bay, north-west, centre, south-west shore, south-east). They are approximate and not official water-body units.
 - **Sampling points S1 to S3 and buoys PN-01 to PN-03**: the same positions as the concept dashboard; illustrative, not surveyed.
 
+## Search engines and answer engines
+
+Every public page carries a managed metadata block (description, hreflang for the six `?lang=` versions,
+Open Graph / Twitter card, favicon, JSON-LD) written by `python3 pipeline/seo.py`, which also writes
+`sitemap.xml` and `robots.txt`. The pages built by JavaScript (roadmap, WFD, authority, cost, new lake)
+also hold a pre-rendered English copy for crawlers that do not run JavaScript; refresh it after changing
+texts with `NODE_PATH=$(npm root -g) node pipeline/prerender_pages.js`. `pipeline/tests/test_seo.py`
+fails if the metadata or the sitemap are stale.
+
 ## After the hackathon
 
 The JSON tables load one-to-one into PostgreSQL + PostGIS (`docs/sql/schema.sql`), then an API and the move to GCP (Cloud SQL, Cloud Run).
