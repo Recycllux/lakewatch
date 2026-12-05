@@ -333,3 +333,61 @@ def test_cost_page_exists_offline_and_is_linked():
     assert "cost.html" in (ROOT / "new-lake.html").read_text(encoding="utf-8")
     assert "cost.html" in (ROOT / "assets" / "add-lake.js").read_text(encoding="utf-8")
     assert js.count("co_") > 20 and "cost.html" in (ROOT / "assets" / "lakewatch-ui.js").read_text(encoding="utf-8")
+
+
+ASK_CASES = [
+    # (lang, question, expected kind)
+    ("en", "How was the lake in August?", "status"), ("ro", "Cum a fost lacul în august?", "status"),
+    ("el", "Πώς ήταν η λίμνη τον Αύγουστο;", "status"), ("hr", "Kakvo je bilo jezero u kolovozu?", "status"),
+    ("no", "Hvordan var innsjøen i august?", "status"), ("cs", "Jaké bylo jezero v srpnu?", "status"),
+    ("ro", "Golful de nord-est în iulie", "status"), ("ro", "Spune-mi despre cazul A-17", "case"),
+    ("en", "What is the risk for the next days?", "forecast"), ("ro", "Pot să înot azi?", "swim"),
+    ("en", "May I swim today?", "swim"), ("ro", "Cât costă un lac pe an?", "cost"),
+    ("ro", "Cum a fost Lacul Zaghen în iunie?", "status"), ("ro", "Toate cazurile", "cases"),
+    ("ro", "Cât am economisit?", "impact"), ("ro", "Ce arată geamandurile?", "buoys"),
+    ("ro", "Cum e lacul Trichonis?", "other_lake"), ("ro", "Ce faci?", "unknown"),
+    ("ro", "22 august", "day"), ("en", "how was the centre in March 2025", "nodata"),
+    ("cs", "Jaké bylo jezero v listopadu?", "status"), ("hr", "Kakvo je bilo jezero u listopadu?", "status"),
+]
+
+
+def _ask(cases):
+    import shutil
+    import subprocess
+    import pytest
+    if not shutil.which("node"):
+        pytest.skip("node is not installed")
+    out = subprocess.run(["node", str(ROOT / "pipeline" / "tests" / "ask_cases.js"), json.dumps([[l, q] for l, q, *_ in cases])],
+                         capture_output=True, text=True, check=True).stdout
+    return [json.loads(line) for line in out.splitlines()]
+
+
+def test_ask_the_lake_understands_six_languages():
+    res = _ask(ASK_CASES)
+    for (lang, q, kind), r in zip(ASK_CASES, res):
+        assert r["kind"] == kind, (lang, q, r)
+        assert not re.search(r"\bas_[a-z_]+\b", r["text"]), r["text"]   # every string translated
+    # the six "August" questions give the same numbers
+    aug = [r["text"].split(" | ")[0].split(":")[-1] for r in res[:6]]
+    assert len({re.sub(r"\D", "", a) for a in aug}) == 1
+
+
+def test_ask_the_lake_numbers_come_from_the_bundle():
+    b = bundle()
+    tl = b["timeline"]
+    idx = [i for i, d in enumerate(tl["days"]) if d.startswith("2026-08")]
+    passes = [i for i in idx if tl["pass"][i] == tl["days"][i] and any(c != "u" for c in tl["levels"][i])]
+    zi = tl["zones"].index("Z1")
+    top = max((tl["chl"][i][zi], tl["days"][i]) for i in passes if tl["chl"][i][zi] is not None)
+    r = _ask([("en", "How was the lake in August 2026?")])[0]
+    assert f"August 2026: {len(passes)} clear Sentinel-2 passes" in r["text"]
+    assert f"North-east bay: red on" in r["text"] and f"highest chlorophyll-a {top[0]:.1f} µg/L" in r["text"]
+    assert "A-17" in r["text"] and "Data" not in r["text"].split(" | ")[0]
+    c = _ask([("en", "case A-17")])[0]
+    assert "simulated" in c["text"] and "still open" in c["text"]
+    cost = _ask([("en", "how much does it cost")])[0]
+    assert f"€{b['costs']['one']['total']['classic']:,.0f}" in cost["text"]
+    page = INDEX.read_text(encoding="utf-8")
+    assert page.index('src="assets/lakewatch-ui.js"') < page.index('src="assets/ask.js"')
+    js = (ROOT / "assets" / "ask.js").read_text(encoding="utf-8")
+    assert "fetch(" not in js and "XMLHttpRequest" not in js   # answers never leave the browser

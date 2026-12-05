@@ -214,3 +214,13 @@ Two more layers on the map of Lake Brateș (tab 2), each with its own switch. Bo
 - **Editable in the page:** every value can be changed; the change stays only in that browser (`localStorage`). The number of lakes and the Google Cloud switch go into the URL (`cost.html?lakes=10&cloud=0`).
 - **Same sum twice:** `costs.per_lake_year()` in Python and `perLakeYear()` in `assets/cost.js`; a test checks the Python totals and the browser was checked against them.
 - **Offline:** prices and sums are in `data/bundle.js`; only the source links need a connection. Six languages (`co_*` strings in `ui_text.py`).
+
+### Ask the lake (section F, part 5)
+
+A yellow **Ask the lake** button on the dashboard opens a chat. You can type in any of the six languages, for example "How was the lake in August?", "Golful de nord-est în iulie" or "Tell me about case A-17". The answer comes in the dashboard's language.
+
+- **No model and no internet:** `assets/ask.js` matches the question against the lake (Brateș or Zaghen), the zone (by code or by name in any language), a month, a day or a year, a case id, and a few topics: cases, bloom risk, buoys, savings, costs and swimming. It then reads the answer from `data/bundle.js`. Nothing typed leaves the browser, and no API key is needed.
+- **Every answer shows the data it used** (for example the daily zone status from Sentinel-2, the zone's usual value for the month, cases and alerts). When the question cannot be matched, it says so and offers example questions. A lake without a daily record (Trichonis, Langvatnet, Vrana) gets a plain "no data", with a link to *Add a lake*.
+- **What a month answer holds:** the number of clear passes; for each zone, how many passes were red, amber and green, and the highest chlorophyll-a against the usual value for that month; the worst moment; and the cases opened in that month.
+- **"Today"** means the dashboard's date (22 Aug 2026). Swimming questions add that the information comes from the satellite and is not an official bathing-water decision.
+- **Tests:** `pipeline/tests/ask_cases.js` runs the engine under Node. `test_dashboard.py` checks 22 questions in six languages and checks that the August numbers match the bundle.

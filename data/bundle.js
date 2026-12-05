@@ -19914,6 +19914,494 @@ window.LAKEWATCH_DATA = {
    "no": "Båtturer i året for å rengjøre og sjekke en innsjøs bøyer, til prisen for et feltbesøk.",
    "cs": "Výjezdy lodí za rok k vyčištění a kontrole bójí jednoho jezera, za cenu terénní návštěvy."
   },
+  "as_btn": {
+   "en": "Ask the lake",
+   "ro": "Întreabă lacul",
+   "el": "Ρωτήστε τη λίμνη",
+   "hr": "Pitajte jezero",
+   "no": "Spør innsjøen",
+   "cs": "Zeptejte se jezera"
+  },
+  "as_intro": {
+   "en": "I answer only from the data on this page, without the internet. Nothing you type leaves your browser.",
+   "ro": "Răspund doar din datele de pe această pagină, fără internet. Nimic din ce scrieți nu pleacă din browser.",
+   "el": "Απαντώ μόνο από τα δεδομένα αυτής της σελίδας, χωρίς διαδίκτυο. Τίποτα από όσα γράφετε δεν φεύγει από τον περιηγητή σας.",
+   "hr": "Odgovaram samo iz podataka na ovoj stranici, bez interneta. Ništa što upišete ne napušta vaš preglednik.",
+   "no": "Jeg svarer bare ut fra dataene på denne siden, uten internett. Ingenting du skriver forlater nettleseren.",
+   "cs": "Odpovídám jen z dat na této stránce, bez internetu. Nic z toho, co napíšete, neopustí váš prohlížeč."
+  },
+  "as_placeholder": {
+   "en": "For example: How was the lake in August?",
+   "ro": "De exemplu: Cum a fost lacul în august?",
+   "el": "Για παράδειγμα: Πώς ήταν η λίμνη τον Αύγουστο;",
+   "hr": "Na primjer: Kakvo je bilo jezero u kolovozu?",
+   "no": "For eksempel: Hvordan var innsjøen i august?",
+   "cs": "Například: Jaké bylo jezero v srpnu?"
+  },
+  "as_send": {
+   "en": "Ask",
+   "ro": "Întreabă",
+   "el": "Ρωτήστε",
+   "hr": "Pitaj",
+   "no": "Spør",
+   "cs": "Zeptat se"
+  },
+  "as_close": {
+   "en": "Close",
+   "ro": "Închide",
+   "el": "Κλείσιμο",
+   "hr": "Zatvori",
+   "no": "Lukk",
+   "cs": "Zavřít"
+  },
+  "as_try": {
+   "en": "Try:",
+   "ro": "Încercați:",
+   "el": "Δοκιμάστε:",
+   "hr": "Pokušajte:",
+   "no": "Prøv:",
+   "cs": "Zkuste:"
+  },
+  "as_q1": {
+   "en": "How was the lake in August?",
+   "ro": "Cum a fost lacul în august?",
+   "el": "Πώς ήταν η λίμνη τον Αύγουστο;",
+   "hr": "Kakvo je bilo jezero u kolovozu?",
+   "no": "Hvordan var innsjøen i august?",
+   "cs": "Jaké bylo jezero v srpnu?"
+  },
+  "as_q2": {
+   "en": "North-east bay in July",
+   "ro": "Golful de nord-est în iulie",
+   "el": "Βορειοανατολικός κόλπος τον Ιούλιο",
+   "hr": "Sjeveroistočni zaljev u srpnju",
+   "no": "Nordøstbukta i juli",
+   "cs": "Severovýchodní záliv v červenci"
+  },
+  "as_q3": {
+   "en": "Tell me about case A-17",
+   "ro": "Spune-mi despre cazul A-17",
+   "el": "Πείτε μου για την περίπτωση A-17",
+   "hr": "Recite mi o slučaju A-17",
+   "no": "Fortell om sak A-17",
+   "cs": "Řekněte mi o případu A-17"
+  },
+  "as_q4": {
+   "en": "What is the risk for the next days?",
+   "ro": "Care e riscul pentru zilele următoare?",
+   "el": "Ποιος είναι ο κίνδυνος για τις επόμενες μέρες;",
+   "hr": "Kakav je rizik za sljedeće dane?",
+   "no": "Hva er risikoen de neste dagene?",
+   "cs": "Jaké je riziko na další dny?"
+  },
+  "as_q5": {
+   "en": "Can I swim today?",
+   "ro": "Pot să înot azi?",
+   "el": "Μπορώ να κολυμπήσω σήμερα;",
+   "hr": "Mogu li se danas kupati?",
+   "no": "Kan jeg bade i dag?",
+   "cs": "Můžu se dnes koupat?"
+  },
+  "as_q6": {
+   "en": "How much does a lake cost per year?",
+   "ro": "Cât costă un lac pe an?",
+   "el": "Πόσο κοστίζει μια λίμνη ανά έτος;",
+   "hr": "Koliko stoji jezero godišnje?",
+   "no": "Hva koster en innsjø per år?",
+   "cs": "Kolik stojí jezero ročně?"
+  },
+  "as_q7": {
+   "en": "How was Lake Zaghen in June?",
+   "ro": "Cum a fost Lacul Zaghen în iunie?",
+   "el": "Πώς ήταν η λίμνη Zaghen τον Ιούνιο;",
+   "hr": "Kakvo je bilo jezero Zaghen u lipnju?",
+   "no": "Hvordan var Zaghen-sjøen i juni?",
+   "cs": "Jaké bylo jezero Zaghen v červnu?"
+  },
+  "as_q8": {
+   "en": "All cases",
+   "ro": "Toate cazurile",
+   "el": "Όλες οι περιπτώσεις",
+   "hr": "Svi slučajevi",
+   "no": "Alle saker",
+   "cs": "Všechny případy"
+  },
+  "as_status": {
+   "en": "{lake}, {period}: {n} clear Sentinel-2 passes.",
+   "ro": "{lake}, {period}: {n} treceri Sentinel-2 fără nori.",
+   "el": "{lake}, {period}: {n} καθαρές διελεύσεις Sentinel-2.",
+   "hr": "{lake}, {period}: {n} vedrih preleta Sentinel-2.",
+   "no": "{lake}, {period}: {n} skyfrie Sentinel-2-passeringer.",
+   "cs": "{lake}, {period}: {n} bezoblačných přeletů Sentinel-2."
+  },
+  "as_status_none": {
+   "en": "{lake}, {period}: no clear Sentinel-2 pass; clouds hid the lake.",
+   "ro": "{lake}, {period}: nicio trecere Sentinel-2 fără nori; norii au acoperit lacul.",
+   "el": "{lake}, {period}: καμία καθαρή διέλευση Sentinel-2· τα σύννεφα έκρυψαν τη λίμνη.",
+   "hr": "{lake}, {period}: nijedan vedar prelet Sentinel-2; oblaci su skrili jezero.",
+   "no": "{lake}, {period}: ingen skyfri Sentinel-2-passering; skyene skjulte innsjøen.",
+   "cs": "{lake}, {period}: žádný bezoblačný přelet Sentinel-2; jezero zakryly mraky."
+  },
+  "as_zone_line": {
+   "en": "{zone}: red on {red}, amber on {amber}, green on {green} passes; highest chlorophyll-a {max} µg/L on {date} (usual for the month {usual}).",
+   "ro": "{zone}: roșu la {red}, portocaliu la {amber}, verde la {green} treceri; clorofila-a maximă {max} µg/L pe {date} (obișnuit pentru lună {usual}).",
+   "el": "{zone}: κόκκινο σε {red}, πορτοκαλί σε {amber}, πράσινο σε {green} διελεύσεις· μέγιστη χλωροφύλλη-α {max} µg/L στις {date} (συνήθης για τον μήνα {usual}).",
+   "hr": "{zone}: crveno na {red}, narančasto na {amber}, zeleno na {green} preleta; najviši klorofil-a {max} µg/L dana {date} (uobičajeno za mjesec {usual}).",
+   "no": "{zone}: rød ved {red}, oransje ved {amber}, grønn ved {green} passeringer; høyeste klorofyll-a {max} µg/L den {date} (vanlig for måneden {usual}).",
+   "cs": "{zone}: červená při {red}, oranžová při {amber}, zelená při {green} přeletech; nejvyšší chlorofyl-a {max} µg/L dne {date} (obvyklé pro měsíc {usual})."
+  },
+  "as_zone_cloud": {
+   "en": "{zone}: always under cloud.",
+   "ro": "{zone}: mereu sub nori.",
+   "el": "{zone}: πάντα κάτω από σύννεφα.",
+   "hr": "{zone}: uvijek pod oblacima.",
+   "no": "{zone}: alltid under skyer.",
+   "cs": "{zone}: vždy pod mraky."
+  },
+  "as_worst": {
+   "en": "Worst moment: {zone} on {date}, {chl} µg/L.",
+   "ro": "Cel mai rău moment: {zone} pe {date}, {chl} µg/L.",
+   "el": "Χειρότερη στιγμή: {zone} στις {date}, {chl} µg/L.",
+   "hr": "Najgori trenutak: {zone} dana {date}, {chl} µg/L.",
+   "no": "Verste øyeblikk: {zone} den {date}, {chl} µg/L.",
+   "cs": "Nejhorší chvíle: {zone} dne {date}, {chl} µg/L."
+  },
+  "as_cases_in": {
+   "en": "Cases opened in this period: {list}.",
+   "ro": "Cazuri deschise în această perioadă: {list}.",
+   "el": "Περιπτώσεις που άνοιξαν σε αυτή την περίοδο: {list}.",
+   "hr": "Slučajevi otvoreni u tom razdoblju: {list}.",
+   "no": "Saker åpnet i denne perioden: {list}.",
+   "cs": "Případy otevřené v tomto období: {list}."
+  },
+  "as_no_cases": {
+   "en": "No case was opened in this period.",
+   "ro": "Niciun caz nu a fost deschis în această perioadă.",
+   "el": "Καμία περίπτωση δεν άνοιξε σε αυτή την περίοδο.",
+   "hr": "U tom razdoblju nije otvoren nijedan slučaj.",
+   "no": "Ingen sak ble åpnet i denne perioden.",
+   "cs": "V tomto období nebyl otevřen žádný případ."
+  },
+  "as_day": {
+   "en": "{lake} on {date} (last clear pass {pass}):",
+   "ro": "{lake} pe {date} (ultima trecere fără nori {pass}):",
+   "el": "{lake} στις {date} (τελευταία καθαρή διέλευση {pass}):",
+   "hr": "{lake} dana {date} (posljednji vedri prelet {pass}):",
+   "no": "{lake} den {date} (siste skyfrie passering {pass}):",
+   "cs": "{lake} dne {date} (poslední bezoblačný přelet {pass}):"
+  },
+  "as_day_zone": {
+   "en": "{zone}: {level}, chlorophyll-a {chl} µg/L (usual {usual})",
+   "ro": "{zone}: {level}, clorofilă-a {chl} µg/L (obișnuit {usual})",
+   "el": "{zone}: {level}, χλωροφύλλη-α {chl} µg/L (συνήθης {usual})",
+   "hr": "{zone}: {level}, klorofil-a {chl} µg/L (uobičajeno {usual})",
+   "no": "{zone}: {level}, klorofyll-a {chl} µg/L (vanlig {usual})",
+   "cs": "{zone}: {level}, chlorofyl-a {chl} µg/L (obvyklé {usual})"
+  },
+  "as_day_cloud": {
+   "en": "{zone}: no clear view",
+   "ro": "{zone}: fără imagine clară",
+   "el": "{zone}: χωρίς καθαρή εικόνα",
+   "hr": "{zone}: bez jasne snimke",
+   "no": "{zone}: ingen klar visning",
+   "cs": "{zone}: bez jasného snímku"
+  },
+  "as_now_note": {
+   "en": "“Today” is the dashboard's date, {date}.",
+   "ro": "„Azi” este data panoului, {date}.",
+   "el": "«Σήμερα» είναι η ημερομηνία του πίνακα, {date}.",
+   "hr": "„Danas” je datum nadzorne ploče, {date}.",
+   "no": "«I dag» er oversiktens dato, {date}.",
+   "cs": "„Dnes” je datum přehledu, {date}."
+  },
+  "as_swim": {
+   "en": "Avoid swimming and keep pets out of the water in red zones, and be careful in amber ones. This comes from the satellite, it is not an official bathing-water decision.",
+   "ro": "Evitați înotul și țineți animalele departe de apă în zonele roșii; fiți atenți în cele portocalii. Informația vine de la satelit, nu este o decizie oficială privind apa de îmbăiere.",
+   "el": "Αποφύγετε το κολύμπι και κρατήστε τα κατοικίδια έξω από το νερό στις κόκκινες ζώνες· προσοχή στις πορτοκαλί. Αυτό προέρχεται από τον δορυφόρο, δεν είναι επίσημη απόφαση για τα νερά κολύμβησης.",
+   "hr": "U crvenim zonama izbjegavajte kupanje i držite ljubimce podalje od vode, a u narančastim budite oprezni. Ovo dolazi sa satelita i nije službena odluka o vodi za kupanje.",
+   "no": "Unngå å bade og hold kjæledyr unna vannet i røde soner, og vær forsiktig i oransje. Dette kommer fra satellitten og er ikke en offisiell badevannsvurdering.",
+   "cs": "V červených zónách se nekoupejte a nepouštějte do vody zvířata, v oranžových buďte opatrní. Údaj pochází ze satelitu, nejde o úřední rozhodnutí o vodě ke koupání."
+  },
+  "as_case": {
+   "en": "Case {id}: {title}. Opened on {opened}, {closed}. Level {level}, score {score}.",
+   "ro": "Cazul {id}: {title}. Deschis pe {opened}, {closed}. Nivel {level}, scor {score}.",
+   "el": "Περίπτωση {id}: {title}. Άνοιξε στις {opened}, {closed}. Επίπεδο {level}, βαθμολογία {score}.",
+   "hr": "Slučaj {id}: {title}. Otvoren {opened}, {closed}. Razina {level}, rezultat {score}.",
+   "no": "Sak {id}: {title}. Åpnet {opened}, {closed}. Nivå {level}, poeng {score}.",
+   "cs": "Případ {id}: {title}. Otevřen {opened}, {closed}. Úroveň {level}, skóre {score}."
+  },
+  "as_closed": {
+   "en": "closed on {date}",
+   "ro": "închis pe {date}",
+   "el": "έκλεισε στις {date}",
+   "hr": "zatvoren {date}",
+   "no": "lukket {date}",
+   "cs": "uzavřen {date}"
+  },
+  "as_open": {
+   "en": "still open",
+   "ro": "încă deschis",
+   "el": "ακόμη ανοιχτή",
+   "hr": "još otvoren",
+   "no": "fortsatt åpen",
+   "cs": "stále otevřen"
+  },
+  "as_case_action": {
+   "en": "Recommended: {action}",
+   "ro": "Recomandare: {action}",
+   "el": "Σύσταση: {action}",
+   "hr": "Preporuka: {action}",
+   "no": "Anbefalt: {action}",
+   "cs": "Doporučení: {action}"
+  },
+  "as_case_alerts": {
+   "en": "Alerts sent: {n} ({channels}).",
+   "ro": "Alerte trimise: {n} ({channels}).",
+   "el": "Ειδοποιήσεις που στάλθηκαν: {n} ({channels}).",
+   "hr": "Poslana upozorenja: {n} ({channels}).",
+   "no": "Varsler sendt: {n} ({channels}).",
+   "cs": "Odeslaná upozornění: {n} ({channels})."
+  },
+  "as_case_sat": {
+   "en": "Found by Sentinel-2, {days} days before the next routine visit.",
+   "ro": "Găsit de Sentinel-2, cu {days} zile înainte de următoarea vizită de rutină.",
+   "el": "Εντοπίστηκε από το Sentinel-2, {days} ημέρες πριν από την επόμενη τακτική επίσκεψη.",
+   "hr": "Pronašao ga je Sentinel-2, {days} dana prije sljedećeg redovitog posjeta.",
+   "no": "Funnet av Sentinel-2, {days} dager før neste rutinebesøk.",
+   "cs": "Nalezen družicí Sentinel-2, {days} dní před příští pravidelnou návštěvou."
+  },
+  "as_case_sim": {
+   "en": "This case comes from the simulated buoys and camera, so it is shown but not counted.",
+   "ro": "Acest caz vine de la geamandurile și camera simulate, deci e arătat, dar nu e numărat.",
+   "el": "Αυτή η περίπτωση προέρχεται από τις προσομοιωμένες σημαδούρες και την κάμερα, οπότε εμφανίζεται αλλά δεν μετράει.",
+   "hr": "Ovaj slučaj dolazi od simuliranih plutača i kamere, pa je prikazan, ali se ne broji.",
+   "no": "Denne saken kommer fra de simulerte bøyene og kameraet, så den vises, men telles ikke.",
+   "cs": "Tento případ pochází ze simulovaných bójí a kamery, proto je zobrazen, ale nepočítá se."
+  },
+  "as_cases": {
+   "en": "{n} cases at Lake Brateș, {from} – {to}:",
+   "ro": "{n} cazuri pe Lacul Brateș, {from} – {to}:",
+   "el": "{n} περιπτώσεις στη λίμνη Brateș, {from} – {to}:",
+   "hr": "{n} slučajeva na jezeru Brateș, {from} – {to}:",
+   "no": "{n} saker ved Brateș-sjøen, {from} – {to}:",
+   "cs": "{n} případů na jezeře Brateș, {from} – {to}:"
+  },
+  "as_case_line": {
+   "en": "{id} · {zone} · {from} – {to} · {level}",
+   "ro": "{id} · {zone} · {from} – {to} · {level}",
+   "el": "{id} · {zone} · {from} – {to} · {level}",
+   "hr": "{id} · {zone} · {from} – {to} · {level}",
+   "no": "{id} · {zone} · {from} – {to} · {level}",
+   "cs": "{id} · {zone} · {from} – {to} · {level}"
+  },
+  "as_forecast": {
+   "en": "Bloom risk for the next 5 days, from {date} (experimental):",
+   "ro": "Riscul de înflorire pentru următoarele 5 zile, de la {date} (experimental):",
+   "el": "Κίνδυνος άνθισης για τις επόμενες 5 ημέρες, από {date} (πειραματικό):",
+   "hr": "Rizik cvjetanja za sljedećih 5 dana, od {date} (eksperimentalno):",
+   "no": "Risiko for oppblomstring de neste 5 dagene, fra {date} (eksperimentelt):",
+   "cs": "Riziko květu na dalších 5 dní, od {date} (experimentální):"
+  },
+  "as_fc_line": {
+   "en": "{zone}: {level}, highest on {date} ({pct}%)",
+   "ro": "{zone}: {level}, cel mai mare pe {date} ({pct}%)",
+   "el": "{zone}: {level}, μέγιστος στις {date} ({pct}%)",
+   "hr": "{zone}: {level}, najviši dana {date} ({pct} %)",
+   "no": "{zone}: {level}, høyest {date} ({pct} %)",
+   "cs": "{zone}: {level}, nejvyšší dne {date} ({pct} %)"
+  },
+  "as_fc_note": {
+   "en": "A simple open rule from the last passes and the weather, not a trained model.",
+   "ro": "O regulă simplă și deschisă, din ultimele treceri și din vreme, nu un model antrenat.",
+   "el": "Ένας απλός ανοιχτός κανόνας από τις τελευταίες διελεύσεις και τον καιρό, όχι εκπαιδευμένο μοντέλο.",
+   "hr": "Jednostavno otvoreno pravilo iz posljednjih preleta i vremena, a ne istrenirani model.",
+   "no": "En enkel, åpen regel ut fra de siste passeringene og været, ikke en trent modell.",
+   "cs": "Jednoduché otevřené pravidlo z posledních přeletů a počasí, ne natrénovaný model."
+  },
+  "as_cost": {
+   "en": "Per lake per year: classic monitoring {c}, LakeWatch with satellite only {s}, LakeWatch with buoys {b}.",
+   "ro": "Pe lac pe an: monitorizare clasică {c}, LakeWatch doar cu satelit {s}, LakeWatch cu geamanduri {b}.",
+   "el": "Ανά λίμνη ανά έτος: κλασική παρακολούθηση {c}, LakeWatch μόνο με δορυφόρο {s}, LakeWatch με σημαδούρες {b}.",
+   "hr": "Po jezeru godišnje: klasično praćenje {c}, LakeWatch samo sa satelitom {s}, LakeWatch s plutačama {b}.",
+   "no": "Per innsjø per år: klassisk overvåking {c}, LakeWatch kun med satellitt {s}, LakeWatch med bøyer {b}.",
+   "cs": "Na jezero ročně: klasické sledování {c}, LakeWatch jen se satelitem {s}, LakeWatch s bójemi {b}."
+  },
+  "as_cost_ten": {
+   "en": "With 10 lakes the shared costs are split: satellite only drops to {s} per lake.",
+   "ro": "La 10 lacuri costurile comune se împart: varianta doar cu satelit scade la {s} pe lac.",
+   "el": "Με 10 λίμνες τα κοινά κόστη μοιράζονται: η επιλογή μόνο με δορυφόρο πέφτει στα {s} ανά λίμνη.",
+   "hr": "Uz 10 jezera zajednički se troškovi dijele: samo satelit pada na {s} po jezeru.",
+   "no": "Med 10 innsjøer deles fellesutgiftene: kun satellitt faller til {s} per innsjø.",
+   "cs": "Při 10 jezerech se společné náklady dělí: jen satelit klesne na {s} na jezero."
+  },
+  "as_impact": {
+   "en": "Since {date}: {episodes} episodes found, {days} days earlier than the routine visits, {samples} lab samples and {eur} saved.",
+   "ro": "Din {date}: {episodes} episoade găsite, cu {days} zile mai devreme decât vizitele de rutină, {samples} probe de laborator și {eur} economisiți.",
+   "el": "Από {date}: {episodes} επεισόδια εντοπίστηκαν, {days} ημέρες νωρίτερα από τις τακτικές επισκέψεις, {samples} εργαστηριακά δείγματα και {eur} εξοικονομήθηκαν.",
+   "hr": "Od {date}: {episodes} pronađenih epizoda, {days} dana ranije od redovitih posjeta, ušteđeno {samples} laboratorijskih uzoraka i {eur}.",
+   "no": "Siden {date}: {episodes} episoder funnet, {days} dager tidligere enn rutinebesøkene, {samples} laboratorieprøver og {eur} spart.",
+   "cs": "Od {date}: {episodes} nalezených epizod, o {days} dní dříve než pravidelné návštěvy, ušetřeno {samples} laboratorních vzorků a {eur}."
+  },
+  "as_buoys": {
+   "en": "Buoys on {date} (simulated readings):",
+   "ro": "Geamandurile pe {date} (citiri simulate):",
+   "el": "Σημαδούρες στις {date} (προσομοιωμένες μετρήσεις):",
+   "hr": "Plutače dana {date} (simulirana očitanja):",
+   "no": "Bøyer den {date} (simulerte målinger):",
+   "cs": "Bóje dne {date} (simulovaná měření):"
+  },
+  "as_other_lake": {
+   "en": "I have a daily record only for Lake Brateș and Lake Zaghen. The other lakes on the dashboard are examples without a daily record here. You can read any lake from the satellite on the “Add a lake” page.",
+   "ro": "Am înregistrări zilnice doar pentru Lacul Brateș și Lacul Zaghen. Celelalte lacuri din panou sunt exemple, fără înregistrări zilnice aici. Orice lac îl puteți citi din satelit pe pagina „Adaugă un lac”.",
+   "el": "Έχω ημερήσια δεδομένα μόνο για τις λίμνες Brateș και Zaghen. Οι άλλες λίμνες του πίνακα είναι παραδείγματα χωρίς ημερήσια δεδομένα εδώ. Οποιαδήποτε λίμνη μπορείτε να τη διαβάσετε από τον δορυφόρο στη σελίδα «Προσθέστε μια λίμνη».",
+   "hr": "Dnevne zapise imam samo za jezera Brateș i Zaghen. Ostala jezera na nadzornoj ploči primjeri su bez dnevnih zapisa ovdje. Bilo koje jezero možete očitati sa satelita na stranici „Dodajte jezero”.",
+   "no": "Jeg har daglige data bare for Brateș og Zaghen. De andre innsjøene i oversikten er eksempler uten daglige data her. Du kan lese hvilken som helst innsjø fra satellitten på siden «Legg til en innsjø».",
+   "cs": "Denní záznamy mám jen pro jezera Brateș a Zaghen. Ostatní jezera v přehledu jsou ukázky bez denních záznamů. Jakékoli jezero si můžete načíst ze satelitu na stránce „Přidejte jezero”."
+  },
+  "as_no_period": {
+   "en": "There is no data for {period}. The record of {lake} runs from {from} to {to}.",
+   "ro": "Nu există date pentru {period}. Înregistrările pentru {lake} merg de la {from} la {to}.",
+   "el": "Δεν υπάρχουν δεδομένα για {period}. Τα δεδομένα για {lake} καλύπτουν από {from} έως {to}.",
+   "hr": "Nema podataka za {period}. Zapis za {lake} ide od {from} do {to}.",
+   "no": "Det finnes ingen data for {period}. Dataene for {lake} går fra {from} til {to}.",
+   "cs": "Pro {period} nejsou data. Záznam pro {lake} sahá od {from} do {to}."
+  },
+  "as_unknown": {
+   "en": "I could not match that to the data on this page. I can answer about a month, a day or a zone of Lake Brateș or Lake Zaghen, the cases, the bloom risk, the buoys, the savings and the costs.",
+   "ro": "Nu am putut lega întrebarea de datele de pe această pagină. Pot răspunde despre o lună, o zi sau o zonă a Lacului Brateș sau Zaghen, despre cazuri, riscul de înflorire, geamanduri, economii și costuri.",
+   "el": "Δεν μπόρεσα να το αντιστοιχίσω με τα δεδομένα αυτής της σελίδας. Μπορώ να απαντήσω για έναν μήνα, μια μέρα ή μια ζώνη των λιμνών Brateș ή Zaghen, για τις περιπτώσεις, τον κίνδυνο άνθισης, τις σημαδούρες, την εξοικονόμηση και τα κόστη.",
+   "hr": "To nisam uspio povezati s podacima na ovoj stranici. Mogu odgovoriti o mjesecu, danu ili zoni jezera Brateș ili Zaghen, o slučajevima, riziku cvjetanja, plutačama, uštedi i troškovima.",
+   "no": "Jeg fant ikke noe i dataene på denne siden som passet. Jeg kan svare om en måned, en dag eller en sone i Brateș eller Zaghen, om sakene, risikoen for oppblomstring, bøyene, besparelsene og kostnadene.",
+   "cs": "Nepodařilo se mi to spojit s daty na této stránce. Umím odpovědět na měsíc, den nebo zónu jezera Brateș či Zaghen, na případy, riziko květu, bóje, úspory a náklady."
+  },
+  "as_data": {
+   "en": "Data used:",
+   "ro": "Date folosite:",
+   "el": "Δεδομένα που χρησιμοποιήθηκαν:",
+   "hr": "Korišteni podaci:",
+   "no": "Data brukt:",
+   "cs": "Použitá data:"
+  },
+  "as_src_timeline": {
+   "en": "daily zone status from Sentinel-2 ({from} – {to})",
+   "ro": "starea zilnică a zonelor din Sentinel-2 ({from} – {to})",
+   "el": "ημερήσια κατάσταση ζωνών από Sentinel-2 ({from} – {to})",
+   "hr": "dnevno stanje zona iz Sentinel-2 ({from} – {to})",
+   "no": "daglig sonestatus fra Sentinel-2 ({from} – {to})",
+   "cs": "denní stav zón ze Sentinel-2 ({from} – {to})"
+  },
+  "as_src_usual": {
+   "en": "the zone's usual value for the month",
+   "ro": "valoarea obișnuită a zonei pentru lună",
+   "el": "η συνήθης τιμή της ζώνης για τον μήνα",
+   "hr": "uobičajena vrijednost zone za mjesec",
+   "no": "sonens vanlige verdi for måneden",
+   "cs": "obvyklá hodnota zóny pro měsíc"
+  },
+  "as_src_cases": {
+   "en": "cases and alerts",
+   "ro": "cazuri și alerte",
+   "el": "περιπτώσεις και ειδοποιήσεις",
+   "hr": "slučajevi i upozorenja",
+   "no": "saker og varsler",
+   "cs": "případy a upozornění"
+  },
+  "as_src_forecast": {
+   "en": "bloom-risk rule (forecast tab)",
+   "ro": "regula riscului de înflorire (fila Prognoză)",
+   "el": "κανόνας κινδύνου άνθισης (καρτέλα πρόβλεψης)",
+   "hr": "pravilo rizika cvjetanja (kartica prognoze)",
+   "no": "regel for oppblomstringsrisiko (fanen Prognose)",
+   "cs": "pravidlo rizika květu (karta předpovědi)"
+  },
+  "as_src_costs": {
+   "en": "cost page prices (costs.py)",
+   "ro": "prețurile din pagina de costuri (costs.py)",
+   "el": "τιμές της σελίδας κόστους (costs.py)",
+   "hr": "cijene sa stranice troškova (costs.py)",
+   "no": "priser fra kostnadssiden (costs.py)",
+   "cs": "ceny ze stránky nákladů (costs.py)"
+  },
+  "as_src_impact": {
+   "en": "impact counter",
+   "ro": "contorul de impact",
+   "el": "μετρητής επίδρασης",
+   "hr": "brojač učinka",
+   "no": "effektmåleren",
+   "cs": "počítadlo dopadu"
+  },
+  "as_src_buoys": {
+   "en": "PelaNode buoys PN-01..03 (simulated)",
+   "ro": "geamandurile PelaNode PN-01..03 (simulate)",
+   "el": "σημαδούρες PelaNode PN-01..03 (προσομοίωση)",
+   "hr": "plutače PelaNode PN-01..03 (simulirane)",
+   "no": "PelaNode-bøyer PN-01..03 (simulert)",
+   "cs": "bóje PelaNode PN-01..03 (simulované)"
+  },
+  "as_open_cost": {
+   "en": "Open the cost page",
+   "ro": "Deschide pagina de costuri",
+   "el": "Άνοιγμα της σελίδας κόστους",
+   "hr": "Otvori stranicu troškova",
+   "no": "Åpne kostnadssiden",
+   "cs": "Otevřít stránku nákladů"
+  },
+  "as_open_add": {
+   "en": "Open “Add a lake”",
+   "ro": "Deschide „Adaugă un lac”",
+   "el": "Άνοιγμα «Προσθέστε μια λίμνη»",
+   "hr": "Otvori „Dodajte jezero”",
+   "no": "Åpne «Legg til en innsjø»",
+   "cs": "Otevřít „Přidejte jezero”"
+  },
+  "as_lvl_red": {
+   "en": "red",
+   "ro": "roșu",
+   "el": "κόκκινο",
+   "hr": "crveno",
+   "no": "rød",
+   "cs": "červená"
+  },
+  "as_lvl_amber": {
+   "en": "amber",
+   "ro": "portocaliu",
+   "el": "πορτοκαλί",
+   "hr": "narančasto",
+   "no": "oransje",
+   "cs": "oranžová"
+  },
+  "as_lvl_green": {
+   "en": "green",
+   "ro": "verde",
+   "el": "πράσινο",
+   "hr": "zeleno",
+   "no": "grønn",
+   "cs": "zelená"
+  },
+  "as_lake_brates": {
+   "en": "Lake Brateș",
+   "ro": "Lacul Brateș",
+   "el": "Λίμνη Brateș",
+   "hr": "Jezero Brateș",
+   "no": "Brateș-sjøen",
+   "cs": "Jezero Brateș"
+  },
+  "as_lake_zaghen": {
+   "en": "Lake Zaghen",
+   "ro": "Lacul Zaghen",
+   "el": "Λίμνη Zaghen",
+   "hr": "Jezero Zaghen",
+   "no": "Zaghen-sjøen",
+   "cs": "Jezero Zaghen"
+  },
+  "as_you": {
+   "en": "You",
+   "ro": "Dvs.",
+   "el": "Εσείς",
+   "hr": "Vi",
+   "no": "Du",
+   "cs": "Vy"
+  },
   "chl_detail": {
    "en": "Chlorophyll-a {v} µg/L (usual {u})",
    "ro": "Clorofilă a {v} µg/L (de obicei {u})",
