@@ -37,6 +37,17 @@ python pipeline/simulate_buoy.py         # buoy scenario A-17
 python pipeline/build_all.py             # rebuild and validate everything
 ```
 
+For the demo (section F of the plan; Romanian guides in `docs/`):
+
+```
+python pipeline/make_offline_package.py  # build/lakewatch-offline-<date>.zip, every tracked file, never data/private/
+node pipeline/tests/e2e_offline.js       # every page x 6 languages, file:// and http://, network off, plus the A-17 story
+node pipeline/record_demo.js build/video --lang en   # the backup video, captions included (also --lang ro)
+```
+
+- `docs/DEMO_SCRIPT.md`: the A-17 demo in 2:40, scene by scene, what to say (EN and RO), likely questions, the fallback plan.
+- `docs/GHID_PORNIRE.md`: how the team opens, presents, resets and changes LakeWatch.
+
 ## Data sources
 
 | Source | Script | Real or simulated | Rows |
