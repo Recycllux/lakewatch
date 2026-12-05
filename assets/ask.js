@@ -324,6 +324,7 @@
   css.textContent = `
     .lw-ask-btn{position:fixed;right:18px;bottom:54px;z-index:900;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(250,204,21,.6);background:#facc15;color:#0b111b;font:inherit;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}
     .lw-ask-btn:hover{background:#fde047}
+    @media (max-width:639px){.lw-ask-btn{right:12px;bottom:14px;width:52px;height:52px;padding:0;justify-content:center;font-size:22px}.lw-ask-btn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.lw-ask{right:8px;bottom:8px;width:calc(100vw - 16px);height:calc(100dvh - 16px)}}
     .lw-ask{position:fixed;right:18px;bottom:54px;z-index:901;width:min(440px,calc(100vw - 24px));height:min(620px,calc(100vh - 90px));display:none;flex-direction:column;background:#0f1622;border:1px solid rgba(255,255,255,.14);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.6);overflow:hidden;color:#e2e8f0}
     .lw-ask.open{display:flex}
     .lw-ask header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.08);background:#111824}
@@ -380,7 +381,7 @@
   }
   function draw() {
     const L = lang();
-    btn.textContent = "💬 " + T("as_btn");
+    btn.replaceChildren(el("span", "ico", "💬"), el("span", "lbl", T("as_btn"))); btn.setAttribute("aria-label", T("as_btn")); btn.querySelector(".ico").setAttribute("aria-hidden", "true");
     title.textContent = T("as_btn"); close.textContent = T("as_close");
     input.placeholder = T("as_placeholder"); send.textContent = T("as_send");
     log.replaceChildren(el("div", "intro", T("as_intro")));
