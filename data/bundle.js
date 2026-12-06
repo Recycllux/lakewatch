@@ -2444,7 +2444,7 @@ window.LAKEWATCH_DATA = {
   "zaghen": {
    "name": "Lacul Zaghen",
    "area_km2": 1.65,
-   "geometry_source": "Sentinel-2 L2A open water (SCL water or NDWI > 0) in at least 5% of 115 clear looks, 2025-12-01 to 2026-12-05, tile 35TPL; LakeWatch processing",
+   "geometry_source": "Sentinel-2 L2A open water (SCL water or NDWI > 0) in at least 5% of 115 clear looks, 2025-12-01 to 2026-12-05, tile 35TPL; LakeNexus processing",
    "clear_days": 47,
    "center_lonlat": [
     28.8318,
@@ -7627,7 +7627,7 @@ window.LAKEWATCH_DATA = {
    "field_visit": 250,
    "lab_sample": 90
   },
-  "cost_note": "Assumed prices, to be replaced with the lake manager's: field visit (boat, two people, half a day) EUR 250, lab analysis per sample (chlorophyll-a, N, P) EUR 90. LakeWatch's own cost is not subtracted.",
+  "cost_note": "Assumed prices, to be replaced with the lake manager's: field visit (boat, two people, half a day) EUR 250, lab analysis per sample (chlorophyll-a, N, P) EUR 90. LakeNexus's own cost is not subtracted.",
   "routine_day": 15,
   "routine_points": 3,
   "first_day": "2025-12-05",
@@ -7819,7 +7819,7 @@ window.LAKEWATCH_DATA = {
     "value": 250,
     "unit": "eur_visit",
     "source": null,
-    "note": "One boat trip with two people, half a day, transport. Also used for LakeWatch's targeted visits."
+    "note": "One boat trip with two people, half a day, transport. Also used for LakeNexus's targeted visits."
    },
    {
     "id": "lab_sample",
@@ -7926,7 +7926,7 @@ window.LAKEWATCH_DATA = {
     "value": 0,
     "unit": "per_year",
     "source": null,
-    "note": "Routine visits you still keep with LakeWatch, for example the legally required ones. 0, as in the impact counter."
+    "note": "Routine visits you still keep with LakeNexus, for example the legally required ones. 0, as in the impact counter."
    },
    {
     "id": "buoys",
@@ -8062,7 +8062,7 @@ window.LAKEWATCH_DATA = {
  "roadmap": {
   "sources": {
    "annex": {
-    "label": "PelaNode LakeWatch, technical annex (section 2: phased roadmap)",
+    "label": "PelaNode LakeNexus, technical annex (section 2: phased roadmap)",
     "url": null
    },
    "concept": {
@@ -16919,12 +16919,12 @@ window.LAKEWATCH_DATA = {
    "unit": "episodes",
    "simulated": false,
    "i18n": {
-    "en": "Bloom episodes caught (routine sampling vs LakeWatch)",
-    "ro": "Episoade de înflorire prinse (prelevare de rutină vs LakeWatch)",
-    "el": "Επεισόδια άνθισης που εντοπίστηκαν (συνήθης δειγματοληψία vs LakeWatch)",
-    "hr": "Otkrivene epizode cvjetanja (rutinsko uzorkovanje vs LakeWatch)",
-    "no": "Oppblomstringer fanget opp (rutineprøver vs LakeWatch)",
-    "cs": "Zachycené epizody květu (běžný odběr vs LakeWatch)"
+    "en": "Bloom episodes caught (routine sampling vs LakeNexus)",
+    "ro": "Episoade de înflorire prinse (prelevare de rutină vs LakeNexus)",
+    "el": "Επεισόδια άνθισης που εντοπίστηκαν (συνήθης δειγματοληψία vs LakeNexus)",
+    "hr": "Otkrivene epizode cvjetanja (rutinsko uzorkovanje vs LakeNexus)",
+    "no": "Oppblomstringer fanget opp (rutineprøver vs LakeNexus)",
+    "cs": "Zachycené epizody květu (běžný odběr vs LakeNexus)"
    }
   },
   {
@@ -16974,18 +16974,18 @@ window.LAKEWATCH_DATA = {
   }
  ],
  "reports": [
-  "data/reports/lakewatch-brates-2026-08-cs.pdf",
-  "data/reports/lakewatch-brates-2026-08-el.pdf",
-  "data/reports/lakewatch-brates-2026-08-en.pdf",
-  "data/reports/lakewatch-brates-2026-08-hr.pdf",
-  "data/reports/lakewatch-brates-2026-08-no.pdf",
-  "data/reports/lakewatch-brates-2026-08-ro.pdf",
-  "data/reports/lakewatch-zaghen-2026-08-cs.pdf",
-  "data/reports/lakewatch-zaghen-2026-08-el.pdf",
-  "data/reports/lakewatch-zaghen-2026-08-en.pdf",
-  "data/reports/lakewatch-zaghen-2026-08-hr.pdf",
-  "data/reports/lakewatch-zaghen-2026-08-no.pdf",
-  "data/reports/lakewatch-zaghen-2026-08-ro.pdf"
+  "data/reports/lakenexus-brates-2026-08-cs.pdf",
+  "data/reports/lakenexus-brates-2026-08-el.pdf",
+  "data/reports/lakenexus-brates-2026-08-en.pdf",
+  "data/reports/lakenexus-brates-2026-08-hr.pdf",
+  "data/reports/lakenexus-brates-2026-08-no.pdf",
+  "data/reports/lakenexus-brates-2026-08-ro.pdf",
+  "data/reports/lakenexus-zaghen-2026-08-cs.pdf",
+  "data/reports/lakenexus-zaghen-2026-08-el.pdf",
+  "data/reports/lakenexus-zaghen-2026-08-en.pdf",
+  "data/reports/lakenexus-zaghen-2026-08-hr.pdf",
+  "data/reports/lakenexus-zaghen-2026-08-no.pdf",
+  "data/reports/lakenexus-zaghen-2026-08-ro.pdf"
  ],
  "ui": {
   "simulated": {
@@ -17821,20 +17821,20 @@ window.LAKEWATCH_DATA = {
    "cs": "Správce jezera (ve službě)"
   },
   "alert_msg": {
-   "en": "LakeWatch {level}, Lake Brateș, {zone}: {action} Case {id}.",
-   "ro": "LakeWatch {level}, lacul Brateș, {zone}: {action} Cazul {id}.",
-   "el": "LakeWatch {level}, λίμνη Brateș, {zone}: {action} Περίπτωση {id}.",
-   "hr": "LakeWatch {level}, jezero Brateș, {zone}: {action} Slučaj {id}.",
-   "no": "LakeWatch {level}, Brateș-sjøen, {zone}: {action} Sak {id}.",
-   "cs": "LakeWatch {level}, jezero Brateș, {zone}: {action} Případ {id}."
+   "en": "LakeNexus {level}, Lake Brateș, {zone}: {action} Case {id}.",
+   "ro": "LakeNexus {level}, lacul Brateș, {zone}: {action} Cazul {id}.",
+   "el": "LakeNexus {level}, λίμνη Brateș, {zone}: {action} Περίπτωση {id}.",
+   "hr": "LakeNexus {level}, jezero Brateș, {zone}: {action} Slučaj {id}.",
+   "no": "LakeNexus {level}, Brateș-sjøen, {zone}: {action} Sak {id}.",
+   "cs": "LakeNexus {level}, jezero Brateș, {zone}: {action} Případ {id}."
   },
   "email_subject": {
-   "en": "[LakeWatch] {level} · {title}",
-   "ro": "[LakeWatch] {level} · {title}",
-   "el": "[LakeWatch] {level} · {title}",
-   "hr": "[LakeWatch] {level} · {title}",
-   "no": "[LakeWatch] {level} · {title}",
-   "cs": "[LakeWatch] {level} · {title}"
+   "en": "[LakeNexus] {level} · {title}",
+   "ro": "[LakeNexus] {level} · {title}",
+   "el": "[LakeNexus] {level} · {title}",
+   "hr": "[LakeNexus] {level} · {title}",
+   "no": "[LakeNexus] {level} · {title}",
+   "cs": "[LakeNexus] {level} · {title}"
   },
   "email_subject_label": {
    "en": "Subject",
@@ -17853,12 +17853,12 @@ window.LAKEWATCH_DATA = {
    "cs": "Dobrý den,"
   },
   "email_body": {
-   "en": "LakeWatch opened case {id} on {date}. Confidence {conf}%.",
-   "ro": "LakeWatch a deschis cazul {id} pe {date}. Încredere {conf}%.",
-   "el": "Το LakeWatch άνοιξε την περίπτωση {id} στις {date}. Βεβαιότητα {conf}%.",
-   "hr": "LakeWatch je otvorio slučaj {id} {date}. Pouzdanost {conf} %.",
-   "no": "LakeWatch åpnet sak {id} {date}. Sikkerhet {conf} %.",
-   "cs": "LakeWatch otevřel případ {id} dne {date}. Spolehlivost {conf} %."
+   "en": "LakeNexus opened case {id} on {date}. Confidence {conf}%.",
+   "ro": "LakeNexus a deschis cazul {id} pe {date}. Încredere {conf}%.",
+   "el": "Το LakeNexus άνοιξε την περίπτωση {id} στις {date}. Βεβαιότητα {conf}%.",
+   "hr": "LakeNexus je otvorio slučaj {id} {date}. Pouzdanost {conf} %.",
+   "no": "LakeNexus åpnet sak {id} {date}. Sikkerhet {conf} %.",
+   "cs": "LakeNexus otevřel případ {id} dne {date}. Spolehlivost {conf} %."
   },
   "email_next": {
    "en": "Next step: {action}",
@@ -17869,20 +17869,20 @@ window.LAKEWATCH_DATA = {
    "cs": "Další krok: {action}"
   },
   "email_link": {
-   "en": "Open the case in LakeWatch",
-   "ro": "Deschideți cazul în LakeWatch",
-   "el": "Ανοίξτε την περίπτωση στο LakeWatch",
-   "hr": "Otvorite slučaj u LakeWatchu",
-   "no": "Åpne saken i LakeWatch",
-   "cs": "Otevřít případ v LakeWatch"
+   "en": "Open the case in LakeNexus",
+   "ro": "Deschideți cazul în LakeNexus",
+   "el": "Ανοίξτε την περίπτωση στο LakeNexus",
+   "hr": "Otvorite slučaj u LakeNexusu",
+   "no": "Åpne saken i LakeNexus",
+   "cs": "Otevřít případ v LakeNexus"
   },
   "email_sign": {
-   "en": "LakeWatch, automatic message",
-   "ro": "LakeWatch, mesaj automat",
-   "el": "LakeWatch, αυτόματο μήνυμα",
-   "hr": "LakeWatch, automatska poruka",
-   "no": "LakeWatch, automatisk melding",
-   "cs": "LakeWatch, automatická zpráva"
+   "en": "LakeNexus, automatic message",
+   "ro": "LakeNexus, mesaj automat",
+   "el": "LakeNexus, αυτόματο μήνυμα",
+   "hr": "LakeNexus, automatska poruka",
+   "no": "LakeNexus, automatisk melding",
+   "cs": "LakeNexus, automatická zpráva"
   },
   "alert_subs": {
    "en": "Subscribers on this computer who would also get it: {n}",
@@ -18157,12 +18157,12 @@ window.LAKEWATCH_DATA = {
    "cs": "Zpět na přehled"
   },
   "rep_page": {
-   "en": "PelaNode LakeWatch · {month} · generated from the open data in the repository",
-   "ro": "PelaNode LakeWatch · {month} · generat din datele deschise din repository",
-   "el": "PelaNode LakeWatch · {month} · δημιουργήθηκε από τα ανοιχτά δεδομένα του αποθετηρίου",
-   "hr": "PelaNode LakeWatch · {month} · izrađeno iz otvorenih podataka u repozitoriju",
-   "no": "PelaNode LakeWatch · {month} · laget fra de åpne dataene i repositoriet",
-   "cs": "PelaNode LakeWatch · {month} · vytvořeno z otevřených dat v repozitáři"
+   "en": "PelaNode LakeNexus · {month} · generated from the open data in the repository",
+   "ro": "PelaNode LakeNexus · {month} · generat din datele deschise din repository",
+   "el": "PelaNode LakeNexus · {month} · δημιουργήθηκε από τα ανοιχτά δεδομένα του αποθετηρίου",
+   "hr": "PelaNode LakeNexus · {month} · izrađeno iz otvorenih podataka u repozitoriju",
+   "no": "PelaNode LakeNexus · {month} · laget fra de åpne dataene i repositoriet",
+   "cs": "PelaNode LakeNexus · {month} · vytvořeno z otevřených dat v repozitáři"
   },
   "months_full": {
    "en": [
@@ -18267,12 +18267,12 @@ window.LAKEWATCH_DATA = {
    "cs": "Jezero"
   },
   "rep_no_data": {
-   "en": "LakeWatch has no data for this lake yet. The dashboard shows it with example values only.",
-   "ro": "LakeWatch nu are încă date pentru acest lac. Panoul îl arată doar cu valori de exemplu.",
-   "el": "Το LakeWatch δεν έχει ακόμη δεδομένα για αυτή τη λίμνη. Ο πίνακας τη δείχνει μόνο με τιμές παραδείγματος.",
-   "hr": "LakeWatch još nema podataka za ovo jezero. Nadzorna ploča ga prikazuje samo s primjerima vrijednosti.",
-   "no": "LakeWatch har ennå ingen data for denne innsjøen. Oversikten viser den bare med eksempelverdier.",
-   "cs": "LakeWatch zatím pro toto jezero nemá data. Přehled ho ukazuje jen s ukázkovými hodnotami."
+   "en": "LakeNexus has no data for this lake yet. The dashboard shows it with example values only.",
+   "ro": "LakeNexus nu are încă date pentru acest lac. Panoul îl arată doar cu valori de exemplu.",
+   "el": "Το LakeNexus δεν έχει ακόμη δεδομένα για αυτή τη λίμνη. Ο πίνακας τη δείχνει μόνο με τιμές παραδείγματος.",
+   "hr": "LakeNexus još nema podataka za ovo jezero. Nadzorna ploča ga prikazuje samo s primjerima vrijednosti.",
+   "no": "LakeNexus har ennå ingen data for denne innsjøen. Oversikten viser den bare med eksempelverdier.",
+   "cs": "LakeNexus zatím pro toto jezero nemá data. Přehled ho ukazuje jen s ukázkovými hodnotami."
   },
   "rep_new_lake": {
    "en": "What a new lake needs",
@@ -18595,28 +18595,28 @@ window.LAKEWATCH_DATA = {
    "cs": "Ve srovnání s pravidelnou návštěvou v terénu 15. dne každého měsíce. Klikněte a uvidíte obojí vedle sebe."
   },
   "im_cost_note": {
-   "en": "Assumed prices, to be replaced with the lake manager's: field visit (boat, two people, half a day) €{visit}, lab analysis per sample (chlorophyll-a, N, P) €{sample}. LakeWatch's own cost is not subtracted.",
-   "ro": "Prețuri presupuse, de înlocuit cu cele ale administratorului lacului: vizită pe teren (barcă, două persoane, o jumătate de zi) {visit} €, analiză de laborator pe probă (clorofilă-a, N, P) {sample} €. Costul LakeWatch nu este scăzut.",
-   "el": "Υποθετικές τιμές, προς αντικατάσταση με εκείνες του διαχειριστή της λίμνης: επίσκεψη πεδίου (βάρκα, δύο άτομα, μισή ημέρα) {visit} €, εργαστηριακή ανάλυση ανά δείγμα (χλωροφύλλη-a, N, P) {sample} €. Το κόστος του ίδιου του LakeWatch δεν αφαιρείται.",
-   "hr": "Pretpostavljene cijene, treba ih zamijeniti cijenama upravitelja jezera: terenski posjet (čamac, dvije osobe, pola dana) {visit} €, laboratorijska analiza po uzorku (klorofil-a, N, P) {sample} €. Trošak samog LakeWatcha nije oduzet.",
-   "no": "Antatte priser, som skal byttes ut med sjøforvalterens: feltbesøk (båt, to personer, en halv dag) {visit} €, laboratorieanalyse per prøve (klorofyll-a, N, P) {sample} €. LakeWatchs egen kostnad er ikke trukket fra.",
-   "cs": "Předpokládané ceny, které je třeba nahradit cenami správce jezera: návštěva v terénu (loď, dva lidé, půl dne) {visit} €, laboratorní rozbor na vzorek (chlorofyl-a, N, P) {sample} €. Vlastní náklady LakeWatch nejsou odečteny."
+   "en": "Assumed prices, to be replaced with the lake manager's: field visit (boat, two people, half a day) €{visit}, lab analysis per sample (chlorophyll-a, N, P) €{sample}. LakeNexus's own cost is not subtracted.",
+   "ro": "Prețuri presupuse, de înlocuit cu cele ale administratorului lacului: vizită pe teren (barcă, două persoane, o jumătate de zi) {visit} €, analiză de laborator pe probă (clorofilă-a, N, P) {sample} €. Costul LakeNexus nu este scăzut.",
+   "el": "Υποθετικές τιμές, προς αντικατάσταση με εκείνες του διαχειριστή της λίμνης: επίσκεψη πεδίου (βάρκα, δύο άτομα, μισή ημέρα) {visit} €, εργαστηριακή ανάλυση ανά δείγμα (χλωροφύλλη-a, N, P) {sample} €. Το κόστος του ίδιου του LakeNexus δεν αφαιρείται.",
+   "hr": "Pretpostavljene cijene, treba ih zamijeniti cijenama upravitelja jezera: terenski posjet (čamac, dvije osobe, pola dana) {visit} €, laboratorijska analiza po uzorku (klorofil-a, N, P) {sample} €. Trošak samog LakeNexusa nije oduzet.",
+   "no": "Antatte priser, som skal byttes ut med sjøforvalterens: feltbesøk (båt, to personer, en halv dag) {visit} €, laboratorieanalyse per prøve (klorofyll-a, N, P) {sample} €. LakeNexus' egen kostnad er ikke trukket fra.",
+   "cs": "Předpokládané ceny, které je třeba nahradit cenami správce jezera: návštěva v terénu (loď, dva lidé, půl dne) {visit} €, laboratorní rozbor na vzorek (chlorofyl-a, N, P) {sample} €. Vlastní náklady LakeNexus nejsou odečteny."
   },
   "cmp_title": {
-   "en": "With and without LakeWatch",
-   "ro": "Cu și fără LakeWatch",
-   "el": "Με και χωρίς το LakeWatch",
-   "hr": "S LakeWatchom i bez njega",
-   "no": "Med og uten LakeWatch",
-   "cs": "S LakeWatch a bez něj"
+   "en": "With and without LakeNexus",
+   "ro": "Cu și fără LakeNexus",
+   "el": "Με και χωρίς το LakeNexus",
+   "hr": "S LakeNexusom i bez njega",
+   "no": "Med og uten LakeNexus",
+   "cs": "S LakeNexus a bez něj"
   },
   "cmp_sub": {
-   "en": "Lake Brateș, {from} to {to}. The same episodes, found by a routine monthly visit or by LakeWatch.",
-   "ro": "Lacul Brateș, {from} – {to}. Aceleași episoade, găsite de o vizită lunară de rutină sau de LakeWatch.",
-   "el": "Λίμνη Brateș, {from} έως {to}. Τα ίδια επεισόδια, όπως τα βρίσκει μια τακτική μηνιαία επίσκεψη ή το LakeWatch.",
-   "hr": "Jezero Brateș, {from} – {to}. Iste epizode, kako ih pronalazi redovni mjesečni posjet ili LakeWatch.",
-   "no": "Brateș-sjøen, {from} til {to}. De samme episodene, funnet av et rutinemessig månedlig besøk eller av LakeWatch.",
-   "cs": "Jezero Brateș, {from} až {to}. Tytéž epizody, jak je najde pravidelná měsíční návštěva nebo LakeWatch."
+   "en": "Lake Brateș, {from} to {to}. The same episodes, found by a routine monthly visit or by LakeNexus.",
+   "ro": "Lacul Brateș, {from} – {to}. Aceleași episoade, găsite de o vizită lunară de rutină sau de LakeNexus.",
+   "el": "Λίμνη Brateș, {from} έως {to}. Τα ίδια επεισόδια, όπως τα βρίσκει μια τακτική μηνιαία επίσκεψη ή το LakeNexus.",
+   "hr": "Jezero Brateș, {from} – {to}. Iste epizode, kako ih pronalazi redovni mjesečni posjet ili LakeNexus.",
+   "no": "Brateș-sjøen, {from} til {to}. De samme episodene, funnet av et rutinemessig månedlig besøk eller av LakeNexus.",
+   "cs": "Jezero Brateș, {from} až {to}. Tytéž epizody, jak je najde pravidelná měsíční návštěva nebo LakeNexus."
   },
   "cmp_lane_ep": {
    "en": "Episodes (satellite)",
@@ -18635,12 +18635,12 @@ window.LAKEWATCH_DATA = {
    "cs": "Pravidelná návštěva 15."
   },
   "cmp_lane_lw": {
-   "en": "LakeWatch",
-   "ro": "LakeWatch",
-   "el": "LakeWatch",
-   "hr": "LakeWatch",
-   "no": "LakeWatch",
-   "cs": "LakeWatch"
+   "en": "LakeNexus",
+   "ro": "LakeNexus",
+   "el": "LakeNexus",
+   "hr": "LakeNexus",
+   "no": "LakeNexus",
+   "cs": "LakeNexus"
   },
   "cmp_days": {
    "en": "+{n} d",
@@ -18755,12 +18755,12 @@ window.LAKEWATCH_DATA = {
    "cs": "Ušetřeno"
   },
   "cmp_assume": {
-   "en": "Routine: one visit on the 15th of each month with {n} sampling points; it finds an episode only if the episode is still going on that day. LakeWatch: one targeted visit with one sample per episode, on the day it is found. Days earlier: from that day to the next routine visit. This assumes targeted visits replace the routine ones; any legal minimum sampling still applies.",
-   "ro": "Rutină: o vizită pe 15 a fiecărei luni, cu {n} puncte de prelevare; găsește un episod doar dacă acesta mai durează în ziua respectivă. LakeWatch: o vizită țintită cu o probă pe episod, în ziua în care este găsit. Zile mai devreme: de la acea zi până la următoarea vizită de rutină. Se presupune că vizitele țintite le înlocuiesc pe cele de rutină; orice minim legal de prelevare rămâne valabil.",
-   "el": "Τακτική: μία επίσκεψη στις 15 κάθε μήνα με {n} σημεία δειγματοληψίας· εντοπίζει ένα επεισόδιο μόνο αν αυτό συνεχίζεται εκείνη την ημέρα. LakeWatch: μία στοχευμένη επίσκεψη με ένα δείγμα ανά επεισόδιο, την ημέρα που εντοπίζεται. Ημέρες νωρίτερα: από εκείνη την ημέρα έως την επόμενη τακτική επίσκεψη. Υποτίθεται ότι οι στοχευμένες επισκέψεις αντικαθιστούν τις τακτικές· κάθε νόμιμη ελάχιστη δειγματοληψία εξακολουθεί να ισχύει.",
-   "hr": "Redovno: jedan posjet 15. u mjesecu s {n} točke uzorkovanja; epizodu pronalazi samo ako ona tog dana još traje. LakeWatch: jedan ciljani posjet s jednim uzorkom po epizodi, na dan kad je pronađena. Dana ranije: od tog dana do sljedećeg redovnog posjeta. Pretpostavlja se da ciljani posjeti zamjenjuju redovne; svako zakonski propisano minimalno uzorkovanje i dalje vrijedi.",
-   "no": "Rutine: ett besøk den 15. hver måned med {n} prøvepunkter; det finner en episode bare hvis den fortsatt pågår den dagen. LakeWatch: ett målrettet besøk med én prøve per episode, den dagen den blir funnet. Dager tidligere: fra den dagen til neste rutinebesøk. Det antas at målrettede besøk erstatter rutinebesøkene; et eventuelt lovpålagt minimum av prøvetaking gjelder fortsatt.",
-   "cs": "Pravidelně: jedna návštěva 15. dne každého měsíce s {n} odběrnými místy; epizodu najde jen tehdy, pokud ten den ještě trvá. LakeWatch: jedna cílená návštěva s jedním vzorkem na epizodu v den, kdy je nalezena. Dní dříve: od toho dne do příští pravidelné návštěvy. Předpokládá se, že cílené návštěvy nahradí pravidelné; případný zákonný minimální odběr platí dál."
+   "en": "Routine: one visit on the 15th of each month with {n} sampling points; it finds an episode only if the episode is still going on that day. LakeNexus: one targeted visit with one sample per episode, on the day it is found. Days earlier: from that day to the next routine visit. This assumes targeted visits replace the routine ones; any legal minimum sampling still applies.",
+   "ro": "Rutină: o vizită pe 15 a fiecărei luni, cu {n} puncte de prelevare; găsește un episod doar dacă acesta mai durează în ziua respectivă. LakeNexus: o vizită țintită cu o probă pe episod, în ziua în care este găsit. Zile mai devreme: de la acea zi până la următoarea vizită de rutină. Se presupune că vizitele țintite le înlocuiesc pe cele de rutină; orice minim legal de prelevare rămâne valabil.",
+   "el": "Τακτική: μία επίσκεψη στις 15 κάθε μήνα με {n} σημεία δειγματοληψίας· εντοπίζει ένα επεισόδιο μόνο αν αυτό συνεχίζεται εκείνη την ημέρα. LakeNexus: μία στοχευμένη επίσκεψη με ένα δείγμα ανά επεισόδιο, την ημέρα που εντοπίζεται. Ημέρες νωρίτερα: από εκείνη την ημέρα έως την επόμενη τακτική επίσκεψη. Υποτίθεται ότι οι στοχευμένες επισκέψεις αντικαθιστούν τις τακτικές· κάθε νόμιμη ελάχιστη δειγματοληψία εξακολουθεί να ισχύει.",
+   "hr": "Redovno: jedan posjet 15. u mjesecu s {n} točke uzorkovanja; epizodu pronalazi samo ako ona tog dana još traje. LakeNexus: jedan ciljani posjet s jednim uzorkom po epizodi, na dan kad je pronađena. Dana ranije: od tog dana do sljedećeg redovnog posjeta. Pretpostavlja se da ciljani posjeti zamjenjuju redovne; svako zakonski propisano minimalno uzorkovanje i dalje vrijedi.",
+   "no": "Rutine: ett besøk den 15. hver måned med {n} prøvepunkter; det finner en episode bare hvis den fortsatt pågår den dagen. LakeNexus: ett målrettet besøk med én prøve per episode, den dagen den blir funnet. Dager tidligere: fra den dagen til neste rutinebesøk. Det antas at målrettede besøk erstatter rutinebesøkene; et eventuelt lovpålagt minimum av prøvetaking gjelder fortsatt.",
+   "cs": "Pravidelně: jedna návštěva 15. dne každého měsíce s {n} odběrnými místy; epizodu najde jen tehdy, pokud ten den ještě trvá. LakeNexus: jedna cílená návštěva s jedním vzorkem na epizodu v den, kdy je nalezena. Dní dříve: od toho dne do příští pravidelné návštěvy. Předpokládá se, že cílené návštěvy nahradí pravidelné; případný zákonný minimální odběr platí dál."
   },
   "cmp_count_note": {
    "en": "Only episodes found by the real Sentinel-2 record are counted. {id} comes from the simulated buoys, so it is shown but not counted.",
@@ -19379,12 +19379,12 @@ window.LAKEWATCH_DATA = {
    "cs": "NÁKLADY NA JEZERO · ROČNĚ"
   },
   "co_lead": {
-   "en": "Classic monitoring against LakeWatch, for one lake and for many. Every price shows its source or is marked as our assumption. Change any value below and the page recomputes; nothing is sent anywhere.",
-   "ro": "Monitorizarea clasică față de LakeWatch, pentru un lac și pentru mai multe. Fiecare preț își arată sursa sau e marcat ca presupunerea noastră. Schimbați orice valoare de mai jos și pagina recalculează; nu se trimite nimic nicăieri.",
-   "el": "Κλασική παρακολούθηση έναντι LakeWatch, για μία λίμνη και για πολλές. Κάθε τιμή δείχνει την πηγή της ή σημειώνεται ως δική μας υπόθεση. Αλλάξτε οποιαδήποτε τιμή παρακάτω και η σελίδα ξαναϋπολογίζει· τίποτα δεν αποστέλλεται.",
-   "hr": "Klasično praćenje naspram LakeWatcha, za jedno jezero i za više njih. Svaka cijena pokazuje izvor ili je označena kao naša pretpostavka. Promijenite bilo koju vrijednost ispod i stranica ponovno računa; ništa se nikamo ne šalje.",
-   "no": "Klassisk overvåking mot LakeWatch, for én innsjø og for mange. Hver pris viser kilden sin eller er merket som vår antakelse. Endre en verdi nedenfor, så regner siden på nytt; ingenting sendes noe sted.",
-   "cs": "Klasické sledování proti LakeWatch, pro jedno jezero i pro mnoho. Každá cena uvádí zdroj, nebo je označena jako náš předpoklad. Změňte kteroukoli hodnotu níže a stránka přepočítá; nic se nikam neodesílá."
+   "en": "Classic monitoring against LakeNexus, for one lake and for many. Every price shows its source or is marked as our assumption. Change any value below and the page recomputes; nothing is sent anywhere.",
+   "ro": "Monitorizarea clasică față de LakeNexus, pentru un lac și pentru mai multe. Fiecare preț își arată sursa sau e marcat ca presupunerea noastră. Schimbați orice valoare de mai jos și pagina recalculează; nu se trimite nimic nicăieri.",
+   "el": "Κλασική παρακολούθηση έναντι LakeNexus, για μία λίμνη και για πολλές. Κάθε τιμή δείχνει την πηγή της ή σημειώνεται ως δική μας υπόθεση. Αλλάξτε οποιαδήποτε τιμή παρακάτω και η σελίδα ξαναϋπολογίζει· τίποτα δεν αποστέλλεται.",
+   "hr": "Klasično praćenje naspram LakeNexusa, za jedno jezero i za više njih. Svaka cijena pokazuje izvor ili je označena kao naša pretpostavka. Promijenite bilo koju vrijednost ispod i stranica ponovno računa; ništa se nikamo ne šalje.",
+   "no": "Klassisk overvåking mot LakeNexus, for én innsjø og for mange. Hver pris viser kilden sin eller er merket som vår antakelse. Endre en verdi nedenfor, så regner siden på nytt; ingenting sendes noe sted.",
+   "cs": "Klasické sledování proti LakeNexus, pro jedno jezero i pro mnoho. Každá cena uvádí zdroj, nebo je označena jako náš předpoklad. Změňte kteroukoli hodnotu níže a stránka přepočítá; nic se nikam neodesílá."
   },
   "co_link": {
    "en": "What it costs per year",
@@ -19403,20 +19403,20 @@ window.LAKEWATCH_DATA = {
    "cs": "Klasické sledování"
   },
   "co_col_sat": {
-   "en": "LakeWatch, satellite only",
-   "ro": "LakeWatch, doar satelit",
-   "el": "LakeWatch, μόνο δορυφόρος",
-   "hr": "LakeWatch, samo satelit",
-   "no": "LakeWatch, kun satellitt",
-   "cs": "LakeWatch, jen satelit"
+   "en": "LakeNexus, satellite only",
+   "ro": "LakeNexus, doar satelit",
+   "el": "LakeNexus, μόνο δορυφόρος",
+   "hr": "LakeNexus, samo satelit",
+   "no": "LakeNexus, kun satellitt",
+   "cs": "LakeNexus, jen satelit"
   },
   "co_col_buoys": {
-   "en": "LakeWatch with buoys",
-   "ro": "LakeWatch cu geamanduri",
-   "el": "LakeWatch με σημαδούρες",
-   "hr": "LakeWatch s plutačama",
-   "no": "LakeWatch med bøyer",
-   "cs": "LakeWatch s bójemi"
+   "en": "LakeNexus with buoys",
+   "ro": "LakeNexus cu geamanduri",
+   "el": "LakeNexus με σημαδούρες",
+   "hr": "LakeNexus s plutačama",
+   "no": "LakeNexus med bøyer",
+   "cs": "LakeNexus s bójemi"
   },
   "co_sub_classic": {
    "en": "A boat visit every month, lab samples at fixed points",
@@ -19739,12 +19739,12 @@ window.LAKEWATCH_DATA = {
    "cs": "Společné všem jezerům"
   },
   "co_grp_lake": {
-   "en": "Each lake with LakeWatch",
-   "ro": "Fiecare lac cu LakeWatch",
-   "el": "Κάθε λίμνη με LakeWatch",
-   "hr": "Svako jezero s LakeWatchom",
-   "no": "Hver innsjø med LakeWatch",
-   "cs": "Každé jezero s LakeWatch"
+   "en": "Each lake with LakeNexus",
+   "ro": "Fiecare lac cu LakeNexus",
+   "el": "Κάθε λίμνη με LakeNexus",
+   "hr": "Svako jezero s LakeNexusom",
+   "no": "Hver innsjø med LakeNexus",
+   "cs": "Každé jezero s LakeNexus"
   },
   "co_grp_buoy": {
    "en": "Buoys",
@@ -20059,12 +20059,12 @@ window.LAKEWATCH_DATA = {
    "cs": "Servisní výjezdy k bójím"
   },
   "co_n_field_visit": {
-   "en": "One boat trip with two people, half a day, transport. Also used for LakeWatch's targeted visits.",
-   "ro": "O ieșire cu barca, două persoane, o jumătate de zi, transport. Folosit și pentru vizitele țintite LakeWatch.",
-   "el": "Μία διαδρομή με βάρκα, δύο άτομα, μισή μέρα, μεταφορά. Χρησιμοποιείται και για τις στοχευμένες επισκέψεις του LakeWatch.",
-   "hr": "Jedan izlazak brodom, dvije osobe, pola dana, prijevoz. Koristi se i za ciljane posjete LakeWatcha.",
-   "no": "Én båttur med to personer, en halv dag, transport. Brukes også for LakeWatchs målrettede besøk.",
-   "cs": "Jeden výjezd lodí, dva lidé, půl dne, doprava. Platí i pro cílené návštěvy LakeWatch."
+   "en": "One boat trip with two people, half a day, transport. Also used for LakeNexus's targeted visits.",
+   "ro": "O ieșire cu barca, două persoane, o jumătate de zi, transport. Folosit și pentru vizitele țintite LakeNexus.",
+   "el": "Μία διαδρομή με βάρκα, δύο άτομα, μισή μέρα, μεταφορά. Χρησιμοποιείται και για τις στοχευμένες επισκέψεις του LakeNexus.",
+   "hr": "Jedan izlazak brodom, dvije osobe, pola dana, prijevoz. Koristi se i za ciljane posjete LakeNexusa.",
+   "no": "Én båttur med to personer, en halv dag, transport. Brukes også for LakeNexus' målrettede besøk.",
+   "cs": "Jeden výjezd lodí, dva lidé, půl dne, doprava. Platí i pro cílené návštěvy LakeNexus."
   },
   "co_n_lab_sample": {
    "en": "Lab analysis of one water sample: chlorophyll-a and nutrients (N, P).",
@@ -20163,12 +20163,12 @@ window.LAKEWATCH_DATA = {
    "cs": "Čtení upozornění a měsíční zprávy pro jedno jezero."
   },
   "co_n_lw_routine_visits": {
-   "en": "Routine visits you still keep with LakeWatch, for example the legally required ones. 0, as in the impact counter.",
-   "ro": "Vizitele de rutină pe care le păstrați cu LakeWatch, de exemplu cele cerute de lege. 0, ca în contorul de impact.",
-   "el": "Τακτικές επισκέψεις που διατηρείτε με το LakeWatch, για παράδειγμα όσες απαιτεί ο νόμος. 0, όπως στον μετρητή επίδρασης.",
-   "hr": "Redoviti posjeti koje zadržavate uz LakeWatch, na primjer oni propisani zakonom. 0, kao u brojaču učinka.",
-   "no": "Rutinebesøk du fortsatt beholder med LakeWatch, for eksempel de lovpålagte. 0, som i effektmåleren.",
-   "cs": "Pravidelné návštěvy, které si s LakeWatch ponecháte, například ty zákonem povinné. 0, jako v počítadle dopadu."
+   "en": "Routine visits you still keep with LakeNexus, for example the legally required ones. 0, as in the impact counter.",
+   "ro": "Vizitele de rutină pe care le păstrați cu LakeNexus, de exemplu cele cerute de lege. 0, ca în contorul de impact.",
+   "el": "Τακτικές επισκέψεις που διατηρείτε με το LakeNexus, για παράδειγμα όσες απαιτεί ο νόμος. 0, όπως στον μετρητή επίδρασης.",
+   "hr": "Redoviti posjeti koje zadržavate uz LakeNexus, na primjer oni propisani zakonom. 0, kao u brojaču učinka.",
+   "no": "Rutinebesøk du fortsatt beholder med LakeNexus, for eksempel de lovpålagte. 0, som i effektmåleren.",
+   "cs": "Pravidelné návštěvy, které si s LakeNexus ponecháte, například ty zákonem povinné. 0, jako v počítadle dopadu."
   },
   "co_n_buoys": {
    "en": "Buoys per lake: Lake Brateș has three (PN-01..03, simulated in this demo).",
@@ -20539,12 +20539,12 @@ window.LAKEWATCH_DATA = {
    "cs": "Jednoduché otevřené pravidlo z posledních přeletů a počasí, ne natrénovaný model."
   },
   "as_cost": {
-   "en": "Per lake per year: classic monitoring {c}, LakeWatch with satellite only {s}, LakeWatch with buoys {b}.",
-   "ro": "Pe lac pe an: monitorizare clasică {c}, LakeWatch doar cu satelit {s}, LakeWatch cu geamanduri {b}.",
-   "el": "Ανά λίμνη ανά έτος: κλασική παρακολούθηση {c}, LakeWatch μόνο με δορυφόρο {s}, LakeWatch με σημαδούρες {b}.",
-   "hr": "Po jezeru godišnje: klasično praćenje {c}, LakeWatch samo sa satelitom {s}, LakeWatch s plutačama {b}.",
-   "no": "Per innsjø per år: klassisk overvåking {c}, LakeWatch kun med satellitt {s}, LakeWatch med bøyer {b}.",
-   "cs": "Na jezero ročně: klasické sledování {c}, LakeWatch jen se satelitem {s}, LakeWatch s bójemi {b}."
+   "en": "Per lake per year: classic monitoring {c}, LakeNexus with satellite only {s}, LakeNexus with buoys {b}.",
+   "ro": "Pe lac pe an: monitorizare clasică {c}, LakeNexus doar cu satelit {s}, LakeNexus cu geamanduri {b}.",
+   "el": "Ανά λίμνη ανά έτος: κλασική παρακολούθηση {c}, LakeNexus μόνο με δορυφόρο {s}, LakeNexus με σημαδούρες {b}.",
+   "hr": "Po jezeru godišnje: klasično praćenje {c}, LakeNexus samo sa satelitom {s}, LakeNexus s plutačama {b}.",
+   "no": "Per innsjø per år: klassisk overvåking {c}, LakeNexus kun med satellitt {s}, LakeNexus med bøyer {b}.",
+   "cs": "Na jezero ročně: klasické sledování {c}, LakeNexus jen se satelitem {s}, LakeNexus s bójemi {b}."
   },
   "as_cost_ten": {
    "en": "With 10 lakes the shared costs are split: satellite only drops to {s} per lake.",
@@ -20955,12 +20955,12 @@ window.LAKEWATCH_DATA = {
    "cs": "doporučeno"
   },
   "pr_title": {
-   "en": "LakeWatch · presentation",
-   "ro": "LakeWatch · prezentare",
-   "el": "LakeWatch · παρουσίαση",
-   "hr": "LakeWatch · prezentacija",
-   "no": "LakeWatch · presentasjon",
-   "cs": "LakeWatch · prezentace"
+   "en": "LakeNexus · presentation",
+   "ro": "LakeNexus · prezentare",
+   "el": "LakeNexus · παρουσίαση",
+   "hr": "LakeNexus · prezentacija",
+   "no": "LakeNexus · presentasjon",
+   "cs": "LakeNexus · prezentace"
   },
   "pr_open": {
    "en": "Present",
@@ -21259,20 +21259,20 @@ window.LAKEWATCH_DATA = {
    "cs": "klasické sledování"
   },
   "pr_9_b": {
-   "en": "LakeWatch, satellite only",
-   "ro": "LakeWatch, doar satelit",
-   "el": "LakeWatch, μόνο δορυφόρος",
-   "hr": "LakeWatch, samo satelit",
-   "no": "LakeWatch, kun satellitt",
-   "cs": "LakeWatch, jen satelit"
+   "en": "LakeNexus, satellite only",
+   "ro": "LakeNexus, doar satelit",
+   "el": "LakeNexus, μόνο δορυφόρος",
+   "hr": "LakeNexus, samo satelit",
+   "no": "LakeNexus, kun satellitt",
+   "cs": "LakeNexus, jen satelit"
   },
   "pr_9_c": {
-   "en": "LakeWatch with buoys",
-   "ro": "LakeWatch cu geamanduri",
-   "el": "LakeWatch με σημαδούρες",
-   "hr": "LakeWatch s plutačama",
-   "no": "LakeWatch med bøyer",
-   "cs": "LakeWatch s bójemi"
+   "en": "LakeNexus with buoys",
+   "ro": "LakeNexus cu geamanduri",
+   "el": "LakeNexus με σημαδούρες",
+   "hr": "LakeNexus s plutačama",
+   "no": "LakeNexus med bøyer",
+   "cs": "LakeNexus s bójemi"
   },
   "pr_9_sub": {
    "en": "With 10 lakes, satellite only drops to {s10} per lake. Every price has a source or is marked as an assumption.",
@@ -21387,12 +21387,12 @@ window.LAKEWATCH_DATA = {
    "cs": "Fáze 1 · měsíce 0–6 · jen software"
   },
   "rm_p1_d": {
-   "en": "LakeWatch on Sentinel-2 for the six ProCleanLakes lakes: baselines, case files, zone risk and where to sample. Built together with ICRA and one lake manager.",
-   "ro": "LakeWatch pe Sentinel-2 pentru cele șase lacuri ProCleanLakes: valori de referință, dosare de caz, risc pe zone și unde să se preleveze. Construit împreună cu ICRA și un manager de lac.",
-   "el": "Το LakeWatch στο Sentinel-2 για τις έξι λίμνες του ProCleanLakes: τιμές αναφοράς, φάκελοι περιπτώσεων, κίνδυνος ανά ζώνη και πού να γίνει δειγματοληψία. Μαζί με το ICRA και έναν διαχειριστή λίμνης.",
-   "hr": "LakeWatch na Sentinel-2 za šest jezera ProCleanLakes: referentne vrijednosti, spisi slučajeva, rizik po zonama i gdje uzorkovati. Izrađeno zajedno s ICRA-om i jednim upraviteljem jezera.",
-   "no": "LakeWatch på Sentinel-2 for de seks ProCleanLakes-innsjøene: referanseverdier, saksmapper, risiko per sone og hvor det skal tas prøver. Laget sammen med ICRA og én innsjøforvalter.",
-   "cs": "LakeWatch na Sentinel-2 pro šest jezer ProCleanLakes: výchozí hodnoty, spisy případů, riziko po zónách a kde odebírat vzorky. Vytvořeno spolu s ICRA a jedním správcem jezera."
+   "en": "LakeNexus on Sentinel-2 for the six ProCleanLakes lakes: baselines, case files, zone risk and where to sample. Built together with ICRA and one lake manager.",
+   "ro": "LakeNexus pe Sentinel-2 pentru cele șase lacuri ProCleanLakes: valori de referință, dosare de caz, risc pe zone și unde să se preleveze. Construit împreună cu ICRA și un manager de lac.",
+   "el": "Το LakeNexus στο Sentinel-2 για τις έξι λίμνες του ProCleanLakes: τιμές αναφοράς, φάκελοι περιπτώσεων, κίνδυνος ανά ζώνη και πού να γίνει δειγματοληψία. Μαζί με το ICRA και έναν διαχειριστή λίμνης.",
+   "hr": "LakeNexus na Sentinel-2 za šest jezera ProCleanLakes: referentne vrijednosti, spisi slučajeva, rizik po zonama i gdje uzorkovati. Izrađeno zajedno s ICRA-om i jednim upraviteljem jezera.",
+   "no": "LakeNexus på Sentinel-2 for de seks ProCleanLakes-innsjøene: referanseverdier, saksmapper, risiko per sone og hvor det skal tas prøver. Laget sammen med ICRA og én innsjøforvalter.",
+   "cs": "LakeNexus na Sentinel-2 pro šest jezer ProCleanLakes: výchozí hodnoty, spisy případů, riziko po zónách a kde odebírat vzorky. Vytvořeno spolu s ICRA a jedním správcem jezera."
   },
   "rm_p2_t": {
    "en": "Phase 2 · months 6–18 · pilot on Lake Brateș",
@@ -21587,12 +21587,12 @@ window.LAKEWATCH_DATA = {
    "cs": "Apele Române, ABA Prut-Bârlad a pobočka Galați: vodní úřad pro oblast, první uživatel spisů a upozornění."
   },
   "rm_pa2": {
-   "en": "ICRA (Catalan Institute for Water Research), ProCleanLakes partner: micropollutant analyses where LakeWatch says to sample.",
-   "ro": "ICRA (Institutul Catalan de Cercetare a Apei), partener ProCleanLakes: analize de micropoluanți acolo unde LakeWatch recomandă prelevarea.",
-   "el": "ICRA (Καταλανικό Ινστιτούτο Έρευνας Υδάτων), εταίρος του ProCleanLakes: αναλύσεις μικρορύπων όπου το LakeWatch προτείνει δειγματοληψία.",
-   "hr": "ICRA (Katalonski institut za istraživanje voda), partner ProCleanLakesa: analize mikroonečišćivača gdje LakeWatch preporuči uzorkovanje.",
-   "no": "ICRA (Det katalanske instituttet for vannforskning), ProCleanLakes-partner: analyser av mikroforurensninger der LakeWatch sier at det skal tas prøver.",
-   "cs": "ICRA (Katalánský institut pro výzkum vody), partner ProCleanLakes: rozbory mikropolutantů tam, kde LakeWatch doporučí odběr."
+   "en": "ICRA (Catalan Institute for Water Research), ProCleanLakes partner: micropollutant analyses where LakeNexus says to sample.",
+   "ro": "ICRA (Institutul Catalan de Cercetare a Apei), partener ProCleanLakes: analize de micropoluanți acolo unde LakeNexus recomandă prelevarea.",
+   "el": "ICRA (Καταλανικό Ινστιτούτο Έρευνας Υδάτων), εταίρος του ProCleanLakes: αναλύσεις μικρορύπων όπου το LakeNexus προτείνει δειγματοληψία.",
+   "hr": "ICRA (Katalonski institut za istraživanje voda), partner ProCleanLakesa: analize mikroonečišćivača gdje LakeNexus preporuči uzorkovanje.",
+   "no": "ICRA (Det katalanske instituttet for vannforskning), ProCleanLakes-partner: analyser av mikroforurensninger der LakeNexus sier at det skal tas prøver.",
+   "cs": "ICRA (Katalánský institut pro výzkum vody), partner ProCleanLakes: rozbory mikropolutantů tam, kde LakeNexus doporučí odběr."
   },
   "rm_pa3": {
    "en": "ProCleanLakes WP1 field teams: samples on the lakes to check the satellite and the nodes.",
@@ -21723,12 +21723,12 @@ window.LAKEWATCH_DATA = {
    "cs": "náš koncept produktu a podnikání"
   },
   "wf_title": {
-   "en": "LakeWatch and the Water Framework Directive",
-   "ro": "LakeWatch și Directiva Cadru Apă",
-   "el": "Το LakeWatch και η Οδηγία-Πλαίσιο για τα Νερά",
-   "hr": "LakeWatch i Okvirna direktiva o vodama",
-   "no": "LakeWatch og vanndirektivet",
-   "cs": "LakeWatch a rámcová směrnice o vodě"
+   "en": "LakeNexus and the Water Framework Directive",
+   "ro": "LakeNexus și Directiva Cadru Apă",
+   "el": "Το LakeNexus και η Οδηγία-Πλαίσιο για τα Νερά",
+   "hr": "LakeNexus i Okvirna direktiva o vodama",
+   "no": "LakeNexus og vanndirektivet",
+   "cs": "LakeNexus a rámcová směrnice o vodě"
   },
   "wf_eye": {
    "en": "DIRECTIVE 2000/60/EC",
@@ -21739,12 +21739,12 @@ window.LAKEWATCH_DATA = {
    "cs": "SMĚRNICE 2000/60/ES"
   },
   "wf_lead": {
-   "en": "Romania classifies the ecological status of its lakes under the Water Framework Directive and reports it to the EU in the river basin management plans. LakeWatch does not replace that monitoring: it watches between the official samples and says where and when to take the next one.",
-   "ro": "România clasifică starea ecologică a lacurilor după Directiva Cadru Apă și o raportează la UE prin planurile de management ale bazinelor hidrografice. LakeWatch nu înlocuiește această monitorizare: urmărește lacul între probele oficiale și spune unde și când să fie luată următoarea.",
-   "el": "Η Ρουμανία ταξινομεί την οικολογική κατάσταση των λιμνών της βάσει της Οδηγίας-Πλαισίου για τα Νερά και την αναφέρει στην ΕΕ μέσω των σχεδίων διαχείρισης λεκανών απορροής. Το LakeWatch δεν αντικαθιστά αυτή την παρακολούθηση: παρακολουθεί ανάμεσα στα επίσημα δείγματα και λέει πού και πότε να ληφθεί το επόμενο.",
-   "hr": "Rumunjska klasificira ekološko stanje svojih jezera prema Okvirnoj direktivi o vodama i izvješćuje EU kroz planove upravljanja vodnim područjima. LakeWatch ne zamjenjuje to praćenje: prati jezero između službenih uzoraka i kaže gdje i kada uzeti sljedeći.",
-   "no": "Romania klassifiserer den økologiske tilstanden i innsjøene etter vanndirektivet og rapporterer den til EU i forvaltningsplanene for vannregionene. LakeWatch erstatter ikke denne overvåkingen: den følger med mellom de offisielle prøvene og sier hvor og når neste prøve bør tas.",
-   "cs": "Rumunsko klasifikuje ekologický stav svých jezer podle rámcové směrnice o vodě a hlásí jej EU v plánech povodí. LakeWatch toto sledování nenahrazuje: hlídá jezero mezi úředními odběry a říká, kde a kdy odebrat další vzorek."
+   "en": "Romania classifies the ecological status of its lakes under the Water Framework Directive and reports it to the EU in the river basin management plans. LakeNexus does not replace that monitoring: it watches between the official samples and says where and when to take the next one.",
+   "ro": "România clasifică starea ecologică a lacurilor după Directiva Cadru Apă și o raportează la UE prin planurile de management ale bazinelor hidrografice. LakeNexus nu înlocuiește această monitorizare: urmărește lacul între probele oficiale și spune unde și când să fie luată următoarea.",
+   "el": "Η Ρουμανία ταξινομεί την οικολογική κατάσταση των λιμνών της βάσει της Οδηγίας-Πλαισίου για τα Νερά και την αναφέρει στην ΕΕ μέσω των σχεδίων διαχείρισης λεκανών απορροής. Το LakeNexus δεν αντικαθιστά αυτή την παρακολούθηση: παρακολουθεί ανάμεσα στα επίσημα δείγματα και λέει πού και πότε να ληφθεί το επόμενο.",
+   "hr": "Rumunjska klasificira ekološko stanje svojih jezera prema Okvirnoj direktivi o vodama i izvješćuje EU kroz planove upravljanja vodnim područjima. LakeNexus ne zamjenjuje to praćenje: prati jezero između službenih uzoraka i kaže gdje i kada uzeti sljedeći.",
+   "no": "Romania klassifiserer den økologiske tilstanden i innsjøene etter vanndirektivet og rapporterer den til EU i forvaltningsplanene for vannregionene. LakeNexus erstatter ikke denne overvåkingen: den følger med mellom de offisielle prøvene og sier hvor og når neste prøve bør tas.",
+   "cs": "Rumunsko klasifikuje ekologický stav svých jezer podle rámcové směrnice o vodě a hlásí jej EU v plánech povodí. LakeNexus toto sledování nenahrazuje: hlídá jezero mezi úředními odběry a říká, kde a kdy odebrat další vzorek."
   },
   "wf_c_el": {
    "en": "Quality element (Annex V)",
@@ -21763,12 +21763,12 @@ window.LAKEWATCH_DATA = {
    "cs": "V rumunské klasifikaci"
   },
   "wf_c_lw": {
-   "en": "What LakeWatch gives",
-   "ro": "Ce oferă LakeWatch",
-   "el": "Τι δίνει το LakeWatch",
-   "hr": "Što daje LakeWatch",
-   "no": "Hva LakeWatch gir",
-   "cs": "Co dává LakeWatch"
+   "en": "What LakeNexus gives",
+   "ro": "Ce oferă LakeNexus",
+   "el": "Τι δίνει το LakeNexus",
+   "hr": "Što daje LakeNexus",
+   "no": "Hva LakeNexus gir",
+   "cs": "Co dává LakeNexus"
   },
   "wf_c_fit": {
    "en": "Fit",
@@ -21947,12 +21947,12 @@ window.LAKEWATCH_DATA = {
    "cs": "Ano, spolu s chemickým stavem"
   },
   "wf_pollutants_lw": {
-   "en": "Not measured; LakeWatch says where to sample, and the lab (for example ICRA) measures",
-   "ro": "Nu se măsoară; LakeWatch spune unde să se preleveze, iar laboratorul (de exemplu ICRA) măsoară",
-   "el": "Δεν μετρώνται· το LakeWatch λέει πού να γίνει δειγματοληψία και το εργαστήριο (π.χ. ICRA) μετρά",
-   "hr": "Ne mjeri se; LakeWatch kaže gdje uzorkovati, a laboratorij (npr. ICRA) mjeri",
-   "no": "Måles ikke; LakeWatch sier hvor prøven skal tas, og laboratoriet (for eksempel ICRA) måler",
-   "cs": "Neměří se; LakeWatch řekne, kde odebrat, a měří laboratoř (například ICRA)"
+   "en": "Not measured; LakeNexus says where to sample, and the lab (for example ICRA) measures",
+   "ro": "Nu se măsoară; LakeNexus spune unde să se preleveze, iar laboratorul (de exemplu ICRA) măsoară",
+   "el": "Δεν μετρώνται· το LakeNexus λέει πού να γίνει δειγματοληψία και το εργαστήριο (π.χ. ICRA) μετρά",
+   "hr": "Ne mjeri se; LakeNexus kaže gdje uzorkovati, a laboratorij (npr. ICRA) mjeri",
+   "no": "Måles ikke; LakeNexus sier hvor prøven skal tas, og laboratoriet (for eksempel ICRA) måler",
+   "cs": "Neměří se; LakeNexus řekne, kde odebrat, a měří laboratoř (například ICRA)"
   },
   "wf_hydro_el": {
    "en": "Hydromorphology: water level, shore, residence time",
@@ -21987,12 +21987,12 @@ window.LAKEWATCH_DATA = {
    "cs": "Jak často"
   },
   "wf_freq": {
-   "en": "The Directive's minimum for surveillance monitoring of lakes: phytoplankton every {phyto} months, physico-chemical elements every {phys} months. LakeWatch at Brateș: {passes} clear satellite passes in a year, and buoy readings every 15 minutes.",
-   "ro": "Minimul din directivă pentru monitorizarea de supraveghere a lacurilor: fitoplancton la {phyto} luni, elemente fizico-chimice la {phys} luni. LakeWatch la Brateș: {passes} treceri fără nori într-un an și citiri ale geamandurilor la 15 minute.",
-   "el": "Το ελάχιστο της Οδηγίας για την εποπτική παρακολούθηση λιμνών: φυτοπλαγκτόν κάθε {phyto} μήνες, φυσικοχημικά στοιχεία κάθε {phys} μήνες. Το LakeWatch στη Brateș: {passes} καθαρές διελεύσεις σε έναν χρόνο και μετρήσεις σημαδούρων κάθε 15 λεπτά.",
-   "hr": "Minimum Direktive za nadzorno praćenje jezera: fitoplankton svakih {phyto} mjeseci, fizikalno-kemijski elementi svaka {phys} mjeseca. LakeWatch na Bratešu: {passes} vedrih preleta u godini i očitanja plutača svakih 15 minuta.",
-   "no": "Direktivets minimum for basisovervåking av innsjøer: planteplankton hver {phyto}. måned, fysisk-kjemiske elementer hver {phys}. måned. LakeWatch på Brateș: {passes} skyfrie satellittpasseringer på et år og bøyemålinger hvert 15. minutt.",
-   "cs": "Minimum směrnice pro situační monitoring jezer: fytoplankton každých {phyto} měsíců, fyzikálně-chemické prvky každé {phys} měsíce. LakeWatch na Brateși: {passes} bezoblačných přeletů za rok a měření bójí každých 15 minut."
+   "en": "The Directive's minimum for surveillance monitoring of lakes: phytoplankton every {phyto} months, physico-chemical elements every {phys} months. LakeNexus at Brateș: {passes} clear satellite passes in a year, and buoy readings every 15 minutes.",
+   "ro": "Minimul din directivă pentru monitorizarea de supraveghere a lacurilor: fitoplancton la {phyto} luni, elemente fizico-chimice la {phys} luni. LakeNexus la Brateș: {passes} treceri fără nori într-un an și citiri ale geamandurilor la 15 minute.",
+   "el": "Το ελάχιστο της Οδηγίας για την εποπτική παρακολούθηση λιμνών: φυτοπλαγκτόν κάθε {phyto} μήνες, φυσικοχημικά στοιχεία κάθε {phys} μήνες. Το LakeNexus στη Brateș: {passes} καθαρές διελεύσεις σε έναν χρόνο και μετρήσεις σημαδούρων κάθε 15 λεπτά.",
+   "hr": "Minimum Direktive za nadzorno praćenje jezera: fitoplankton svakih {phyto} mjeseci, fizikalno-kemijski elementi svaka {phys} mjeseca. LakeNexus na Bratešu: {passes} vedrih preleta u godini i očitanja plutača svakih 15 minuta.",
+   "no": "Direktivets minimum for basisovervåking av innsjøer: planteplankton hver {phyto}. måned, fysisk-kjemiske elementer hver {phys}. måned. LakeNexus på Brateș: {passes} skyfrie satellittpasseringer på et år og bøyemålinger hvert 15. minutt.",
+   "cs": "Minimum směrnice pro situační monitoring jezer: fytoplankton každých {phyto} měsíců, fyzikálně-chemické prvky každé {phys} měsíce. LakeNexus na Brateși: {passes} bezoblačných přeletů za rok a měření bójí každých 15 minut."
   },
   "wf_bath_t": {
    "en": "Bathing water and cyanobacteria",
@@ -22003,12 +22003,12 @@ window.LAKEWATCH_DATA = {
    "cs": "Vody ke koupání a sinice"
   },
   "wf_bath": {
-   "en": "Under the Bathing Water Directive (2006/7/EC, Article 8), where a bathing water's profile shows a risk of cyanobacteria, the authority must monitor it and inform the public. LakeWatch's public view and alerts can support that; which lakes are designated bathing waters is the authority's decision.",
-   "ro": "După Directiva privind apele de îmbăiere (2006/7/CE, articolul 8), acolo unde profilul unei ape de îmbăiere arată un risc de cianobacterii, autoritatea trebuie să o monitorizeze și să informeze publicul. Vederea publică și alertele LakeWatch pot sprijini acest lucru; ce lacuri sunt ape de îmbăiere desemnate decide autoritatea.",
-   "el": "Σύμφωνα με την Οδηγία για τα νερά κολύμβησης (2006/7/ΕΚ, άρθρο 8), όπου το προφίλ ενός νερού κολύμβησης δείχνει κίνδυνο κυανοβακτηρίων, η αρχή πρέπει να το παρακολουθεί και να ενημερώνει το κοινό. Η δημόσια προβολή και οι ειδοποιήσεις του LakeWatch μπορούν να το υποστηρίξουν· ποιες λίμνες είναι ορισμένα νερά κολύμβησης αποφασίζει η αρχή.",
-   "hr": "Prema Direktivi o vodama za kupanje (2006/7/EZ, članak 8.), ako profil vode za kupanje pokazuje rizik od cijanobakterija, nadležno tijelo mora je pratiti i obavijestiti javnost. Javni prikaz i upozorenja LakeWatcha mogu to podržati; koja su jezera određene vode za kupanje, odlučuje nadležno tijelo.",
-   "no": "Etter badevannsdirektivet (2006/7/EF, artikkel 8) må myndigheten overvåke og informere publikum der badevannsprofilen viser risiko for cyanobakterier. LakeWatchs offentlige visning og varsler kan støtte dette; hvilke innsjøer som er utpekte badeplasser, bestemmer myndigheten.",
-   "cs": "Podle směrnice o vodách ke koupání (2006/7/ES, článek 8) musí úřad tam, kde profil vody ke koupání ukazuje riziko sinic, vodu sledovat a informovat veřejnost. Veřejné zobrazení a upozornění LakeWatch to mohou podpořit; které vody jsou určené ke koupání, rozhoduje úřad."
+   "en": "Under the Bathing Water Directive (2006/7/EC, Article 8), where a bathing water's profile shows a risk of cyanobacteria, the authority must monitor it and inform the public. LakeNexus's public view and alerts can support that; which lakes are designated bathing waters is the authority's decision.",
+   "ro": "După Directiva privind apele de îmbăiere (2006/7/CE, articolul 8), acolo unde profilul unei ape de îmbăiere arată un risc de cianobacterii, autoritatea trebuie să o monitorizeze și să informeze publicul. Vederea publică și alertele LakeNexus pot sprijini acest lucru; ce lacuri sunt ape de îmbăiere desemnate decide autoritatea.",
+   "el": "Σύμφωνα με την Οδηγία για τα νερά κολύμβησης (2006/7/ΕΚ, άρθρο 8), όπου το προφίλ ενός νερού κολύμβησης δείχνει κίνδυνο κυανοβακτηρίων, η αρχή πρέπει να το παρακολουθεί και να ενημερώνει το κοινό. Η δημόσια προβολή και οι ειδοποιήσεις του LakeNexus μπορούν να το υποστηρίξουν· ποιες λίμνες είναι ορισμένα νερά κολύμβησης αποφασίζει η αρχή.",
+   "hr": "Prema Direktivi o vodama za kupanje (2006/7/EZ, članak 8.), ako profil vode za kupanje pokazuje rizik od cijanobakterija, nadležno tijelo mora je pratiti i obavijestiti javnost. Javni prikaz i upozorenja LakeNexusa mogu to podržati; koja su jezera određene vode za kupanje, odlučuje nadležno tijelo.",
+   "no": "Etter badevannsdirektivet (2006/7/EF, artikkel 8) må myndigheten overvåke og informere publikum der badevannsprofilen viser risiko for cyanobakterier. LakeNexus' offentlige visning og varsler kan støtte dette; hvilke innsjøer som er utpekte badeplasser, bestemmer myndigheten.",
+   "cs": "Podle směrnice o vodách ke koupání (2006/7/ES, článek 8) musí úřad tam, kde profil vody ke koupání ukazuje riziko sinic, vodu sledovat a informovat veřejnost. Veřejné zobrazení a upozornění LakeNexus to mohou podpořit; které vody jsou určené ke koupání, rozhoduje úřad."
   },
   "wf_report_t": {
    "en": "Into the official data",
@@ -22019,20 +22019,20 @@ window.LAKEWATCH_DATA = {
    "cs": "Do úředních dat"
   },
   "wf_report": {
-   "en": "LakeWatch's open exports (zone status by day, cases, lab results, as CSV and GeoJSON) can go into the water authority's own monitoring database. The official classification stays with accredited laboratories.",
-   "ro": "Exporturile deschise LakeWatch (starea zilnică a zonelor, cazuri, rezultate de laborator, în CSV și GeoJSON) pot intra în baza de date de monitorizare a autorității apelor. Clasificarea oficială rămâne la laboratoarele acreditate.",
-   "el": "Οι ανοιχτές εξαγωγές του LakeWatch (ημερήσια κατάσταση ζωνών, περιπτώσεις, αποτελέσματα εργαστηρίου, σε CSV και GeoJSON) μπορούν να μπουν στη βάση παρακολούθησης της αρχής υδάτων. Η επίσημη ταξινόμηση μένει στα διαπιστευμένα εργαστήρια.",
-   "hr": "Otvoreni izvozi LakeWatcha (dnevno stanje zona, slučajevi, laboratorijski nalazi, u CSV-u i GeoJSON-u) mogu ući u bazu praćenja vodne uprave. Službena klasifikacija ostaje akreditiranim laboratorijima.",
-   "no": "LakeWatchs åpne eksporter (daglig sonestatus, saker, laboratoriesvar, som CSV og GeoJSON) kan gå inn i vannmyndighetens egen overvåkingsdatabase. Den offisielle klassifiseringen blir hos akkrediterte laboratorier.",
-   "cs": "Otevřené exporty LakeWatch (denní stav zón, případy, laboratorní výsledky v CSV a GeoJSON) mohou jít do monitorovací databáze vodního úřadu. Úřední klasifikace zůstává akreditovaným laboratořím."
+   "en": "LakeNexus's open exports (zone status by day, cases, lab results, as CSV and GeoJSON) can go into the water authority's own monitoring database. The official classification stays with accredited laboratories.",
+   "ro": "Exporturile deschise LakeNexus (starea zilnică a zonelor, cazuri, rezultate de laborator, în CSV și GeoJSON) pot intra în baza de date de monitorizare a autorității apelor. Clasificarea oficială rămâne la laboratoarele acreditate.",
+   "el": "Οι ανοιχτές εξαγωγές του LakeNexus (ημερήσια κατάσταση ζωνών, περιπτώσεις, αποτελέσματα εργαστηρίου, σε CSV και GeoJSON) μπορούν να μπουν στη βάση παρακολούθησης της αρχής υδάτων. Η επίσημη ταξινόμηση μένει στα διαπιστευμένα εργαστήρια.",
+   "hr": "Otvoreni izvozi LakeNexusa (dnevno stanje zona, slučajevi, laboratorijski nalazi, u CSV-u i GeoJSON-u) mogu ući u bazu praćenja vodne uprave. Službena klasifikacija ostaje akreditiranim laboratorijima.",
+   "no": "LakeNexus' åpne eksporter (daglig sonestatus, saker, laboratoriesvar, som CSV og GeoJSON) kan gå inn i vannmyndighetens egen overvåkingsdatabase. Den offisielle klassifiseringen blir hos akkrediterte laboratorier.",
+   "cs": "Otevřené exporty LakeNexus (denní stav zón, případy, laboratorní výsledky v CSV a GeoJSON) mohou jít do monitorovací databáze vodního úřadu. Úřední klasifikace zůstává akreditovaným laboratořím."
   },
   "wf_link": {
-   "en": "LakeWatch and the Water Framework Directive",
-   "ro": "LakeWatch și Directiva Cadru Apă",
-   "el": "LakeWatch και Οδηγία-Πλαίσιο για τα Νερά",
-   "hr": "LakeWatch i Okvirna direktiva o vodama",
-   "no": "LakeWatch og vanndirektivet",
-   "cs": "LakeWatch a rámcová směrnice o vodě"
+   "en": "LakeNexus and the Water Framework Directive",
+   "ro": "LakeNexus și Directiva Cadru Apă",
+   "el": "LakeNexus και Οδηγία-Πλαίσιο για τα Νερά",
+   "hr": "LakeNexus i Okvirna direktiva o vodama",
+   "no": "LakeNexus og vanndirektivet",
+   "cs": "LakeNexus a rámcová směrnice o vodě"
   },
   "au_link": {
    "en": "Basin authority view",
@@ -22059,12 +22059,12 @@ window.LAKEWATCH_DATA = {
    "cs": "ROLE APELE ROMÂNE · PŘÍKLAD"
   },
   "au_lead": {
-   "en": "What a water authority would see: every lake LakeWatch watches, grouped by basin authority, and the cases each institution opened and closed. Where there are no real records yet, the page says it is an example.",
-   "ro": "Ce ar vedea o autoritate a apelor: toate lacurile urmărite de LakeWatch, grupate pe administrația bazinală, și cazurile deschise și închise de fiecare instituție. Unde nu există încă date reale, pagina spune că e un exemplu.",
-   "el": "Τι θα έβλεπε μια αρχή υδάτων: κάθε λίμνη που παρακολουθεί το LakeWatch, ανά αρχή λεκάνης απορροής, και τις περιπτώσεις που άνοιξε και έκλεισε κάθε φορέας. Όπου δεν υπάρχουν ακόμη πραγματικά στοιχεία, η σελίδα λέει ότι είναι παράδειγμα.",
-   "hr": "Što bi vidjela vodna uprava: svako jezero koje LakeWatch prati, po upravi sliva, i slučajeve koje je svaka institucija otvorila i zatvorila. Gdje još nema stvarnih zapisa, stranica kaže da je riječ o primjeru.",
-   "no": "Hva en vannmyndighet ville se: alle innsjøer LakeWatch følger, gruppert etter vassdragsmyndighet, og sakene hver institusjon åpnet og lukket. Der det ennå ikke finnes ekte data, sier siden at det er et eksempel.",
-   "cs": "Co by viděl vodní úřad: každé jezero, které LakeWatch sleduje, podle správy povodí, a případy, které každá instituce otevřela a uzavřela. Kde zatím nejsou skutečné záznamy, stránka uvádí, že jde o příklad."
+   "en": "What a water authority would see: every lake LakeNexus watches, grouped by basin authority, and the cases each institution opened and closed. Where there are no real records yet, the page says it is an example.",
+   "ro": "Ce ar vedea o autoritate a apelor: toate lacurile urmărite de LakeNexus, grupate pe administrația bazinală, și cazurile deschise și închise de fiecare instituție. Unde nu există încă date reale, pagina spune că e un exemplu.",
+   "el": "Τι θα έβλεπε μια αρχή υδάτων: κάθε λίμνη που παρακολουθεί το LakeNexus, ανά αρχή λεκάνης απορροής, και τις περιπτώσεις που άνοιξε και έκλεισε κάθε φορέας. Όπου δεν υπάρχουν ακόμη πραγματικά στοιχεία, η σελίδα λέει ότι είναι παράδειγμα.",
+   "hr": "Što bi vidjela vodna uprava: svako jezero koje LakeNexus prati, po upravi sliva, i slučajeve koje je svaka institucija otvorila i zatvorila. Gdje još nema stvarnih zapisa, stranica kaže da je riječ o primjeru.",
+   "no": "Hva en vannmyndighet ville se: alle innsjøer LakeNexus følger, gruppert etter vassdragsmyndighet, og sakene hver institusjon åpnet og lukket. Der det ennå ikke finnes ekte data, sier siden at det er et eksempel.",
+   "cs": "Co by viděl vodní úřad: každé jezero, které LakeNexus sleduje, podle správy povodí, a případy, které každá instituce otevřela a uzavřela. Kde zatím nejsou skutečné záznamy, stránka uvádí, že jde o příklad."
   },
   "au_basin": {
    "en": "Basin",
@@ -22259,20 +22259,20 @@ window.LAKEWATCH_DATA = {
    "cs": "Dní otevřen"
   },
   "au_by_sat": {
-   "en": "LakeWatch · satellite",
-   "ro": "LakeWatch · satelit",
-   "el": "LakeWatch · δορυφόρος",
-   "hr": "LakeWatch · satelit",
-   "no": "LakeWatch · satellitt",
-   "cs": "LakeWatch · satelit"
+   "en": "LakeNexus · satellite",
+   "ro": "LakeNexus · satelit",
+   "el": "LakeNexus · δορυφόρος",
+   "hr": "LakeNexus · satelit",
+   "no": "LakeNexus · satellitt",
+   "cs": "LakeNexus · satelit"
   },
   "au_by_buoy": {
-   "en": "LakeWatch · buoys (simulated)",
-   "ro": "LakeWatch · geamanduri (simulate)",
-   "el": "LakeWatch · σημαδούρες (προσομοίωση)",
-   "hr": "LakeWatch · plutače (simulirano)",
-   "no": "LakeWatch · bøyer (simulert)",
-   "cs": "LakeWatch · bóje (simulace)"
+   "en": "LakeNexus · buoys (simulated)",
+   "ro": "LakeNexus · geamanduri (simulate)",
+   "el": "LakeNexus · σημαδούρες (προσομοίωση)",
+   "hr": "LakeNexus · plutače (simulirano)",
+   "no": "LakeNexus · bøyer (simulert)",
+   "cs": "LakeNexus · bóje (simulace)"
   },
   "au_still_open": {
    "en": "open",
@@ -22363,12 +22363,12 @@ window.LAKEWATCH_DATA = {
    "cs": "Informována o červených případech"
   },
   "au_i_lw": {
-   "en": "LakeWatch (automatic alerts)",
-   "ro": "LakeWatch (alerte automate)",
-   "el": "LakeWatch (αυτόματες ειδοποιήσεις)",
-   "hr": "LakeWatch (automatska upozorenja)",
-   "no": "LakeWatch (automatiske varsler)",
-   "cs": "LakeWatch (automatická upozornění)"
+   "en": "LakeNexus (automatic alerts)",
+   "ro": "LakeNexus (alerte automate)",
+   "el": "LakeNexus (αυτόματες ειδοποιήσεις)",
+   "hr": "LakeNexus (automatska upozorenja)",
+   "no": "LakeNexus (automatiske varsler)",
+   "cs": "LakeNexus (automatická upozornění)"
   },
   "au_i_office": {
    "en": "Water management office {office} (samples)",
@@ -22395,12 +22395,12 @@ window.LAKEWATCH_DATA = {
    "cs": "Krajská hygienická stanice (DSP), místa ke koupání"
   },
   "au_ex_note": {
-   "en": "Example: no institution has used LakeWatch yet, so the owner of each case is set by a rule (red: the water office takes a sample; amber: the lake manager watches). Cases, dates and levels are the real LakeWatch cases on Brateș; who owns and closes them is not a real record.",
-   "ro": "Exemplu: nicio instituție nu a folosit încă LakeWatch, așa că responsabilul fiecărui caz e stabilit printr-o regulă (roșu: oficiul de gospodărire a apelor ia o probă; portocaliu: administratorul lacului supraveghează). Cazurile, datele și nivelurile sunt cazurile reale LakeWatch de pe Brateș; cine răspunde de ele și cine le închide nu e o înregistrare reală.",
-   "el": "Παράδειγμα: κανένας φορέας δεν έχει χρησιμοποιήσει ακόμη το LakeWatch, οπότε ο υπεύθυνος κάθε περίπτωσης ορίζεται με κανόνα (κόκκινο: η υπηρεσία υδάτων παίρνει δείγμα· πορτοκαλί: ο διαχειριστής της λίμνης επιτηρεί). Οι περιπτώσεις, οι ημερομηνίες και τα επίπεδα είναι οι πραγματικές περιπτώσεις του LakeWatch στη Brateș· ποιος είναι υπεύθυνος και ποιος τις κλείνει δεν είναι πραγματικό αρχείο.",
-   "hr": "Primjer: nijedna institucija još nije koristila LakeWatch, pa je nositelj svakog slučaja određen pravilom (crveno: vodni ured uzima uzorak; narančasto: upravitelj jezera nadzire). Slučajevi, datumi i razine stvarni su slučajevi LakeWatcha na Brateșu; tko ih nosi i zatvara nije stvarni zapis.",
-   "no": "Eksempel: ingen institusjon har brukt LakeWatch ennå, så den ansvarlige for hver sak settes etter en regel (rød: vannkontoret tar prøve; oransje: innsjøforvalteren holder tilsyn). Sakene, datoene og nivåene er de ekte LakeWatch-sakene på Brateș; hvem som eier og lukker dem er ikke en ekte registrering.",
-   "cs": "Příklad: žádná instituce zatím LakeWatch nepoužila, takže kdo za případ odpovídá, určuje pravidlo (červená: vodohospodářský útvar odebere vzorek; oranžová: správce jezera dohlíží). Případy, data a úrovně jsou skutečné případy LakeWatch na Brateși; kdo za ně odpovídá a kdo je uzavírá, není skutečný záznam."
+   "en": "Example: no institution has used LakeNexus yet, so the owner of each case is set by a rule (red: the water office takes a sample; amber: the lake manager watches). Cases, dates and levels are the real LakeNexus cases on Brateș; who owns and closes them is not a real record.",
+   "ro": "Exemplu: nicio instituție nu a folosit încă LakeNexus, așa că responsabilul fiecărui caz e stabilit printr-o regulă (roșu: oficiul de gospodărire a apelor ia o probă; portocaliu: administratorul lacului supraveghează). Cazurile, datele și nivelurile sunt cazurile reale LakeNexus de pe Brateș; cine răspunde de ele și cine le închide nu e o înregistrare reală.",
+   "el": "Παράδειγμα: κανένας φορέας δεν έχει χρησιμοποιήσει ακόμη το LakeNexus, οπότε ο υπεύθυνος κάθε περίπτωσης ορίζεται με κανόνα (κόκκινο: η υπηρεσία υδάτων παίρνει δείγμα· πορτοκαλί: ο διαχειριστής της λίμνης επιτηρεί). Οι περιπτώσεις, οι ημερομηνίες και τα επίπεδα είναι οι πραγματικές περιπτώσεις του LakeNexus στη Brateș· ποιος είναι υπεύθυνος και ποιος τις κλείνει δεν είναι πραγματικό αρχείο.",
+   "hr": "Primjer: nijedna institucija još nije koristila LakeNexus, pa je nositelj svakog slučaja određen pravilom (crveno: vodni ured uzima uzorak; narančasto: upravitelj jezera nadzire). Slučajevi, datumi i razine stvarni su slučajevi LakeNexusa na Brateșu; tko ih nosi i zatvara nije stvarni zapis.",
+   "no": "Eksempel: ingen institusjon har brukt LakeNexus ennå, så den ansvarlige for hver sak settes etter en regel (rød: vannkontoret tar prøve; oransje: innsjøforvalteren holder tilsyn). Sakene, datoene og nivåene er de ekte LakeNexus-sakene på Brateș; hvem som eier og lukker dem er ikke en ekte registrering.",
+   "cs": "Příklad: žádná instituce zatím LakeNexus nepoužila, takže kdo za případ odpovídá, určuje pravidlo (červená: vodohospodářský útvar odebere vzorek; oranžová: správce jezera dohlíží). Případy, data a úrovně jsou skutečné případy LakeNexus na Brateși; kdo za ně odpovídá a kdo je uzavírá, není skutečný záznam."
   },
   "au_a17": {
    "en": "A-17 follows the demo on the dashboard: close it there and it shows as closed here.",

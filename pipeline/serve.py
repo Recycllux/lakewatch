@@ -1,4 +1,4 @@
-"""Start the LakeWatch web app locally: python pipeline/serve.py
+"""Start the LakeNexus web app locally: python pipeline/serve.py
 
 Serves the repository folder on http://127.0.0.1:8000 and opens the app in the
 browser. The app reads the JSON files in data/tables/ directly, so it needs a
@@ -49,7 +49,7 @@ def main() -> None:
         raise SystemExit(f"No free port between {args.port} and {args.port + 19}")
 
     url = f"http://127.0.0.1:{port}/app/"
-    print(f"LakeWatch app:       {url}")
+    print(f"LakeNexus app:       {url}")
     print(f"Concept dashboard:   http://127.0.0.1:{port}/")
     print("Stop with Ctrl+C")
     if not args.no_browser:

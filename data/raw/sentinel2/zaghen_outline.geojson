@@ -1,7 +1,7 @@
 {
  "type": "Feature",
  "properties": {
-  "source": "Sentinel-2 L2A open water (SCL water or NDWI > 0) in at least 5% of 115 clear looks, 2025-12-01 to 2026-12-05, tile 35TPL; LakeWatch processing",
+  "source": "Sentinel-2 L2A open water (SCL water or NDWI > 0) in at least 5% of 115 clear looks, 2025-12-01 to 2026-12-05, tile 35TPL; LakeNexus processing",
   "license": "Contains modified Copernicus Sentinel data (CC BY-SA 3.0 IGO via Copernicus); COGs from AWS Open Data (Element 84)"
  },
  "geometry": {

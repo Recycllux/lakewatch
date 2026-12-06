@@ -6,7 +6,7 @@ this file holds the structure, the dates and the links. Costs are computed from 
 from . import costs
 
 SOURCES = {
-    "annex": {"label": "PelaNode LakeWatch, technical annex (section 2: phased roadmap)", "url": None},
+    "annex": {"label": "PelaNode LakeNexus, technical annex (section 2: phased roadmap)", "url": None},
     "concept": {"label": "PelaNode product and venture concept (5.7 version path; funding fit)", "url": None},
     "aba": {"label": "Apele Române, ABA Prut-Bârlad, Galați water management system (document LI-465)",
             "url": "https://rowater.ro/wp-content/uploads/2023/10/LI-465-A4-ABA-Prut-Barlad-Galati-2023.01.30.pdf"},
@@ -35,7 +35,7 @@ TIMELINE = [  # (when, text id, source)
 PARTNERS = [("pa1", "aba"), ("pa2", "annex"), ("pa3", "annex"), ("pa4", None), ("pa5", None), ("pa6", None)]
 FUNDING = [("f1", "mission"), ("f2", "life"), ("f3", "pdd"), ("f4", "concept")]
 
-# WFD Annex V quality elements for lakes against what LakeWatch gives. fit: supports / partly / lab / no
+# WFD Annex V quality elements for lakes against what LakeNexus gives. fit: supports / partly / lab / no
 WFD_ROWS = [
     ("phyto", "partly", ["wfd", "ro_class"]),
     ("transp", "partly", ["wfd"]),

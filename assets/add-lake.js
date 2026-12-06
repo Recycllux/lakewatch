@@ -365,7 +365,7 @@
 
   const render = () => {
     document.documentElement.lang = lang;
-    document.title = "LakeWatch · " + t("al_title");
+    document.title = "LakeNexus · " + t("al_title");
     const bar = document.getElementById("bar");
     bar.replaceChildren();
     const back = el("a", "", "← " + t("al_back")); back.href = "index.html";

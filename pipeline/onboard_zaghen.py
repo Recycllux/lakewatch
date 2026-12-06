@@ -326,7 +326,7 @@ def main() -> None:
         OUTLINE.write_text(json.dumps({
             "type": "Feature", "properties": {
                 "source": f"Sentinel-2 L2A open water (SCL water or NDWI > 0) in at least {OUTLINE_MIN_FREQ:.0%} of "
-                          f"{len(windows)} clear looks, {start} to {end}, tile {TILE}; LakeWatch processing",
+                          f"{len(windows)} clear looks, {start} to {end}, tile {TILE}; LakeNexus processing",
                 "license": s2.LICENSE}, "geometry": outline}, indent=1) + "\n", encoding="utf-8")
         zones = zones_from(outline)
         cache = {w["name"]: zone_stats(w, zones) for w in windows}

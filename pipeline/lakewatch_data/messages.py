@@ -94,9 +94,9 @@ KPI_LABELS = {
         "no": "Dager tidligere enn månedlig prøvetaking", "cs": "Dní dříve než měsíční odběr",
     },
     "kpi-episodes-caught": {
-        "en": "Bloom episodes caught (routine sampling vs LakeWatch)", "ro": "Episoade de înflorire prinse (prelevare de rutină vs LakeWatch)",
-        "el": "Επεισόδια άνθισης που εντοπίστηκαν (συνήθης δειγματοληψία vs LakeWatch)", "hr": "Otkrivene epizode cvjetanja (rutinsko uzorkovanje vs LakeWatch)",
-        "no": "Oppblomstringer fanget opp (rutineprøver vs LakeWatch)", "cs": "Zachycené epizody květu (běžný odběr vs LakeWatch)",
+        "en": "Bloom episodes caught (routine sampling vs LakeNexus)", "ro": "Episoade de înflorire prinse (prelevare de rutină vs LakeNexus)",
+        "el": "Επεισόδια άνθισης που εντοπίστηκαν (συνήθης δειγματοληψία vs LakeNexus)", "hr": "Otkrivene epizode cvjetanja (rutinsko uzorkovanje vs LakeNexus)",
+        "no": "Oppblomstringer fanget opp (rutineprøver vs LakeNexus)", "cs": "Zachycené epizody květu (běžný odběr vs LakeNexus)",
     },
     "kpi-samples": {
         "en": "Samples per year (routine vs targeted)", "ro": "Probe pe an (rutină vs țintite)",

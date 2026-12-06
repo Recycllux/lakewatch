@@ -261,7 +261,7 @@
 
   function render() {
     document.documentElement.lang = lang;
-    document.title = "LakeWatch · " + t("co_title");
+    document.title = "LakeNexus · " + t("co_title");
     const bar = document.getElementById("bar");
     bar.replaceChildren();
     const back = el("a", "", "← " + t("al_back")); back.href = "index.html";

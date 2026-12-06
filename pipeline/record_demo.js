@@ -4,7 +4,7 @@
 //
 // Run:  node pipeline/record_demo.js [out_dir] [--lang en|ro]
 // Needs: Playwright with Chromium (npm i playwright; npx playwright install chromium) and, for the MP4, ffmpeg.
-// Writes out_dir/lakewatch-demo-A17-<lang>.webm (and .mp4 when ffmpeg is installed).
+// Writes out_dir/lakenexus-demo-A17-<lang>.webm (and .mp4 when ffmpeg is installed).
 const path = require("path");
 const fs = require("fs");
 const { execFileSync } = require("child_process");
@@ -20,7 +20,7 @@ const url = (page, q = "") => "file://" + path.join(ROOT, page) + `?lang=${LANG}
 // what the narrator says, shown as captions (English and Romanian)
 const C = {
   en: {
-    open: "LakeWatch, Lake Brateș, Galați. 22 August 2026, 13:00. Real Sentinel-2 and weather; the buoys are simulated and marked.",
+    open: "LakeNexus, Lake Brateș, Galați. 22 August 2026, 13:00. Real Sentinel-2 and weather; the buoys are simulated and marked.",
     case: "Case A-17 opened itself: chlorophyll in the north-east bay far above its August normal. Confidence 0.87.",
     next: "One clear next step: a water sample at S1 within 48 hours, and the order to sample in.",
     map: "Twelve months of real satellite passes, zone by zone. Red where algae grow faster than usual.",
@@ -31,13 +31,13 @@ const C = {
     close: "The case closes as a confirmed bloom. Every step is stored in the case file.",
     public: "Citizens see if each of the six lakes is safe today, zone by zone, on any phone. Alerts and reports stay in the browser.",
     impact: "Over 12 months: 7 bloom episodes found, against 2 by monthly visits, with 7 lab samples instead of 36.",
-    cost: "Per lake per year: classic €6,240, LakeWatch by satellite €3,364. The prices are on the page, with sources.",
+    cost: "Per lake per year: classic €6,240, LakeNexus by satellite €3,364. The prices are on the page, with sources.",
     add: "Any lake in 5 minutes: draw its shore, the browser reads a year of free Sentinel-2. Recorded run: Lake Snagov.",
     ask: "Ask the lake, in any of six languages. No AI service and no internet: the answer comes from the data.",
-    end: "PelaNode LakeWatch: problems caught in days, not months, and the next step is clear. Thank you.",
+    end: "PelaNode LakeNexus: problems caught in days, not months, and the next step is clear. Thank you.",
   },
   ro: {
-    open: "LakeWatch, Lacul Brateș, Galați. 22 august 2026, 13:00. Sentinel-2 și vremea sunt reale; geamandurile sunt simulate și marcate.",
+    open: "LakeNexus, Lacul Brateș, Galați. 22 august 2026, 13:00. Sentinel-2 și vremea sunt reale; geamandurile sunt simulate și marcate.",
     case: "Cazul A-17 s-a deschis singur: clorofila din golful de nord-est e mult peste normalul lunii august. Încredere 0,87.",
     next: "Un singur pas următor clar: o probă de apă la S1 în 48 de ore, și ordinea punctelor de prelevare.",
     map: "Douăsprezece luni de treceri reale ale satelitului, zonă cu zonă. Roșu unde algele cresc mai repede decât de obicei.",
@@ -48,10 +48,10 @@ const C = {
     close: "Cazul se închide ca înflorire confirmată. Fiecare pas rămâne în dosarul cazului.",
     public: "Cetățenii văd dacă fiecare din cele șase lacuri e sigur azi, zonă cu zonă, pe orice telefon. Alertele și rapoartele rămân în browser.",
     impact: "În 12 luni: 7 episoade de înflorire găsite, față de 2 cu vizitele lunare, cu 7 probe de laborator în loc de 36.",
-    cost: "Pe lac pe an: clasic 6.240 €, LakeWatch din satelit 3.364 €. Prețurile sunt pe pagină, cu surse.",
+    cost: "Pe lac pe an: clasic 6.240 €, LakeNexus din satelit 3.364 €. Prețurile sunt pe pagină, cu surse.",
     add: "Orice lac în 5 minute: desenezi malul, iar browserul citește un an de Sentinel-2 gratuit. Rularea înregistrată: Snagov.",
     ask: "Întreabă lacul, în oricare din cele șase limbi. Fără serviciu AI și fără internet: răspunsul vine din date.",
-    end: "PelaNode LakeWatch: problemele prinse în zile, nu în luni, cu pasul următor clar. Mulțumim.",
+    end: "PelaNode LakeNexus: problemele prinse în zile, nu în luni, cu pasul următor clar. Mulțumim.",
   },
 }[LANG] || {};
 
@@ -194,7 +194,7 @@ const OVERLAY = () => {
 
   const video = p.video();
   await ctx.close();
-  const webm = path.join(OUT, `lakewatch-demo-A17-${LANG}.webm`);
+  const webm = path.join(OUT, `lakenexus-demo-A17-${LANG}.webm`);
   await video.saveAs(webm);
   await video.delete();
   await browser.close();

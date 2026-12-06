@@ -23,63 +23,63 @@ BASE = "https://recycllux.github.io/lakewatch/"
 LANGS = ["en", "ro", "el", "hr", "no", "cs"]
 HREFLANG = {"en": "en", "ro": "ro", "el": "el", "hr": "hr", "no": "nb", "cs": "cs"}
 OG_IMAGE = BASE + "assets/og-image.jpg"
-SITE_NAME = "PelaNode LakeWatch"
+SITE_NAME = "PelaNode LakeNexus"
 LAST_MOD = "2026-12-05"
 
 # file -> (title, description, sitemap priority). Descriptions summarise the page's own lead text.
 PAGES = {
     "index.html": (
-        "PelaNode LakeWatch · Early warning for algae blooms on Lake Brateș",
-        "LakeWatch finds algae blooms early on Lake Brateș (Galați, Romania) from a year of real "
+        "PelaNode LakeNexus · Early warning for algae blooms on Lake Brateș",
+        "LakeNexus finds algae blooms early on Lake Brateș (Galați, Romania) from a year of real "
         "Sentinel-2 satellite data, and tells the lake manager where to sample next. Five more "
         "ProCleanLakes lakes are watched too. Buoys, camera and alerts are simulated for this demo.",
         "1.0",
     ),
     "present.html": (
-        "LakeWatch · Presentation: early warnings for a lake from space, the surface and below",
-        "The LakeWatch pitch in 12 slides: a year of real Sentinel-2 data on Lake Brateș, the A-17 "
+        "LakeNexus · Presentation: early warnings for a lake from space, the surface and below",
+        "The LakeNexus pitch in 12 slides: a year of real Sentinel-2 data on Lake Brateș, the A-17 "
         "algae-bloom case from alert to closed case, costs and the road after the hackathon.",
         "0.8",
     ),
     "report.html": (
-        "LakeWatch · Monthly lake report (printable PDF)",
+        "LakeNexus · Monthly lake report (printable PDF)",
         "A printable monthly report for each lake: zone level day by day, chlorophyll-a at each "
         "Sentinel-2 pass, the cases opened and closed, and the alerts sent. Saves to PDF and works offline.",
         "0.6",
     ),
     "cost.html": (
-        "LakeWatch · What watching a lake costs per year",
-        "Classic lake monitoring against LakeWatch, for one lake and for many. Every price shows its "
+        "LakeNexus · What watching a lake costs per year",
+        "Classic lake monitoring against LakeNexus, for one lake and for many. Every price shows its "
         "source or is marked as an assumption; change any value and the page recomputes.",
         "0.8",
     ),
     "add-lake.html": (
-        "LakeWatch · Add a lake in 5 minutes from Sentinel-2",
+        "LakeNexus · Add a lake in 5 minutes from Sentinel-2",
         "Draw the shore of any lake on the map and your browser reads a year of Sentinel-2 images of "
         "it from the free archive, showing chlorophyll pass by pass with the same rules as Lake Brateș.",
         "0.7",
     ),
     "new-lake.html": (
-        "LakeWatch · What a new lake needs to be watched",
-        "LakeWatch can watch a lake from the satellite alone from the first day. Buoys, samples and "
+        "LakeNexus · What a new lake needs to be watched",
+        "LakeNexus can watch a lake from the satellite alone from the first day. Buoys, samples and "
         "contacts make it better, but they can come later. Lake Zaghen was added this way.",
         "0.7",
     ),
     "roadmap.html": (
-        "LakeWatch · The road after the hackathon",
-        "What comes next for LakeWatch: from today's software to a pilot on Lake Brateș and then six "
+        "LakeNexus · The road after the hackathon",
+        "What comes next for LakeNexus: from today's software to a pilot on Lake Brateș and then six "
         "lakes. Dates and partners are targets, not agreements; the money comes from the cost page.",
         "0.7",
     ),
     "wfd.html": (
-        "LakeWatch and the EU Water Framework Directive",
-        "How LakeWatch fits the Water Framework Directive: it does not replace official lake "
+        "LakeNexus and the EU Water Framework Directive",
+        "How LakeNexus fits the Water Framework Directive: it does not replace official lake "
         "monitoring, it watches between the official samples, with satellite passes and buoy readings.",
         "0.7",
     ),
     "authority.html": (
-        "LakeWatch · Basin authority view of lakes and cases",
-        "What a water authority would see: every lake LakeWatch watches, grouped by basin authority, "
+        "LakeNexus · Basin authority view of lakes and cases",
+        "What a water authority would see: every lake LakeNexus watches, grouped by basin authority, "
         "and the cases each institution opened and closed. Example data is marked as such.",
         "0.6",
     ),
@@ -113,7 +113,7 @@ def json_ld(name: str, title: str, desc: str) -> dict:
     if name == "index.html":
         page["about"] = {"@id": BASE + "#app"}
         graph.append({
-            "@type": "WebApplication", "@id": BASE + "#app", "name": "LakeWatch", "url": BASE,
+            "@type": "WebApplication", "@id": BASE + "#app", "name": "LakeNexus", "url": BASE,
             "applicationCategory": "Environmental monitoring", "operatingSystem": "Any (web browser)",
             "isAccessibleForFree": True, "creator": {"@id": BASE + "#pelanode"},
             "description": desc, "inLanguage": LANGS,
@@ -158,7 +158,7 @@ def block(name: str, title: str, desc: str) -> str:
         f'<meta property="og:image" content="{OG_IMAGE}">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
-        '<meta property="og:image:alt" content="The LakeWatch dashboard: case A-17, a possible algae bloom in the north-east bay of Lake Brateș, and where to sample first">',
+        '<meta property="og:image:alt" content="The LakeNexus dashboard: case A-17, a possible algae bloom in the north-east bay of Lake Brateș, and where to sample first">',
         '<meta property="og:locale" content="en_GB">',
         *[f'<meta property="og:locale:alternate" content="{c}">' for c in ["ro_RO", "el_GR", "hr_HR", "nb_NO", "cs_CZ"]],
         '<meta name="twitter:card" content="summary_large_image">',
@@ -205,7 +205,7 @@ def sitemap() -> str:
     return "\n".join(out) + "\n"
 
 
-ROBOTS = f"""# PelaNode LakeWatch: every page is public. Raw data tables are allowed too (they back the researcher view).
+ROBOTS = f"""# PelaNode LakeNexus: every page is public. Raw data tables are allowed too (they back the researcher view).
 User-agent: *
 Allow: /
 

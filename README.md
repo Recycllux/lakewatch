@@ -1,11 +1,11 @@
-# PelaNode LakeWatch
+# PelaNode LakeNexus
 
 Early detection of algae anomalies on Lake Brateș (Galați) for the ProCleanLakes hackathon, 14 Dec 2026. All data in this repository is simulated unless a row says otherwise.
 
 The repository holds two things:
 
 - **Dashboard** (`index.html`): the presentation dashboard, now showing the real data for Lake Brateș from `data/bundle.js`. Live at https://recycllux.github.io/lakewatch/
-- **LakeWatch app** (`app/` + `data/` + `pipeline/`): the working demo, built step by step. Python scripts write the data as JSON files, and a static web app reads those files directly. No database, no server code, no Docker. Live at https://recycllux.github.io/lakewatch/app/ once merged to `main`.
+- **LakeNexus app** (`app/` + `data/` + `pipeline/`): the working demo, built step by step. Python scripts write the data as JSON files, and a static web app reads those files directly. No database, no server code, no Docker. Live at https://recycllux.github.io/lakewatch/app/ once merged to `main`.
 
 ## Start the app on your laptop
 
@@ -40,13 +40,13 @@ python pipeline/build_all.py             # rebuild and validate everything
 For the demo (section F of the plan; Romanian guides in `docs/`):
 
 ```
-python pipeline/make_offline_package.py  # build/lakewatch-offline-<date>.zip, every tracked file, never data/private/
+python pipeline/make_offline_package.py  # build/lakenexus-offline-<date>.zip, every tracked file, never data/private/
 node pipeline/tests/e2e_offline.js       # every page x 6 languages, file:// and http://, network off, plus the A-17 story
 node pipeline/record_demo.js build/video --lang en   # the backup video, captions included (also --lang ro)
 ```
 
 - `docs/DEMO_SCRIPT.md`: the A-17 demo in 2:40, scene by scene, what to say (EN and RO), likely questions, the fallback plan.
-- `docs/GHID_PORNIRE.md`: how the team opens, presents, resets and changes LakeWatch.
+- `docs/GHID_PORNIRE.md`: how the team opens, presents, resets and changes LakeNexus.
 
 ## Data sources
 
@@ -173,7 +173,7 @@ The JSON tables load one-to-one into PostgreSQL + PostGIS (`docs/sql/schema.sql`
   Both stay in this browser (`lakewatch-subscriptions`, `lakewatch-reports`); nothing is sent. The two tables stay empty in the repository because they hold personal data.
 - **Researcher view** (role chip *Researcher*, or `index.html#research`): CSV downloads from `data/exports/` (written by `pipeline/build_exports.py`, public rows only), a short methods note, and an explorer of the daily zone status with date and zone filters that downloads the selected rows. A second button downloads the reviews and reports kept in this browser.
 - **Alert** (footer, *Alert sent … by SMS and e-mail*): the SMS and e-mail that the lake manager got for the case, in the page language, the subscribers on this computer who would also get it, and every alert in the `alert` table. All simulated: nothing is sent.
-- **Monthly report** (footer, *monthly PDF report*, or `report.html?lake=brates&month=2026-08&lang=ro`): one per lake, with a lake selector. The month at a glance, zone levels day by day, chlorophyll at each satellite pass, cases, alerts and the 12-month results. Brateș and Zaghen have real reports; the other four lakes say that LakeWatch has no data for them yet. *Save as PDF* prints it from the browser. Ready PDFs for August 2026 (both lakes, six languages) are in `data/reports/`, made with `node pipeline/print_reports.js 2026-08` (then `python pipeline/build_bundle.py` so the page links them).
+- **Monthly report** (footer, *monthly PDF report*, or `report.html?lake=brates&month=2026-08&lang=ro`): one per lake, with a lake selector. The month at a glance, zone levels day by day, chlorophyll at each satellite pass, cases, alerts and the 12-month results. Brateș and Zaghen have real reports; the other four lakes say that LakeNexus has no data for them yet. *Save as PDF* prints it from the browser. Ready PDFs for August 2026 (both lakes, six languages) are in `data/reports/`, made with `node pipeline/print_reports.js 2026-08` (then `python pipeline/build_bundle.py` so the page links them).
 - **Lake Zaghen** (step 23b, `pipeline/onboard_zaghen.py`): a second lake from Sentinel-2 alone, with no buoys and no field data. The outline is the open-water basin found in 115 images of the year (tile 35TPL), split into a west and an east zone. Chlorophyll is taken only from open-water pixels, because reeds and floating plants would look like algae. Baselines and daily levels use the same rules as Brateș. It is on the map (with its own time slider), in the monthly report and in the CSV exports.
 - **What a new lake needs** (`new-lake.html`, six languages): the five free steps (a point, an outline, zones, a year of Sentinel-2, then map and report), what makes it better later (lab samples, PelaNode buoys, alert contacts) and the limits, with Zaghen as the worked example.
 
@@ -184,8 +184,8 @@ The JSON tables load one-to-one into PostgreSQL + PostGIS (`docs/sql/schema.sql`
   - *Dashboard date*: issued 22 Aug 2026.
   - *Live*: the browser fetches the Open-Meteo forecast for the lake and applies the same rule with the last clear satellite pass; offline it says so.
   - Backtest on every green zone-day of the year: 48 of 140 high-risk warnings were followed by amber or red within 5 days (about 1 in 3, against 1 in 11 by chance), and 33% of the changes to amber or red were warned.
-- **Impact counter** (footer, Manager view): episodes found, days earlier, lab samples saved and money saved since Dec 2025, against a routine field visit on the 15th of each month with 3 sampling points. Only real Sentinel-2 episodes are counted (A-17 is simulated). Prices are assumptions in `pipeline/lakewatch_data/costs.py` (field visit €250, lab sample €90), to be replaced with the lake manager's; LakeWatch's own cost is not subtracted.
-- **With and without LakeWatch** (click the counter): the same 12 months on one timeline. Episodes, the routine visits (which find an episode only if it is still going on that day) and LakeWatch (from the day it is found), with the days gained, then the visits, samples and cost of each, to the dashboard date and for the whole year.
+- **Impact counter** (footer, Manager view): episodes found, days earlier, lab samples saved and money saved since Dec 2025, against a routine field visit on the 15th of each month with 3 sampling points. Only real Sentinel-2 episodes are counted (A-17 is simulated). Prices are assumptions in `pipeline/lakewatch_data/costs.py` (field visit €250, lab sample €90), to be replaced with the lake manager's; LakeNexus's own cost is not subtracted.
+- **With and without LakeNexus** (click the counter): the same 12 months on one timeline. Episodes, the routine visits (which find an episode only if it is still going on that day) and LakeNexus (from the day it is found), with the days gained, then the visits, samples and cost of each, to the dashboard date and for the whole year.
 
 ### Pollution sources and citizen reports on the map (section F, part 2)
 
@@ -224,12 +224,12 @@ Two more layers on the map of Lake Brateș (tab 2), each with its own switch. Bo
 
 ### What a lake costs per year (section F, part 4)
 
-`cost.html` (linked from the *With and without LakeWatch* dialog, the Researcher view, *What a new lake needs* and *Add a lake*). It compares three ways of watching a lake, per lake per year, and shows how the total grows with the number of lakes.
+`cost.html` (linked from the *With and without LakeNexus* dialog, the Researcher view, *What a new lake needs* and *Add a lake*). It compares three ways of watching a lake, per lake per year, and shows how the total grows with the number of lakes.
 
 - **The three ways:**
   - Classic: a routine boat visit every month, with lab samples at 3 points (as in the impact counter).
-  - LakeWatch, satellite only: one targeted visit with one sample per episode found, the cloud, and staff time.
-  - LakeWatch with buoys: the same, plus buoys, probes and cameras spread over their life, upkeep, mobile data and boat trips to service them.
+  - LakeNexus, satellite only: one targeted visit with one sample per episode found, the cloud, and staff time.
+  - LakeNexus with buoys: the same, plus buoys, probes and cameras spread over their life, upkeep, mobile data and boat trips to service them.
 - **Default result for one lake:** classic €6,240, satellite only €3,364, with 3 buoys €9,059. With 10 lakes the shared costs are split, so satellite only drops to €2,738 per lake. Buoys cost more than classic for one lake; what they buy is time (a reading every 15 minutes, at night and under clouds). The page says so.
 - **One file for the prices:** `pipeline/lakewatch_data/costs.py`. Each price has a public source (GitHub Pages limits, ESA on free Sentinel data, Cloud SQL and Cloud Run pricing, the INS average wage) or is marked as our assumption. The buoy prices are assumptions to replace with PelaNode's real ones. The impact counter takes its two prices from the same file, and the episodes a year come from the impact counter, so the pages agree.
 - **Editable in the page:** every value can be changed; the change stays only in that browser (`localStorage`). The number of lakes and the Google Cloud switch go into the URL (`cost.html?lakes=10&cloud=0`).
@@ -291,28 +291,28 @@ Under the decision buttons on tab 1, a five-step track follows case A-17:
 
 Partners and dates are marked as targets, not agreements. The structure and the links are in `pipeline/lakewatch_data/roadmap.py`.
 
-### LakeWatch and the Water Framework Directive (section G, part 4)
+### LakeNexus and the Water Framework Directive (section G, part 4)
 
-`wfd.html` sets the Directive's Annex V quality elements for lakes against two things: Romania's classification method (from Apele Române's Annex 6.1) and what LakeWatch gives. Each row is marked *supports*, *partly*, *through the lab* or *not covered*.
+`wfd.html` sets the Directive's Annex V quality elements for lakes against two things: Romania's classification method (from Apele Române's Annex 6.1) and what LakeNexus gives. Each row is marked *supports*, *partly*, *through the lab* or *not covered*.
 
-The page then compares how often each one looks at the lake. The Directive's minimum is phytoplankton every 6 months and physico-chemical elements every 3 months. LakeWatch had 86 clear passes at Brateș in a year, and its buoys read every 15 minutes.
+The page then compares how often each one looks at the lake. The Directive's minimum is phytoplankton every 6 months and physico-chemical elements every 3 months. LakeNexus had 86 clear passes at Brateș in a year, and its buoys read every 15 minutes.
 
-It also explains how LakeWatch relates to:
+It also explains how LakeNexus relates to:
 - the Bathing Water Directive (Article 8, cyanobacteria);
 - the authority's own monitoring database.
 
-The page states plainly that LakeWatch does not replace the official classification by accredited labs.
+The page states plainly that LakeNexus does not replace the official classification by accredited labs.
 
 ### Basin authority view (section G, part 5)
 
-`authority.html` shows LakeWatch as a water authority (Apele Române) would see it. A filter picks one basin authority or all of them. The page shows:
+`authority.html` shows LakeNexus as a water authority (Apele Române) would see it. A filter picks one basin authority or all of them. The page shows:
 - four headline numbers: lakes watched, open cases, closed cases and median days to close;
 - every lake with its basin authority, how it is watched, its usable satellite days, its last clear pass and its cases;
-- every case with who opened it (LakeWatch, by satellite or by the simulated buoys), its owner, when it closed and how many days it stayed open;
-- a table per institution: LakeWatch's automatic alerts, the water management office and the lake manager.
+- every case with who opened it (LakeNexus, by satellite or by the simulated buoys), its owner, when it closed and how many days it stayed open;
+- a table per institution: LakeNexus's automatic alerts, the water management office and the lake manager.
 
 Brateș's basin (ABA Prut-Bârlad, SGA Galați) comes from an Apele Române document. Zaghen (ABA Dobrogea-Litoral) and Snagov (ABA Buzău-Ialomița) are our reading of the basin documents and are marked *to confirm*.
 
-No institution has used LakeWatch yet, so case owners follow an example rule: red cases go to the water office for a sample, amber ones to the lake manager. The page says this. The cases, dates and levels are the real ones. A-17 follows the dashboard's case lifecycle: close it there and it shows as closed here.
+No institution has used LakeNexus yet, so case owners follow an example rule: red cases go to the water office for a sample, amber ones to the lake manager. The page says this. The cases, dates and levels are the real ones. A-17 follows the dashboard's case lifecycle: close it there and it shows as closed here.
 
 The structure is `AUTHORITY_*` in `pipeline/lakewatch_data/roadmap.py`; the texts are `au_*` in `ui_text.py`.

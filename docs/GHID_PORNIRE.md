@@ -1,13 +1,13 @@
 # Ghidul de pornire pentru echipă
 
-Pasul 28 din plan. Pentru oricine din echipa Recycllux care trebuie să deschidă, să prezinte sau să modifice LakeWatch. Detaliile tehnice complete sunt în `docs/FUNCTIONALITATI.md`, iar demo-ul pas cu pas în `docs/DEMO_SCRIPT.md`.
+Pasul 28 din plan. Pentru oricine din echipa Recycllux care trebuie să deschidă, să prezinte sau să modifice LakeNexus. Detaliile tehnice complete sunt în `docs/FUNCTIONALITATI.md`, iar demo-ul pas cu pas în `docs/DEMO_SCRIPT.md`.
 
 ## 1. Doar vreau să deschid aplicația
 
 | Unde | Ce faci | Ai nevoie de |
 |---|---|---|
 | Online | https://recycllux.github.io/lakewatch/ | un browser (Chrome sau Edge) |
-| Offline, fără instalare | dezarhivează `lakewatch-offline-<data>.zip`, apoi dublu-clic pe `lakewatch/index.html` | nimic |
+| Offline, fără instalare | dezarhivează `lakenexus-offline-<data>.zip`, apoi dublu-clic pe `lakewatch/index.html` | nimic |
 | Offline, cu aplicația de date | dublu-clic pe `start.bat` (Windows) sau `python pipeline/serve.py`, apoi http://127.0.0.1:8000/ | Python 3.10+ |
 
 Pagini utile:
@@ -65,8 +65,8 @@ python pipeline/serve.py              # http://127.0.0.1:8000/
 | imporți Excelul ProCleanLakes | pune-l în `data/private/` (nu se publică), apoi `python pipeline/import_pcl_database.py data/private/Database_PCL_HackatonVersion.xlsx` și `python pipeline/build_private.py`. Rândurile confidențiale merg doar în `data/private/` și apar doar în vederile Manager și Cercetător. |
 | refaci rapoartele PDF | `node pipeline/print_reports.js 2026-08`, apoi `python pipeline/build_bundle.py` |
 | refaci video-ul de rezervă | `node pipeline/record_demo.js build/video --lang en` (și `--lang ro`) |
-| faci zip-ul offline | `python pipeline/make_offline_package.py` → `build/lakewatch-offline-<data>.zip` (fără datele confidențiale; acesta se poate da altora) |
-| faci zip-ul pentru laptopul de demo, cu datele confidențiale | `python pipeline/make_offline_package.py --with-confidential` → `build/lakewatch-offline-<data>-CONFIDENTIAL.zip`. **Rămâne pe laptop: nu se încarcă la predare și nu se trimite.** |
+| faci zip-ul offline | `python pipeline/make_offline_package.py` → `build/lakenexus-offline-<data>.zip` (fără datele confidențiale; acesta se poate da altora) |
+| faci zip-ul pentru laptopul de demo, cu datele confidențiale | `python pipeline/make_offline_package.py --with-confidential` → `build/lakenexus-offline-<data>-CONFIDENTIAL.zip`. **Rămâne pe laptop: nu se încarcă la predare și nu se trimite.** |
 | verifici totul offline | `node pipeline/tests/e2e_offline.js` (sau cu folderul dezarhivat ca argument) |
 | schimbi titlul sau descrierea unei pagini pentru Google | `PAGES` în `pipeline/seo.py`, apoi `python pipeline/seo.py` și `NODE_PATH=$(npm root -g) node pipeline/prerender_pages.js` |
 

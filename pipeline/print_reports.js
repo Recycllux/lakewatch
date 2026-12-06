@@ -19,7 +19,7 @@ const lakes = (process.argv[4] || "brates,zaghen").split(",");
     for (const lang of langs) {
       await page.goto(`file://${path.join(ROOT, "report.html")}?lake=${lake}&month=${month}&lang=${lang}`);
       await page.waitForSelector("#page header");
-      const file = path.join(out, `lakewatch-${lake}-${month}-${lang}.pdf`);
+      const file = path.join(out, `lakenexus-${lake}-${month}-${lang}.pdf`);
       await page.pdf({ path: file, format: "A4", printBackground: true, preferCSSPageSize: true });
       console.log(path.relative(ROOT, file), Math.round(fs.statSync(file).size / 1024) + " KB");
     }
