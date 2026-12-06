@@ -1,6 +1,6 @@
 """Plan step 26: the offline package for the demo laptop.
 
-Writes build/lakewatch-offline-<date>.zip with every file git tracks (so never data/private/, which git
+Writes build/lakenexus-offline-<date>.zip with every file git tracks (so never data/private/, which git
 ignores) plus a short START-AICI.txt. Unzipped anywhere, the site works without internet:
 - double-click index.html (or present.html), no installation needed; or
 - double-click start.bat (needs Python 3.10+) to also get app/ at http://127.0.0.1:8000/app/.
@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NEVER = ("data/private/", ".env", "credentials")
 PRIVATE_JS = "data/private/confidential.js"   # added only with --with-confidential
 
-START = """PelaNode LakeWatch - copia offline (fara internet)
+START = """PelaNode LakeNexus - copia offline (fara internet)
 =================================================
 
 1. Dezarhivati tot folderul (de exemplu pe Desktop). Nu deschideti fisierele direct din zip.
@@ -73,7 +73,7 @@ def main() -> int:
         print(f"{PRIVATE_JS} not found: run import_pcl_database.py and build_private.py first", file=sys.stderr)
         return 1
     suffix = "-CONFIDENTIAL" if args.with_confidential else ""
-    zpath = out_dir / f"lakewatch-offline-{date.today().isoformat()}{suffix}.zip"
+    zpath = out_dir / f"lakenexus-offline-{date.today().isoformat()}{suffix}.zip"
     top = "lakewatch"
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for f in files:

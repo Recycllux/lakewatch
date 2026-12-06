@@ -155,7 +155,7 @@ def test_zaghen_in_the_bundle_and_pages():
     zg = b["lakes"]["zaghen"]
     assert zg["zone_codes"] == ["Z1", "Z2"] and zg["map"]["buoys"] == [] and len(zg["map"]["zoneShapes"]) == 2
     assert len(zg["timeline"]["days"]) > 300 and zg["clear_days"] > 20
-    assert any(f.startswith("data/reports/lakewatch-zaghen-") for f in b["reports"])
+    assert any(f.startswith("data/reports/lakenexus-zaghen-") for f in b["reports"])
     page = (ROOT / "new-lake.html").read_text(encoding="utf-8")
     assert '<script src="data/bundle.js"></script>' in page and "onboard_zaghen.py" in page
     assert 'LW.lakes.zaghen' in INDEX.read_text(encoding="utf-8")

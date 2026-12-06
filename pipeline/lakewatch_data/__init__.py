@@ -1,1 +1,1 @@
-"""Shared helpers for the LakeWatch data scripts (standard library only)."""
+"""Shared helpers for the LakeNexus data scripts (standard library only)."""

@@ -1,4 +1,4 @@
-# PelaNode LakeWatch: plan de implementare și stadiu
+# PelaNode LakeNexus: plan de implementare și stadiu
 
 Actualizat: duminică, 6 decembrie 2026, 01:30 (ora României), după PR 26
 Site live: https://recycllux.github.io/lakewatch/
@@ -83,7 +83,7 @@ Legendă: ✅ gata (pe `main`) · ⏳ în așteptare (depinde de altcineva) · �
 |---|---|---|---|---|
 | 1 | Prognoza riscului de înflorire pe 5 zile (experimentală) | Inovație, Impact | ✅ | PR 10 |
 | 2 | Contorul de impact (6 episoade, 101 zile, 21 probe, 2.640 €) | Impact | ✅ | PR 10 |
-| 3 | Comparația „cu și fără LakeWatch” | Impact | ✅ | PR 10 |
+| 3 | Comparația „cu și fără LakeNexus” | Impact | ✅ | PR 10 |
 | 4 | Harta surselor de poluare (poziții aproximative) | Impact, Utilizatori | ✅ | PR 11 |
 | 5 | Rapoartele cetățenilor, verificate din satelit | Utilizatori, Inovație | ✅ | PR 11 |
 | 6 | Costul pe lac pe an (clasic 6.240 €, satelit 3.364 €, cu geamanduri 9.059 €) | Continuitate, Scalabilitate | ✅ | PR 13 |

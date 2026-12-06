@@ -479,7 +479,7 @@ def _map_layers(t, lake_zones) -> dict:
 
 
 def _impact(t, as_of: datetime) -> dict:
-    """With and without LakeWatch: monthly routine visits against the cases, for Lake Brateș."""
+    """With and without LakeNexus: monthly routine visits against the cases, for Lake Brateș."""
     from analyse import ROUTINE_DAY, ROUTINE_POINTS, next_routine
     zcode = {z["id"]: z["code"] for z in t["zone"]}
     days = sorted({r["day"] for r in t["zone_status"] if r["zone_id"].startswith(LAKE_ID + "-")})

@@ -1,4 +1,4 @@
-"""The LakeWatch data model: one definition for every table.
+"""The LakeNexus data model: one definition for every table.
 
 For the hackathon demo each table is a JSON file in data/tables/. After the
 hackathon the same tables move to PostgreSQL + PostGIS. This module is the single

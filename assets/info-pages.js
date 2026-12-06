@@ -1,4 +1,4 @@
-// roadmap.html ("The road after the hackathon"), wfd.html ("LakeWatch and the Water Framework Directive") and
+// roadmap.html ("The road after the hackathon"), wfd.html ("LakeNexus and the Water Framework Directive") and
 // authority.html ("Basin authority view": every lake by Apele Române basin authority, cases per institution, example owners).
 // Structure, dates and sources come from pipeline/lakewatch_data/roadmap.py through data/bundle.js (D.roadmap);
 // money from the cost page's prices (D.costs); texts are rm_* / wf_* in ui_text.py.
@@ -43,7 +43,7 @@
       const s = R.sources[id];
       const li = el("li");
       if (s.url) { const a = el("a", "", s.label); a.href = s.url; a.target = "_blank"; a.rel = "noopener"; li.append(a); }
-      else li.append(id === "annex" ? "PelaNode LakeWatch: " + t("rm_src_annex") : id === "concept" ? "PelaNode: " + t("rm_src_concept") : s.label);
+      else li.append(id === "annex" ? "PelaNode LakeNexus: " + t("rm_src_annex") : id === "concept" ? "PelaNode: " + t("rm_src_concept") : s.label);
       ol.append(li);
     });
     box.append(ol);
@@ -253,7 +253,7 @@
   function render() {
     used = [];
     document.documentElement.lang = lang;
-    document.title = "LakeWatch · " + t(page === "wfd" ? "wf_title" : page === "authority" ? "au_title" : "rm_title");
+    document.title = "LakeNexus · " + t(page === "wfd" ? "wf_title" : page === "authority" ? "au_title" : "rm_title");
     const bar = document.getElementById("bar");
     const back = el("a", "", "← " + t("al_back")); back.href = "index.html";
     const link = (key, file) => { const a = el("a", "", t(key)); a.href = `${file}.html?lang=${lang}`; return a; };

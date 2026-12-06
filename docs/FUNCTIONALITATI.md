@@ -1,4 +1,4 @@
-# PelaNode LakeWatch: toate funcționalitățile, explicate funcțional și tehnic
+# PelaNode LakeNexus: toate funcționalitățile, explicate funcțional și tehnic
 
 Documentul descrie tot ce e implementat în depozitul `Recycllux/lakewatch` la data de 5 decembrie 2026, după PR 26, pentru hackathonul ProCleanLakes (14 decembrie 2026, Lacul Brateș, Galați). Toate cifrele de mai jos provin din fișierele din depozit (`data/tables/`, `data/bundle.js`, `docs/analysis/README.md`). Pentru fiecare cifră spunem dacă e reală, simulată sau o ipoteză.
 
@@ -34,7 +34,7 @@ Site public: https://recycllux.github.io/lakewatch/
 
 ## 1. Pe scurt
 
-LakeWatch observă un lac din satelit (Sentinel-2) și din geamanduri PelaNode, spune când o zonă a lacului iese din normal (posibilă înflorire algală) și transformă asta într-un **caz**. Cazul are un pas următor clar („ia o probă la S1 în 48 h”), o ordine de prelevare, alerte SMS și e-mail și un traseu până la închidere. Pe lângă asta există:
+LakeNexus observă un lac din satelit (Sentinel-2) și din geamanduri PelaNode, spune când o zonă a lacului iese din normal (posibilă înflorire algală) și transformă asta într-un **caz**. Cazul are un pas următor clar („ia o probă la S1 în 48 h”), o ordine de prelevare, alerte SMS și e-mail și un traseu până la închidere. Pe lângă asta există:
 
 - o vedere publică („e sigur lacul azi?”) pentru fiecare din cele 6 lacuri, cu harta zonelor și formulare de abonare și de raportare;
 - o vedere pentru cercetători, cu exporturi CSV;
@@ -120,7 +120,7 @@ present.html            modul de prezentare (12 ecrane)
 404.html                pagina „nu există” (noindex, cu linkuri înapoi)
 sitemap.xml, robots.txt harta site-ului pentru motoarele de căutare (generate de pipeline/seo.py)
 roadmap.html            „Drumul după hackathon”
-wfd.html                „LakeWatch și Directiva Cadru Apă”
+wfd.html                „LakeNexus și Directiva Cadru Apă”
 authority.html          „Vedere pentru autoritatea de bazin”
 start.bat               pornire cu dublu-clic pe Windows
 app/                    aplicația de date (hartă Leaflet + tabele), citește data/tables/
@@ -463,7 +463,7 @@ Arată SMS-ul și e-mailul primite de administratorul lacului pentru caz, în li
   - clorofila la fiecare trecere;
   - cazurile și alertele;
   - rezultatele pe 12 luni.
-- Brateș și Zaghen au rapoarte reale. Celelalte patru lacuri spun că LakeWatch nu are încă date pentru ele.
+- Brateș și Zaghen au rapoarte reale. Celelalte patru lacuri spun că LakeNexus nu are încă date pentru ele.
 - **Salvează ca PDF** tipărește din browser. PDF-urile gata făcute pentru august 2026 (2 lacuri × 6 limbi) sunt în `data/reports/`.
 
 ### Lacul Zaghen (al doilea lac, doar din satelit)
@@ -502,13 +502,13 @@ Trei moduri de vizualizare:
 
 **Verificarea pe tot anul:** 48 din 140 de avertizări ridicate au fost urmate de galben sau roșu în 5 zile (circa 1 din 3, față de 1 din 11 la întâmplare). 33% dintre trecerile la galben sau roșu au fost avertizate.
 
-### F1. Contorul de impact și „Cu și fără LakeWatch”
+### F1. Contorul de impact și „Cu și fără LakeNexus”
 
 - **Contorul** (în subsol, vederea Manager) arată episoadele găsite, zilele câștigate, probele economisite și banii economisiți din decembrie 2025.
   - Comparația e cu o vizită de rutină pe 15 ale fiecărei luni, cu 3 puncte.
   - Sunt numărate doar episoadele reale din Sentinel-2 (A-17 e simulat).
   - Prețurile vin din `costs.py`: vizita pe teren 250 €, proba de laborator 90 €. Ambele sunt ipoteze, de înlocuit cu cele ale administratorului.
-- **Cu și fără LakeWatch** (clic pe contor) arată aceleași 12 luni pe o axă: episoadele, vizitele de rutină (care prind un episod doar dacă mai ține în ziua vizitei) și LakeWatch, cu zilele câștigate, vizitele, probele și costul fiecăruia.
+- **Cu și fără LakeNexus** (clic pe contor) arată aceleași 12 luni pe o axă: episoadele, vizitele de rutină (care prind un episod doar dacă mai ține în ziua vizitei) și LakeNexus, cu zilele câștigate, vizitele, probele și costul fiecăruia.
 
 ### F2. Sursele de poluare și rapoartele cetățenilor pe hartă
 
@@ -554,8 +554,8 @@ Desenezi malul oricărui lac pe hartă, iar browserul citește un an de Sentinel
 Pagina compară trei feluri de a urmări un lac, pe lac și pe an:
 
 - **Clasic:** o vizită cu barca pe lună, cu probe la 3 puncte.
-- **LakeWatch doar satelit:** o vizită țintită și o probă pe episod, plus cloud și timpul personalului.
-- **LakeWatch cu geamanduri:** la fel, plus geamandurile, sondele și camerele împărțite pe durata de viață, întreținerea, datele mobile și vizitele de service.
+- **LakeNexus doar satelit:** o vizită țintită și o probă pe episod, plus cloud și timpul personalului.
+- **LakeNexus cu geamanduri:** la fel, plus geamandurile, sondele și camerele împărțite pe durata de viață, întreținerea, datele mobile și vizitele de service.
 
 **Rezultatul implicit pentru un lac:** clasic **6.240 €**, doar satelit **3.364 €**, cu 3 geamanduri **9.059 €**. La 10 lacuri, costurile comune se împart și varianta doar satelit coboară la **2.738 €** pe lac. Pentru un singur lac, geamandurile costă mai mult decât metoda clasică; ce cumpără ele e timpul (o citire la 15 minute, noaptea și sub nori), iar pagina o spune.
 
@@ -672,23 +672,23 @@ Povestea A-17 în 12 ecrane cu text mare:
   - piloți municipali și achiziții de inovare.
 - Totul e marcat ca **țintă**, cu surse numerotate.
 
-### G4. LakeWatch și Directiva Cadru Apă (`wfd.html`)
+### G4. LakeNexus și Directiva Cadru Apă (`wfd.html`)
 
-Elementele de calitate din Anexa V pentru lacuri, comparate cu metoda românească de clasificare (Anexa 6.1 Apele Române) și cu ce dă LakeWatch:
+Elementele de calitate din Anexa V pentru lacuri, comparate cu metoda românească de clasificare (Anexa 6.1 Apele Române) și cu ce dă LakeNexus:
 
-| Element DCA | Ce dă LakeWatch | Potrivire |
+| Element DCA | Ce dă LakeNexus | Potrivire |
 |---|---|---|
 | Fitoplancton (compoziție, abundență, biomasă) | clorofila-a din Sentinel-2 la fiecare trecere senină (86 la Brateș într-un an): biomasa, nu speciile | parțial |
 | Transparență | turbiditatea la 15 minute pe geamanduri (simulată) | parțial |
 | Condiții termice | temperatura apei la 15 minute (simulată) și temperatura aerului în regula de risc | parțial |
 | Regimul de oxigen | oxigenul dizolvat la 15 minute, inclusiv minimul de noapte (simulat) | susține |
 | Nutrienți (N, P) | nu din spațiu: prin laborator, când un caz cere o probă | prin laborator |
-| Poluanți specifici și substanțe prioritare | nu se măsoară; LakeWatch spune unde să se preleveze | nu |
+| Poluanți specifici și substanțe prioritare | nu se măsoară; LakeNexus spune unde să se preleveze | nu |
 | Hidromorfologie | încă nu; masca de apă liberă ar putea arăta un lac care se micșorează | nu |
 
-- **Frecvența:** minimul Directivei este fitoplancton la 6 luni și fizico-chimice la 3 luni. LakeWatch are 86 de treceri senine pe an și geamandurile citesc la 15 minute.
+- **Frecvența:** minimul Directivei este fitoplancton la 6 luni și fizico-chimice la 3 luni. LakeNexus are 86 de treceri senine pe an și geamandurile citesc la 15 minute.
 - Pagina explică și legătura cu Directiva privind apele de îmbăiere (2006/7/CE, art. 8, cianobacterii) și cu exporturile spre baza de date a autorității.
-- **Pagina spune clar că LakeWatch nu înlocuiește clasificarea oficială făcută de laboratoare acreditate.**
+- **Pagina spune clar că LakeNexus nu înlocuiește clasificarea oficială făcută de laboratoare acreditate.**
 
 ### G5. Vederea pentru autoritatea de bazin (`authority.html`)
 
@@ -708,9 +708,9 @@ Ce ar vedea Apele Române:
 | Zaghen (Tulcea) | ABA Dobrogea-Litoral, SGA Tulcea | doar satelit | 47 | document LI-522, **de confirmat** |
 | Snagov (Ilfov) | ABA Buzău-Ialomița | doar satelit | 38 | planul de management ABABI, **de confirmat** |
 
-- **Cazurile:** cine le-a deschis (LakeWatch prin satelit sau prin geamandurile simulate), responsabilul (exemplu), data închiderii și zilele cât a stat deschis.
-- **Tabelul pe instituții:** LakeWatch (alerte automate), SGA (probe) și administratorul lacului. DSP este informată la cazurile roșii.
-- **Exemplu, nu înregistrare reală:** nicio instituție nu a folosit încă LakeWatch, așa că responsabilul vine dintr-o regulă (roșu la SGA, portocaliu la administrator). Cazurile, datele și nivelurile sunt cele reale.
+- **Cazurile:** cine le-a deschis (LakeNexus prin satelit sau prin geamandurile simulate), responsabilul (exemplu), data închiderii și zilele cât a stat deschis.
+- **Tabelul pe instituții:** LakeNexus (alerte automate), SGA (probe) și administratorul lacului. DSP este informată la cazurile roșii.
+- **Exemplu, nu înregistrare reală:** nicio instituție nu a folosit încă LakeNexus, așa că responsabilul vine dintr-o regulă (roșu la SGA, portocaliu la administrator). Cazurile, datele și nivelurile sunt cele reale.
 - A-17 urmează ciclul cazului din tablou: dacă îl închizi acolo, apare închis și aici.
 
 ---
@@ -889,7 +889,7 @@ python pipeline/build_all.py
 | 7 | scoaterea workflow-ului de teste din GitHub Actions (testele se rulează local) |
 | 8 | secțiunea E, partea 2: vederea publică, alertele și rapoartele, vederea Cercetător cu CSV |
 | 9 | secțiunea E, părțile 3–4: alertele, rapoartele lunare pe lac, Lacul Zaghen, „De ce are nevoie un lac nou” |
-| 10 | secțiunea F, partea 1: riscul pe 5 zile, contorul de impact, cu și fără LakeWatch |
+| 10 | secțiunea F, partea 1: riscul pe 5 zile, contorul de impact, cu și fără LakeNexus |
 | 11 | secțiunea F, partea 2: sursele de poluare și rapoartele cetățenilor verificate din satelit |
 | 12 | secțiunea F, partea 3: „Adaugă un lac în 5 minute” (Sentinel-2 în browser) |
 | 13 | secțiunea F, partea 4: cât costă un lac pe an |

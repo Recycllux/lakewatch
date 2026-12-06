@@ -123,7 +123,7 @@ def sql() -> str:
 
 def markdown() -> str:
     out = [
-        "# LakeWatch data model",
+        "# LakeNexus data model",
         "",
         "Generated from `pipeline/lakewatch_data/model.py` by `python pipeline/build_schemas.py`. Do not edit by hand.",
         "",

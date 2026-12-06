@@ -1,4 +1,4 @@
-// LakeWatch interface screens on top of the dashboard (index.html).
+// LakeNexus interface screens on top of the dashboard (index.html).
 // Reads window.LAKEWATCH_DATA (data/bundle.js). Works offline and opened from disk.
 //   17  map time slider: zone levels and chlorophyll for every day of the year
 //   18  case review: Confirm / Dismiss / Send team, kept in this browser (review table format)
@@ -10,7 +10,7 @@
 //   23  "SIMULATED DATA" badges on every screen
 //   24  bloom risk for the next 5 days per zone (tab 4, experimental; live with Open-Meteo)
 //   25  impact counter in the footer: episodes, days earlier, samples and money saved
-//   26  "with and without LakeWatch": the same year, routine monthly visits against our alerts
+//   26  "with and without LakeNexus": the same year, routine monthly visits against our alerts
 //   27  map layer: pollution sources around Lake Brateș (approximate places) and the zone each affects
 //   28  map layer: citizen reports, each checked against the nearest clear Sentinel-2 pass of its zone
 // Every string built here is registered with the page's translator in all six languages.
@@ -955,7 +955,7 @@
       const rows = store.get(KEY).map(r => ({ table: "review", id: r.id, case_id: r.case_id, time: r.reviewed_at, what: r.decision, who: r.reviewer, comment: r.comment }))
         .concat(store.get(REPS).map(r => ({ table: "citizen_report", id: r.id, zone_id: r.zone_id, time: r.reported_at, what: r.kind, comment: r.comment, has_photo: r.photo ? "yes" : "no" })))
         .concat(lifeRows());
-      download("lakewatch-local.csv", csvText(["table", "id", "case_id", "zone_id", "time", "what", "who", "comment", "has_photo"], rows));
+      download("lakenexus-local.csv", csvText(["table", "id", "case_id", "zone_id", "time", "what", "who", "comment", "has_photo"], rows));
     });
     qL.append(localBtn, el("div", "lw-h2", T("res_methods")));
     const meth = el("ul", "lw-adv");
@@ -1183,7 +1183,7 @@
 
       const two = el("div", "two");
       const phone = el("div", "lw-phone");
-      phone.append(el("div", "who", T("alert_sms") + " · LakeWatch"), el("div", "lw-bubble", T("alert_msg_now")));
+      phone.append(el("div", "who", T("alert_sms") + " · LakeNexus"), el("div", "lw-bubble", T("alert_msg_now")));
       const mail = el("div", "lw-mail");
       const meta = el("div", "meta");
       meta.append(el("div", "", T("alert_email") + " · " + T("alert_to", { who: per("Lake manager (on duty)") })),
@@ -1400,7 +1400,7 @@
     setView("chart");
   }
 
-  // ---------- 25 / 26: impact counter (footer) and "with and without LakeWatch" ----------
+  // ---------- 25 / 26: impact counter (footer) and "with and without LakeNexus" ----------
   const IM = D.impact;
   const fLeft = document.querySelector("footer > div.truncate");
   if (IM && fLeft) {
@@ -1521,7 +1521,7 @@
         const t = S("text", { x: xa, y: Y.ep - 15 - r * 15, fill: e.simulated ? "#94a3b8" : "#f8fafc", "font-size": 12, "font-weight": 700 }, e.id);
         svg.append(t);
         if (e.simulated) svg.append(S("text", { x: xa, y: Y.ep + 24, fill: "#94a3b8", "font-size": 11 }, T("cmp_sim")));
-        // LakeWatch: from the day it is found to the end of the episode
+        // LakeNexus: from the day it is found to the end of the episode
         const xd = xOf(e.detected);
         svg.append(S("rect", { x: xd, y: Y.lw - 7, width: Math.max(4, xOf(e.last_day) - xd + dayW), height: 14, rx: 4,
           fill: e.simulated ? "none" : "#facc15", stroke: "#facc15", "stroke-dasharray": e.simulated ? "4 3" : "none" }));
