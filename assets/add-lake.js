@@ -225,10 +225,10 @@
     shape.clearLayers();
     if (!S.pts.length) return;
     const ll = S.pts.map(p => [p[1], p[0]]);
-    if (S.closed) L.polygon(ll, { color: "#facc15", weight: 2.5, fillColor: "#facc15", fillOpacity: .15 }).addTo(shape);
-    else L.polyline(ll, { color: "#facc15", weight: 2.5, dashArray: "6 5" }).addTo(shape);
-    if (!S.closed) S.pts.forEach((p, i) => L.circleMarker([p[1], p[0]], { radius: i ? 4 : 7, color: "#fff", weight: 2,
-      fillColor: i ? "#facc15" : "#f43f5e", fillOpacity: 1 }).on("click", ev => { L.DomEvent.stop(ev); if (i === 0) closeShape(); }).addTo(shape));
+    if (S.closed) L.polygon(ll, { color: "#0B57A4", weight: 2.5, fillColor: "#0B57A4", fillOpacity: .15 }).addTo(shape);
+    else L.polyline(ll, { color: "#0B57A4", weight: 2.5, dashArray: "6 5" }).addTo(shape);
+    if (!S.closed) S.pts.forEach((p, i) => L.circleMarker([p[1], p[0]], { radius: i ? 4 : 7, color: "#FFFFFF", weight: 2,
+      fillColor: i ? "#0B57A4" : "#C8322B", fillOpacity: 1 }).on("click", ev => { L.DomEvent.stop(ev); if (i === 0) closeShape(); }).addTo(shape));
   };
   const outline = () => S.closed ? { type: "Polygon", coordinates: [S.pts.concat([S.pts[0]])] } : null;
   const closeShape = () => { if (S.pts.length >= 3 && !S.running) { S.closed = true; drawShape(); render(); } };
@@ -345,18 +345,18 @@
     const step = ymax > 120 ? 40 : ymax > 60 ? 20 : ymax > 30 ? 10 : 5;
     for (let v = 0; v <= ymax; v += step) {
       svg.append(S_("line", { x1: L0, x2: W - R0, y1: Y(v), y2: Y(v), stroke: "rgba(255,255,255,.07)" }));
-      svg.append(S_("text", { x: L0 - 6, y: Y(v) + 4, fill: "#94a3b8", "font-size": 11, "text-anchor": "end" }, String(v)));
+      svg.append(S_("text", { x: L0 - 6, y: Y(v) + 4, fill: "#7B8794", "font-size": 11, "text-anchor": "end" }, String(v)));
     }
     const m0 = new Date(res.start + "T00:00:00Z");
     for (let m = new Date(Date.UTC(m0.getUTCFullYear(), m0.getUTCMonth() + 1, 1)); m <= d1; m.setUTCMonth(m.getUTCMonth() + 1)) {
       const x = X(m.toISOString().slice(0, 10));
-      svg.append(S_("text", { x: x + 2, y: H - 9, fill: "#64748b", "font-size": 11 }, (U.months || {})[lang]?.[m.getUTCMonth()] || ""));
+      svg.append(S_("text", { x: x + 2, y: H - 9, fill: "#5C6773", "font-size": 11 }, (U.months || {})[lang]?.[m.getUTCMonth()] || ""));
     }
-    const COL = { red: "#f43f5e", yellow: "#f59e0b", green: "#10b981" };
+    const COL = { red: "#C8322B", yellow: "#E0A800", green: "#2E8B57" };
     ps.forEach(p => {
       const ok_ = p.quality === "ok";
-      const c = S_("circle", ok_ ? { cx: X(p.day), cy: Y(p.chl), r: 4.5, fill: COL[p.level] || "#cbd5e1", stroke: "#0a101b", "stroke-width": 1.5 }
-        : { cx: X(p.day), cy: Y(p.chl), r: 3.5, fill: "none", stroke: "#64748b", "stroke-width": 1.5 });
+      const c = S_("circle", ok_ ? { cx: X(p.day), cy: Y(p.chl), r: 4.5, fill: COL[p.level] || "#B9C2CC", stroke: "#F5F7F9", "stroke-width": 1.5 }
+        : { cx: X(p.day), cy: Y(p.chl), r: 3.5, fill: "none", stroke: "#5C6773", "stroke-width": 1.5 });
       c.append(S_("title", {}, `${dateOf(p.day)} · ${num(p.chl)} µg/L${p.z != null ? " · z " + num(p.z, 2) : ""}`));
       svg.append(c);
     });

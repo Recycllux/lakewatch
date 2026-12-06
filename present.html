@@ -7,7 +7,7 @@
 <!-- seo:start -->
 <meta name="description" content="The LakeNexus pitch in 12 slides: a year of real Sentinel-2 data on Lake Brateș, the A-17 algae-bloom case from alert to closed case, costs and the road after the hackathon.">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0b111b">
+<meta name="theme-color" content="#12355B">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -45,39 +45,39 @@
 <style>
   * { box-sizing: border-box; }
   html, body { height: 100%; }
-  body { margin: 0; background: #070b12; color: #e2e8f0; font: 20px/1.45 "Inter Variable", Inter, "Segoe UI", "DejaVu Sans", Arial, sans-serif; overflow: hidden; }
+  body { margin: 0; background: #F5F7F9; color: #1C232B; font: 20px/1.45 "Inter Variable", Inter, "Segoe UI", "DejaVu Sans", Arial, sans-serif; overflow: hidden; }
   .deck { height: 100vh; display: flex; flex-direction: column; }
-  .bar { display: flex; align-items: center; gap: 14px; padding: 12px 24px; color: #64748b; font-size: 15px; }
-  .bar a { color: #94a3b8; }
+  .bar { display: flex; align-items: center; gap: 14px; padding: 12px 24px; color: #4A5562; font-size: 15px; }
+  .bar a { color: #4A5562; }
   .bar .sp { flex: 1; }
-  .bar select { background: #111824; color: #e2e8f0; border: 1px solid rgba(255,255,255,.15); border-radius: 8px; padding: 4px 8px; font: inherit; }
+  .bar select { background: #FFFFFF; color: #1C232B; border: 1px solid rgba(28,35,43,0.235); border-radius: 8px; padding: 4px 8px; font: inherit; }
   .slide { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(24px, 8vw, 140px); gap: clamp(14px, 2.4vh, 28px); max-width: 1500px; width: 100%; margin: 0 auto; }
-  .eye { font-size: clamp(16px, 1.6vw, 24px); font-weight: 800; letter-spacing: .12em; color: #facc15; }
-  h1 { margin: 0; font-size: clamp(36px, 5.2vw, 84px); line-height: 1.08; color: #fff; font-weight: 800; letter-spacing: -.01em; }
-  .big { font-size: clamp(34px, 4.6vw, 80px); font-weight: 800; color: #fde68a; line-height: 1.05; font-variant-numeric: tabular-nums; }
-  .sub { font-size: clamp(20px, 2.1vw, 34px); color: #cbd5e1; max-width: 1200px; }
+  .eye { font-size: clamp(16px, 1.6vw, 24px); font-weight: 800; letter-spacing: .12em; color: #0B57A4; }
+  h1 { margin: 0; font-size: clamp(36px, 5.2vw, 84px); line-height: 1.08; color: #1C232B; font-weight: 800; letter-spacing: -.01em; }
+  .big { font-size: clamp(34px, 4.6vw, 80px); font-weight: 800; color: #7A4D00; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .sub { font-size: clamp(20px, 2.1vw, 34px); color: #323C47; max-width: 1200px; }
   .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: clamp(14px, 3vw, 48px); }
   .nums div { display: flex; flex-direction: column; gap: 4px; }
-  .nums b { font-size: clamp(40px, 5vw, 88px); color: #fff; line-height: 1; font-variant-numeric: tabular-nums; }
-  .nums span { font-size: clamp(18px, 1.8vw, 28px); color: #94a3b8; }
-  .nums .hl b { color: #6ee7b7; }
+  .nums b { font-size: clamp(40px, 5vw, 88px); color: #1C232B; line-height: 1; font-variant-numeric: tabular-nums; }
+  .nums span { font-size: clamp(18px, 1.8vw, 28px); color: #4A5562; }
+  .nums .hl b { color: #1E6B3A; }
   .steps { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: clamp(20px, 2.4vw, 38px); font-weight: 700; }
-  .steps i { font-style: normal; color: #475569; }
-  .steps span { padding: 6px 16px; border-radius: 14px; background: #111824; border: 1px solid rgba(255,255,255,.12); }
-  .steps span:last-child { background: #065f46; border-color: #6ee7b7; color: #d1fae5; }
-  .sim { align-self: flex-start; font-size: clamp(14px, 1.2vw, 18px); font-weight: 800; letter-spacing: .06em; color: #fcd34d; border: 1px solid rgba(252,211,77,.5); border-radius: 999px; padding: 2px 12px; }
-  .show { align-self: flex-start; color: #facc15; font-weight: 700; font-size: clamp(16px, 1.4vw, 22px); }
-  .quote { border-left: 4px solid #facc15; padding-left: 20px; }
+  .steps i { font-style: normal; color: #A3ADB8; }
+  .steps span { padding: 6px 16px; border-radius: 14px; background: #FFFFFF; border: 1px solid rgba(28,35,43,0.19); }
+  .steps span:last-child { background: #E9F4EC; border-color: #B6DEC5; color: #d1fae5; }
+  .sim { align-self: flex-start; font-size: clamp(14px, 1.2vw, 18px); font-weight: 800; letter-spacing: .06em; color: #7A4D00; border: 1px solid rgba(245,207,107,0.5); border-radius: 999px; padding: 2px 12px; }
+  .show { align-self: flex-start; color: #0B57A4; font-weight: 700; font-size: clamp(16px, 1.4vw, 22px); }
+  .quote { border-left: 4px solid #0B57A4; padding-left: 20px; }
   .foot { display: flex; align-items: center; gap: 16px; padding: 14px 24px 18px; }
   .dots { flex: 1; display: flex; gap: 8px; justify-content: center; }
-  .dots button { width: 24px; height: 24px; border-radius: 50%; border: 6px solid transparent; background: #334155; background-clip: padding-box; cursor: pointer; padding: 0; }
-  .dots button.on { background: #facc15; }
+  .dots button { width: 24px; height: 24px; border-radius: 50%; border: 6px solid transparent; background: #B9C2CC; background-clip: padding-box; cursor: pointer; padding: 0; }
+  .dots button.on { background: #0B57A4; }
   .nav { font: inherit; font-size: 20px; font-weight: 800; padding: 12px 26px; border-radius: 14px; border: 0; cursor: pointer; }
-  .nav.next { background: #facc15; color: #0b111b; }
-  .nav.back { background: #111824; color: #e2e8f0; border: 1px solid rgba(255,255,255,.15); }
+  .nav.next { background: #0B57A4; color: #FFFFFF; }
+  .nav.back { background: #FFFFFF; color: #1C232B; border: 1px solid rgba(28,35,43,0.235); }
   .nav:disabled { opacity: .3; cursor: default; }
-  .count { color: #94a3b8; font-size: 16px; min-width: 64px; text-align: right; font-variant-numeric: tabular-nums; }
-  .keys { color: #94a3b8; font-size: 14px; }
+  .count { color: #4A5562; font-size: 16px; min-width: 64px; text-align: right; font-variant-numeric: tabular-nums; }
+  .keys { color: #4A5562; font-size: 14px; }
   #bar a { min-height: 24px; display: inline-flex; align-items: center; }
   @media (pointer: coarse) { .nav, #bar select, #bar a { min-height: 44px; } #bar a { display: inline-flex; align-items: center; } }
   @media (max-width: 900px) {

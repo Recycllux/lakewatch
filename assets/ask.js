@@ -322,27 +322,27 @@
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const css = document.createElement("style");
   css.textContent = `
-    .lw-ask-btn{position:fixed;right:18px;bottom:54px;z-index:900;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(250,204,21,.6);background:#facc15;color:#0b111b;font:inherit;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-    .lw-ask-btn:hover{background:#fde047}.lw-ask-btn .ico{display:inline-flex}
+    .lw-ask-btn{position:fixed;right:18px;bottom:54px;z-index:900;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(11,87,164,0.6);background:#0B57A4;color:#FFFFFF;font:inherit;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(28,35,43,0.158)}
+    .lw-ask-btn:hover{background:#0B57A4}.lw-ask-btn .ico{display:inline-flex}
     @media (min-width:1024px){.lw-ask-btn{bottom:6px;right:14px;padding:8px 14px}.lw-ask{bottom:56px}}@media (max-width:1023px){.lw-ask-btn{right:12px;bottom:14px;width:52px;height:52px;padding:0;justify-content:center}.lw-ask-btn .ico svg{width:24px;height:24px}.lw-ask-btn .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}@media (max-width:639px){.lw-ask{right:8px;bottom:8px;width:calc(100vw - 16px);height:calc(100dvh - 16px)}}
-    .lw-ask{position:fixed;right:18px;bottom:54px;z-index:901;width:min(440px,calc(100vw - 24px));height:min(620px,calc(100vh - 90px));display:none;flex-direction:column;background:#0f1622;border:1px solid rgba(255,255,255,.14);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.6);overflow:hidden;color:#e2e8f0}
+    .lw-ask{position:fixed;right:18px;bottom:54px;z-index:901;width:min(440px,calc(100vw - 24px));height:min(620px,calc(100vh - 90px));display:none;flex-direction:column;background:#F5F7F9;border:1px solid rgba(28,35,43,0.22);border-radius:18px;box-shadow:0 18px 50px rgba(28,35,43,0.21);overflow:hidden;color:#1C232B}
     .lw-ask.open{display:flex}
-    .lw-ask header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.08);background:#111824}
-    .lw-ask header b{flex:1;font-size:16px;color:#fff}
-    .lw-ask header button{background:#172030;border:1px solid rgba(255,255,255,.16);color:#e2e8f0;border-radius:9px;padding:4px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+    .lw-ask header{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid rgba(28,35,43,0.13);background:#FFFFFF}
+    .lw-ask header b{flex:1;font-size:16px;color:#1C232B}
+    .lw-ask header button{background:#F5F7F9;border:1px solid rgba(28,35,43,0.25);color:#1C232B;border-radius:9px;padding:4px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
     .lw-ask .log{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.45}
-    .lw-ask .intro{color:#94a3b8;font-size:13px}
+    .lw-ask .intro{color:#4A5562;font-size:13px}
     .lw-ask .chips{display:flex;flex-wrap:wrap;gap:6px}
-    .lw-ask .chip{background:#172030;border:1px solid rgba(250,204,21,.35);color:#fde68a;border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer;text-align:left}
-    .lw-ask .chip:hover{background:rgba(250,204,21,.12)}
-    .lw-ask .me{align-self:flex-end;background:#facc15;color:#0b111b;border-radius:14px 14px 4px 14px;padding:7px 11px;max-width:85%;font-weight:600}
-    .lw-ask .bot{align-self:flex-start;background:#172030;border:1px solid rgba(255,255,255,.08);border-radius:14px 14px 14px 4px;padding:9px 12px;max-width:94%;display:flex;flex-direction:column;gap:6px}
+    .lw-ask .chip{background:#F5F7F9;border:1px solid rgba(11,87,164,0.35);color:#7A4D00;border-radius:999px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer;text-align:left}
+    .lw-ask .chip:hover{background:rgba(11,87,164,0.12)}
+    .lw-ask .me{align-self:flex-end;background:#0B57A4;color:#FFFFFF;border-radius:14px 14px 4px 14px;padding:7px 11px;max-width:85%;font-weight:600}
+    .lw-ask .bot{align-self:flex-start;background:#F5F7F9;border:1px solid rgba(28,35,43,0.13);border-radius:14px 14px 14px 4px;padding:9px 12px;max-width:94%;display:flex;flex-direction:column;gap:6px}
     .lw-ask .bot ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px}
-    .lw-ask .bot .src{font-size:12px;color:#94a3b8;border-top:1px solid rgba(255,255,255,.08);padding-top:5px}
-    .lw-ask .bot a{color:#fde68a;font-weight:700}
-    .lw-ask form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid rgba(255,255,255,.08);background:#111824}
-    .lw-ask input{flex:1;min-width:0;background:#0b111b;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px}
-    .lw-ask form button{background:#facc15;color:#0b111b;border:0;border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+    .lw-ask .bot .src{font-size:12px;color:#4A5562;border-top:1px solid rgba(28,35,43,0.13);padding-top:5px}
+    .lw-ask .bot a{color:#7A4D00;font-weight:700}
+    .lw-ask form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid rgba(28,35,43,0.13);background:#FFFFFF}
+    .lw-ask input{flex:1;min-width:0;background:#F5F7F9;color:#1C232B;border:1px solid rgba(28,35,43,0.31);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px}
+    .lw-ask form button{background:#0B57A4;color:#FFFFFF;border:0;border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
   `;
   document.head.append(css);
   const btn = el("button", "lw-ask-btn"); btn.type = "button"; btn.setAttribute("translate", "no");

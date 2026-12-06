@@ -144,15 +144,15 @@
     const fmtK = v => v >= 1000 ? (v / 1000).toLocaleString(LOC[lang], { maximumFractionDigits: 1 }) + "k" : String(v);
     for (let v = 0; v <= ymax + 1e-9; v += stepY) {
       svg.append(S("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: v ? "rgba(255,255,255,.07)" : "rgba(255,255,255,.25)" }));
-      svg.append(S("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end", fill: "#94a3b8", "font-size": 12, translate: "no" }, "€" + fmtK(v)));
+      svg.append(S("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end", fill: "#7B8794", "font-size": 12, translate: "no" }, "€" + fmtK(v)));
     }
     const xstep = maxN <= 20 ? 5 : 10;
     for (let n = 1; n <= maxN; n++) {
       if (n !== 1 && n % xstep) continue;
-      svg.append(S("text", { x: x(n), y: H - B + 18, "text-anchor": "middle", fill: "#94a3b8", "font-size": 12, translate: "no" }, String(n)));
+      svg.append(S("text", { x: x(n), y: H - B + 18, "text-anchor": "middle", fill: "#7B8794", "font-size": 12, translate: "no" }, String(n)));
     }
-    svg.append(S("text", { x: (L + W - R) / 2, y: H - 4, "text-anchor": "middle", fill: "#94a3b8", "font-size": 12 }, t("co_chart_x")));
-    svg.append(S("text", { x: 12, y: (T + H - B) / 2, "text-anchor": "middle", fill: "#94a3b8", "font-size": 12, transform: `rotate(-90 12 ${(T + H - B) / 2})` }, t("co_chart_y")));
+    svg.append(S("text", { x: (L + W - R) / 2, y: H - 4, "text-anchor": "middle", fill: "#7B8794", "font-size": 12 }, t("co_chart_x")));
+    svg.append(S("text", { x: 12, y: (T + H - B) / 2, "text-anchor": "middle", fill: "#7B8794", "font-size": 12, transform: `rotate(-90 12 ${(T + H - B) / 2})` }, t("co_chart_y")));
     // selected number of lakes
     svg.append(S("line", { x1: x(st.n), x2: x(st.n), y1: T, y2: H - B, stroke: "rgba(250,204,21,.5)", "stroke-dasharray": "4 4" }));
     // lines, direct labels at the end (nudged apart)
@@ -162,9 +162,9 @@
       svg.append(S("path", { d: pts[k].map(([n, v], i) => `${i ? "L" : "M"}${x(n).toFixed(1)},${y(v).toFixed(1)}`).join(""),
                              fill: "none", stroke: COL[k], "stroke-width": 2, "stroke-linejoin": "round", "data-kind": k }));
       const v = pts[k][st.n - 1][1];
-      svg.append(S("circle", { cx: x(st.n), cy: y(v), r: 4.5, fill: COL[k], stroke: "#111824", "stroke-width": 2 }));
+      svg.append(S("circle", { cx: x(st.n), cy: y(v), r: 4.5, fill: COL[k], stroke: "#FFFFFF", "stroke-width": 2 }));
     });
-    ends.forEach(e => svg.append(S("text", { x: W - R + 8, y: e.y + 4, fill: "#e2e8f0", "font-size": 12 }, t(HEAD[e.k]))));
+    ends.forEach(e => svg.append(S("text", { x: W - R + 8, y: e.y + 4, fill: "#B9C2CC", "font-size": 12 }, t(HEAD[e.k]))));
     // hover: crosshair + tooltip; click picks the number of lakes
     const cross = S("line", { y1: T, y2: H - B, stroke: "rgba(255,255,255,.35)", visibility: "hidden" });
     const hit = S("rect", { x: L, y: T, width: W - L - R, height: H - T - B, fill: "transparent", style: "cursor:crosshair" });
