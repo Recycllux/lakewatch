@@ -107,7 +107,7 @@
           const logo = el("img", { src: "assets/lakenexus-logo.png", alt: "LakeNexus", width: "167", height: "40", class: "gov-logo" });
           const name = el("span", { class: "gov-brand-name" });
           name.append(el("b"), el("span"));
-          name.firstChild.textContent = "PelaNode";
+          name.firstChild.textContent = "";
           name.lastChild.textContent = "";
           nodes.push([name.lastChild, "notice", s => s.split(" · ")[1] || ""]);
           name.lastChild.textContent = (tr("notice").split(" · ")[1] || "");

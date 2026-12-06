@@ -23,13 +23,13 @@ BASE = "https://recycllux.github.io/lakewatch/"
 LANGS = ["en", "ro", "el", "hr", "no", "cs"]
 HREFLANG = {"en": "en", "ro": "ro", "el": "el", "hr": "hr", "no": "nb", "cs": "cs"}
 OG_IMAGE = BASE + "assets/og-image.jpg"
-SITE_NAME = "PelaNode LakeNexus"
+SITE_NAME = "LakeNexus"
 LAST_MOD = "2026-12-05"
 
 # file -> (title, description, sitemap priority). Descriptions summarise the page's own lead text.
 PAGES = {
     "index.html": (
-        "PelaNode LakeNexus · Early warning for algae blooms on Lake Brateș",
+        "LakeNexus · Early warning for algae blooms on Lake Brateș",
         "LakeNexus finds algae blooms early on Lake Brateș (Galați, Romania) from a year of real "
         "Sentinel-2 satellite data, and tells the lake manager where to sample next. Five more "
         "ProCleanLakes lakes are watched too. Buoys, camera and alerts are simulated for this demo.",
@@ -103,8 +103,8 @@ def page_url(name: str) -> str:
 
 def json_ld(name: str, title: str, desc: str) -> dict:
     site = {"@type": "WebSite", "@id": BASE + "#website", "name": SITE_NAME, "url": BASE,
-            "inLanguage": LANGS, "publisher": {"@id": BASE + "#pelanode"}}
-    org = {"@type": "Organization", "@id": BASE + "#pelanode", "name": "PelaNode", "url": BASE,
+            "inLanguage": LANGS, "publisher": {"@id": BASE + "#recycllux"}}
+    org = {"@type": "Organization", "@id": BASE + "#recycllux", "name": "Recycllux", "url": BASE,
            "logo": BASE + "assets/icon-512.png"}
     page = {"@type": "WebPage", "@id": page_url(name) + "#page", "url": page_url(name), "name": title,
             "description": desc, "inLanguage": "en", "isPartOf": {"@id": BASE + "#website"},
@@ -115,7 +115,7 @@ def json_ld(name: str, title: str, desc: str) -> dict:
         graph.append({
             "@type": "WebApplication", "@id": BASE + "#app", "name": "LakeNexus", "url": BASE,
             "applicationCategory": "Environmental monitoring", "operatingSystem": "Any (web browser)",
-            "isAccessibleForFree": True, "creator": {"@id": BASE + "#pelanode"},
+            "isAccessibleForFree": True, "creator": {"@id": BASE + "#recycllux"},
             "description": desc, "inLanguage": LANGS,
             "featureList": [
                 "Algae-bloom detection from Sentinel-2 chlorophyll-a, zone by zone",
@@ -205,7 +205,7 @@ def sitemap() -> str:
     return "\n".join(out) + "\n"
 
 
-ROBOTS = f"""# PelaNode LakeNexus: every page is public. Raw data tables are allowed too (they back the researcher view).
+ROBOTS = f"""# LakeNexus: every page is public. Raw data tables are allowed too (they back the researcher view).
 User-agent: *
 Allow: /
 
