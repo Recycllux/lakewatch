@@ -7,7 +7,7 @@
 <!-- seo:start -->
 <meta name="description" content="A printable monthly report for each lake: zone level day by day, chlorophyll-a at each Sentinel-2 pass, the cases opened and closed, and the alerts sent. Saves to PDF and works offline.">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0b111b">
+<meta name="theme-color" content="#12355B">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -113,6 +113,8 @@
     .leaflet-touch .leaflet-control-zoom a { width: 44px !important; height: 44px !important; line-height: 44px !important; }
   }
 </style>
+<link rel="stylesheet" href="assets/lakewatch-tokens.css">
+<link rel="stylesheet" href="assets/lakewatch-pages.css">
 </head>
 <body>
 <div class="bar" id="bar"></div>
@@ -372,5 +374,6 @@
   render();
 })();
 </script>
+<script src="assets/lakewatch-chrome.js"></script>
 </body>
 </html>

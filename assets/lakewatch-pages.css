@@ -1,0 +1,145 @@
+/* =====================================================================
+   LakeWatch info pages — institutional theme on the shared tokens (lakewatch-tokens.css).
+   Loaded after each page's own styles; covers the classes all info pages share.
+   ===================================================================== */
+html{font-size:100%;background:var(--color-bg)!important}
+body{margin:0;background:var(--color-bg)!important;color:var(--color-text)!important;font-family:var(--font-sans)!important;font-size:1.0625rem!important;line-height:var(--line-height-base)!important}
+*{box-shadow:none!important;text-shadow:none!important;background-image:none}
+.gov-container{max-width:var(--container-max);margin:0 auto;padding:0 var(--container-pad)}
+.skip-link{position:absolute;left:var(--space-3);top:-80px;z-index:6000;padding:var(--space-2) var(--space-3);background:var(--color-accent);color:var(--color-focus);font-weight:700;border-radius:var(--radius);text-decoration:underline}
+.skip-link:focus{top:var(--space-2)}
+
+/* top bar */
+.gov-topbar{background:var(--color-primary-dark);color:var(--color-on-primary);font-size:var(--font-size-xs)}
+.gov-topbar-in{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2) var(--space-4);flex-wrap:wrap;min-height:44px;padding-top:2px;padding-bottom:2px}
+.gov-notice{margin:0;color:var(--color-on-primary)}
+.gov-tools{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap}
+.gov-tool-lbl{color:var(--color-on-dark-muted)}
+.gov-size{display:inline-flex;gap:2px}
+.gov-tool{min-height:var(--target-min);min-width:var(--target-min);padding:0 var(--space-2);background:transparent;border:1px solid var(--color-on-dark-muted);color:var(--color-on-primary);border-radius:var(--radius);font:inherit;font-weight:600;cursor:pointer}
+.gov-tool[aria-pressed="true"]{background:var(--color-on-primary);color:var(--color-primary-dark)}
+.gov-hc{padding:0 var(--space-3)}
+.gov-lang{display:flex;align-items:center;gap:var(--space-2);margin-right:var(--space-3)}
+.gov-lang label{color:var(--color-on-primary)!important;font-size:var(--font-size-xs)}
+.gov-lang select{min-height:40px!important;background:var(--color-bg)!important;color:var(--color-text)!important;border:1px solid var(--color-border)!important;border-radius:var(--radius)!important;padding:0 var(--space-2)!important;font:inherit!important}
+
+/* header */
+.gov-header{background:var(--color-bg);border-bottom:1px solid var(--color-divider)}
+.gov-header-in{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);min-height:80px}
+.gov-brand{display:inline-flex;align-items:center;gap:var(--space-3);text-decoration:none!important;color:var(--color-primary)!important;min-height:var(--target-min)}
+.gov-brand-name{display:flex;flex-direction:column;line-height:1.25}
+.gov-brand-name b{font-size:1.25rem;font-weight:700;color:var(--color-primary)}
+.gov-brand-name span{font-size:var(--font-size-sm);color:var(--color-text-muted)}
+
+/* main navigation band (the page's link bar) */
+.bar,#bar{position:static!important;display:flex!important;flex-wrap:wrap;align-items:stretch!important;gap:0!important;margin:0!important;padding:0 max(var(--container-pad),calc(50vw - var(--container-max) / 2 + var(--container-pad)))!important;background:var(--color-primary)!important;border:0!important;color:var(--color-on-primary)!important;min-height:52px}
+.bar a,#bar a{display:inline-flex!important;align-items:center;min-height:52px;padding:0 var(--space-3)!important;color:var(--color-on-primary)!important;font-weight:600!important;text-decoration:none!important;border:0!important;border-bottom:4px solid transparent!important;border-radius:0!important;background:none!important;font-size:1rem!important}
+.bar a:hover,#bar a:hover{background:var(--color-primary-dark)!important;text-decoration:underline!important}
+.bar a[aria-current="page"],#bar a[aria-current="page"]{border-bottom-color:var(--color-accent)!important;background:var(--color-primary-dark)!important}
+.bar .sp{flex:1}
+.bar label,.bar span{color:var(--color-on-primary)!important}
+
+/* content area */
+main,.page{max-width:var(--container-max)!important;margin:0 auto!important;padding:var(--space-4) var(--container-pad) var(--space-6)!important;background:none!important;color:var(--color-text)!important}
+.gov-breadcrumb{margin:0 0 var(--space-4);font-size:var(--font-size-sm)}
+.gov-breadcrumb ol{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-2);list-style:none;margin:0;padding:0}
+.gov-breadcrumb li{display:inline-flex;align-items:center;gap:var(--space-2);color:var(--color-text-muted)}
+.gov-breadcrumb li+li::before{content:"›";color:var(--color-text-muted)}
+.gov-breadcrumb a{color:var(--color-link)!important;text-decoration:underline;text-underline-offset:3px}
+.eye{color:var(--color-text-muted)!important;font-size:var(--font-size-sm)!important;font-weight:600!important;letter-spacing:.02em!important;text-transform:none!important;margin-bottom:var(--space-1)}
+h1,h2,h3,h4{color:var(--color-primary)!important;font-weight:700!important;line-height:1.25!important;letter-spacing:0!important;text-align:left}
+h1{font-size:var(--font-size-h1)!important;margin:0 0 var(--space-3)!important}
+h2{font-size:var(--font-size-h2)!important;margin:var(--space-6) 0 var(--space-3)!important}
+h3{font-size:var(--font-size-h3)!important;margin:var(--space-4) 0 var(--space-2)!important}
+p,li{max-width:var(--measure)}
+.lead{font-size:1.1875rem!important;line-height:1.55!important;color:var(--color-text)!important;max-width:var(--measure)}
+.note{color:var(--color-text-muted)!important;font-size:var(--font-size-sm)!important}
+a{color:var(--color-link)!important;text-decoration:underline;text-underline-offset:3px}
+a:visited{color:var(--color-link-visited)!important}
+a:hover{color:var(--color-link-hover)!important;text-decoration-thickness:2px}
+
+/* cards and boxes: simple, equal height, 1px border */
+.cards{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));grid-auto-rows:1fr;gap:var(--space-3)!important}
+.card,.box,.kpis .box{background:var(--color-bg)!important;border:1px solid var(--color-divider)!important;border-top:3px solid var(--color-primary)!important;border-radius:var(--radius)!important;padding:var(--space-3) var(--space-4)!important;color:var(--color-text)!important}
+.card h3{margin-top:0!important}
+.kpis{gap:var(--space-3)!important}
+.kpis b.n,.money .box b.n{color:var(--color-primary)!important;font-size:2rem!important}
+.kpis span{color:var(--color-text-muted)!important}
+/* tags and levels: text with a thin border, never colour alone */
+.tag{display:inline-block;border:1px solid currentColor!important;border-radius:var(--radius-sm)!important;background:none!important;padding:0 6px!important;font-size:var(--font-size-xs)!important;font-weight:600!important;text-decoration:none!important}
+.tag.s{color:var(--color-link)!important}
+.tag.t{color:var(--color-warning)!important}
+.tag.m{color:var(--color-text-muted)!important}
+.lv{display:inline-block;border-radius:var(--radius-sm)!important;padding:0 6px!important;font-size:var(--font-size-xs)!important;font-weight:700!important;border-left:4px solid currentColor!important}
+.lv.green{background:var(--color-success-bg)!important;color:var(--color-success)!important}
+.lv.amber{background:var(--color-warning-bg)!important;color:var(--color-warning)!important}
+.lv.red{background:var(--color-error-bg)!important;color:var(--color-error)!important}
+/* tables */
+.tblw{overflow-x:auto;border:1px solid var(--color-divider)!important;border-radius:var(--radius)!important;background:var(--color-bg)!important}
+table{width:100%;border-collapse:collapse;font-size:var(--font-size-sm)!important}
+th{background:var(--color-surface)!important;color:var(--color-text)!important;font-weight:600!important;text-align:left;padding:var(--space-2) var(--space-3)!important;border-bottom:1px solid var(--color-border)!important;text-transform:none!important;letter-spacing:0!important}
+td{padding:var(--space-2) var(--space-3)!important;border-bottom:1px solid var(--color-divider)!important;color:var(--color-text)!important;vertical-align:top}
+td .sub{color:var(--color-text-muted)!important}
+/* forms */
+select,input,textarea{min-height:var(--target-min);background:var(--color-bg)!important;color:var(--color-text)!important;border:1px solid var(--color-border)!important;border-radius:var(--radius)!important;padding:0 var(--space-3)!important;font:inherit!important}
+label{color:var(--color-text);font-weight:600}
+button{min-height:var(--target-min);border-radius:var(--radius)!important;font:inherit;font-weight:600}
+main button,.page button{background:var(--color-primary)!important;color:var(--color-on-primary)!important;border:2px solid var(--color-primary)!important;padding:0 var(--space-4)!important}
+main button:hover,.page button:hover{background:var(--color-primary-dark)!important}
+/* timeline */
+.tl li::before{border-color:var(--color-primary)!important}
+.tl li.done::before{background:var(--color-primary)!important}
+.tl b{color:var(--color-primary)!important}
+/* footer */
+.gov-footer{background:var(--color-primary-dark);color:var(--color-on-primary);margin-top:var(--space-6);font-size:var(--font-size-sm)}
+.gov-footer-in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-5);padding-top:var(--space-6);padding-bottom:var(--space-5)}
+@media (max-width:1023px){.gov-footer-in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:599px){.gov-footer-in{grid-template-columns:1fr}}
+.gov-footer h2{color:var(--color-on-primary)!important;font-size:var(--font-size-h4)!important;margin:0 0 var(--space-2)!important}
+.gov-footer p{color:var(--color-on-dark-muted);margin:0 0 var(--space-2)}
+.gov-footer ul{list-style:none;margin:0;padding:0}
+.gov-footer a{color:var(--color-on-dark-link)!important;display:inline-block;min-height:var(--target-min);line-height:var(--target-min)}
+.gov-footer a:hover{color:var(--color-on-primary)!important}
+.gov-footer-base{border-top:1px solid rgba(255,255,255,.2);padding-top:var(--space-3);padding-bottom:var(--space-4)}
+.gov-footer-base p{max-width:none;font-size:var(--font-size-xs)}
+/* accessibility */
+:focus-visible{outline:3px solid var(--color-focus)!important;outline-offset:2px!important;box-shadow:0 0 0 6px var(--color-accent)!important}
+.gov-topbar :focus-visible,.gov-footer :focus-visible,.bar :focus-visible{outline-color:var(--color-accent)!important;box-shadow:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html.lw-hc body *:not(.gov-topbar *):not(.gov-footer *):not(.bar *):not(button){color:#000!important}
+html.lw-hc .gov-topbar,html.lw-hc .gov-footer,html.lw-hc .bar{background:#000!important}
+html.lw-hc a{color:#0000C8!important}
+@media print{.gov-topbar,.bar,.gov-footer{display:none!important}}
+@media (max-width:767px){
+  .gov-tool-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .gov-notice{font-size:12.5px;line-height:1.45}
+  .bar,#bar{flex-wrap:nowrap!important;overflow-x:auto}
+  .bar a,#bar a{flex:0 0 auto;white-space:nowrap}
+}
+/* fixes found by the contrast check */
+.skip-link{color:var(--color-focus)!important;background:var(--color-accent)!important}
+main p:not(.note):not(.lead),main li,.page p{color:var(--color-text)!important}
+code{color:var(--color-text)!important;background:var(--color-surface)!important;border-radius:var(--radius-sm);padding:0 4px}
+.diff.bad{color:var(--color-error)!important}
+.diff.good{color:var(--color-success)!important}
+.tag.c{color:var(--color-link-visited)!important}
+main a.y,.page a.y{color:var(--color-on-primary)!important;background:var(--color-primary)!important;padding:var(--space-2) var(--space-3);border-radius:var(--radius);text-decoration:none!important;display:inline-flex;min-height:var(--target-min);align-items:center}
+.gov-header-in{justify-content:flex-start!important;text-align:left}
+.gov-topbar,.gov-header,.gov-footer,.bar,#bar{align-self:stretch!important;width:100%!important;box-sizing:border-box}
+.bar button,#bar button{background:var(--color-bg)!important;color:var(--color-primary)!important;border:2px solid var(--color-bg)!important;padding:0 var(--space-3)!important;margin:var(--space-1) 0;min-height:var(--target-min)}
+.bar button:hover,#bar button:hover{background:var(--color-primary-light)!important}
+
+/* page background and buttons */
+html,body{background:var(--color-page)!important}
+.gov-header{background:var(--color-bg)!important;border-bottom:1px solid #CDD5DE}
+.card,.box,.kpis .box,.tblw{background:var(--color-bg)!important;border-color:#CDD5DE!important}
+.tblw{border:1px solid #CDD5DE!important}
+main button,.page button{box-shadow:0 2px 0 #071827!important;font-weight:700!important}
+main button:active,.page button:active{transform:translateY(2px);box-shadow:none!important}
+main a.y,.page a.y{box-shadow:0 2px 0 #071827!important;font-weight:700}
+main a.y::after,.page a.y::after{content:" →"}
+/* the monthly report is a white, print-style document */
+body:has(#page.page) , body:has(#page.page) main{background:var(--color-bg)!important}
+#page.page{background:var(--color-bg)!important}
+.gov-logo{height:40px;width:auto;display:block}
+.gov-brand-name{border-left:1px solid var(--color-divider);padding-left:var(--space-3)}

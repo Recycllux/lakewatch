@@ -22,7 +22,7 @@ const T = {
     loadError: "The data did not load. Start the app with: python pipeline/serve.py",
   },
 };
-const COLORS = { green: "#10b981", yellow: "#f59e0b", red: "#f43f5e" };
+const COLORS = { green: "#2E8B57", yellow: "#E0A800", red: "#C8322B" };
 const MAX_ROWS = 200;
 
 let lang = localStorage.getItem("lakewatch.lang") || "ro";
@@ -55,7 +55,7 @@ function initMap() {
 function drawMap() {
   layers.clearLayers();
   const levels = zoneLevels();
-  L.geoJSON(db.lake.geojson, { style: { color: "#e2e8f0", weight: 2, fill: false } }).addTo(layers);
+  L.geoJSON(db.lake.geojson, { style: { color: "#B9C2CC", weight: 2, fill: false } }).addTo(layers);
   L.geoJSON(db.zone.geojson, {
     style: (f) => ({ color: COLORS[levels[f.id]], weight: 1.5, fillColor: COLORS[levels[f.id]], fillOpacity: 0.28 }),
     onEachFeature: (f, layer) => {
@@ -65,7 +65,7 @@ function drawMap() {
   }).addTo(layers);
   for (const s of db.sampling_point.rows) {
     const [lon, lat] = s.geometry.coordinates;
-    L.circleMarker([lat, lon], { radius: 9, color: "#fff", weight: 2, dashArray: "3 3", fillOpacity: 0 })
+    L.circleMarker([lat, lon], { radius: 9, color: "#FFFFFF", weight: 2, dashArray: "3 3", fillOpacity: 0 })
       .bindPopup(`<b>${esc(s.code)}</b> · ${esc(lang === "ro" ? s.name_ro : s.name_en)}<br>${esc(s.note)}`)
       .bindTooltip(esc(s.code), { permanent: true, direction: "right", className: "sample-label", offset: [8, 0] })
       .addTo(layers);
