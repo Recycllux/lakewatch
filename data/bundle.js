@@ -22434,6 +22434,278 @@ window.LAKEWATCH_DATA = {
    "no": "Ingen saker i dette nedbørfeltet ennå: kun satellittovervåking.",
    "cs": "V tomto povodí zatím žádné případy: jen satelitní sledování."
   },
+  "pv_badge": {
+   "en": "CONFIDENTIAL · NOT PUBLISHED",
+   "ro": "CONFIDENȚIAL · NU SE PUBLICĂ",
+   "el": "ΕΜΠΙΣΤΕΥΤΙΚΟ · ΔΕΝ ΔΗΜΟΣΙΕΥΕΤΑΙ",
+   "hr": "POVJERLJIVO · NE OBJAVLJUJE SE",
+   "no": "KONFIDENSIELT · PUBLISERES IKKE",
+   "cs": "DŮVĚRNÉ · NEZVEŘEJŇUJE SE"
+  },
+  "pv_title": {
+   "en": "Unpublished ProCleanLakes monitoring · Brateș {years}",
+   "ro": "Monitorizare ProCleanLakes nepublicată · Brateș {years}",
+   "el": "Αδημοσίευτη παρακολούθηση ProCleanLakes · Brateș {years}",
+   "hr": "Neobjavljeni monitoring ProCleanLakes · Brateș {years}",
+   "no": "Upublisert ProCleanLakes-overvåking · Brateș {years}",
+   "cs": "Nezveřejněný monitoring ProCleanLakes · Brateș {years}"
+  },
+  "pv_cond": {
+   "en": "{s} samples, {v} values, from the organisers' database. Used with the organisers' permission, on condition it is not made public: it is not on the public site, not in the Public view and not in any download.",
+   "ro": "{s} probe, {v} valori, din baza de date a organizatorilor. Folosite cu acordul organizatorilor, cu condiția să nu fie făcute publice: nu sunt pe site-ul public, nici în vederea Public, nici în vreo descărcare.",
+   "el": "{s} δείγματα, {v} τιμές, από τη βάση δεδομένων των διοργανωτών. Χρησιμοποιούνται με την άδεια των διοργανωτών, υπό τον όρο να μη δημοσιοποιηθούν: δεν είναι στον δημόσιο ιστότοπο, ούτε στην προβολή Κοινό, ούτε σε καμία λήψη.",
+   "hr": "{s} uzoraka, {v} vrijednosti, iz baze podataka organizatora. Koristi se uz dopuštenje organizatora, pod uvjetom da se ne objavi: nije na javnoj stranici, ni u javnom prikazu, ni u preuzimanjima.",
+   "no": "{s} prøver, {v} verdier, fra arrangørenes database. Brukt med arrangørenes tillatelse, på betingelse av at det ikke offentliggjøres: det er ikke på det offentlige nettstedet, ikke i Offentlig-visningen og ikke i noen nedlasting.",
+   "cs": "{s} vzorků, {v} hodnot, z databáze organizátorů. Použito se svolením organizátorů pod podmínkou, že nebude zveřejněno: není na veřejném webu, ve veřejném zobrazení ani v žádném stažení."
+  },
+  "pv_state": {
+   "en": "Trophic state (OECD 1982)",
+   "ro": "Starea trofică (OECD 1982)",
+   "el": "Τροφική κατάσταση (OECD 1982)",
+   "hr": "Trofičko stanje (OECD 1982)",
+   "no": "Trofisk tilstand (OECD 1982)",
+   "cs": "Trofický stav (OECD 1982)"
+  },
+  "pv_hypertrophic": {
+   "en": "Hypertrophic",
+   "ro": "Hipertrof",
+   "el": "Υπερτροφική",
+   "hr": "Hipertrofno",
+   "no": "Hypertrof",
+   "cs": "Hypertrofní"
+  },
+  "pv_eutrophic": {
+   "en": "Eutrophic",
+   "ro": "Eutrof",
+   "el": "Ευτροφική",
+   "hr": "Eutrofno",
+   "no": "Eutrof",
+   "cs": "Eutrofní"
+  },
+  "pv_mesotrophic": {
+   "en": "Mesotrophic",
+   "ro": "Mezotrof",
+   "el": "Μεσοτροφική",
+   "hr": "Mezotrofno",
+   "no": "Mesotrof",
+   "cs": "Mezotrofní"
+  },
+  "pv_oligotrophic": {
+   "en": "Oligotrophic",
+   "ro": "Oligotrof",
+   "el": "Ολιγοτροφική",
+   "hr": "Oligotrofno",
+   "no": "Oligotrof",
+   "cs": "Oligotrofní"
+  },
+  "pv_tp": {
+   "en": "Total phosphorus, mean",
+   "ro": "Fosfor total, media",
+   "el": "Ολικός φώσφορος, μέσος όρος",
+   "hr": "Ukupni fosfor, prosjek",
+   "no": "Totalfosfor, gjennomsnitt",
+   "cs": "Celkový fosfor, průměr"
+  },
+  "pv_secchi": {
+   "en": "Secchi depth, mean",
+   "ro": "Transparența Secchi, media",
+   "el": "Βάθος Secchi, μέσος όρος",
+   "hr": "Secchijeva dubina, prosjek",
+   "no": "Siktedyp, gjennomsnitt",
+   "cs": "Secchiho hloubka, průměr"
+  },
+  "pv_np": {
+   "en": "N:P ratio, median",
+   "ro": "Raportul N:P, mediana",
+   "el": "Λόγος N:P, διάμεσος",
+   "hr": "Omjer N:P, medijan",
+   "no": "N:P-forhold, median",
+   "cs": "Poměr N:P, medián"
+  },
+  "pv_why": {
+   "en": "Phosphorus is {x} times the 100 µg/L hypertrophic limit and N:P is below 7, so nitrogen runs out first: conditions that favour nitrogen-fixing cyanobacteria. The satellite alerts on Brateș sit on top of this baseline.",
+   "ro": "Fosforul e de {x} ori peste pragul hipertrof de 100 µg/L, iar N:P e sub 7, deci azotul se termină primul: condiții care favorizează cianobacteriile fixatoare de azot. Alertele din satelit pe Brateș pornesc de la acest fond.",
+   "el": "Ο φώσφορος είναι {x} φορές πάνω από το υπερτροφικό όριο των 100 µg/L και ο λόγος N:P είναι κάτω από 7, άρα το άζωτο εξαντλείται πρώτο: συνθήκες που ευνοούν τα αζωτοδεσμευτικά κυανοβακτήρια. Οι δορυφορικές ειδοποιήσεις στη Brateș βασίζονται σε αυτό το υπόβαθρο.",
+   "hr": "Fosfor je {x} puta iznad hipertrofne granice od 100 µg/L, a N:P je ispod 7, pa dušik prvi ponestaje: uvjeti koji pogoduju cijanobakterijama koje vežu dušik. Satelitska upozorenja na Brateșu polaze od te osnove.",
+   "no": "Fosfor er {x} ganger over den hypertrofe grensen på 100 µg/L og N:P er under 7, så nitrogen tar slutt først: forhold som favoriserer nitrogenfikserende cyanobakterier. Satellittvarslene på Brateș bygger på dette grunnlaget.",
+   "cs": "Fosfor je {x}× nad hypertrofní hranicí 100 µg/L a N:P je pod 7, takže dusík dojde jako první: podmínky, které zvýhodňují sinice vázající dusík. Satelitní výstrahy na Brateși vycházejí z tohoto základu."
+  },
+  "pv_params": {
+   "en": "Parameters",
+   "ro": "Parametri",
+   "el": "Παράμετροι",
+   "hr": "Parametri",
+   "no": "Parametere",
+   "cs": "Parametry"
+  },
+  "pv_samples": {
+   "en": "Samples (newest first)",
+   "ro": "Probe (cele mai noi întâi)",
+   "el": "Δείγματα (νεότερα πρώτα)",
+   "hr": "Uzorci (najnoviji prvi)",
+   "no": "Prøver (nyeste først)",
+   "cs": "Vzorky (nejnovější první)"
+  },
+  "pv_col_param": {
+   "en": "Parameter",
+   "ro": "Parametru",
+   "el": "Παράμετρος",
+   "hr": "Parametar",
+   "no": "Parameter",
+   "cs": "Parametr"
+  },
+  "pv_col_n": {
+   "en": "n",
+   "ro": "n",
+   "el": "n",
+   "hr": "n",
+   "no": "n",
+   "cs": "n"
+  },
+  "pv_col_median": {
+   "en": "Median",
+   "ro": "Mediana",
+   "el": "Διάμεσος",
+   "hr": "Medijan",
+   "no": "Median",
+   "cs": "Medián"
+  },
+  "pv_col_range": {
+   "en": "Range",
+   "ro": "Interval",
+   "el": "Εύρος",
+   "hr": "Raspon",
+   "no": "Spenn",
+   "cs": "Rozsah"
+  },
+  "pv_col_date": {
+   "en": "Date",
+   "ro": "Data",
+   "el": "Ημερομηνία",
+   "hr": "Datum",
+   "no": "Dato",
+   "cs": "Datum"
+  },
+  "pv_col_point": {
+   "en": "Point",
+   "ro": "Punct",
+   "el": "Σημείο",
+   "hr": "Točka",
+   "no": "Punkt",
+   "cs": "Bod"
+  },
+  "pv_centre": {
+   "en": "Lake centre",
+   "ro": "Mijlocul lacului",
+   "el": "Κέντρο λίμνης",
+   "hr": "Središte jezera",
+   "no": "Midt i innsjøen",
+   "cs": "Střed jezera"
+  },
+  "pv_costi": {
+   "en": "Costi village",
+   "ro": "Satul Costi",
+   "el": "Χωριό Costi",
+   "hr": "Selo Costi",
+   "no": "Landsbyen Costi",
+   "cs": "Obec Costi"
+  },
+  "pv_dam": {
+   "en": "Lake dam",
+   "ro": "Barajul lacului",
+   "el": "Φράγμα λίμνης",
+   "hr": "Brana jezera",
+   "no": "Demningen",
+   "cs": "Hráz jezera"
+  },
+  "pv_p_total_p": {
+   "en": "Total phosphorus",
+   "ro": "Fosfor total",
+   "el": "Ολικός φώσφορος",
+   "hr": "Ukupni fosfor",
+   "no": "Totalfosfor",
+   "cs": "Celkový fosfor"
+  },
+  "pv_p_phosphate_p": {
+   "en": "Phosphate (P-PO₄)",
+   "ro": "Fosfat (P-PO₄)",
+   "el": "Φωσφορικά (P-PO₄)",
+   "hr": "Fosfat (P-PO₄)",
+   "no": "Fosfat (P-PO₄)",
+   "cs": "Fosforečnany (P-PO₄)"
+  },
+  "pv_p_total_n": {
+   "en": "Total nitrogen",
+   "ro": "Azot total",
+   "el": "Ολικό άζωτο",
+   "hr": "Ukupni dušik",
+   "no": "Totalnitrogen",
+   "cs": "Celkový dusík"
+  },
+  "pv_p_nitrate_n": {
+   "en": "Nitrate (N-NO₃)",
+   "ro": "Nitrați (N-NO₃)",
+   "el": "Νιτρικά (N-NO₃)",
+   "hr": "Nitrati (N-NO₃)",
+   "no": "Nitrat (N-NO₃)",
+   "cs": "Dusičnany (N-NO₃)"
+  },
+  "pv_p_ammonium_n": {
+   "en": "Ammonium (N-NH₄)",
+   "ro": "Amoniu (N-NH₄)",
+   "el": "Αμμώνιο (N-NH₄)",
+   "hr": "Amonij (N-NH₄)",
+   "no": "Ammonium (N-NH₄)",
+   "cs": "Amonium (N-NH₄)"
+  },
+  "pv_p_secchi": {
+   "en": "Secchi depth",
+   "ro": "Transparența Secchi",
+   "el": "Βάθος Secchi",
+   "hr": "Secchijeva dubina",
+   "no": "Siktedyp",
+   "cs": "Secchiho hloubka"
+  },
+  "pv_p_dissolved_oxygen": {
+   "en": "Dissolved oxygen",
+   "ro": "Oxigen dizolvat",
+   "el": "Διαλυμένο οξυγόνο",
+   "hr": "Otopljeni kisik",
+   "no": "Løst oksygen",
+   "cs": "Rozpuštěný kyslík"
+  },
+  "pv_p_ph": {
+   "en": "pH",
+   "ro": "pH",
+   "el": "pH",
+   "hr": "pH",
+   "no": "pH",
+   "cs": "pH"
+  },
+  "pv_p_conductivity": {
+   "en": "Conductivity",
+   "ro": "Conductivitate",
+   "el": "Αγωγιμότητα",
+   "hr": "Vodljivost",
+   "no": "Ledningsevne",
+   "cs": "Vodivost"
+  },
+  "pv_p_tss": {
+   "en": "Suspended solids",
+   "ro": "Suspensii solide",
+   "el": "Αιωρούμενα στερεά",
+   "hr": "Suspendirane tvari",
+   "no": "Suspendert stoff",
+   "cs": "Nerozpuštěné látky"
+  },
+  "pv_mgr": {
+   "en": "Lake background (confidential ProCleanLakes data {years}): {cls} · total P {tp} µg/L · Secchi {sd} m · N:P {np}. Cyanobacteria are favoured, so a chlorophyll alert here is credible.",
+   "ro": "Fondul lacului (date ProCleanLakes confidențiale {years}): {cls} · P total {tp} µg/L · Secchi {sd} m · N:P {np}. Cianobacteriile sunt favorizate, deci o alertă de clorofilă aici e credibilă.",
+   "el": "Υπόβαθρο λίμνης (εμπιστευτικά δεδομένα ProCleanLakes {years}): {cls} · ολικός P {tp} µg/L · Secchi {sd} m · N:P {np}. Τα κυανοβακτήρια ευνοούνται, άρα μια ειδοποίηση χλωροφύλλης εδώ είναι αξιόπιστη.",
+   "hr": "Pozadina jezera (povjerljivi podaci ProCleanLakes {years}): {cls} · ukupni P {tp} µg/L · Secchi {sd} m · N:P {np}. Cijanobakterije su u prednosti, pa je upozorenje o klorofilu ovdje vjerodostojno.",
+   "no": "Innsjøens bakgrunn (konfidensielle ProCleanLakes-data {years}): {cls} · total P {tp} µg/L · Secchi {sd} m · N:P {np}. Cyanobakterier favoriseres, så et klorofyllvarsel her er troverdig.",
+   "cs": "Pozadí jezera (důvěrná data ProCleanLakes {years}): {cls} · celkový P {tp} µg/L · Secchi {sd} m · N:P {np}. Sinice jsou zvýhodněny, takže výstraha na chlorofyl je zde věrohodná."
+  },
   "chl_detail": {
    "en": "Chlorophyll-a {v} µg/L (usual {u})",
    "ro": "Clorofilă a {v} µg/L (de obicei {u})",

@@ -142,7 +142,8 @@ def block(name: str, title: str, desc: str) -> str:
         f'<meta name="description" content="{esc(desc)}">',
         '<meta name="robots" content="index, follow, max-image-preview:large">',
         '<meta name="theme-color" content="#0b111b">',
-        '<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">',
+        '<link rel="icon" href="assets/favicon.ico" sizes="any">',
+        '<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">',
         '<link rel="apple-touch-icon" href="assets/icon-180.png">',
     ]
     for l in LANGS:

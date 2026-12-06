@@ -55,7 +55,7 @@ node pipeline/record_demo.js build/video --lang en   # the backup video, caption
 | Sentinel-2 L2A, tile 35TNL, Dec 2025 to Dec 2026 (AWS Open Data COGs) | `ingest_sentinel2.py` | real; chlorophyll and turbidity are uncalibrated estimates | one value per zone, parameter and pass (NDCI, chl_a, turbidity) |
 | Galați weather station, WMO 15310 (NOAA GHCN-Daily) | `ingest_weather.py` | real, measured | daily air temperature (mean, max, min) and rain |
 | Open-Meteo archive (option) | `ingest_weather.py --source open_meteo` | real, modelled (ERA5) | adds wind and solar radiation |
-| ProCleanLakes hackathon database (Excel from the organisers, Dec 2026) | `import_pcl_database.py` | real; published studies only, confidential rows left out | Brateș water samples 2010-2023 |
+| ProCleanLakes hackathon database (Excel from the organisers, Dec 2026) | `import_pcl_database.py` | real; published rows public, confidential rows (2020-2023) in `data/private/` only | Brateș water samples 2010-2023 |
 | Other organiser files (WP1, ICRA/PANGAEA) | `import_organiser.py` | real when we receive them | any parameter, units normalised |
 | PelaNode buoys PN-01..03 | `simulate_buoy.py` | **simulated** | 15-minute readings and camera events for 16-22 Aug 2026 |
 | Copernicus Lake Water Quality | `check_copernicus_lwq.py` | not used for now | see [docs/decisions/copernicus-lwq.md](docs/decisions/copernicus-lwq.md) |
@@ -109,7 +109,7 @@ Each file in `data/tables/` is one table with the same columns the PostgreSQL ta
 
 To change a column, edit `pipeline/lakewatch_data/model.py` and run `python pipeline/build_all.py`; the tests fail if the generated files are stale.
 
-The organisers' Excel file is kept in `data/private/`, which git ignores: it contains unpublished, confidential monitoring data, and everything in `data/tables/` is public on GitHub Pages.
+The organisers' Excel file is kept in `data/private/`, which git ignores: it contains unpublished, confidential monitoring data, and everything in `data/tables/` is public on GitHub Pages. The organisers allowed the confidential rows in the demo on condition they are not made public, so `import_pcl_database.py` writes them to `data/private/pcl_confidential.json` and `build_private.py` to `data/private/confidential.js`. The dashboard loads that file only in the Manager and Researcher views (never in the Public view), shows it on screen only, and the public site does not have it. `make_offline_package.py --with-confidential` adds it to a `-CONFIDENTIAL` zip for the demo laptop only.
 
 ## Analysis
 

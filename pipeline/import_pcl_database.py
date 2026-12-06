@@ -17,9 +17,12 @@ How the sheet is read:
 - the SEDIMENT block and the biological sheet are not imported (not water-column
   values we compare against the satellite)
 
-Rows whose author is "Confidential data - unpublished" are SKIPPED by default,
-because data/tables/ is published on GitHub Pages. Use --include-confidential
-only after the organisers allow publishing them.
+Rows whose author is "Confidential data - unpublished" NEVER go to data/tables/,
+because data/tables/ is published on GitHub Pages. The organisers (Alexandru,
+Dec 2026) allowed using them in the demo on condition they are not made public,
+so they are written to data/private/pcl_confidential.json (git-ignored) and
+shown only in the Manager and Researcher views of a local copy (see
+pipeline/build_private.py). --skip-confidential leaves them out entirely.
 
 The workbook itself is not committed: keep it in data/private/ (git-ignored).
 
@@ -189,21 +192,44 @@ def load(path: Path, include_confidential: bool, lake_id: str = "brates") -> tup
     return out, stats
 
 
+PRIVATE_OUT = Path(__file__).resolve().parents[1] / "data" / "private" / "pcl_confidential.json"
+
+
+def is_confidential(row: dict) -> bool:
+    return CONFIDENTIAL in row["license"].lower()
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("xlsx", type=Path)
-    ap.add_argument("--include-confidential", action="store_true",
-                    help="also import 'Confidential data - unpublished' rows (they become public on GitHub Pages)")
+    ap.add_argument("--skip-confidential", action="store_true",
+                    help="do not write the confidential rows to data/private/ either")
+    ap.add_argument("--private-out", type=Path, default=PRIVATE_OUT, help=argparse.SUPPRESS)
     args = ap.parse_args()
-    rows, stats = load(args.xlsx, args.include_confidential, "brates")
+    every, stats = load(args.xlsx, not args.skip_confidential, "brates")
+    rows = [r for r in every if not is_confidential(r)]       # public: data/tables/ (GitHub Pages)
+    secret = [r for r in every if is_confidential(r)]         # private: data/private/ only
+    if not args.skip_confidential:
+        write_private(secret, args.private_out, args.xlsx.name)
+        print(f"{len(secret)} confidential rows -> {args.private_out} (git-ignored, never published)")
     years = sorted({r["observed_at"][:4] for r in rows})
     replace_rows("observation", rows, ID_PREFIX, meta_key="pcl_database", sort_key="observed_at", meta_value={
         "script": "pipeline/import_pcl_database.py", "file": args.xlsx.name, "sheet": SHEET,
-        "confidential_included": args.include_confidential, "years": f"{years[0]}-{years[-1]}" if years else "",
+        "confidential_included": False, "years": f"{years[0]}-{years[-1]}" if years else "",
     })
     for k, v in stats.items():
         print(f"{k}: {v}")
     print(f"{len(rows)} observation rows, years {', '.join(years)}")
+
+
+def write_private(rows: list[dict], out: Path, source_file: str) -> None:
+    import json
+
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({
+        "note": "CONFIDENTIAL - ProCleanLakes unpublished monitoring. Use in the demo only; never publish or commit.",
+        "file": source_file, "sheet": SHEET, "rows": sorted(rows, key=lambda r: (r["observed_at"], r["id"])),
+    }, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":

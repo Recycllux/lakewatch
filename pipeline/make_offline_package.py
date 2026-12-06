@@ -7,6 +7,12 @@ ignores) plus a short START-AICI.txt. Unzipped anywhere, the site works without 
 Only the satellite base map needs internet; without it the map shows a grid and every layer still works.
 
 Run:  python pipeline/make_offline_package.py [--out build]
+      python pipeline/make_offline_package.py --with-confidential   (demo laptop only: see below)
+
+--with-confidential adds the one private file data/private/confidential.js (the organisers' unpublished
+Brateș monitoring, shown only in the Manager and Researcher views). The organisers allowed it in the demo
+on condition it is not made public, so that zip is named ...-CONFIDENTIAL.zip and must stay on the demo
+laptop: never upload it, attach it to the submission or share it.
 Check the result with:  node pipeline/tests/e2e_offline.js <unzipped folder>
 """
 from __future__ import annotations
@@ -20,6 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 NEVER = ("data/private/", ".env", "credentials")
+PRIVATE_JS = "data/private/confidential.js"   # added only with --with-confidential
 
 START = """PelaNode LakeWatch - copia offline (fara internet)
 =================================================
@@ -50,6 +57,8 @@ def tracked_files() -> list[str]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", default=str(ROOT / "build"))
+    ap.add_argument("--with-confidential", action="store_true",
+                    help="add data/private/confidential.js (demo laptop only; never share that zip)")
     args = ap.parse_args()
     files = tracked_files()
     bad = [f for f in files if any(f.startswith(n) or n in f for n in NEVER)]
@@ -59,11 +68,18 @@ def main() -> int:
     version = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
-    zpath = out_dir / f"lakewatch-offline-{date.today().isoformat()}.zip"
+    private = ROOT / PRIVATE_JS
+    if args.with_confidential and not private.exists():
+        print(f"{PRIVATE_JS} not found: run import_pcl_database.py and build_private.py first", file=sys.stderr)
+        return 1
+    suffix = "-CONFIDENTIAL" if args.with_confidential else ""
+    zpath = out_dir / f"lakewatch-offline-{date.today().isoformat()}{suffix}.zip"
     top = "lakewatch"
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for f in files:
             z.write(ROOT / f, f"{top}/{f}")
+        if args.with_confidential:
+            z.write(private, f"{top}/{PRIVATE_JS}")
         z.writestr(f"{top}/START-AICI.txt", START.format(version=version or "?", made=date.today().isoformat()).replace("\n", "\r\n"))
     print(f"{zpath}  ({len(files) + 1} files, {zpath.stat().st_size / 1e6:.1f} MB, version {version})")
     return 0

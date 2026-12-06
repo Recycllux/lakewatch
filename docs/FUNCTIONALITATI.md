@@ -69,7 +69,7 @@ LakeWatch observă un lac din satelit (Sentinel-2) și din geamanduri PelaNode, 
 | Sentinel-2 L2A Brateș | **real** | 109 zile cu treceri între 5 dec. 2025 și 2 dec. 2026, cu 595 de valori pentru fiecare parametru (NDCI, clorofilă-a, turbiditate). |
 | Clorofila-a din satelit | **real, dar estimare** | Formula Mishra & Mishra (2012) nu e calibrată pentru Brateș. Se citește ca schimbare față de normalul lacului, nu ca valoare de laborator. |
 | Vremea Galați (NOAA GHCN, stația 15310) | **real, măsurat** | 1.341 de valori zilnice: temperatura medie, maximă și minimă și precipitațiile. |
-| Baza de date ProCleanLakes (Excel de la organizatori) | **real, doar studii publicate** | 150 de observații pentru Brateș din 2010, 2022 și 2023. Rândurile „Confidential data - unpublished” sunt lăsate deoparte. |
+| Baza de date ProCleanLakes (Excel de la organizatori) | **real** | 150 de observații publicate pentru Brateș din 2010, 2022 și 2023, publice. Plus 629 de valori confidențiale (39 de probe, 2020–2023), folosite cu acordul organizatorilor doar în vederile Manager și Cercetător, niciodată publicate. |
 | Lacul Zaghen (Tulcea) | **real** | 380 de valori Sentinel-2 și conturul găsit în 115 imagini (tile 35TPL). Nu are geamanduri și nici date de teren. |
 | Lacul Snagov (rularea „Adaugă un lac”) | **real** | 308 produse găsite, 145 citite, 38 de treceri senine, mediana 40,2 µg/L și 5 treceri portocalii. |
 | Geamandurile PN-01..03 | **simulat** | 2.016 citiri la 15 minute (16–22 aug. 2026) și 196 de evenimente de cameră. Toate au `simulated: true`. |
@@ -131,7 +131,9 @@ assets/
   cost.js               calculul costurilor (aceeași formulă ca în Python)
   present.js            modul de prezentare
   info-pages.js / .css  drumul după hackathon, DCA și autoritatea de bazin
-  favicon.svg, icon-180.png, icon-512.png, og-image.jpg   pictograma site-ului și imaginea pentru distribuire
+  favicon.ico, favicon-32/64.png, icon-180.png, icon-512.png   pictograma LakeNexus (favicon și ecranul telefonului)
+  lakenexus-logo-dark.png, lakenexus-logo.png   logo-ul LakeNexus (pe fond închis, în antet / pe fond deschis)
+  og-image.jpg          imaginea pentru distribuire
   vendor/               Leaflet 1.9.4 (BSD-2), geotiff.js 2.1.3 (MIT), păstrate local
 data/
   raw/                  fișierele sursă (OSM, statistici Sentinel-2, vreme, organizatori)
@@ -197,7 +199,7 @@ LWQ rămâne o verificare independentă pentru după hackathon.
 - Data lipsă e completată (ziua 15 sau 1 iulie), iar rândul e marcat „suspect”.
 - Valorile „<LOQ” sunt sărite, iar virgula zecimală e acceptată.
 - Doar punctul „middle of the lake” poate fi plasat (în zona centrală, aproximativ). „Costi village” și „lake dam” nu au coordonate în fișier.
-- **Rândurile „Confidential data - unpublished” sunt sărite implicit.** Opțiunea `--include-confidential` se folosește doar după acordul organizatorilor.
+- **Rândurile „Confidential data - unpublished” nu intră niciodată în `data/tables/`.** Alexandru (organizatori) a permis pe 6 decembrie folosirea lor în demo, cu condiția să nu fie făcute publice. Importul le scrie în `data/private/pcl_confidential.json` (ignorat de git), iar `build_private.py` face din ele `data/private/confidential.js`. `--skip-confidential` le lasă complet deoparte.
 - Rezultatul: 150 de observații pentru 30 de parametri (de exemplu temperatura apei, pH, PO₄, nitrați, nitriți, amoniu, fier, mangan, aluminiu, fenoli).
 
 ### Fișierele organizatorilor (`import_organiser.py`)
@@ -775,7 +777,13 @@ Toate paginile au fost verificate automat (Playwright) la 320, 360, 390, 414, 76
 
 ## 16. Securitate și date confidențiale
 
-- **Excelul organizatorilor nu se publică.** Stă în `data/private/`, ignorat de git (`.gitignore`). Importul sare rândurile „Confidential data - unpublished”, iar `--include-confidential` se folosește doar după acordul organizatorilor (se așteaptă acordul lui Alexandru).
+- **Excelul organizatorilor nu se publică.** Stă în `data/private/`, ignorat de git (`.gitignore`).
+- **Datele confidențiale (acordul lui Alexandru din 6 dec.: se pot folosi în demo, dar nu se fac publice):**
+  - stau doar în `data/private/` (`pcl_confidential.json` și `confidential.js`), deci nu ajung pe GitHub Pages;
+  - tabloul de bord le cere doar în vederile Manager și Cercetător; vederea Public nu le încarcă deloc;
+  - se văd doar pe ecran, marcate „CONFIDENȚIAL · NU SE PUBLICĂ”, fără buton de descărcare; nu intră în `data/tables/`, `data/exports/`, `data/bundle.js` sau rapoarte;
+  - zip-ul offline obișnuit nu le conține; `make_offline_package.py --with-confidential` face `...-CONFIDENTIAL.zip`, doar pentru laptopul de demo, care nu se trimite nimănui;
+  - testul `test_private_folder_is_never_published` verifică toate acestea.
 - **Datele personale nu intră în depozit.** Tabelele `subscription` și `citizen_report` sunt goale, iar un test din `test_dashboard.py` verifică asta. Ce introduce publicul rămâne doar în browserul lui.
 - **Nicio cheie API** în cod. Toate sursele folosite (AWS Open Data, NOAA, Open-Meteo, OSM, tile-urile Esri) merg fără cont.
 - **Nu se trimite nimic.** SMS-urile și e-mailurile sunt simulate, iar „Întreabă lacul” nu trimite textul nicăieri.
@@ -860,7 +868,6 @@ python pipeline/build_all.py
 
 ## 20. Ce rămâne deschis
 
-- **Acordul organizatorilor (Alexandru)** pentru rândurile confidențiale din Excel. Până atunci importul le sare.
 - **Prețurile reale PelaNode** (corp, sondă, cameră, durata de viață, întreținere, date mobile, vizite de service), pe lista Sorinei (`lakewatch-todo/lista-sorina.md` în fișierele proiectului). Anexa tehnică dă circa 1.700–2.100 € pentru un nod de bază și 1.500–2.500 € pentru fiecare fluorimetru Cyclops.
 - **Datele organizatorilor** (WP1, ICRA): stațiile, punctele și eventual clorofila-a de teren, pentru verificarea normalului din satelit.
 - **Confirmarea cu Apele Române** a bazinelor pentru Zaghen și Snagov și a oficiului local pentru Snagov.

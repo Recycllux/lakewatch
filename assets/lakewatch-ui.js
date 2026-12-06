@@ -1027,6 +1027,78 @@
 
     mainEl.append(pub, res);
 
+    // ----- confidential organiser data (ProCleanLakes, unpublished 2020-2023) -----
+    // The organisers allowed it in the demo on condition it is not made public. It lives in data/private/
+    // (git-ignored, so never on GitHub Pages), is loaded only for the Manager and Researcher views, never for
+    // the Public view, and is shown on screen only: no download, not in any CSV.
+    let privAsked = false;
+    const loadPrivate = () => {
+      if (privAsked) return;
+      privAsked = true;
+      const s = document.createElement("script");
+      s.src = "data/private/confidential.js";
+      s.onload = () => { if (window.LW_PRIVATE && U.pv_title) renderPrivate(window.LW_PRIVATE); };
+      s.onerror = () => s.remove();   // the public site has no such file: show nothing
+      document.head.append(s);
+    };
+    const num = (x, nd) => x == null ? "–" : nd == null ? String(x) : Number(x).toFixed(nd);
+    const renderPrivate = P => {
+      const t = P.trophic || {};
+      const cls = t.class && U["pv_" + t.class] ? t.class : null;
+      const badge = () => { const b = el("span", "lw-badge lw-conf", T("pv_badge")); b.setAttribute("title", P.condition || ""); return b; };
+      // Researcher: the full panel, at the top of the left card
+      const box = el("div", "lw-priv");
+      const head = el("div", "lw-row"); head.append(badge());
+      box.append(head, el("div", "lw-h2", T("pv_title", { years: P.years })),
+        el("div", "lw-note", T("pv_cond", { s: P.n_samples, v: P.n_values })));
+      const kpis = el("div", "lw-pk");
+      const kpi = (label, value) => { const k = el("div", "k"); k.append(el("div", "l", T(label)), el("div", "v", value)); kpis.append(k); };
+      if (cls) kpi("pv_state", T("pv_" + cls));
+      kpi("pv_tp", `${num(t.tp_mean_ug, 0)} µg/L`);
+      kpi("pv_secchi", `${num(t.secchi_mean_m, 2)} m`);
+      kpi("pv_np", num(t.np_median, 1));
+      box.append(kpis);
+      if (t.tp_mean_ug) box.append(el("div", "lw-note", T("pv_why", { x: (t.tp_mean_ug / 100).toFixed(1) })));
+      const table = (cols, rows) => {
+        const w = el("div", "lw-tbl lw-ptbl"), tb_ = el("table"), th = el("thead"), hr = el("tr");
+        cols.forEach(c => hr.append(el("th", "", c))); th.append(hr); tb_.append(th);
+        const body = el("tbody");
+        rows.forEach(r => { const tr_ = el("tr"); r.forEach(v => tr_.append(el("td", "", v))); body.append(tr_); });
+        tb_.append(body); w.append(tb_); return w;
+      };
+      box.append(el("div", "lw-h2", T("pv_params")), table(
+        ["pv_col_param", "pv_col_n", "pv_col_median", "pv_col_range"].map(k => T(k)),
+        (P.params || []).map(p => [
+          (U["pv_p_" + p.parameter] ? T("pv_p_" + p.parameter) : p.parameter) + (p.unit ? ` (${p.unit})` : ""),
+          String(p.n), num(p.median, p.median >= 100 ? 0 : 2), `${num(p.min, p.min >= 100 ? 0 : 2)} – ${num(p.max, p.max >= 100 ? 0 : 2)}`])));
+      box.append(el("div", "lw-h2", T("pv_samples")), table(
+        [T("pv_col_date"), T("pv_col_point"), "TP (µg/L)", "TN (mg/L)", "Secchi (m)", "O₂ (mg/L)"],
+        (P.samples || []).slice().reverse().map(s => [s.date + (s.exact ? "" : " ~"), s.point ? T("pv_" + s.point) : "–",
+          num(s.total_p, 0), num(s.total_n, 2), num(s.secchi, 2), num(s.dissolved_oxygen, 1)])));
+      qL.insertBefore(box, qL.children[2] || null);
+      // Manager: one line under the case evidence
+      const ev = document.querySelector('#tab-alert [data-lw="evidenceHead"]');
+      const grid = ev && ev.nextElementSibling;
+      if (grid && cls) {
+        const line = el("div", "lw-pline");
+        line.append(badge(), el("span", "", T("pv_mgr", { years: P.years, cls: per("pv_" + cls),
+          tp: num(t.tp_mean_ug, 0), sd: num(t.secchi_mean_m, 2), np: num(t.np_median, 1) })));
+        grid.after(line);
+      }
+    };
+    const pcss = document.createElement("style");
+    pcss.textContent = `
+      .lw-badge.lw-conf{background:rgba(244,63,94,.12);color:#fda4af;border-color:rgba(244,63,94,.45)}
+      .lw-priv{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:14px;border:1px dashed rgba(244,63,94,.45);background:rgba(244,63,94,.04)}
+      .lw-pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+      .lw-pk .k{background:#172030;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:8px 10px}
+      .lw-pk .l{font-size:13px;color:#94a3b8}.lw-pk .v{font-size:20px;font-weight:800;color:#fff}
+      .lw-ptbl{flex:none;min-height:0;max-height:260px}
+      .lw-pline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px;font-size:14px;line-height:1.35;color:#cbd5e1}
+      .lw-pline .lw-badge{font-size:11px;padding:2px 8px}
+    `;
+    document.head.append(pcss);
+
     // ----- switching -----
     const VIEWS = ["manager", "research", "public"];
     const show = v => {
@@ -1034,6 +1106,7 @@
       root.classList.toggle("lw-v-public", v === "public");
       root.classList.toggle("lw-v-research", v === "research");
       if (v === "public") { renderSubs(); renderReps(); }
+      else loadPrivate();
       if (v === "manager" && typeof leafletMap !== "undefined" && leafletMap) setTimeout(() => leafletMap.invalidateSize(), 40);
       const h = v === "manager" ? "" : "#" + v;
       if (location.hash !== h) history.replaceState(null, "", h || location.pathname + location.search);
@@ -1045,6 +1118,7 @@
     };
     window.addEventListener("hashchange", fromHash);
     fromHash();
+    if (location.hash.slice(1) !== "public") loadPrivate();
   }
 
   // ---------- 21 / 22: the alert that was sent, and the monthly report ----------
