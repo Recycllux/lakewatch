@@ -142,7 +142,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .tab-panel{gap:var(--space-4)!important;height:auto!important;min-height:0!important}
 /* overview (built by lakewatch-layout.js) */
 .lwx-old{display:none!important}
-html.lwx-on #tab-alert.active{display:block!important;height:auto!important;overflow:visible!important;padding:0!important}
+html.lwx-on:not(.lw-v-public):not(.lw-v-research) #tab-alert.active{display:block!important;height:auto!important;overflow:visible!important;padding:0!important}
 .lwx{display:flex;flex-direction:column;gap:var(--space-5)}
 .lwx-row{display:grid;gap:var(--space-4);align-items:start}
 .lwx-row-2{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
@@ -403,9 +403,9 @@ html,body{background:var(--color-page)!important}
 .viewport-shell :is(.lw-jump,.lwx-other):not(#lw-x):not(#lw-y){background:var(--color-error-bg)!important;color:var(--color-error)!important;border-color:var(--color-error)!important;box-shadow:0 2px 0 #7A1A14!important}
 /* icons tell what each button does */
 .viewport-shell .lw-btn:not(#lw-x)::before{display:inline-block!important;font-weight:800;line-height:1}
-.viewport-shell .lw-btn.confirm:not(#lw-x)::before{content:"✓"}
-.viewport-shell .lw-btn.dismiss:not(#lw-x)::before{content:"✕"}
-.viewport-shell .lw-btn.send_team:not(#lw-x)::before{content:"➜"}
+.viewport-shell .lw-review .lw-btn.confirm:not(#lw-x)::before{content:"✓"}
+.viewport-shell .lw-review .lw-btn.dismiss:not(#lw-x)::before{content:"✕"}
+.viewport-shell .lw-review .lw-btn.send_team:not(#lw-x)::before{content:"➜"}
 .viewport-shell :is(.lwx-link,.lw-jump,.lwx-other):not(#lw-x)::after{content:"→";font-weight:800;margin-left:2px}
 .lwx-other>span:last-child{display:none}
 .lwx-link{padding:0 var(--space-3)!important}
