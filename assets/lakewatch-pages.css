@@ -143,3 +143,4 @@ body:has(#page.page) , body:has(#page.page) main{background:var(--color-bg)!impo
 #page.page{background:var(--color-bg)!important}
 .gov-logo{height:40px;width:auto;display:block}
 .gov-brand-name{border-left:1px solid var(--color-divider);padding-left:var(--space-3)}
+.gov-brand-name b:empty{display:none}

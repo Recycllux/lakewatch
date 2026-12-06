@@ -6,7 +6,7 @@ this file holds the structure, the dates and the links. Costs are computed from 
 from . import costs
 
 SOURCES = {
-    "annex": {"label": "PelaNode LakeNexus, technical annex (section 2: phased roadmap)", "url": None},
+    "annex": {"label": "LakeNexus, technical annex (section 2: phased roadmap)", "url": None},
     "concept": {"label": "PelaNode product and venture concept (5.7 version path; funding fit)", "url": None},
     "aba": {"label": "Apele Române, ABA Prut-Bârlad, Galați water management system (document LI-465)",
             "url": "https://rowater.ro/wp-content/uploads/2023/10/LI-465-A4-ABA-Prut-Barlad-Galati-2023.01.30.pdf"},

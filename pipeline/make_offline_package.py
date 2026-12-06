@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NEVER = ("data/private/", ".env", "credentials")
 PRIVATE_JS = "data/private/confidential.js"   # added only with --with-confidential
 
-START = """PelaNode LakeNexus - copia offline (fara internet)
+START = """LakeNexus - copia offline (fara internet)
 =================================================
 
 1. Dezarhivati tot folderul (de exemplu pe Desktop). Nu deschideti fisierele direct din zip.

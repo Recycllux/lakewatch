@@ -43,7 +43,7 @@
       const s = R.sources[id];
       const li = el("li");
       if (s.url) { const a = el("a", "", s.label); a.href = s.url; a.target = "_blank"; a.rel = "noopener"; li.append(a); }
-      else li.append(id === "annex" ? "PelaNode LakeNexus: " + t("rm_src_annex") : id === "concept" ? "PelaNode: " + t("rm_src_concept") : s.label);
+      else li.append(id === "annex" ? "LakeNexus: " + t("rm_src_annex") : id === "concept" ? "PelaNode: " + t("rm_src_concept") : s.label);
       ol.append(li);
     });
     box.append(ol);

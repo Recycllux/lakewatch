@@ -34,7 +34,7 @@ const C = {
     cost: "Per lake per year: classic €6,240, LakeNexus by satellite €3,364. The prices are on the page, with sources.",
     add: "Any lake in 5 minutes: draw its shore, the browser reads a year of free Sentinel-2. Recorded run: Lake Snagov.",
     ask: "Ask the lake, in any of six languages. No AI service and no internet: the answer comes from the data.",
-    end: "PelaNode LakeNexus: problems caught in days, not months, and the next step is clear. Thank you.",
+    end: "LakeNexus: problems caught in days, not months, and the next step is clear. Thank you.",
   },
   ro: {
     open: "LakeNexus, Lacul Brateș, Galați. 22 august 2026, 13:00. Sentinel-2 și vremea sunt reale; geamandurile sunt simulate și marcate.",
@@ -51,7 +51,7 @@ const C = {
     cost: "Pe lac pe an: clasic 6.240 €, LakeNexus din satelit 3.364 €. Prețurile sunt pe pagină, cu surse.",
     add: "Orice lac în 5 minute: desenezi malul, iar browserul citește un an de Sentinel-2 gratuit. Rularea înregistrată: Snagov.",
     ask: "Întreabă lacul, în oricare din cele șase limbi. Fără serviciu AI și fără internet: răspunsul vine din date.",
-    end: "PelaNode LakeNexus: problemele prinse în zile, nu în luni, cu pasul următor clar. Mulțumim.",
+    end: "LakeNexus: problemele prinse în zile, nu în luni, cu pasul următor clar. Mulțumim.",
   },
 }[LANG] || {};
 

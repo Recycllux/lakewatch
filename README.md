@@ -1,4 +1,4 @@
-# PelaNode LakeNexus
+# LakeNexus
 
 Early detection of algae anomalies on Lake Brateș (Galați) for the ProCleanLakes hackathon, 14 Dec 2026. All data in this repository is simulated unless a row says otherwise.
 

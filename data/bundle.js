@@ -8062,7 +8062,7 @@ window.LAKEWATCH_DATA = {
  "roadmap": {
   "sources": {
    "annex": {
-    "label": "PelaNode LakeNexus, technical annex (section 2: phased roadmap)",
+    "label": "LakeNexus, technical annex (section 2: phased roadmap)",
     "url": null
    },
    "concept": {
@@ -18157,12 +18157,12 @@ window.LAKEWATCH_DATA = {
    "cs": "Zpět na přehled"
   },
   "rep_page": {
-   "en": "PelaNode LakeNexus · {month} · generated from the open data in the repository",
-   "ro": "PelaNode LakeNexus · {month} · generat din datele deschise din repository",
-   "el": "PelaNode LakeNexus · {month} · δημιουργήθηκε από τα ανοιχτά δεδομένα του αποθετηρίου",
-   "hr": "PelaNode LakeNexus · {month} · izrađeno iz otvorenih podataka u repozitoriju",
-   "no": "PelaNode LakeNexus · {month} · laget fra de åpne dataene i repositoriet",
-   "cs": "PelaNode LakeNexus · {month} · vytvořeno z otevřených dat v repozitáři"
+   "en": "LakeNexus · {month} · generated from the open data in the repository",
+   "ro": "LakeNexus · {month} · generat din datele deschise din repository",
+   "el": "LakeNexus · {month} · δημιουργήθηκε από τα ανοιχτά δεδομένα του αποθετηρίου",
+   "hr": "LakeNexus · {month} · izrađeno iz otvorenih podataka u repozitoriju",
+   "no": "LakeNexus · {month} · laget fra de åpne dataene i repositoriet",
+   "cs": "LakeNexus · {month} · vytvořeno z otevřených dat v repozitáři"
   },
   "months_full": {
    "en": [
@@ -21339,12 +21339,12 @@ window.LAKEWATCH_DATA = {
    "cs": "Otázky?"
   },
   "pr_12_sub": {
-   "en": "PelaNode by Recycllux · the app, the data and the code are open.",
-   "ro": "PelaNode by Recycllux · aplicația, datele și codul sunt deschise.",
-   "el": "PelaNode by Recycllux · η εφαρμογή, τα δεδομένα και ο κώδικας είναι ανοιχτά.",
-   "hr": "PelaNode by Recycllux · aplikacija, podaci i kod su otvoreni.",
-   "no": "PelaNode by Recycllux · appen, dataene og koden er åpne.",
-   "cs": "PelaNode by Recycllux · aplikace, data i kód jsou otevřené."
+   "en": "LakeNexus by Recycllux · the app, the data and the code are open.",
+   "ro": "LakeNexus by Recycllux · aplicația, datele și codul sunt deschise.",
+   "el": "LakeNexus by Recycllux · η εφαρμογή, τα δεδομένα και ο κώδικας είναι ανοιχτά.",
+   "hr": "LakeNexus by Recycllux · aplikacija, podaci i kod su otvoreni.",
+   "no": "LakeNexus by Recycllux · appen, dataene og koden er åpne.",
+   "cs": "LakeNexus by Recycllux · aplikace, data i kód jsou otevřené."
   },
   "rm_title": {
    "en": "The road after the hackathon",
