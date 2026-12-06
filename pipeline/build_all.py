@@ -20,6 +20,7 @@ import analyse  # noqa: E402
 import build_bundle  # noqa: E402
 import build_exports  # noqa: E402
 import build_geometry  # noqa: E402
+import build_private  # noqa: E402
 import build_schemas  # noqa: E402
 import import_organiser  # noqa: E402
 import onboard_zaghen  # noqa: E402
@@ -46,6 +47,7 @@ STEPS = [
     (onboard_zaghen, ["--offline"]),
     (build_exports, []),
     (build_bundle, []),
+    (build_private, []),   # data/private/confidential.js, git-ignored, only when the Excel is there
 ]
 
 if __name__ == "__main__":

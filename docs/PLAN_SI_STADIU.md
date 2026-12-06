@@ -25,7 +25,7 @@ Legendă: ✅ gata (pe `main`) · ⏳ în așteptare (depinde de altcineva) · �
 | 5 | Sentinel-2 pe 12 luni (176 de zile cu imagini, 86 utilizabile; înflorirea reală din 22 aug 2026) | ✅ | PR 2 |
 | 6 | Produsul Copernicus nu ajută pentru Brateș; rămânem pe procesarea proprie | ✅ | PR 2 |
 | 7 | Importul datelor organizatorilor: 150 de valori publicate | ✅ | PR 3 |
-| 7b | Datele confidențiale (42 de probe, 2020–2023, fosfor și azot) | ⏳ acordul lui Alexandru | – |
+| 7b | Datele confidențiale (39 de probe, 2020–2023, fosfor și azot): doar Manager și Cercetător, nepublicate | ✅ acordul lui Alexandru, 6 dec. | PR 28 |
 | 8 | Vremea măsurată la Galați | ✅ | PR 2 |
 | 9 | Simulatorul de geamanduri, cu scenariul A-17 | ✅ | PR 2 |
 
@@ -132,7 +132,6 @@ Legendă: ✅ gata (pe `main`) · ⏳ în așteptare (depinde de altcineva) · �
 - Opțional: linkuri sociale și un contact pentru datele structurate (Organization).
 
 **De la Alexandru / organizatori**
-- Acordul pentru datele confidențiale (7b).
 - Coordonatele punctelor „Costi village” și „lake dam” și ale surselor de poluare.
 - Clorofilă măsurată în Brateș, pentru calibrarea satelitului.
 - Confirmarea bazinelor pentru Zaghen și Snagov.
@@ -140,4 +139,4 @@ Legendă: ✅ gata (pe `main`) · ⏳ în așteptare (depinde de altcineva) · �
 **De la Sorina** (vezi `lakewatch-todo/lista-sorina.md`)
 - Prețurile reale PelaNode: geamandură, sondă, cameră, întreținere.
 
-**Estimare punctaj** (estimare internă, nu a juriului, detalii în `ESTIMARE_PUNCTAJ.md`): 83 din 100 acum, interval 80–87; 87–90 cu o scrisoare sau un citat de la un utilizator real, acordul pentru datele confidențiale și un consilier științific numit.
+**Estimare punctaj** (estimare internă, nu a juriului, detalii în `ESTIMARE_PUNCTAJ.md`): 84 din 100 acum (+1 pentru datele confidențiale), interval 80–87; 87–89 cu o scrisoare sau un citat de la un utilizator real, o comparație satelit–teren și un consilier științific numit.
