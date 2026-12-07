@@ -362,7 +362,7 @@
     const go = () => {
       if (!mini || !mapBox.offsetWidth) return;
       mini.invalidateSize();
-      if (miniBounds) mini.fitBounds(miniBounds, PAD); else if (current.d.center) mini.setView(current.d.center, current.d.zoom || 13);
+      if (miniBounds) mini.fitBounds(miniBounds, mapBox.offsetWidth < 560 ? { paddingTopLeft: [12, 12], paddingBottomRight: [Math.round(mapBox.offsetWidth * 0.12), 12] } : PAD); else if (current.d.center) mini.setView(current.d.center, current.d.zoom || 13);
     };
     now ? go() : setTimeout(go, 60);
   };
