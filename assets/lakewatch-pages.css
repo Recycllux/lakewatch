@@ -144,3 +144,32 @@ body:has(#page.page) , body:has(#page.page) main{background:var(--color-bg)!impo
 .gov-logo{height:40px;width:auto;display:block}
 .gov-brand-name{border-left:1px solid var(--color-divider);padding-left:var(--space-3)}
 .gov-brand-name b:empty{display:none}
+
+/* =====================================================================
+   UI/UX Pro Max pass (touch, small screens, affordances)
+   - touch screens: every control reaches the 44 px target (WCAG 2.5.5 / platform guidance)
+   - phones: top bar on one row, scrollable tabs show that they scroll
+   ===================================================================== */
+@media (pointer:coarse){
+  .role-chip,#langTrigger,#lw-lang,.lw-pick,.lw-flink,.lw-pres,a.tag.s,
+  .bar select,#bar select,.lw-ask .chip,.lw-ask button{min-height:var(--target-min)!important}
+  .lw-flink,.lw-pres,a.tag.s{display:inline-flex!important;align-items:center}
+  .leaflet-touch .leaflet-bar a{width:var(--target-min)!important;height:var(--target-min)!important;line-height:var(--target-min)!important}
+  .leaflet-control-layers label{min-height:var(--target-min)!important}
+  .leaflet-control-layers input{width:22px!important;height:22px!important}
+}
+.leaflet-container .leaflet-control-attribution{font-size:12px!important}
+@media (max-width:599px){
+  /* language picker sits beside the notice instead of on its own row */
+  .gov-topbar-in{flex-wrap:nowrap!important;align-items:center}
+  .gov-notice{flex:1 1 auto;min-width:0}
+  .gov-tools{flex:0 0 auto}
+}
+@media (max-width:599px){
+  /* the tagline is already in the top bar: on phones the header keeps only the logo */
+  .gov-brand-name span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap} /* hidden visually, still names the logo link */
+  .gov-brand-name{border-left:0;padding-left:0}
+  .gov-header-in{min-height:64px}
+  /* the navigation band scrolls sideways: fade the right edge so it reads as "more" */
+  .bar,#bar{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent);padding-right:40px!important}
+}

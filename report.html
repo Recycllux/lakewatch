@@ -206,7 +206,7 @@
       // no data: say so, do not invent a report
       const hd = el("header");
       const l = el("div");
-      l.append(el("div", "brand", "PELANODE LAKEWATCH"), el("h1", "", `${t("rep_doc")} · ${lakeName}`));
+      l.append(el("div", "brand", "LAKENEXUS"), el("h1", "", `${t("rep_doc")} · ${lakeName}`));
       const r = el("div"); r.append(el("span", "tag", t("rep_example")));
       hd.append(l, r); page.append(hd);
       page.append(el("p", "", t("rep_no_data")));
@@ -228,7 +228,7 @@
     // header
     const hd = el("header");
     const l = el("div");
-    l.append(el("div", "brand", "PELANODE LAKEWATCH"), el("h1", "", `${t("rep_doc")} · ${monthName(month)}`),
+    l.append(el("div", "brand", "LAKENEXUS"), el("h1", "", `${t("rep_doc")} · ${monthName(month)}`),
              el("div", "sub", `${t(isB ? "rep_lake" : "rep_lake_" + lake)} · ${t("rep_upto", { date: day(mEnd) })}`));
     const r = el("div"); r.style.textAlign = "right";
     r.append(el("span", "tag", isB ? `${t("real_satellite")} · ${t("simulated_buoys")}` : t("real_satellite")));

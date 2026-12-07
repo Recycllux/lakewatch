@@ -21027,12 +21027,12 @@ window.LAKEWATCH_DATA = {
    "cs": "Zpět na přehled"
   },
   "pr_1_eye": {
-   "en": "PELANODE LAKEWATCH · LAKE BRATEȘ, GALAȚI",
-   "ro": "PELANODE LAKEWATCH · LACUL BRATEȘ, GALAȚI",
-   "el": "PELANODE LAKEWATCH · ΛΙΜΝΗ BRATEȘ, ΓΚΑΛΑΤΣΙ",
-   "hr": "PELANODE LAKEWATCH · JEZERO BRATEȘ, GALAȚI",
-   "no": "PELANODE LAKEWATCH · BRATEȘ-SJØEN, GALAȚI",
-   "cs": "PELANODE LAKEWATCH · JEZERO BRATEȘ, GALAȚI"
+   "en": "LAKENEXUS · LAKE BRATEȘ, GALAȚI",
+   "ro": "LAKENEXUS · LACUL BRATEȘ, GALAȚI",
+   "el": "LAKENEXUS · ΛΙΜΝΗ BRATEȘ, ΓΚΑΛΑΤΣΙ",
+   "hr": "LAKENEXUS · JEZERO BRATEȘ, GALAȚI",
+   "no": "LAKENEXUS · BRATEȘ-SJØEN, GALAȚI",
+   "cs": "LAKENEXUS · JEZERO BRATEȘ, GALAȚI"
   },
   "pr_1_h": {
    "en": "Early warnings for a lake, from space, the surface and below",
