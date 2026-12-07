@@ -448,3 +448,8 @@ html,body{background:var(--color-page)!important}
   /* the floating "Ask the lake" button never hides the last lines of the page */
   .gov-footer{padding-bottom:88px}
 }
+@media (max-width:767px){
+  /* audience switch: one even, full-width segmented row instead of three chips pushed to the right */
+  .viewport-shell>header+div #roleChips{justify-content:stretch!important;padding-top:0!important;flex-wrap:nowrap!important}
+  .viewport-shell>header+div #roleChips .role-chip{flex:1 1 0;justify-content:center;text-align:center}
+}

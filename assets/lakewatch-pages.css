@@ -207,3 +207,7 @@ header.gov-header{display:block!important;padding:0!important;margin:0!important
 .bar>*,#bar>*{flex:0 0 auto}
 .bar>a,#bar>a{white-space:nowrap}
 main,.page{box-sizing:border-box!important}
+@media (max-width:599px){
+  /* a band holding pickers (report: lake, month) wraps instead of hiding them off the right edge */
+  .bar:has(select),#bar:has(select){flex-wrap:wrap!important;overflow-x:visible!important;-webkit-mask-image:none;mask-image:none;padding-right:var(--container-pad)!important}
+}
