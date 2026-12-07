@@ -1137,7 +1137,7 @@
       .lw-phone{background:#F5F7F9;border:1px solid rgba(28,35,43,0.22);border-radius:26px;padding:18px 14px 22px;display:flex;flex-direction:column;gap:8px}
       .lw-phone .who{font-size:13px;color:#4A5562;text-align:center}
       .lw-bubble{background:#F5F7F9;border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:15px;line-height:1.4;color:#1C232B}
-      .lw-mail{background:#FFFFFF;color:#F5F7F9;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.45}
+      .lw-mail{background:#FFFFFF;color:#1C232B;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.45}
       .lw-mail .meta{font-size:13px;color:#A3ADB8;border-bottom:1px solid #B9C2CC;padding-bottom:8px}
       .lw-mail .subj{font-weight:700;font-size:16px}
       .lw-mail a{color:#1d4ed8;font-weight:600}
@@ -1518,7 +1518,7 @@
         svg.append(S("rect", e.simulated
           ? { x: xa, y: Y.ep - 9, width: wd, height: 18, rx: 4, fill: "none", stroke: col, "stroke-dasharray": "4 3", "stroke-width": 1.5 }
           : { x: xa, y: Y.ep - 9, width: wd, height: 18, rx: 4, fill: col, "fill-opacity": .75 }));
-        const t = S("text", { x: xa, y: Y.ep - 15 - r * 15, fill: e.simulated ? "#7B8794" : "#FFFFFF", "font-size": 12, "font-weight": 700 }, e.id);
+        const t = S("text", { x: xa, y: Y.ep - 15 - r * 15, fill: e.simulated ? "#5B6672" : "#1C232B", "font-size": 12, "font-weight": 700 }, e.id);
         svg.append(t);
         if (e.simulated) svg.append(S("text", { x: xa, y: Y.ep + 24, fill: "#7B8794", "font-size": 11 }, T("cmp_sim")));
         // LakeNexus: from the day it is found to the end of the episode
