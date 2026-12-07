@@ -48,8 +48,9 @@ function initMap() {
     maxZoom: 18, attribution: "Imagery © Esri · Lake outline © OpenStreetMap contributors (ODbL)",
   }).addTo(map);
   layers = L.layerGroup().addTo(map);
-  const lake = L.geoJSON(db.lake.geojson);
-  map.fitBounds(lake.getBounds(), { padding: [20, 20] });
+  // Fit the first lake (Brateș): the table also holds Zaghen, ~100 km away, which would shrink Brateș to a dot.
+  const first = db.lake.geojson.features.find((f) => f.id === "brates") || db.lake.geojson.features[0];
+  map.fitBounds(L.geoJSON(first).getBounds(), { padding: [20, 20] });
 }
 
 function drawMap() {

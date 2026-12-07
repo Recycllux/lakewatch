@@ -1,14 +1,14 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --bg: #F5F7F9;
-  --panel: #F5F7F9;
-  --line: #E8F0FA;
-  --text: #e5ecf6;
-  --muted: #7B8794;
+  --panel: #FFFFFF;
+  --line: #D5DCE3;
+  --text: #1C232B;
+  --muted: #5B6672;
   --green: #2E8B57;
   --yellow: #E0A800;
   --red: #C8322B;
-  --accent: #38bdf8;
+  --accent: #0B57A4;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 * { box-sizing: border-box; }
@@ -72,11 +72,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .legend span { display: flex; align-items: center; gap: 8px; }
 .sym { width: 12px; height: 12px; flex: none; }
-.sym.sample { border: 2px dashed #FFFFFF; border-radius: 50%; }
+.sym.sample { border: 2px dashed #1C232B; border-radius: 50%; }
 .sym.node { background: var(--accent); border-radius: 3px; }
 
 .node-marker { background: var(--accent); border: 2px solid #FFFFFF; border-radius: 4px; box-shadow: 0 0 0 2px rgba(28,35,43,0.14); }
-.sample-label { background: none; border: 0; box-shadow: none; color: #1C232B; font-weight: 700; text-shadow: 0 0 3px #000000, 0 0 3px #000000; }
+.sample-label { background: none; border: 0; box-shadow: none; color: #1C232B; font-weight: 700; text-shadow: 0 0 3px #FFFFFF, 0 0 3px #FFFFFF; }
 .leaflet-tooltip.sample-label::before { display: none; }
 
 dialog { width: min(1100px, 94vw); max-height: 86vh; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 0; }
