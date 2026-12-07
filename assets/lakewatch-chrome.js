@@ -17,6 +17,8 @@
     textSize: ["Text size", "Mărime text", "Μέγεθος κειμένου", "Veličina teksta", "Tekststørrelse", "Velikost textu"],
     contrast: ["High contrast", "Contrast ridicat", "Υψηλή αντίθεση", "Visoki kontrast", "Høy kontrast", "Vysoký kontrast"],
     skip: ["Skip to main content", "Salt la conținutul principal", "Μετάβαση στο κύριο περιεχόμενο", "Preskoči na glavni sadržaj", "Gå til hovedinnhold", "Přeskočit na hlavní obsah"],
+    tagline: ["Early anomaly detection", "Detectare timpurie a anomaliilor", "Έγκαιρη ανίχνευση ανωμαλιών", "Rano otkrivanje anomalija", "Tidlig avviksdeteksjon", "Včasná detekce anomálií"],
+    langPick: ["Select language", "Alege limba", "Επιλογή γλώσσας", "Odaberi jezik", "Velg språk", "Vyberte jazyk"],
     home: ["LakeNexus", "LakeNexus", "LakeNexus", "LakeNexus", "LakeNexus", "LakeNexus"],
     crumbs: ["Breadcrumb", "Navigare", "Διαδρομή", "Putanja", "Brødsmuler", "Drobečková navigace"],
     about: ["About LakeNexus", "Despre LakeNexus", "Σχετικά με το LakeNexus", "O LakeNexusu", "Om LakeNexus", "O LakeNexus"],
@@ -79,6 +81,62 @@
   const skip = document.querySelector(".skip-link");
   (skip ? skip.after(bar) : document.body.prepend(bar));
 
+  // ---------- language menu with flags (same control as the dashboard's) ----------
+  const FLAGS = {
+    en: '<rect width="30" height="20" fill="#012169"/><path d="M0,0 L30,20 M30,0 L0,20" stroke="#ffffff" stroke-width="3.2"/><path d="M15,0 V20 M0,10 H30" stroke="#ffffff" stroke-width="5.5"/><path d="M15,0 V20 M0,10 H30" stroke="#c8102e" stroke-width="3.2"/>',
+    ro: '<rect width="10" height="20" x="0" fill="#002b7f"/><rect width="10" height="20" x="10" fill="#fcd116"/><rect width="10" height="20" x="20" fill="#ce1126"/>',
+    el: '<rect width="30" height="20" fill="#0d5eaf"/><path d="M0,4 H30 M0,8 H30 M0,12 H30 M0,16 H30" stroke="#ffffff" stroke-width="2"/><rect width="11" height="11" fill="#0d5eaf"/><path d="M5.5,0 V11 M0,5.5 H11" stroke="#ffffff" stroke-width="2.2"/>',
+    hr: '<rect width="30" height="6.7" y="0" fill="#ff0000"/><rect width="30" height="6.7" y="6.7" fill="#ffffff"/><rect width="30" height="6.6" y="13.4" fill="#171796"/><rect x="12" y="6" width="6" height="7" rx="1" fill="#ff0000" stroke="#ffffff" stroke-width="0.8"/>',
+    no: '<rect width="30" height="20" fill="#ba0c2f"/><path d="M10,0 V20 M0,10 H30" stroke="#ffffff" stroke-width="4.5"/><path d="M10,0 V20 M0,10 H30" stroke="#00205b" stroke-width="2.5"/>',
+    cs: '<rect width="30" height="10" y="0" fill="#ffffff"/><rect width="30" height="10" y="10" fill="#d7141a"/><polygon points="0,0 15,10 0,20" fill="#11457e"/>'
+  };
+  const NAMES = { en: "English", ro: "Română", el: "Ελληνικά", hr: "Hrvatski", no: "Norsk", cs: "Čeština" };
+  const flag = c => `<svg class="gov-flag" viewBox="0 0 30 20" aria-hidden="true">${FLAGS[c]}</svg>`;
+  function langMenu(sel) {
+    const codeOf = o => (o.value || o.textContent).trim().slice(0, 2).toLowerCase();
+    const wrap = el("div", { class: "gov-langdd" });
+    const btn = el("button", { type: "button", class: "gov-lang-btn", "aria-haspopup": "listbox", "aria-expanded": "false" });
+    const menu = el("div", { class: "gov-lang-menu", role: "listbox", hidden: "" });
+    const opts = [...sel.options].filter(o => FLAGS[codeOf(o)]);
+    const paint = () => {
+      const c = codeOf(sel.options[sel.selectedIndex] || opts[0]);
+      btn.innerHTML = `${flag(c)}<span>${c.toUpperCase()}</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>`;
+      btn.setAttribute("aria-label", tr("langPick") + ": " + NAMES[c]);
+      menu.setAttribute("aria-label", tr("langPick"));
+      menu.querySelectorAll(".gov-lang-opt").forEach(b => b.setAttribute("aria-selected", String(b.dataset.lang === c)));
+    };
+    const close = () => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); };
+    opts.forEach(o => {
+      const c = codeOf(o);
+      const b = el("button", { type: "button", class: "gov-lang-opt", role: "option", "data-lang": c, lang: c });
+      b.innerHTML = `${flag(c)}<span>${c.toUpperCase()} · ${NAMES[c]}</span>`;
+      b.addEventListener("click", () => {
+        close();
+        if (sel.value !== o.value) { sel.value = o.value; sel.dispatchEvent(new Event("change", { bubbles: true })); }
+        paint(); btn.focus();
+      });
+      menu.append(b);
+    });
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const open = menu.hidden;
+      menu.hidden = !open; btn.setAttribute("aria-expanded", String(open));
+      if (open) (menu.querySelector('[aria-selected="true"]') || menu.firstChild).focus();
+    });
+    menu.addEventListener("keydown", e => {
+      const items = [...menu.children], i = items.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+      if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+      if (e.key === "Escape") { close(); btn.focus(); }
+    });
+    document.addEventListener("click", e => { if (!wrap.contains(e.target)) close(); });
+    sel.addEventListener("change", () => setTimeout(paint, 0));
+    document.addEventListener("lakewatch:lang", () => setTimeout(paint, 0));
+    wrap.append(btn, menu);
+    paint();
+    return wrap;
+  }
+
   // move the existing language control into the top bar
   const moveLang = () => {
     const dash = document.getElementById("langDropdown");
@@ -89,8 +147,11 @@
       if (!infoSel.id) infoSel.id = "lw-lang";
       let lab = infoSel.closest("label");
       if (!lab) { let e = infoSel.previousElementSibling; while (e && e.tagName !== "LABEL") e = e.previousElementSibling; lab = e; }
-      if (lab && !lab.contains(infoSel)) { lab.htmlFor = infoSel.id; langSlot.append(lab); }
-      langSlot.append(lab && lab.contains(infoSel) ? lab : infoSel);
+      // the page keeps its own <select> (its scripts listen to it), hidden; the visible control is the dashboard's flag menu
+      const keep = el("div", { class: "gov-lang-src", hidden: "" });
+      if (lab && !lab.contains(infoSel)) keep.append(lab);
+      keep.append(lab && lab.contains(infoSel) ? lab : infoSel);
+      langSlot.append(keep, langMenu(infoSel));
       return true;
     }
     return false;
@@ -104,14 +165,8 @@
       el("div", { class: "gov-container gov-header-in" }, [
         (() => {
           const a = el("a", { class: "gov-brand", href: "index.html" });
-          const logo = el("img", { src: "assets/lakenexus-logo.png", alt: "LakeNexus", width: "167", height: "40", class: "gov-logo" });
-          const name = el("span", { class: "gov-brand-name" });
-          name.append(el("b"), el("span"));
-          name.firstChild.textContent = "";
-          name.lastChild.textContent = "";
-          nodes.push([name.lastChild, "notice", s => s.split(" · ")[1] || ""]);
-          name.lastChild.textContent = (tr("notice").split(" · ")[1] || "");
-          a.append(logo, name);
+          const logo = el("img", { src: "assets/lakenexus-logo.png", alt: "LakeNexus", width: "144", height: "34", class: "gov-logo", translate: "no" });
+          a.append(logo, el("span", { class: "gov-tagline", text: "tagline" }));
           return a;
         })()
       ])
