@@ -62,6 +62,7 @@ a:hover{color:var(--color-link-hover)!important;text-decoration-thickness:2px}
 .cards{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));grid-auto-rows:1fr;gap:var(--space-3)!important}
 .card,.box,.kpis .box{background:var(--color-bg)!important;border:1px solid var(--color-divider)!important;border-top:3px solid var(--color-primary)!important;border-radius:var(--radius)!important;padding:var(--space-3) var(--space-4)!important;color:var(--color-text)!important}
 .card h3{margin-top:0!important}
+.step h3{margin:0 0 var(--space-1)!important;min-height:40px;display:flex;align-items:center} /* numbered steps: the title sits on the number badge line */
 .kpis{gap:var(--space-3)!important}
 .kpis b.n,.money .box b.n{color:var(--color-primary)!important;font-size:2rem!important}
 .kpis span{color:var(--color-text-muted)!important}
