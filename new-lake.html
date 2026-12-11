@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LakeNexus · What a new lake needs to be watched</title>
+<!-- seo:start -->
+<meta name="description" content="LakeNexus can watch a lake from the satellite alone from the first day. Buoys, samples and contacts make it better, but they can come later. Lake Zaghen was added this way.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#12355B">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="alternate" hreflang="en" href="https://recycllux.github.io/lakewatch/new-lake.html">
+<link rel="alternate" hreflang="ro" href="https://recycllux.github.io/lakewatch/new-lake.html?lang=ro">
+<link rel="alternate" hreflang="el" href="https://recycllux.github.io/lakewatch/new-lake.html?lang=el">
+<link rel="alternate" hreflang="hr" href="https://recycllux.github.io/lakewatch/new-lake.html?lang=hr">
+<link rel="alternate" hreflang="nb" href="https://recycllux.github.io/lakewatch/new-lake.html?lang=no">
+<link rel="alternate" hreflang="cs" href="https://recycllux.github.io/lakewatch/new-lake.html?lang=cs">
+<link rel="alternate" hreflang="x-default" href="https://recycllux.github.io/lakewatch/new-lake.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LakeNexus">
+<meta property="og:title" content="LakeNexus · What a new lake needs to be watched">
+<meta property="og:description" content="LakeNexus can watch a lake from the satellite alone from the first day. Buoys, samples and contacts make it better, but they can come later. Lake Zaghen was added this way.">
+<meta property="og:url" content="https://recycllux.github.io/lakewatch/new-lake.html">
+<meta property="og:image" content="https://recycllux.github.io/lakewatch/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The LakeNexus dashboard: case A-17, a possible algae bloom in the north-east bay of Lake Brateș, and where to sample first">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="el_GR">
+<meta property="og:locale:alternate" content="hr_HR">
+<meta property="og:locale:alternate" content="nb_NO">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LakeNexus · What a new lake needs to be watched">
+<meta name="twitter:description" content="LakeNexus can watch a lake from the satellite alone from the first day. Buoys, samples and contacts make it better, but they can come later. Lake Zaghen was added this way.">
+<meta name="twitter:image" content="https://recycllux.github.io/lakewatch/assets/og-image.jpg">
+<script>/* each language URL is its own canonical; see pipeline/seo.py */(function(){var l=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();if(['ro','el','hr','no','cs'].indexOf(l)<0)l='';var u="https://recycllux.github.io/lakewatch/new-lake.html"+(l?'?lang='+l:'');var c=document.createElement('link');c.rel='canonical';c.href=u;document.head.appendChild(c);var o=document.querySelector('meta[property="og:url"]');if(o)o.content=u;})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://recycllux.github.io/lakewatch/#website","name":"LakeNexus","url":"https://recycllux.github.io/lakewatch/","inLanguage":["en","ro","el","hr","no","cs"],"publisher":{"@id":"https://recycllux.github.io/lakewatch/#recycllux"}},{"@type":"Organization","@id":"https://recycllux.github.io/lakewatch/#recycllux","name":"Recycllux","url":"https://recycllux.github.io/lakewatch/","logo":"https://recycllux.github.io/lakewatch/assets/icon-512.png"},{"@type":"WebPage","@id":"https://recycllux.github.io/lakewatch/new-lake.html#page","url":"https://recycllux.github.io/lakewatch/new-lake.html","name":"LakeNexus · What a new lake needs to be watched","description":"LakeNexus can watch a lake from the satellite alone from the first day. Buoys, samples and contacts make it better, but they can come later. Lake Zaghen was added this way.","inLanguage":"en","isPartOf":{"@id":"https://recycllux.github.io/lakewatch/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://recycllux.github.io/lakewatch/assets/og-image.jpg","width":1200,"height":630},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LakeNexus","item":"https://recycllux.github.io/lakewatch/"},{"@type":"ListItem","position":2,"name":"What a new lake needs to be watched","item":"https://recycllux.github.io/lakewatch/new-lake.html"}]}}]}</script>
+<!-- seo:end -->
+<!-- Step 23b: what it takes to add a lake to LakeNexus, with Lake Zaghen as the worked example.
+     The Zaghen numbers come from data/bundle.js (pipeline/onboard_zaghen.py). -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #F5F7F9; color: #1C232B; font: 16px/1.5 "Inter Variable", Inter, "Segoe UI", "DejaVu Sans", Arial, sans-serif; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding: 10px 18px; background: #FFFFFF; border-bottom: 1px solid rgba(28,35,43,0.13); }
+  .bar a { color: #7A4D00; font-weight: 600; }
+  .bar .sp { flex: 1; }
+  .bar select { background: #F5F7F9; color: #1C232B; border: 1px solid rgba(28,35,43,0.31); border-radius: 8px; padding: 5px 8px; font: inherit; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 48px; }
+  .eye { font-size: 13px; font-weight: 700; letter-spacing: .08em; color: #4A5562; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 4px 0 10px; color: #1C232B; }
+  .lead { font-size: 18px; color: #323C47; max-width: 760px; }
+  h2 { font-size: 20px; color: #1C232B; margin: 30px 0 12px; }
+  .steps { display: grid; gap: 12px; }
+  .step { display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 16px 18px; border-radius: 16px; background: #FFFFFF; border: 1px solid rgba(28,35,43,0.13); }
+  .num { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; background: #0B57A4; color: #FFFFFF; }
+  .step.opt .num { background: #F5F7F9; color: #7A4D00; border: 1px solid rgba(11,87,164,0.45); }
+  .step h3 { margin: 0 0 4px; font-size: 17px; color: #1C232B; }
+  .step p { margin: 0; color: #323C47; font-size: 15px; }
+  .zg { margin-top: 8px; font-size: 14px; color: #1E6B3A; }
+  .zg b { color: #1E6B3A; }
+  .lim { margin: 0; padding-left: 20px; color: #323C47; }
+  .lim li { margin: 4px 0; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .cta a { padding: 8px 16px; border-radius: 10px; font-weight: 700; text-decoration: none; }
+  .cta a.y { background: #0B57A4; color: #FFFFFF; }
+  .cta a.d { border: 1px solid rgba(28,35,43,0.31); color: #1C232B; }
+  code { background: #F5F7F9; padding: 1px 6px; border-radius: 6px; font-size: 14px; }
+  /* long words must break instead of widening the page on phones */
+  h1, h2, h3, p, td, th, li { overflow-wrap: break-word; hyphens: auto; }
+  @media (max-width: 600px) { h1 { font-size: 26px; } }
+  /* ui-ux-pro-max web-target-size: at least 24 px for pointer targets */
+  .bar a, #bar a, a.tag, #bar button, #bar select { min-height: 24px; }
+  .bar a, #bar a, a.tag { display: inline-flex; align-items: center; }
+  /* ui-ux-pro-max touch-target-size: 44 px targets on touch screens */
+  @media (pointer: coarse) {
+    .bar a, #bar a, .bar select, button, select, input:not([type=checkbox]):not([type=radio]):not([type=range]), a.tag { min-height: 44px; }
+    .bar a, #bar a, a.tag { display: inline-flex; align-items: center; }
+    input[type=checkbox], #cloud { width: 24px; height: 24px; }
+    input[type=range] { height: 44px; }
+    a.d, .cta a { min-height: 44px; }
+    .leaflet-touch .leaflet-control-zoom a { width: 44px !important; height: 44px !important; line-height: 44px !important; }
+  }
+</style>
+<link rel="stylesheet" href="assets/lakewatch-tokens.css">
+<link rel="stylesheet" href="assets/lakewatch-pages.css">
+</head>
+<body>
+<div class="bar" id="bar"><!--pre--><a href="index.html">← Back to the dashboard</a><span class="sp"></span><label>Language </label><!--/pre--></div>
+<main id="main"><!--pre--><div class="eye">ADDING A LAKE</div><h1>What a new lake needs</h1><p class="lead">LakeNexus can watch a lake from the satellite alone from the first day. Buoys, samples and contacts make it better, but they can come later. Lake Zaghen was added this way, with no data from anyone.</p><h2>Needed (free, about an hour)</h2><div class="steps"><div class="step"><div class="num">1</div><div><h3>A name and one point in the water</h3><p>That is enough to find the Sentinel-2 tile and the window to read.</p><div class="zg"><b>Zaghen: </b>Tulcea, 45.174 N 28.832 E, tile 35TPL.</div></div></div><div class="step"><div class="num">2</div><div><h3>The outline of the lake</h3><p>From OpenStreetMap when it is there (as for Brateș), or from the satellite: the area that is open water in enough clear images of the year.</p><div class="zg"><b>Zaghen: </b>from 115 Sentinel-2 images, 1.65 km² of open-water basin.</div></div></div><div class="step"><div class="num">3</div><div><h3>Zones</h3><p>Two to five parts that the lake manager knows: bays, inflows, beaches. Each zone gets its own normal range and colour.</p><div class="zg"><b>Zaghen: </b>west basin and east basin.</div></div></div><div class="step"><div class="num">4</div><div><h3>One year of Sentinel-2</h3><p>Free from the AWS open archive, a pass every 2 to 5 days. Clouds take some away. The year gives each zone its normal level for every month.</p><div class="zg"><b>Zaghen: </b>47 clear days in 12 months; chlorophyll only from open-water pixels, because reeds and floating plants would look like algae.</div></div></div><div class="step"><div class="num">5</div><div><h3>Map, time slider and monthly report</h3><p>These come by themselves from the steps above.</p><div class="zg"><b>Zaghen: </b>on the map (tab 2) and in the monthly report.</div></div></div></div><h2>Makes it better (later)</h2><div class="steps"><div class="step opt"><div class="num">6</div><div><h3>Water samples from a lab</h3><p>A few chlorophyll-a results turn the satellite estimate into a calibrated value for this lake.</p></div></div><div class="step opt"><div class="num">7</div><div><h3>PelaNode buoys</h3><p>Every 15 minutes, at night and under clouds. They open cases before the satellite sees them (A-17 on Brateș: 29 hours earlier, simulated).</p></div></div><div class="step opt"><div class="num">8</div><div><h3>Who gets the alerts</h3><p>The lake manager on duty, and the people who subscribe in the public view.</p></div></div></div><h2>Limits</h2><ul class="lim"><li>Very small lakes (under about 0.1 km²) have too few 20 m pixels.</li><li>Lakes covered by plants show only their open water: at Zaghen about a third of the basin in summer.</li><li>Clouds and ice leave gaps of days or weeks; only buoys fill them.</li><li>The chlorophyll formula is not calibrated for a new lake: read it as change against the lake's own normal, not as a lab value.</li></ul><p style="color: #4A5562; margin-top: 18px;">How it runs: <code>python pipeline/onboard_zaghen.py</code>, then <code>python pipeline/build_bundle.py</code>.</p><div class="cta"><a class="y" href="add-lake.html">Add a lake in 5 minutes: draw it, read its year from the satellite →</a><a class="d" href="index.html?lake=Zaghen">See Zaghen on the map</a><a class="d" href="report.html?lake=zaghen&amp;lang=en">Zaghen monthly report</a><a class="d" href="cost.html">What it costs per year</a></div><!--/pre--></main>
+<script src="data/bundle.js"></script>
+<script>
+(() => {
+  "use strict";
+  const LANGS = ["en", "ro", "el", "hr", "no", "cs"];
+  // [en, ro, el, hr, no, cs]
+  const S = {
+    back: ["Back to the dashboard", "Înapoi la panou", "Πίσω στον πίνακα", "Natrag na nadzornu ploču", "Tilbake til oversikten", "Zpět na přehled"],
+    lang: ["Language", "Limba", "Γλώσσα", "Jezik", "Språk", "Jazyk"],
+    eye: ["ADDING A LAKE", "ADĂUGAREA UNUI LAC", "ΠΡΟΣΘΗΚΗ ΛΙΜΝΗΣ", "DODAVANJE JEZERA", "LEGGE TIL EN INNSJØ", "PŘIDÁNÍ JEZERA"],
+    title: ["What a new lake needs", "Ce îi trebuie unui lac nou", "Τι χρειάζεται μια νέα λίμνη", "Što treba novom jezeru", "Hva en ny innsjø trenger", "Co potřebuje nové jezero"],
+    lead: ["LakeNexus can watch a lake from the satellite alone from the first day. Buoys, samples and contacts make it better, but they can come later. Lake Zaghen was added this way, with no data from anyone.",
+           "LakeNexus poate urmări un lac doar din satelit încă din prima zi. Geamandurile, probele și contactele îl fac mai bun, dar pot veni mai târziu. Lacul Zaghen a fost adăugat așa, fără date de la nimeni.",
+           "Το LakeNexus μπορεί να παρακολουθεί μια λίμνη μόνο από τον δορυφόρο από την πρώτη μέρα. Οι σημαδούρες, τα δείγματα και οι επαφές το κάνουν καλύτερο, αλλά μπορούν να έρθουν αργότερα. Η λίμνη Zaghen προστέθηκε έτσι, χωρίς δεδομένα από κανέναν.",
+           "LakeNexus može pratiti jezero samo sa satelita od prvog dana. Plutače, uzorci i kontakti ga poboljšavaju, ali mogu doći kasnije. Jezero Zaghen dodano je na taj način, bez ičijih podataka.",
+           "LakeNexus kan følge en innsjø med bare satellitt fra første dag. Bøyer, prøver og kontakter gjør det bedre, men kan komme senere. Zaghen-sjøen ble lagt til slik, uten data fra noen.",
+           "LakeNexus může sledovat jezero jen ze satelitu od prvního dne. Bóje, vzorky a kontakty ho zlepší, ale mohou přijít později. Jezero Zaghen bylo přidáno takto, bez dat od kohokoli."],
+    must: ["Needed (free, about an hour)", "Necesar (gratuit, cam o oră)", "Απαραίτητα (δωρεάν, περίπου μία ώρα)", "Potrebno (besplatno, oko sat vremena)", "Nødvendig (gratis, omtrent en time)", "Nutné (zdarma, asi hodina)"],
+    better: ["Makes it better (later)", "Îl face mai bun (mai târziu)", "Το κάνουν καλύτερο (αργότερα)", "Poboljšava ga (kasnije)", "Gjør det bedre (senere)", "Zlepší ho (později)"],
+    zgLabel: ["Zaghen:", "Zaghen:", "Zaghen:", "Zaghen:", "Zaghen:", "Zaghen:"],
+    s1t: ["A name and one point in the water", "Un nume și un punct în apă", "Ένα όνομα και ένα σημείο στο νερό", "Ime i jedna točka u vodi", "Et navn og ett punkt i vannet", "Jméno a jeden bod ve vodě"],
+    s1p: ["That is enough to find the Sentinel-2 tile and the window to read.", "Ajunge pentru a găsi tile-ul Sentinel-2 și fereastra de citit.", "Αρκεί για να βρεθεί το πλακίδιο Sentinel-2 και το παράθυρο ανάγνωσης.", "Dovoljno je za pronalazak Sentinel-2 pločice i prozora za čitanje.", "Det er nok til å finne Sentinel-2-flisen og vinduet som skal leses.", "To stačí k nalezení dlaždice Sentinel-2 a okna ke čtení."],
+    s1z: ["Tulcea, {lat} N {lon} E, tile 35TPL.", "Tulcea, {lat} N {lon} E, tile 35TPL.", "Τούλτσα, {lat} Β {lon} Α, πλακίδιο 35TPL.", "Tulcea, {lat} N {lon} E, pločica 35TPL.", "Tulcea, {lat} N {lon} Ø, flis 35TPL.", "Tulcea, {lat} s. š. {lon} v. d., dlaždice 35TPL."],
+    s2t: ["The outline of the lake", "Conturul lacului", "Το περίγραμμα της λίμνης", "Obris jezera", "Omrisset av innsjøen", "Obrys jezera"],
+    s2p: ["From OpenStreetMap when it is there (as for Brateș), or from the satellite: the area that is open water in enough clear images of the year.",
+          "Din OpenStreetMap când există (ca la Brateș), sau din satelit: zona care e apă liberă în destule imagini senine din an.",
+          "Από το OpenStreetMap όταν υπάρχει (όπως για τη Brateș), ή από τον δορυφόρο: η περιοχή που είναι ανοιχτό νερό σε αρκετές καθαρές εικόνες του έτους.",
+          "Iz OpenStreetMapa kad postoji (kao za Brateș) ili sa satelita: područje koje je otvorena voda na dovoljno vedrih snimaka u godini.",
+          "Fra OpenStreetMap når det finnes (som for Brateș), eller fra satellitten: området som er åpent vann i nok skyfrie bilder gjennom året.",
+          "Z OpenStreetMap, pokud tam je (jako u Brateș), nebo ze satelitu: plocha, která je volnou vodou na dost jasných snímcích za rok."],
+    s2z: ["from {looks} Sentinel-2 images, {area} km² of open-water basin.", "din {looks} imagini Sentinel-2, {area} km² de bazin cu apă liberă.", "από {looks} εικόνες Sentinel-2, {area} km² λεκάνης ανοιχτού νερού.", "iz {looks} Sentinel-2 snimaka, {area} km² bazena otvorene vode.", "fra {looks} Sentinel-2-bilder, {area} km² basseng med åpent vann.", "z {looks} snímků Sentinel-2, {area} km² pánve s volnou vodou."],
+    s3t: ["Zones", "Zone", "Ζώνες", "Zone", "Soner", "Zóny"],
+    s3p: ["Two to five parts that the lake manager knows: bays, inflows, beaches. Each zone gets its own normal range and colour.",
+          "Două până la cinci părți pe care managerul lacului le cunoaște: golfuri, afluenți, plaje. Fiecare zonă are propriul interval normal și propria culoare.",
+          "Δύο έως πέντε τμήματα που γνωρίζει ο διαχειριστής: κόλποι, εισροές, παραλίες. Κάθε ζώνη έχει δικό της φυσιολογικό εύρος και χρώμα.",
+          "Dva do pet dijelova koje upravitelj jezera poznaje: zaljevi, pritoci, plaže. Svaka zona ima svoj normalni raspon i boju.",
+          "To til fem deler som forvalteren kjenner: bukter, innløp, strender. Hver sone får sitt eget normalområde og sin farge.",
+          "Dvě až pět částí, které správce jezera zná: zálivy, přítoky, pláže. Každá zóna má vlastní normální rozsah a barvu."],
+    s3z: ["west basin and east basin.", "bazinul de vest și bazinul de est.", "δυτική και ανατολική λεκάνη.", "zapadni i istočni bazen.", "vestbassenget og østbassenget.", "západní a východní pánev."],
+    s4t: ["One year of Sentinel-2", "Un an de Sentinel-2", "Ένας χρόνος Sentinel-2", "Godina dana Sentinel-2", "Ett år med Sentinel-2", "Rok dat Sentinel-2"],
+    s4p: ["Free from the AWS open archive, a pass every 2 to 5 days. Clouds take some away. The year gives each zone its normal level for every month.",
+          "Gratuit din arhiva deschisă AWS, o trecere la 2 până la 5 zile. Norii mai iau din ele. Anul dă fiecărei zone nivelul normal pentru fiecare lună.",
+          "Δωρεάν από το ανοιχτό αρχείο AWS, μία διέλευση κάθε 2 έως 5 ημέρες. Τα σύννεφα αφαιρούν κάποιες. Ο χρόνος δίνει σε κάθε ζώνη το φυσιολογικό επίπεδο για κάθε μήνα.",
+          "Besplatno iz otvorene AWS arhive, prelet svakih 2 do 5 dana. Oblaci odnesu dio. Godina daje svakoj zoni normalnu razinu za svaki mjesec.",
+          "Gratis fra AWS sitt åpne arkiv, en passering hver 2. til 5. dag. Skyer tar noen. Året gir hver sone sitt normalnivå for hver måned.",
+          "Zdarma z otevřeného archivu AWS, přelet každé 2 až 5 dní. Mraky některé vezmou. Rok dá každé zóně normální úroveň pro každý měsíc."],
+    s4z: ["{days} clear days in 12 months; chlorophyll only from open-water pixels, because reeds and floating plants would look like algae.",
+          "{days} zile senine în 12 luni; clorofila doar din pixelii cu apă liberă, pentru că stuful și plantele plutitoare ar arăta ca algele.",
+          "{days} καθαρές ημέρες σε 12 μήνες· χλωροφύλλη μόνο από εικονοστοιχεία ανοιχτού νερού, γιατί τα καλάμια και τα επιπλέοντα φυτά θα έμοιαζαν με φύκια.",
+          "{days} vedrih dana u 12 mjeseci; klorofil samo iz piksela otvorene vode jer bi trska i plutajuće biljke izgledale kao alge.",
+          "{days} skyfrie dager på 12 måneder; klorofyll bare fra piksler med åpent vann, fordi siv og flytende planter ville sett ut som alger.",
+          "{days} jasných dní za 12 měsíců; chlorofyl jen z pixelů volné vody, protože rákos a plovoucí rostliny by vypadaly jako řasy."],
+    s5t: ["Map, time slider and monthly report", "Hartă, slider de timp și raport lunar", "Χάρτης, χρονικός ολισθητής και μηνιαία αναφορά", "Karta, vremenski klizač i mjesečno izvješće", "Kart, tidslinje og månedsrapport", "Mapa, časový posuvník a měsíční zpráva"],
+    s5p: ["These come by themselves from the steps above.", "Acestea vin singure din pașii de mai sus.", "Αυτά προκύπτουν μόνα τους από τα παραπάνω βήματα.", "Oni dolaze sami iz gornjih koraka.", "Disse kommer av seg selv fra stegene over.", "Ty vzniknou samy z kroků výše."],
+    s5z: ["on the map (tab 2) and in the monthly report.", "pe hartă (tab 2) și în raportul lunar.", "στον χάρτη (καρτέλα 2) και στη μηνιαία αναφορά.", "na karti (kartica 2) i u mjesečnom izvješću.", "på kartet (fane 2) og i månedsrapporten.", "na mapě (karta 2) a v měsíční zprávě."],
+    o1t: ["Water samples from a lab", "Probe de apă de la un laborator", "Δείγματα νερού από εργαστήριο", "Uzorci vode iz laboratorija", "Vannprøver fra et laboratorium", "Vzorky vody z laboratoře"],
+    o1p: ["A few chlorophyll-a results turn the satellite estimate into a calibrated value for this lake.", "Câteva rezultate de clorofilă a transformă estimarea din satelit într-o valoare calibrată pentru acest lac.", "Λίγα αποτελέσματα χλωροφύλλης α κάνουν την εκτίμηση του δορυφόρου βαθμονομημένη τιμή για αυτή τη λίμνη.", "Nekoliko rezultata klorofila a pretvara satelitsku procjenu u kalibriranu vrijednost za ovo jezero.", "Noen få klorofyll a-resultater gjør satellittanslaget til en kalibrert verdi for denne innsjøen.", "Několik výsledků chlorofylu a udělá ze satelitního odhadu kalibrovanou hodnotu pro toto jezero."],
+    o2t: ["PelaNode buoys", "Geamanduri PelaNode", "Σημαδούρες PelaNode", "PelaNode plutače", "PelaNode-bøyer", "Bóje PelaNode"],
+    o2p: ["Every 15 minutes, at night and under clouds. They open cases before the satellite sees them (A-17 on Brateș: 29 hours earlier, simulated).", "La fiecare 15 minute, noaptea și sub nori. Deschid cazuri înainte ca satelitul să le vadă (A-17 la Brateș: cu 29 de ore mai devreme, simulat).", "Κάθε 15 λεπτά, τη νύχτα και κάτω από σύννεφα. Ανοίγουν περιπτώσεις πριν τις δει ο δορυφόρος (A-17 στη Brateș: 29 ώρες νωρίτερα, προσομοίωση).", "Svakih 15 minuta, noću i pod oblacima. Otvaraju slučajeve prije nego ih satelit vidi (A-17 na Brateșu: 29 sati ranije, simulirano).", "Hvert 15. minutt, om natten og under skyer. De åpner saker før satellitten ser dem (A-17 i Brateș: 29 timer tidligere, simulert).", "Každých 15 minut, v noci i pod mraky. Otevírají případy dřív, než je satelit uvidí (A-17 na Brateș: o 29 hodin dříve, simulováno)."],
+    o3t: ["Who gets the alerts", "Cine primește alertele", "Ποιος λαμβάνει τις ειδοποιήσεις", "Tko prima upozorenja", "Hvem får varslene", "Kdo dostává upozornění"],
+    o3p: ["The lake manager on duty, and the people who subscribe in the public view.", "Managerul lacului de serviciu și oamenii care se abonează din vederea publică.", "Ο διαχειριστής σε υπηρεσία και όσοι εγγράφονται στην προβολή για το κοινό.", "Dežurni upravitelj jezera i ljudi koji se pretplate u javnom prikazu.", "Forvalteren på vakt, og de som abonnerer i den offentlige visningen.", "Správce jezera ve službě a lidé, kteří se přihlásí ve veřejném zobrazení."],
+    limT: ["Limits", "Limite", "Όρια", "Ograničenja", "Begrensninger", "Omezení"],
+    lim1: ["Very small lakes (under about 0.1 km²) have too few 20 m pixels.", "Lacurile foarte mici (sub circa 0,1 km²) au prea puțini pixeli de 20 m.", "Οι πολύ μικρές λίμνες (κάτω από περίπου 0,1 km²) έχουν πολύ λίγα εικονοστοιχεία 20 m.", "Vrlo mala jezera (ispod oko 0,1 km²) imaju premalo piksela od 20 m.", "Svært små innsjøer (under omtrent 0,1 km²) har for få 20 m-piksler.", "Velmi malá jezera (pod asi 0,1 km²) mají příliš málo pixelů 20 m."],
+    lim2: ["Lakes covered by plants show only their open water: at Zaghen about a third of the basin in summer.", "Lacurile acoperite de plante arată doar apa liberă: la Zaghen cam o treime din bazin vara.", "Οι λίμνες με φυτά δείχνουν μόνο το ανοιχτό νερό: στη Zaghen περίπου το ένα τρίτο της λεκάνης το καλοκαίρι.", "Jezera prekrivena biljkama pokazuju samo otvorenu vodu: na Zaghenu ljeti oko trećine bazena.", "Innsjøer dekket av planter viser bare det åpne vannet: i Zaghen omtrent en tredjedel av bassenget om sommeren.", "Jezera zarostlá rostlinami ukazují jen volnou vodu: v Zaghenu v létě asi třetinu pánve."],
+    lim3: ["Clouds and ice leave gaps of days or weeks; only buoys fill them.", "Norii și gheața lasă goluri de zile sau săptămâni; doar geamandurile le umplu.", "Τα σύννεφα και ο πάγος αφήνουν κενά ημερών ή εβδομάδων· μόνο οι σημαδούρες τα καλύπτουν.", "Oblaci i led ostavljaju praznine od dana ili tjedana; samo ih plutače popunjavaju.", "Skyer og is gir hull på dager eller uker; bare bøyer fyller dem.", "Mraky a led nechávají mezery dnů či týdnů; vyplní je jen bóje."],
+    lim4: ["The chlorophyll formula is not calibrated for a new lake: read it as change against the lake's own normal, not as a lab value.", "Formula clorofilei nu e calibrată pentru un lac nou: citiți-o ca schimbare față de normalul lacului, nu ca valoare de laborator.", "Ο τύπος της χλωροφύλλης δεν είναι βαθμονομημένος για νέα λίμνη: διαβάστε τον ως αλλαγή σε σχέση με το φυσιολογικό της λίμνης, όχι ως εργαστηριακή τιμή.", "Formula klorofila nije kalibrirana za novo jezero: čitajte je kao promjenu u odnosu na normalu jezera, ne kao laboratorijsku vrijednost.", "Klorofyllformelen er ikke kalibrert for en ny innsjø: les den som endring mot innsjøens eget normalnivå, ikke som en labverdi.", "Vzorec chlorofylu není pro nové jezero kalibrován: čtěte ho jako změnu vůči normálu jezera, ne jako laboratorní hodnotu."],
+    how: ["How it runs: {cmd}, then {cmd2}.", "Cum rulează: {cmd}, apoi {cmd2}.", "Πώς εκτελείται: {cmd}, μετά {cmd2}.", "Kako se pokreće: {cmd}, zatim {cmd2}.", "Slik kjøres det: {cmd}, deretter {cmd2}.", "Jak se spouští: {cmd}, potom {cmd2}."],
+    seeMap: ["See Zaghen on the map", "Vezi Zaghen pe hartă", "Δείτε τη Zaghen στον χάρτη", "Pogledajte Zaghen na karti", "Se Zaghen på kartet", "Zobrazit Zaghen na mapě"],
+    tryIt: ["Add a lake in 5 minutes: draw it, read its year from the satellite", "Adaugă un lac în 5 minute: îl desenezi, îi citești anul din satelit", "Προσθέστε μια λίμνη σε 5 λεπτά: σχεδιάστε την, διαβάστε τη χρονιά της από τον δορυφόρο", "Dodajte jezero za 5 minuta: nacrtajte ga, učitajte njegovu godinu sa satelita", "Legg til en innsjø på 5 minutter: tegn den, les året fra satellitten", "Přidejte jezero za 5 minut: nakreslete ho, načtěte jeho rok ze satelitu"],
+    seeCost: ["What it costs per year", "Cât costă pe an", "Πόσο κοστίζει ετησίως", "Koliko stoji godišnje", "Hva det koster per år", "Kolik to stojí ročně"],
+    seeRep: ["Zaghen monthly report", "Raportul lunar Zaghen", "Μηνιαία αναφορά Zaghen", "Mjesečno izvješće Zaghen", "Månedsrapport Zaghen", "Měsíční zpráva Zaghen"],
+  };
+  const q = new URLSearchParams(location.search);
+  let saved = null;
+  try { saved = (localStorage.getItem("lakewatch-lang") || "").toLowerCase(); } catch (e) {}
+  let lang = (q.get("lang") || saved || "en").toLowerCase();
+  if (!LANGS.includes(lang)) lang = "en";
+  const D = window.LAKEWATCH_DATA || {};
+  const zg = (D.lakes && D.lakes.zaghen) || {};
+  const vals = {
+    lat: zg.center_lonlat ? zg.center_lonlat[1].toFixed(3) : "45.174", lon: zg.center_lonlat ? zg.center_lonlat[0].toFixed(3) : "28.832",
+    area: zg.area_km2 != null ? String(zg.area_km2) : "–", days: zg.clear_days != null ? String(zg.clear_days) : "–",
+    looks: (zg.geometry_source || "").match(/of (\d+) clear looks/) ? RegExp.$1 : "–",
+  };
+  const t = (k, v = vals) => S[k][LANGS.indexOf(lang)].replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  const render = () => {
+    document.documentElement.lang = lang;
+    document.title = "LakeNexus · " + t("title");
+    const bar = document.getElementById("bar");
+    bar.replaceChildren();
+    const back = el("a", "", "← " + t("back")); back.href = "index.html";
+    const sel = el("select");
+    LANGS.forEach(l => { const o = el("option", "", l.toUpperCase()); o.value = l; o.selected = l === lang; sel.append(o); });
+    sel.addEventListener("change", () => { lang = sel.value; history.replaceState(null, "", "?lang=" + lang); render(); });
+    const ll = el("label"); ll.append(t("lang") + " ", sel);
+    bar.append(back, el("span", "sp"), ll);
+
+    const m = document.getElementById("main");
+    m.replaceChildren();
+    m.append(el("div", "eye", t("eye")), el("h1", "", t("title")), el("p", "lead", t("lead")));
+    const step = (n, key, opt) => {
+      const d = el("div", "step" + (opt ? " opt" : ""));
+      d.append(el("div", "num", String(n)));
+      const b = el("div");
+      b.append(el("h3", "", t(key + "t")), el("p", "", t(key + "p")));
+      if (S[key + "z"]) { const z = el("div", "zg"); z.append(el("b", "", t("zgLabel") + " "), document.createTextNode(t(key + "z"))); b.append(z); }
+      d.append(b);
+      return d;
+    };
+    m.append(el("h2", "", t("must")));
+    const s1 = el("div", "steps");
+    ["s1", "s2", "s3", "s4", "s5"].forEach((k, i) => s1.append(step(i + 1, k)));
+    m.append(s1, el("h2", "", t("better")));
+    const s2 = el("div", "steps");
+    ["o1", "o2", "o3"].forEach((k, i) => s2.append(step(6 + i, k, true)));
+    m.append(s2, el("h2", "", t("limT")));
+    const ul = el("ul", "lim");
+    ["lim1", "lim2", "lim3", "lim4"].forEach(k => ul.append(el("li", "", t(k))));
+    m.append(ul);
+    const how = el("p");
+    how.style.color = "#7B8794"; how.style.marginTop = "18px";
+    const parts = t("how", { cmd: "\u0000", cmd2: "\u0001" }).split(/(\u0000|\u0001)/);
+    parts.forEach(p => how.append(p === "\u0000" ? el("code", "", "python pipeline/onboard_zaghen.py") : p === "\u0001" ? el("code", "", "python pipeline/build_bundle.py") : p));
+    m.append(how);
+    const cta = el("div", "cta");
+    const a0 = el("a", "y", t("tryIt") + " →"); a0.href = `add-lake.html?lang=${lang}`;
+    const a1 = el("a", "d", t("seeMap")); a1.href = "index.html?lake=Zaghen";
+    const a2 = el("a", "d", t("seeRep")); a2.href = `report.html?lake=zaghen&lang=${lang}`;
+    const a3 = el("a", "d", t("seeCost")); a3.href = `cost.html?lang=${lang}`;
+    cta.append(a0, a1, a2, a3);
+    m.append(cta);
+  };
+  render();
+})();
+</script>
+<script src="assets/lakewatch-chrome.js"></script>
+</body>
+</html>

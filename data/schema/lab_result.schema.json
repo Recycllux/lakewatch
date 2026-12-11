@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://recycllux.github.io/lakewatch/data/schema/lab_result.schema.json",
+  "title": "lab_result",
+  "description": "A laboratory result for a water sample.",
+  "type": "object",
+  "required": [
+    "table",
+    "rows"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "table": {
+      "const": "lab_result"
+    },
+    "meta": {
+      "type": "object"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "sampling_point_id",
+          "case_id",
+          "sampled_at",
+          "parameter",
+          "value",
+          "unit",
+          "lab",
+          "method",
+          "simulated"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Primary key."
+          },
+          "sampling_point_id": {
+            "type": "string",
+            "description": "Where the sample was taken."
+          },
+          "case_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Case the sample was taken for, if any."
+          },
+          "sampled_at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?Z$",
+            "description": "When the sample was taken."
+          },
+          "parameter": {
+            "type": "string",
+            "description": "Parameter code, for example chl_a, total_p, nitrate."
+          },
+          "value": {
+            "type": "number",
+            "description": "Value."
+          },
+          "unit": {
+            "type": "string",
+            "description": "Unit."
+          },
+          "lab": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Laboratory name."
+          },
+          "method": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Analysis method."
+          },
+          "simulated": {
+            "type": "boolean",
+            "description": "True when the row was generated for the demo, not measured."
+          }
+        }
+      }
+    }
+  }
+}

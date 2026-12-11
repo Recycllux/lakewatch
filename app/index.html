@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LakeNexus · Brateș</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <strong>LakeNexus</strong>
+      <span class="muted" data-i18n="subtitle">Lacul Brateș, Galați</span>
+    </div>
+    <span class="badge-sim" role="status" data-i18n="simulated">DATE SIMULATE</span>
+    <div class="spacer"></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="ro" aria-pressed="true">RO</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="map-wrap" aria-label="Map">
+      <div id="map"></div>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <aside class="side">
+      <section class="card" id="case-card" hidden></section>
+      <section class="card">
+        <h2 data-i18n="zones">Zone</h2>
+        <ul class="zones" id="zone-list"></ul>
+      </section>
+      <section class="card">
+        <h2 data-i18n="tables">Tabele de date</h2>
+        <p class="muted small" data-i18n="tablesHint">Fiecare fișier din data/tables/ devine un tabel PostgreSQL după hackathon.</p>
+        <ul class="tables" id="table-list"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="table-dialog">
+    <form method="dialog" class="dialog-head">
+      <h2 id="table-title"></h2>
+      <button type="submit" aria-label="Close">✕</button>
+    </form>
+    <div class="table-scroll"><table id="table-view"></table></div>
+    <p class="muted small" id="table-foot"></p>
+  </dialog>
+
+  <p class="error" id="error" hidden></p>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://recycllux.github.io/lakewatch/data/schema/sampling_point.schema.json",
+  "title": "sampling_point",
+  "description": "Fixed point where the field team takes water samples.",
+  "type": "object",
+  "required": [
+    "type",
+    "table",
+    "features"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "FeatureCollection"
+    },
+    "$schema": {
+      "type": "string"
+    },
+    "table": {
+      "const": "sampling_point"
+    },
+    "meta": {
+      "type": "object"
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "id",
+          "properties",
+          "geometry"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "const": "Feature"
+          },
+          "id": {
+            "type": "string",
+            "description": "Primary key."
+          },
+          "properties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "lake_id",
+              "zone_id",
+              "code",
+              "name_en",
+              "name_ro",
+              "note"
+            ],
+            "properties": {
+              "lake_id": {
+                "type": "string",
+                "description": "Lake."
+              },
+              "zone_id": {
+                "type": "string",
+                "description": "Zone that contains the point."
+              },
+              "code": {
+                "type": "string",
+                "description": "Short code, for example S1."
+              },
+              "name_en": {
+                "type": "string",
+                "description": "Name in English."
+              },
+              "name_ro": {
+                "type": "string",
+                "description": "Name in Romanian."
+              },
+              "note": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Why sampling here matters."
+              }
+            }
+          },
+          "geometry": {
+            "type": "object",
+            "required": [
+              "type",
+              "coordinates"
+            ],
+            "properties": {
+              "type": {
+                "const": "Point"
+              },
+              "coordinates": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 2,
+                "maxItems": 3
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

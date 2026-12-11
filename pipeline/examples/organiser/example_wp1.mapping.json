@@ -1,0 +1,27 @@
+{
+  "dataset": "example-wp1",
+  "file": "example_wp1.csv",
+  "license": "Example file made up for testing the importer (simulated)",
+  "simulated": true,
+  "csv": {"delimiter": ";", "decimal": ",", "encoding": "utf-8"},
+  "time": {"column": "Data", "format": "%d.%m.%Y", "time_column": "Ora", "time_format": "%H:%M", "timezone": "Europe/Bucharest"},
+  "location": {
+    "station": "Statie",
+    "stations": {
+      "P1": [28.0805, 45.4965],
+      "P2": [28.0690, 45.4810],
+      "P3": [28.0635, 45.4705],
+      "P4": [28.0950, 45.5080]
+    }
+  },
+  "wide": {
+    "Clorofila a (mg/m3)": {"parameter": "chl_a", "unit": "mg/m3"},
+    "Fosfor total (ug/L)": {"parameter": "total_p", "unit": "ug/L"},
+    "Azotati (mg/L)": {"parameter": "nitrate", "unit": "mg/L"},
+    "Turbiditate (NTU)": {"parameter": "turbidity", "unit": "NTU"},
+    "Temperatura apa (°C)": {"parameter": "water_temp", "unit": "°C"},
+    "O2 dizolvat (mg/L)": {"parameter": "dissolved_oxygen", "unit": "mg/L"},
+    "pH": {"parameter": "ph", "unit": ""},
+    "Conductivitate (mS/cm)": {"parameter": "conductivity", "unit": "mS/cm"}
+  }
+}

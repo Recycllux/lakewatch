@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LakeNexus · Add a lake in 5 minutes from Sentinel-2</title>
+<!-- seo:start -->
+<meta name="description" content="Draw the shore of any lake on the map and your browser reads a year of Sentinel-2 images of it from the free archive, showing chlorophyll pass by pass with the same rules as Lake Brateș.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#12355B">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="alternate" hreflang="en" href="https://recycllux.github.io/lakewatch/add-lake.html">
+<link rel="alternate" hreflang="ro" href="https://recycllux.github.io/lakewatch/add-lake.html?lang=ro">
+<link rel="alternate" hreflang="el" href="https://recycllux.github.io/lakewatch/add-lake.html?lang=el">
+<link rel="alternate" hreflang="hr" href="https://recycllux.github.io/lakewatch/add-lake.html?lang=hr">
+<link rel="alternate" hreflang="nb" href="https://recycllux.github.io/lakewatch/add-lake.html?lang=no">
+<link rel="alternate" hreflang="cs" href="https://recycllux.github.io/lakewatch/add-lake.html?lang=cs">
+<link rel="alternate" hreflang="x-default" href="https://recycllux.github.io/lakewatch/add-lake.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LakeNexus">
+<meta property="og:title" content="LakeNexus · Add a lake in 5 minutes from Sentinel-2">
+<meta property="og:description" content="Draw the shore of any lake on the map and your browser reads a year of Sentinel-2 images of it from the free archive, showing chlorophyll pass by pass with the same rules as Lake Brateș.">
+<meta property="og:url" content="https://recycllux.github.io/lakewatch/add-lake.html">
+<meta property="og:image" content="https://recycllux.github.io/lakewatch/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The LakeNexus dashboard: case A-17, a possible algae bloom in the north-east bay of Lake Brateș, and where to sample first">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="ro_RO">
+<meta property="og:locale:alternate" content="el_GR">
+<meta property="og:locale:alternate" content="hr_HR">
+<meta property="og:locale:alternate" content="nb_NO">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LakeNexus · Add a lake in 5 minutes from Sentinel-2">
+<meta name="twitter:description" content="Draw the shore of any lake on the map and your browser reads a year of Sentinel-2 images of it from the free archive, showing chlorophyll pass by pass with the same rules as Lake Brateș.">
+<meta name="twitter:image" content="https://recycllux.github.io/lakewatch/assets/og-image.jpg">
+<script>/* each language URL is its own canonical; see pipeline/seo.py */(function(){var l=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();if(['ro','el','hr','no','cs'].indexOf(l)<0)l='';var u="https://recycllux.github.io/lakewatch/add-lake.html"+(l?'?lang='+l:'');var c=document.createElement('link');c.rel='canonical';c.href=u;document.head.appendChild(c);var o=document.querySelector('meta[property="og:url"]');if(o)o.content=u;})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://recycllux.github.io/lakewatch/#website","name":"LakeNexus","url":"https://recycllux.github.io/lakewatch/","inLanguage":["en","ro","el","hr","no","cs"],"publisher":{"@id":"https://recycllux.github.io/lakewatch/#recycllux"}},{"@type":"Organization","@id":"https://recycllux.github.io/lakewatch/#recycllux","name":"Recycllux","url":"https://recycllux.github.io/lakewatch/","logo":"https://recycllux.github.io/lakewatch/assets/icon-512.png"},{"@type":"WebPage","@id":"https://recycllux.github.io/lakewatch/add-lake.html#page","url":"https://recycllux.github.io/lakewatch/add-lake.html","name":"LakeNexus · Add a lake in 5 minutes from Sentinel-2","description":"Draw the shore of any lake on the map and your browser reads a year of Sentinel-2 images of it from the free archive, showing chlorophyll pass by pass with the same rules as Lake Brateș.","inLanguage":"en","isPartOf":{"@id":"https://recycllux.github.io/lakewatch/#website"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://recycllux.github.io/lakewatch/assets/og-image.jpg","width":1200,"height":630},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LakeNexus","item":"https://recycllux.github.io/lakewatch/"},{"@type":"ListItem","position":2,"name":"Add a lake in 5 minutes from Sentinel-2","item":"https://recycllux.github.io/lakewatch/add-lake.html"}]}}]}</script>
+<!-- seo:end -->
+<!-- Draw a lake, read a year of Sentinel-2 in the browser (assets/add-lake.js); pipeline twin: pipeline/onboard_lake.py.
+     Offline: ?demo=1 or the replay button shows the recorded run of Lake Snagov (data/onboarded/snagov.js). -->
+<link rel="stylesheet" href="assets/vendor/leaflet-1.9.4/leaflet.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #F5F7F9; color: #1C232B; font: 16px/1.5 "Inter Variable", Inter, "Segoe UI", "DejaVu Sans", Arial, sans-serif; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; padding: 10px 18px; background: #FFFFFF; border-bottom: 1px solid rgba(28,35,43,0.16); }
+  .bar a { color: #7A4D00; font-weight: 600; }
+  .bar .sp { flex: 1; }
+  select, input { background: #F5F7F9; color: #1C232B; border: 1px solid rgba(28,35,43,0.31); border-radius: 8px; padding: 6px 9px; font: inherit; }
+  main { max-width: 1320px; margin: 0 auto; padding: 22px 18px 44px; }
+  .eye { font-size: 13px; font-weight: 700; letter-spacing: .08em; color: #4A5562; }
+  h1 { font-size: 32px; line-height: 1.15; margin: 4px 0 8px; color: #1C232B; }
+  .lead { font-size: 17px; color: #323C47; max-width: 900px; margin: 0 0 16px; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 1000px) { .grid { grid-template-columns: 1.35fr 1fr; } }
+  .mapbox { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid rgba(28,35,43,0.19); min-height: 540px;
+            background: #F5F7F9 linear-gradient(rgba(28,35,43,0.07) 1px, transparent 1px) 0 0/40px 40px; }
+  #map { position: absolute; inset: 0; background: transparent; cursor: crosshair; }
+  #mapOff { position: absolute; z-index: 500; top: 10px; right: 10px; font-size: 13px; font-weight: 700; color: #7A4D00;
+            background: rgba(255,255,255,0.9); border: 1px solid rgba(11,87,164,0.4); border-radius: 8px; padding: 3px 9px; }
+  #panel { display: flex; flex-direction: column; gap: 12px; }
+  .card { background: #FFFFFF; border: 1px solid rgba(28,35,43,0.16); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .card h2 { font-size: 18px; color: #1C232B; margin: 0; }
+  .card p { margin: 0; }
+  .help { color: #4A5562; font-size: 14px; }
+  .ok { color: #1E6B3A; font-size: 14px; font-weight: 600; }
+  .warn { color: #7A4D00; font-size: 14px; }
+  .note { color: #4A5562; font-size: 13px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { padding: 7px 14px; border-radius: 10px; font: inherit; font-size: 15px; font-weight: 700; border: 1px solid rgba(11,87,164,0.45); background: rgba(11,87,164,0.12); color: #7A4D00; cursor: pointer; }
+  .btn.go { background: #0B57A4; color: #FFFFFF; border-color: #0B57A4; }
+  .btn.ghost { background: #F5F7F9; color: #1C232B; border-color: rgba(28,35,43,0.25); }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .fields { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  @media (min-width: 560px) { .fields { grid-template-columns: 1.4fr 1fr 1fr; } }
+  .fields label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #4A5562; font-weight: 600; }
+  .prog { height: 8px; border-radius: 999px; background: #F5F7F9; overflow: hidden; }
+  .prog i { display: block; height: 100%; background: #0B57A4; transition: width .2s; }
+  .log { margin: 0; padding-left: 18px; font-size: 14px; color: #323C47; }
+  #result { margin-top: 16px; }
+  .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (min-width: 760px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
+  .kpi { background: #F5F7F9; border: 1px solid rgba(28,35,43,0.13); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; }
+  .kpi b { font-size: 26px; color: #1C232B; }
+  .kpi span { font-size: 13px; color: #4A5562; }
+  .chart { width: 100%; height: auto; background: #F5F7F9; border: 1px solid rgba(28,35,43,0.13); border-radius: 12px; }
+  .cmd { display: inline-block; background: #F5F7F9; padding: 6px 10px; border-radius: 8px; font-size: 14px; align-self: flex-start; }
+  .leaflet-container { font: inherit; }
+  /* long words must break instead of widening the page on phones */
+  h1, h2, h3, p, td, th, li { overflow-wrap: break-word; hyphens: auto; }
+  @media (max-width: 600px) { h1 { font-size: 26px; } }
+  /* ui-ux-pro-max web-target-size: at least 24 px for pointer targets */
+  .bar a, #bar a, a.tag, #bar button, #bar select { min-height: 24px; }
+  .bar a, #bar a, a.tag { display: inline-flex; align-items: center; }
+  /* ui-ux-pro-max touch-target-size: 44 px targets on touch screens */
+  @media (pointer: coarse) {
+    .bar a, #bar a, .bar select, button, select, input:not([type=checkbox]):not([type=radio]):not([type=range]), a.tag { min-height: 44px; }
+    .bar a, #bar a, a.tag { display: inline-flex; align-items: center; }
+    input[type=checkbox], #cloud { width: 24px; height: 24px; }
+    input[type=range] { height: 44px; }
+    a.d, .cta a { min-height: 44px; }
+    .leaflet-touch .leaflet-control-zoom a { width: 44px !important; height: 44px !important; line-height: 44px !important; }
+  }
+</style>
+<link rel="stylesheet" href="assets/lakewatch-tokens.css">
+<link rel="stylesheet" href="assets/lakewatch-pages.css">
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<main>
+  <div id="head"></div>
+  <div class="grid">
+    <div class="mapbox"><div id="map"></div><div id="mapOff" style="display:none"></div></div>
+    <div id="panel"></div>
+  </div>
+  <div id="result"></div>
+</main>
+<script src="data/bundle.js"></script>
+<script src="assets/vendor/leaflet-1.9.4/leaflet.js"></script>
+<script src="assets/vendor/geotiff-2.1.3.min.js"></script>
+<script src="data/onboarded/snagov.js"></script>
+<script src="assets/add-lake.js"></script>
+<script src="assets/lakewatch-chrome.js"></script>
+</body>
+</html>

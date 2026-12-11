@@ -1,0 +1,9 @@
+{
+  "$schema": "../schema/lab_result.schema.json",
+  "table": "lab_result",
+  "meta": {"generated_by": "pipeline/make_sample_data.py", "note": "Simulated sample rows."},
+  "rows": [
+    {"id":"lab-s3-20260721-chl_a","sampling_point_id":"brates-s3","case_id":null,"sampled_at":"2026-07-21T08:30:00Z","parameter":"chl_a","value":17.5,"unit":"ug/L","lab":"Partner laboratory (simulated)","method":"ISO 10260","simulated":true},
+    {"id":"lab-s3-20260721-total_p","sampling_point_id":"brates-s3","case_id":null,"sampled_at":"2026-07-21T08:30:00Z","parameter":"total_p","value":0.11,"unit":"mg/L","lab":"Partner laboratory (simulated)","method":"ISO 6878","simulated":true}
+  ]
+}

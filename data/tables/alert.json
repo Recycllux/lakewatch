@@ -1,0 +1,19 @@
+{
+  "$schema": "../schema/alert.schema.json",
+  "table": "alert",
+  "meta": {"generated_by": "pipeline/analyse.py"},
+  "rows": [
+    {"id":"A-11-sms","case_id":"A-11","channel":"sms","recipient":"Lake manager (on duty)","sent_at":"2025-12-19T09:13:03Z","message":"LakeNexus RED, Brateș Z2 North-west: Satellite only: check the nearest buoy, then sample at S1 within 72 h. Case A-11.","status":"simulated","simulated":true},
+    {"id":"A-11-email","case_id":"A-11","channel":"email","recipient":"Lake manager (on duty)","sent_at":"2025-12-19T09:13:03Z","message":"LakeNexus RED, Brateș Z2 North-west: Satellite only: check the nearest buoy, then sample at S1 within 72 h. Case A-11.","status":"simulated","simulated":true},
+    {"id":"A-12-sms","case_id":"A-12","channel":"sms","recipient":"Lake manager (on duty)","sent_at":"2025-12-29T09:13:07Z","message":"LakeNexus RED, Brateș Z4 South-west shore: Satellite only: check the nearest buoy, then sample at S1 within 72 h. Case A-12.","status":"simulated","simulated":true},
+    {"id":"A-12-email","case_id":"A-12","channel":"email","recipient":"Lake manager (on duty)","sent_at":"2025-12-29T09:13:07Z","message":"LakeNexus RED, Brateș Z4 South-west shore: Satellite only: check the nearest buoy, then sample at S1 within 72 h. Case A-12.","status":"simulated","simulated":true},
+    {"id":"A-13-sms","case_id":"A-13","channel":"sms","recipient":"Lake manager (on duty)","sent_at":"2026-03-07T09:12:47Z","message":"LakeNexus RED, Brateș Z2 North-west: Satellite only: check the nearest buoy, then sample at S1 within 72 h. Case A-13.","status":"simulated","simulated":true},
+    {"id":"A-13-email","case_id":"A-13","channel":"email","recipient":"Lake manager (on duty)","sent_at":"2026-03-07T09:12:47Z","message":"LakeNexus RED, Brateș Z2 North-west: Satellite only: check the nearest buoy, then sample at S1 within 72 h. Case A-13.","status":"simulated","simulated":true},
+    {"id":"A-14-sms","case_id":"A-14","channel":"sms","recipient":"Lake manager (on duty)","sent_at":"2026-05-18T09:13:02Z","message":"LakeNexus RED, Brateș Z2 North-west: Satellite only: check the nearest buoy, then sample at S1 within 72 h. Case A-14.","status":"simulated","simulated":true},
+    {"id":"A-14-email","case_id":"A-14","channel":"email","recipient":"Lake manager (on duty)","sent_at":"2026-05-18T09:13:02Z","message":"LakeNexus RED, Brateș Z2 North-west: Satellite only: check the nearest buoy, then sample at S1 within 72 h. Case A-14.","status":"simulated","simulated":true},
+    {"id":"A-16-sms","case_id":"A-16","channel":"sms","recipient":"Lake manager (on duty)","sent_at":"2026-08-14T09:12:45Z","message":"LakeNexus RED, Brateș Z4 South-west shore: Satellite only: check the nearest buoy, then sample at S3 within 72 h. Case A-16.","status":"simulated","simulated":true},
+    {"id":"A-16-email","case_id":"A-16","channel":"email","recipient":"Lake manager (on duty)","sent_at":"2026-08-14T09:12:45Z","message":"LakeNexus RED, Brateș Z4 South-west shore: Satellite only: check the nearest buoy, then sample at S3 within 72 h. Case A-16.","status":"simulated","simulated":true},
+    {"id":"A-17-sms","case_id":"A-17","channel":"sms","recipient":"Lake manager (on duty)","sent_at":"2026-08-21T04:05:00Z","message":"LakeNexus RED, Brateș Z1 North-east bay: Take a water sample at S1 within 48 h (chlorophyll-a, nutrients). Case A-17.","status":"simulated","simulated":true},
+    {"id":"A-17-email","case_id":"A-17","channel":"email","recipient":"Lake manager (on duty)","sent_at":"2026-08-21T04:05:00Z","message":"LakeNexus RED, Brateș Z1 North-east bay: Take a water sample at S1 within 48 h (chlorophyll-a, nutrients). Case A-17.","status":"simulated","simulated":true}
+  ]
+}

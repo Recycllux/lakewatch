@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://recycllux.github.io/lakewatch/data/schema/case.schema.json",
+  "title": "case",
+  "description": "An anomaly the system opened for a person to check.",
+  "type": "object",
+  "required": [
+    "table",
+    "rows"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "table": {
+      "const": "case"
+    },
+    "meta": {
+      "type": "object"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "lake_id",
+          "zone_id",
+          "opened_at",
+          "level",
+          "score",
+          "status",
+          "title",
+          "recommended_action",
+          "model_output",
+          "i18n",
+          "closed_at",
+          "simulated"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Primary key."
+          },
+          "lake_id": {
+            "type": "string",
+            "description": "Lake."
+          },
+          "zone_id": {
+            "type": "string",
+            "description": "Zone."
+          },
+          "opened_at": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?Z$",
+            "description": "When the case was opened."
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "green",
+              "yellow",
+              "red"
+            ],
+            "description": "Status colour when opened."
+          },
+          "score": {
+            "type": "number",
+            "description": "Combined anomaly score (green < 2, yellow 2 to 3.5, red > 3.5)."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "confirmed",
+              "dismissed",
+              "closed"
+            ],
+            "description": "Workflow state."
+          },
+          "title": {
+            "type": "string",
+            "description": "Short headline."
+          },
+          "recommended_action": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The next step, in plain words."
+          },
+          "model_output": {
+            "description": "What the scoring produced, kept unchanged after review."
+          },
+          "i18n": {
+            "description": "Title and recommended action in each interface language: {lang: {title, action}}."
+          },
+          "closed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?Z$",
+            "description": "When the case was closed."
+          },
+          "simulated": {
+            "type": "boolean",
+            "description": "True when the row was generated for the demo, not measured."
+          }
+        }
+      }
+    }
+  }
+}

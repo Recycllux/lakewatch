@@ -1,0 +1,10 @@
+{
+  "type": "FeatureCollection",
+  "$schema": "../schema/node.schema.json",
+  "table": "node",
+  "features": [
+    {"type":"Feature","id":"PN-01","properties":{"lake_id":"brates","zone_id":"brates-z4","kind":"buoy","status":"moored","installed_at":"2026-05-01T08:00:00Z","simulated":true},"geometry":{"type":"Point","coordinates":[28.0565,45.4738]}},
+    {"type":"Feature","id":"PN-02","properties":{"lake_id":"brates","zone_id":"brates-z1","kind":"buoy","status":"moored","installed_at":"2026-05-01T08:00:00Z","simulated":true},"geometry":{"type":"Point","coordinates":[28.0762,45.4952]}},
+    {"type":"Feature","id":"PN-03","properties":{"lake_id":"brates","zone_id":"brates-z3","kind":"buoy","status":"moored","installed_at":"2026-05-01T08:00:00Z","simulated":true},"geometry":{"type":"Point","coordinates":[28.0685,45.4785]}}
+  ]
+}

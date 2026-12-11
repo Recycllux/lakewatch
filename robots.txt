@@ -1,0 +1,5 @@
+# LakeNexus: every page is public. Raw data tables are allowed too (they back the researcher view).
+User-agent: *
+Allow: /
+
+Sitemap: https://recycllux.github.io/lakewatch/sitemap.xml
