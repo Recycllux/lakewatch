@@ -32,6 +32,8 @@ UI = {
     "pause": {"en": "Pause", "ro": "Pauză", "el": "Παύση", "hr": "Pauza", "no": "Pause", "cs": "Pauza"},
     "jump_case": {"en": "Go to {id}", "ro": "Mergi la {id}", "el": "Μετάβαση στο {id}", "hr": "Idi na {id}",
                   "no": "Gå til {id}", "cs": "Přejít na {id}"},
+    "open_case": {"en": "Open case {id}", "ro": "Deschide cazul {id}", "el": "Άνοιγμα υπόθεσης {id}", "hr": "Otvori slučaj {id}",
+                  "no": "Åpne sak {id}", "cs": "Otevřít případ {id}"},
     "pass_on": {"en": "pass {date}", "ro": "trecere {date}", "el": "διέλευση {date}",
                 "hr": "prolazak {date}", "no": "passering {date}", "cs": "přelet {date}"},
     "no_pass": {"en": "no clear satellite pass in the last 5 days", "ro": "nicio trecere clară a satelitului în ultimele 5 zile",
