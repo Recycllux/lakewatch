@@ -32,8 +32,6 @@ UI = {
     "pause": {"en": "Pause", "ro": "Pauză", "el": "Παύση", "hr": "Pauza", "no": "Pause", "cs": "Pauza"},
     "jump_case": {"en": "Go to {id}", "ro": "Mergi la {id}", "el": "Μετάβαση στο {id}", "hr": "Idi na {id}",
                   "no": "Gå til {id}", "cs": "Přejít na {id}"},
-    "open_case": {"en": "Open case {id}", "ro": "Deschide cazul {id}", "el": "Άνοιγμα υπόθεσης {id}", "hr": "Otvori slučaj {id}",
-                  "no": "Åpne sak {id}", "cs": "Otevřít případ {id}"},
     "pass_on": {"en": "pass {date}", "ro": "trecere {date}", "el": "διέλευση {date}",
                 "hr": "prolazak {date}", "no": "passering {date}", "cs": "přelet {date}"},
     "no_pass": {"en": "no clear satellite pass in the last 5 days", "ro": "nicio trecere clară a satelitului în ultimele 5 zile",
@@ -41,6 +39,8 @@ UI = {
                 "no": "ingen klar satellittpassering de siste 5 dagene", "cs": "žádný jasný přelet satelitu za posledních 5 dní"},
     "case_on_day": {"en": "case {id}", "ro": "caz {id}", "el": "περιστατικό {id}", "hr": "slučaj {id}",
                     "no": "sak {id}", "cs": "případ {id}"},
+    "view_case": {"en": "View case", "ro": "Vezi cazul", "el": "Προβολή υπόθεσης", "hr": "Prikaži slučaj",
+                  "no": "Vis saken", "cs": "Zobrazit případ"},
     "UNKNOWN": {"en": "NO DATA", "ro": "FĂRĂ DATE", "el": "ΧΩΡΙΣ ΔΕΔΟΜΕΝΑ", "hr": "NEMA PODATAKA",
                 "no": "INGEN DATA", "cs": "BEZ DAT"},
     # 18: review

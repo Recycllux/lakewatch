@@ -89,6 +89,9 @@
     .lw-track input{width:100%;accent-color:#0B57A4;cursor:pointer;margin:0}
     .lw-strip{height:6px;border-radius:999px;margin-top:3px}
     .lw-case{font-size:14px;font-weight:700;color:#B3261E;white-space:nowrap;flex-shrink:0;min-width:70px;text-align:right}
+    .lw-case-link{background:none;border:0;padding:0;margin-left:6px;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+    .lw-case-link:hover{text-decoration-thickness:2px}
+    .lw-case-link:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:2px}
     .lw-jump{padding:5px 12px;border-radius:8px;font-size:14px;font-weight:700;border:1px solid rgba(200,50,43,0.45);color:#B3261E;background:rgba(200,50,43,0.15);cursor:pointer;flex-shrink:0}
     .lw-jump:hover{background:rgba(200,50,43,0.28)}
   `;
@@ -407,7 +410,8 @@
     range.setAttribute("aria-label", T("time_title"));
     track.append(range, bar);
     const caseEl = el("span", "lw-case");
-    const jump = el("button", "lw-jump", withCase ? T("jump_case", { id: caseId }) : T("jump_now", { date: dateOf(TL.days[TL.start_index], false) }));
+    // the button only resets the slider, so it is shown only when the slider is away from the start day
+    const jump = el("button", "lw-jump", T("jump_now", { date: dateOf(TL.days[TL.start_index], false) }));
     jump.type = "button";
     box.append(play, label, track, caseEl, jump);
     mapBox.before(box);
@@ -442,11 +446,21 @@
       }
       dayEl.textContent = (() => { const d = dateOf(TL.days[i]); register(LANGS.map(l => d[l])); return d.en; })();
       caseEl.textContent = TL.case[i] ? T("case_on_day", { id: TL.case[i] }) : "";
-      // on the case day the button opens the case; on any other day it brings the map back to that day
-      const atStart = i === TL.start_index;
-      jump.textContent = withCase ? T(atStart ? "open_case" : "jump_case", { id: caseId })
-                                  : T("jump_now", { date: dateOf(TL.days[TL.start_index], false) });
-      if (!withCase) { jump.disabled = atStart; jump.title = atStart ? jump.textContent : ""; }
+      if (withCase && TL.case[i] === caseId) {
+        // on the current case's day, a plain link opens it in the Overview tab (older cases are not shown there)
+        const link = el("button", "lw-case-link", T("view_case"));
+        link.type = "button";
+        link.addEventListener("click", () => {
+          stop();
+          const pill = document.querySelector(`.lake-pill[data-lake="${lakeKey}"]`);
+          if (pill && !pill.classList.contains("active")) pill.click();
+          const tab = document.querySelector('.nav-tab[data-tab="tab-alert"]');
+          if (tab) { tab.click(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+        });
+        caseEl.append(link);
+      }
+      // keep its place in the row so nothing shifts when it appears
+      jump.style.visibility = i === TL.start_index ? "hidden" : "";
       if (typeof currentLakeKey !== "undefined" && currentLakeKey === lakeKey) {
         const pm = document.getElementById("mapPassMeta");
         if (pm) pm.textContent = brates.passMeta;
@@ -475,17 +489,7 @@
       }, 650);
     });
     range.addEventListener("input", () => { stop(); apply(Number(range.value)); });
-    jump.addEventListener("click", () => {
-      stop();
-      if (withCase && Number(range.value) === TL.start_index) {
-        const pill = document.querySelector(`.lake-pill[data-lake="${lakeKey}"]`);
-        if (pill && !pill.classList.contains("active")) pill.click();
-        const tab = document.querySelector('.nav-tab[data-tab="tab-alert"]');
-        if (tab) { tab.click(); window.scrollTo({ top: 0, behavior: "smooth" }); }
-        return;
-      }
-      range.value = TL.start_index; apply(TL.start_index);
-    });
+    jump.addEventListener("click", () => { stop(); range.value = TL.start_index; apply(TL.start_index); });
 
     sliders[lakeKey] = { box, stop, refresh: () => { if (Number(range.value) !== TL.start_index) apply(Number(range.value)); } };
     apply(TL.start_index);

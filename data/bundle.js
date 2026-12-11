@@ -17052,14 +17052,6 @@ window.LAKEWATCH_DATA = {
    "no": "Gå til {id}",
    "cs": "Přejít na {id}"
   },
-  "open_case": {
-   "en": "Open case {id}",
-   "ro": "Deschide cazul {id}",
-   "el": "Άνοιγμα υπόθεσης {id}",
-   "hr": "Otvori slučaj {id}",
-   "no": "Åpne sak {id}",
-   "cs": "Otevřít případ {id}"
-  },
   "pass_on": {
    "en": "pass {date}",
    "ro": "trecere {date}",
@@ -17083,6 +17075,14 @@ window.LAKEWATCH_DATA = {
    "hr": "slučaj {id}",
    "no": "sak {id}",
    "cs": "případ {id}"
+  },
+  "view_case": {
+   "en": "View case",
+   "ro": "Vezi cazul",
+   "el": "Προβολή υπόθεσης",
+   "hr": "Prikaži slučaj",
+   "no": "Vis saken",
+   "cs": "Zobrazit případ"
   },
   "UNKNOWN": {
    "en": "NO DATA",
