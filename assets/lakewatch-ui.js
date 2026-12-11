@@ -442,6 +442,11 @@
       }
       dayEl.textContent = (() => { const d = dateOf(TL.days[i]); register(LANGS.map(l => d[l])); return d.en; })();
       caseEl.textContent = TL.case[i] ? T("case_on_day", { id: TL.case[i] }) : "";
+      // on the case day the button opens the case; on any other day it brings the map back to that day
+      const atStart = i === TL.start_index;
+      jump.textContent = withCase ? T(atStart ? "open_case" : "jump_case", { id: caseId })
+                                  : T("jump_now", { date: dateOf(TL.days[TL.start_index], false) });
+      if (!withCase) { jump.disabled = atStart; jump.title = atStart ? jump.textContent : ""; }
       if (typeof currentLakeKey !== "undefined" && currentLakeKey === lakeKey) {
         const pm = document.getElementById("mapPassMeta");
         if (pm) pm.textContent = brates.passMeta;
@@ -470,7 +475,17 @@
       }, 650);
     });
     range.addEventListener("input", () => { stop(); apply(Number(range.value)); });
-    jump.addEventListener("click", () => { stop(); range.value = TL.start_index; apply(TL.start_index); });
+    jump.addEventListener("click", () => {
+      stop();
+      if (withCase && Number(range.value) === TL.start_index) {
+        const pill = document.querySelector(`.lake-pill[data-lake="${lakeKey}"]`);
+        if (pill && !pill.classList.contains("active")) pill.click();
+        const tab = document.querySelector('.nav-tab[data-tab="tab-alert"]');
+        if (tab) { tab.click(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+        return;
+      }
+      range.value = TL.start_index; apply(TL.start_index);
+    });
 
     sliders[lakeKey] = { box, stop, refresh: () => { if (Number(range.value) !== TL.start_index) apply(Number(range.value)); } };
     apply(TL.start_index);

@@ -17052,6 +17052,14 @@ window.LAKEWATCH_DATA = {
    "no": "Gå til {id}",
    "cs": "Přejít na {id}"
   },
+  "open_case": {
+   "en": "Open case {id}",
+   "ro": "Deschide cazul {id}",
+   "el": "Άνοιγμα υπόθεσης {id}",
+   "hr": "Otvori slučaj {id}",
+   "no": "Åpne sak {id}",
+   "cs": "Otevřít případ {id}"
+  },
   "pass_on": {
    "en": "pass {date}",
    "ro": "trecere {date}",
